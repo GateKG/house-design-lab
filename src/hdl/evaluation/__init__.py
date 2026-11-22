@@ -1,1 +1,1 @@
-"""Evaluation against the proposal's three success targets, on US homes and on Abu Dhabi villas."""
+"""Evaluation: the UAE model on the UAE test villas, the transfer tests (US and Egyptian models) and the findings."""

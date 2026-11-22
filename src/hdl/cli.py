@@ -434,7 +434,7 @@ def build_parser() -> argparse.ArgumentParser:
     ev.set_defaults(func=_cmd_evaluate_us)
     rk = sub.add_parser("evaluate-us-ranking", help="Score target 3 on the Arizona upgrade simulations (5 folds).")
     rk.set_defaults(func=_cmd_evaluate_us_ranking)
-    ua = sub.add_parser("evaluate-uae", help="Score the US model on the Abu Dhabi villa test set (transfer).")
+    ua = sub.add_parser("evaluate-uae", help="Score the US model on the UAE villa test set (transfer).")
     ua.set_defaults(func=_cmd_evaluate_uae)
     eg = sub.add_parser("evaluate-egypt", help="Score a model trained on Egyptian (Cairo) runs on the UAE villas.")
     eg.set_defaults(func=_cmd_evaluate_egypt)
@@ -458,7 +458,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--set",
         choices=["test", "train"],
         required=True,
-        help="test: 300 villas with every change; train: 10,000 villas, one run each",
+        help="test: 925 villas sampled like the UAE stock, with every change; train: 20,000 villas, pairs for 2,840",
     )
     sim.add_argument(
         "--workers",
