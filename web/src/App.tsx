@@ -63,6 +63,9 @@ export default function App() {
           <p className="tagline">Where the heat gets into a UAE villa, and which single change cuts it most.</p>
         </div>
         <div className="top-actions">
+          <a className="jump" href="#villa">
+            Edit your villa
+          </a>
           <button type="button" onClick={back} disabled={history.length < 2}>
             Undo
           </button>
@@ -73,7 +76,7 @@ export default function App() {
       </header>
 
       <main className="layout">
-        <aside className="panel">
+        <aside className="panel" id="villa">
           <h2 className="panel-title">Your villa</h2>
           <DesignForm design={design} onChange={edit} />
         </aside>

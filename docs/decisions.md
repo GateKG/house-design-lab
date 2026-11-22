@@ -1,0 +1,80 @@
+# Design decisions
+
+Each entry records a decision, why it was taken, and what it costs. The first one is the main change
+from the proposal.
+
+## 1. Train on our own EnergyPlus runs of UAE villas, not on borrowed simulations
+
+**Proposal:** train on public simulated datasets (NREL ResStock for the US, an Egyptian hot-arid
+dataset) and apply the models to UAE villas.
+
+**What we found:** the US model is accurate at home (CV(RMSE) 8.1% on unseen US homes; best upgrade in
+its top three for 99% of Arizona homes), but on simulated UAE villas it under-predicts the heat by about
+half, misses the heat carried by humid outside air, and cannot see colours or shading at all: UAE
+villas sit outside the US data in climate, size and construction (`hdl evaluate-uae`). The Egyptian
+dataset has one weather file (Cairo), uninsulated walls only and glazing U-values of at most 1.2 W/m2K,
+below every glass type in our catalogue (`hdl evaluate-egypt`).
+
+**Decision:** simulate UAE villas ourselves (EnergyPlus 26.2, the weather of each region, a typical UAE
+household's usage) and train the shipped model on them. The US and Egyptian models stay in the project
+as transfer tests ("Phoenix test", "Cairo test").
+
+**Cost:** about 74,000 EnergyPlus runs (about 18 hours on one laptop), and a simulator in the code base.
+
+## 2. Test villas like the real stock, training villas spread over every option
+
+The test set samples villas to match the UAE stock by emirate, building age, size and plan shape
+(sources in `data/README.md`), because the scores should describe the villas owners actually have. The
+training set spreads villas evenly over every option and region so that the model sees each option's
+effect often enough. No test villa, nor any changed version of it, is in the training set, and model
+choices use a validation split of whole training villas (a villa and its changed versions are never on
+both sides of a split).
+
+## 3. One model per heat element, per m2 of floor, with physics inputs
+
+The heat breakdown is the product, so each element (windows, walls, roof, ground, outside air, people
+and appliances) has its own LightGBM model, and the total is their sum, so the parts always add up. The
+targets are per m2 of floor, so one model covers villas from 250 to 1,200 m2. The inputs are physical
+descriptors (glass area by direction times its solar gain coefficient, wall area times U-value, roof
+area in the sun, air changes times volume, climate statistics) rather than raw form fields, which lets
+the model generalise to plan shapes it has not seen (checked in the evaluation).
+
+## 4. Run the model in the visitor's browser; serve the same files from an API
+
+The model is exported to ONNX and runs in the browser with onnxruntime-web: nothing the owner enters
+leaves the page, hosting is a free static site, and there is no server to keep running. The same ONNX
+files run in a small JSON API (`hdl serve`, Docker) for other programs. Training/serving skew is guarded
+three ways: inputs and tree thresholds are single precision everywhere, the TypeScript geometry and
+inputs are tested against Python, and Python, TypeScript and the API all reproduce the same golden cases.
+
+## 5. The language model chooses settings; the app writes every answer
+
+The assistant lets owners describe their villa in their own words. A language model can state numbers
+it did not compute, so here it may only return settings and a question type, in a JSON shape enforced
+while it generates and checked again against the design schema. The reply, and every number in it, is
+written by the app from the heat model. The language model (Qwen3 1.7B through WebLLM) runs in the
+browser, so the privacy argument of decision 4 still holds; on devices without WebGPU, word matching
+does the same job. Both are scored on the same labelled messages, including a held-out set.
+
+## 6. One schema for every part
+
+`schema/design.schema.json` (fields, options, physical values, rules) and `schema/changes.json` drive the
+simulator, the models' inputs, the website form, the API's request checks and the language model's
+output shape. Adding an option is one edit plus new simulations.
+
+## 7. Single changes only
+
+The proposal ranks single changes. Two changes together usually save less than the sum of both, so
+combinations would need their own simulations; they are left for later work, and the website says so.
+
+## 8. Al Dhafra deferred
+
+The Al Dhafra region (about 2% of UAE villas) needs a weather file from a station in the region; the one
+available nearby lacks a cooling design day. The region stays in the schema but is excluded from both
+run sets and disabled on the website until its weather file is added.
+
+## 9. A dependency-free API
+
+Four endpoints do not justify a web framework: the API uses Python's standard HTTP server and
+onnxruntime, which keeps its image and its attack surface small. Requests are size-limited and checked
+against the schema before the model sees them.

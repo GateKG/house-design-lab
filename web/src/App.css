@@ -651,3 +651,24 @@ table.eval tbody th {
   padding: 10px;
   border-radius: 8px;
 }
+
+/* on phones the answer comes first; the assistant and the form follow */
+@media (max-width: 900px) {
+  .results {
+    order: -1;
+  }
+}
+
+.jump {
+  display: none;
+  align-self: center;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .jump {
+    display: inline-block;
+    margin-right: auto;
+  }
+}

@@ -1,0 +1,65 @@
+// @vitest-environment jsdom
+// The whole page with a stand-in model: results appear, a change can be tried and undone, and the
+// assistant fills the form from the owner's words.
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, describe, expect, test, vi } from "vitest";
+import type { Predictor } from "../domain/rank";
+
+const fake: Predictor = {
+  info: { inputs: [], categories: {}, ranges: { floor_area_m2: [250, 1200] }, elements: [], per_m2: true },
+  async predict(rows) {
+    return rows.map((r) => {
+      const a = Number(r.floor_area_m2);
+      return {
+        heat_windows_m2: (400 * Number(r.sun_glass_W_per_floor) + 50 * Number(r.ua_glass_per_floor)) * a,
+        heat_walls_m2: 30 * Number(r.ua_wall_per_floor) * a,
+        heat_roof_m2: 60 * Number(r.roof_sun_per_floor) * a,
+        heat_floor_m2: 5 * a,
+        heat_air_m2: 100 * Number(r.ach) * a,
+        heat_indoor_m2: 80 * a,
+      };
+    });
+  },
+};
+
+vi.mock("../domain/model", async (original) => ({
+  ...(await original<typeof import("../domain/model")>()),
+  loadFromSite: async () => fake,
+}));
+
+const { default: App } = await import("../App");
+
+const total = () => screen.getByText(/kWh$/, { selector: ".big" }).textContent;
+
+afterEach(cleanup);
+
+describe("the page", () => {
+  test("shows the heat, its breakdown and the ranked changes", async () => {
+    render(<App />);
+    expect(await screen.findByText("Heat your AC removes in a year")).toBeTruthy();
+    expect(screen.getByText("Where the heat comes in")).toBeTruthy();
+    expect(screen.getAllByRole("button", { name: "Try it" }).length).toBeGreaterThan(0);
+  });
+
+  test("a change can be tried and undone", async () => {
+    render(<App />);
+    await screen.findByText("Heat your AC removes in a year");
+    const before = total();
+    const paid = screen.getByText("Paid upgrades").closest(".change-group") as HTMLElement;
+    fireEvent.click(within(paid).getAllByRole("button", { name: "Try it" })[0]);
+    await waitFor(() => expect(total()).not.toBe(before));
+    fireEvent.click(screen.getByRole("button", { name: "Undo" }));
+    await waitFor(() => expect(total()).toBe(before));
+  });
+
+  test("the assistant fills the form from the owner's words", async () => {
+    render(<App />);
+    await screen.findByText("Heat your AC removes in a year");
+    fireEvent.change(screen.getByLabelText("Your message"), { target: { value: "We live in Dubai, 600 m2, facing south" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send" }));
+    expect(await screen.findByText(/^Updated:/)).toBeTruthy();
+    const place = screen.getByLabelText("Where the villa is") as HTMLSelectElement;
+    await waitFor(() => expect(place.value).toBe("dubai"));
+    expect(screen.getByText(/Understood with word matching/)).toBeTruthy();
+  });
+});

@@ -1,7 +1,9 @@
 // Every single change that fits the villa, ranked by the heat it removes, free ones apart from paid ones.
 import { useState } from "react";
 import type { Option } from "../domain/rank";
-import { aed, kwh, pct } from "./format";
+import { ORIENTATION_LABEL, aed, kwh, pct } from "./format";
+
+const SHORT_LIST = 5; // per group, until the owner asks for all
 
 interface Props {
   options: Option[];
@@ -14,7 +16,10 @@ function Row({ o, top, aedSaving, onTry }: { o: Option; top: number; aedSaving: 
   return (
     <li className="change">
       <div className="change-text">
-        <span className="change-label">{o.change.label}</span>
+        <span className="change-label">
+          {o.change.label}
+          {o.change.op.rotate !== undefined && ` (front faces ${ORIENTATION_LABEL[String(o.design.front_faces)].toLowerCase()})`}
+        </span>
         <span className="change-numbers">
           {o.saving >= 0 ? "−" : "+"}
           {kwh(Math.abs(o.saving), 2)} a year ({pct(Math.abs(o.savingPct))}){" · "}
@@ -34,6 +39,7 @@ function Row({ o, top, aedSaving, onTry }: { o: Option; top: number; aedSaving: 
 
 export function ChangeList({ options, aedSaving, onTry }: Props) {
   const [showWorse, setShowWorse] = useState(false);
+  const [expanded, setExpanded] = useState({ free: false, paid: false });
   const helpful = options.filter((o) => o.saving > 0);
   const worse = options.filter((o) => o.saving <= 0);
   const top = Math.max(1, ...helpful.map((o) => o.saving));
@@ -42,20 +48,34 @@ export function ChangeList({ options, aedSaving, onTry }: Props) {
     <section className="card" aria-labelledby="changes-title">
       <h2 id="changes-title">What would cut the heat most</h2>
       <p className="muted">One change at a time, each compared with the villa as it is now.</p>
-      {(["free", "paid"] as const).map((cost) => (
-        <div key={cost} className="change-group">
-          <h3>{cost === "free" ? "Free at the design stage" : "Paid upgrades"}</h3>
-          {list(cost).length ? (
-            <ol className="changes">
-              {list(cost).map((o) => (
-                <Row key={o.change.id} o={o} top={top} aedSaving={aedSaving} onTry={onTry} />
-              ))}
-            </ol>
-          ) : (
-            <p className="muted">Nothing here would lower the heat for this villa.</p>
-          )}
-        </div>
-      ))}
+      {(["free", "paid"] as const).map((cost) => {
+        const all = list(cost);
+        const shown = expanded[cost] ? all : all.slice(0, SHORT_LIST);
+        return (
+          <div key={cost} className="change-group">
+            <h3>{cost === "free" ? "Free at the design stage" : "Paid upgrades"}</h3>
+            {all.length ? (
+              <ol className="changes">
+                {shown.map((o) => (
+                  <Row key={o.change.id} o={o} top={top} aedSaving={aedSaving} onTry={onTry} />
+                ))}
+              </ol>
+            ) : (
+              <p className="muted">Nothing here would lower the heat for this villa.</p>
+            )}
+            {all.length > SHORT_LIST && (
+              <button
+                type="button"
+                className="link"
+                aria-expanded={expanded[cost]}
+                onClick={() => setExpanded((e) => ({ ...e, [cost]: !e[cost] }))}
+              >
+                {expanded[cost] ? "Show fewer" : `Show all ${all.length}`}
+              </button>
+            )}
+          </div>
+        );
+      })}
       {worse.length > 0 && (
         <div className="change-group">
           <button type="button" className="link" aria-expanded={showWorse} onClick={() => setShowWorse(!showWorse)}>
