@@ -94,3 +94,16 @@ def test_a_perfect_model_gets_perfect_scores():
     assert s["target2_largest_source"]["accuracy"] == 1.0
     assert s["target3"]["target3_top3_hit"] == 1.0
     assert s["target3"]["top1_hit"] == 1.0
+
+
+def test_the_peak_load_model_shares_the_heat_model_inputs_and_sizes_the_ac():
+    df = _table()
+    df["peak_kw"] = 0.05 * df["floor_area_m2"] * (1 + df["sun_glass_W_per_floor"])
+    df[U.PEAK] = df["peak_kw"] / df["floor_area_m2"]
+    heat = E.fit(df, FAST)
+    peak = E.fit_peak(df, heat, FAST)
+    assert peak.inputs == heat.inputs and peak.categories == heat.categories
+    assert list(peak.models) == [U.PEAK]  # trained once, not again as a separate total
+    s = E.peak_scores(peak, df)
+    assert s["villas"] == len(df) and s["cv_rmse_pct"] < 10
+    assert 0 <= s["same_ac_size_half_ton"] <= s["ac_size_within_half_ton"] <= 1

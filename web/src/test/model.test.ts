@@ -16,6 +16,7 @@ interface Golden {
   design: Design;
   inputs: Record<string, number | null>;
   expected_per_m2: Record<string, number>;
+  expected_peak_kw_m2?: number;
   floor_area_m2: number;
 }
 
@@ -62,6 +63,9 @@ describe.runIf(present)("the browser reproduces the trained model", () => {
     const [got] = await model.predictRaw([row]);
     for (const [element, want] of Object.entries(g.expected_per_m2)) {
       expect(Math.abs(got[element] - want), element).toBeLessThanOrEqual(0.01); // kWh per m2 a year
+    }
+    if (model.info.peak) {
+      expect(Math.abs(got[model.info.peak] - Number(g.expected_peak_kw_m2))).toBeLessThanOrEqual(1e-4); // kW per m2
     }
     const [kwh] = await model.predict([row]);
     expect(kwh[model.info.elements[0]]).toBeCloseTo(got[model.info.elements[0]] * g.floor_area_m2, 6);

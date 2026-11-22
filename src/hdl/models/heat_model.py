@@ -120,7 +120,7 @@ class HeatModel:
 
     def fit(self, df: pd.DataFrame) -> HeatModel:
         x = self.encode(df)
-        for target in self.elements + [self.total]:
+        for target in dict.fromkeys(self.elements + [self.total]):  # each target once
             model = lgb.LGBMRegressor(**self.params, random_state=self.seed)
             model.fit(x, df[target].to_numpy(float))
             self.models[target] = float32_safe(model.booster_)

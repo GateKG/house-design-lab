@@ -29,6 +29,7 @@ from .sim.testset import read_results
 ELEMENTS = ["windows", "walls", "roof", "floor", "air", "indoor"]
 TARGETS = [f"heat_{e}_m2" for e in ELEMENTS]
 TOTAL = "heat_total_m2"
+PEAK = "peak_kw_m2"  # cooling load at the hottest design hour (0.4% design day), kW per m2: sizes the AC
 CLIMATE = ["tmy3_cdd18", "tmy3_cdh26", "tmy3_t_mean_jja", "tmy3_t_cool_design_0p4", "tmy3_w_mean_jja_gkg",
            "tmy3_rh_mean_jja", "tmy3_ghi_annual_kwh_m2", "tmy3_wind_mean"]  # fmt: skip
 CATEGORICAL = ["shape", "location"]
@@ -122,6 +123,9 @@ def _rows(records: list[dict]) -> list[dict]:
             row[f"heat_{e}_m2"] = elems[e] / fa
         row["heat_total"] = r["cooling_kwh"]
         row[TOTAL] = r["cooling_kwh"] / fa
+        peak = r.get("peak_kw_design_day")
+        row["peak_kw"] = float("nan") if peak is None else peak
+        row[PEAK] = row["peak_kw"] / fa
         out.append(row)
     return out
 

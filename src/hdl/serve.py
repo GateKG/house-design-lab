@@ -6,7 +6,7 @@ onnxruntime. Every request is checked against the design schema before the model
 
     GET  /health    status, model folder and the model's release check
     GET  /schema    the design schema and the change catalogue
-    POST /predict   {"design": {...}} -> heat per element and in total (kWh a year)
+    POST /predict   {"design": {...}} -> heat per element and in total (kWh a year), peak load and AC size
     POST /rank      {"design": {...}} -> the heat now and every single change, biggest cut first
 
 Run it with `uv run hdl serve` (http://127.0.0.1:8000). `HDL_MODEL_DIR` picks another model folder.
@@ -15,6 +15,7 @@ Run it with `uv run hdl serve` (http://127.0.0.1:8000). `HDL_MODEL_DIR` picks an
 from __future__ import annotations
 
 import json
+import math
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -28,6 +29,7 @@ from .design import change_catalog, schema, validate, variants
 from .uae_model import ELEMENTS, design_features
 
 MAX_BODY_BYTES = 64 * 1024
+KW_PER_TON = 3.517  # one ton of refrigeration
 
 
 def model_dir() -> Path:
@@ -44,6 +46,10 @@ class Model:
             e: ort.InferenceSession(str(self.folder / f"{e}.onnx"), providers=["CPUExecutionProvider"])
             for e in self.info["elements"]
         }
+        self.peak = None
+        if self.info.get("peak"):  # the design-day peak cooling load, kW per m2 (sizes the AC)
+            path = self.folder / f"{self.info['peak']}.onnx"
+            self.peak = ort.InferenceSession(str(path), providers=["CPUExecutionProvider"])
         parity = self.folder / "parity.json"
         self.release = json.loads(parity.read_text(encoding="utf-8")) if parity.exists() else None
 
@@ -72,6 +78,14 @@ class Model:
         for h in out:
             h["total"] = sum(h[e] for e in ELEMENTS)
         return out
+
+    def peak_kw(self, design: dict) -> float | None:
+        """Cooling load at the hottest design hour (kW), or None when the model folder has no peak model."""
+        if self.peak is None:
+            return None
+        row = design_features(design)
+        y = self.peak.run(None, {self.peak.get_inputs()[0].name: self.encode([row])})[0].ravel()
+        return float(y[0]) * float(row["floor_area_m2"])
 
     def outside_training(self, design: dict) -> list[dict]:
         row = design_features(design)
@@ -117,9 +131,12 @@ def handle(model: Model, method: str, path: str, body: bytes = b"") -> tuple[int
     area = float(design["floor_area_m2"])
     if path == "/predict":
         heat = model.heat([design])[0]
+        peak = model.peak_kw(design)
         return 200, {
             "heat_kwh": heat,
             "heat_kwh_per_m2": {k: v / area for k, v in heat.items()},
+            "peak_kw": peak,
+            "ac_tons": None if peak is None else math.ceil(peak / KW_PER_TON * 2) / 2,
             "outside_training": model.outside_training(design),
         }
     changed = variants(design)

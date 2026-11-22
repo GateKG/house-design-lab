@@ -32,3 +32,8 @@ export const ORIENTATION_LABEL: Record<string, string> = {
   W: "West",
   NW: "North-west",
 };
+
+export const KW_PER_TON = 3.517; // one ton of refrigeration
+
+/** AC capacity in tons, rounded up to the half-ton steps units are sold in. */
+export const acTons = (peakKw: number) => Math.ceil((peakKw / KW_PER_TON) * 2) / 2;

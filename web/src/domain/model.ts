@@ -12,6 +12,7 @@ export interface ModelInfo {
   ranges: Record<string, [number, number]>; // training range of each numeric input
   elements: string[]; // one ONNX file per element, e.g. heat_windows_m2.onnx
   per_m2: boolean; // outputs are kWh per m2 of floor a year
+  peak?: string; // optional model of the design-day peak cooling load, kW per m2 (AC size)
 }
 
 export type Row = Record<string, number | string>;
@@ -62,8 +63,9 @@ export class HeatModel {
   }
 
   static async load(info: ModelInfo, bytes: (element: string) => Promise<Uint8Array>): Promise<HeatModel> {
+    const names = info.peak ? [...info.elements, info.peak] : info.elements;
     const pairs = await Promise.all(
-      info.elements.map(async (e) => [e, await ort.InferenceSession.create(await bytes(e))] as const),
+      names.map(async (e) => [e, await ort.InferenceSession.create(await bytes(e))] as const),
     );
     return new HeatModel(info, Object.fromEntries(pairs));
   }
@@ -72,8 +74,7 @@ export class HeatModel {
   async predictRaw(rows: Row[]): Promise<Record<string, number>[]> {
     const x = new ort.Tensor("float32", encode(this.info, rows), [rows.length, this.info.inputs.length]);
     const out = rows.map(() => ({}) as Record<string, number>);
-    for (const element of this.info.elements) {
-      const session = this.sessions[element];
+    for (const [element, session] of Object.entries(this.sessions)) {
       const result = await session.run({ [session.inputNames[0]]: x });
       const data = result[session.outputNames[0]].data as Float32Array;
       rows.forEach((_, i) => {
@@ -83,7 +84,7 @@ export class HeatModel {
     return out;
   }
 
-  /** Heat per element in kWh a year for each row. */
+  /** Heat per element in kWh a year for each row (and the peak load in kW, when the model has one). */
   async predict(rows: Row[]): Promise<Record<string, number>[]> {
     const raw = await this.predictRaw(rows);
     if (!this.info.per_m2) return raw;

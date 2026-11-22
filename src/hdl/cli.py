@@ -287,12 +287,14 @@ def _cmd_evaluate_uae_model(args: argparse.Namespace) -> None:
     test_path = results_file(config.DATA_DIR / "uae_testset")
     test = load_table(test_path) if test_path.exists() else None
     with tracking.run("uae-model", "UAE surrogate: validation, learning curve, test", {"tune": args.tune}) as t:
-        res, final = uae_model_eval.run(train, test, tune_budget=args.tune)
+        res, final, final_peak = uae_model_eval.run(train, test, tune_budget=args.tune)
         for part in ("validation", "test"):
             if part in res:
                 t.metrics(res[part]["target1_total"], f"{part}_t1_")
                 t.metrics({"t2_accuracy": res[part]["target2_largest_source"]["accuracy"]}, f"{part}_")
                 t.metrics({k: v for k, v in res[part]["target3"].items() if isinstance(v, float)}, f"{part}_t3_")
+            if part in res["peak"]:
+                t.metrics({k: v for k, v in res["peak"][part].items() if isinstance(v, float)}, f"{part}_peak_")
         res["mlflow_run_id"] = t.run_id
     res["git_commit"] = tracking.git_commit()
     print(f"Written: {_write_result('uae_model', res)}")
@@ -305,25 +307,29 @@ def _cmd_evaluate_uae_model(args: argparse.Namespace) -> None:
         print(f"Written: {path}")
     folder = config.ROOT / "models" / "uae_heat"
     final.save(folder)
-    release = _export_uae(final, train, folder)
+    final_peak.save(folder / "peak")
+    release = _export_uae(final, train, folder, peak=final_peak)
     if not release["passed"]:
         raise SystemExit(f"Release check failed: ONNX and Python differ by more than {release['limit']}")
 
 
-def _export_uae(model, train, folder: Path) -> dict:
-    """ONNX files, input encoding and golden cases for the UAE model; check ONNX equals Python."""
+def _export_uae(model, train, folder: Path, peak=None) -> dict:
+    """ONNX files, input encoding and golden cases for the UAE model (and its peak-load model, which uses
+    the same inputs); check that ONNX equals Python."""
     import numpy as np
     import pandas as pd
 
     from .design import defaults
     from .models.export import export_onnx, onnx_predict, write_json
     from .sim.testset import sample_designs
-    from .uae_model import design_features
+    from .uae_model import PEAK, design_features
 
     full = model.models
     model.models = {t: full[t] for t in model.elements}
     export_onnx(model, folder)
     model.models = full
+    if peak is not None:
+        export_onnx(peak, folder)  # one file: peak_kw_m2.onnx
     designs = [defaults()] + sample_designs(30, seed=11, minimum_per_zone=0, mode="balanced")
     designs = [d for d in designs if d["location"] != "al_dhafra"]
     rows = pd.DataFrame([design_features(d) for d in designs])
@@ -335,6 +341,7 @@ def _export_uae(model, train, folder: Path) -> dict:
             "expected_per_m2": {t: float(full[t].predict(enc.iloc[[i]])[0]) for t in model.elements},
             "floor_area_m2": float(rows["floor_area_m2"].iloc[i]),
         }
+        | ({"expected_peak_kw_m2": float(peak.models[PEAK].predict(enc.iloc[[i]])[0])} if peak is not None else {})
         for i, d in enumerate(designs)
     ]
     write_json(folder / "golden_cases.json", {"cases": golden})
@@ -346,7 +353,8 @@ def _export_uae(model, train, folder: Path) -> dict:
             "ranges": model.ranges,
             "elements": model.elements,
             "per_m2": True,
-        },  # fmt: skip
+        }
+        | ({"peak": PEAK} if peak is not None else {}),  # fmt: skip
     )
     check = pd.concat([train, rows], ignore_index=True)
     x = model.encode(check)
@@ -355,6 +363,11 @@ def _export_uae(model, train, folder: Path) -> dict:
     limit = 0.01  # kWh per m2 a year
     release = {"rows_checked": int(len(check)), "parity_max_gap_kwh_per_m2": gaps, "limit": limit}
     release["passed"] = all(g <= limit for g in gaps.values())
+    if peak is not None:
+        got_peak = onnx_predict(folder, x.to_numpy(np.float32), [PEAK])[PEAK]
+        peak_gap = float(np.max(np.abs(got_peak - peak.models[PEAK].predict(x))))
+        release |= {"peak_max_gap_kw_per_m2": peak_gap, "peak_limit": 1e-4}  # 0.1 W per m2
+        release["passed"] = release["passed"] and peak_gap <= 1e-4
     write_json(folder / "parity.json", release)
     print(
         f"Release check (UAE model): largest gap {max(gaps.values()):.5f} kWh/m2 over {len(check):,} rows "

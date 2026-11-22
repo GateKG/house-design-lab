@@ -8,7 +8,7 @@ import { About } from "./ui/About";
 import { Assistant } from "./ui/Assistant";
 import { ChangeList } from "./ui/ChangeList";
 import { DesignForm } from "./ui/DesignForm";
-import { aed, kwh } from "./ui/format";
+import { acTons, aed, kwh } from "./ui/format";
 import { HeatBreakdown } from "./ui/HeatBreakdown";
 import { PlanView } from "./ui/PlanView";
 
@@ -94,6 +94,11 @@ export default function App() {
                   <p className="muted">
                     {kwh(analysis.heat.total / area)} per m² · {label("location", String(design.location))}
                   </p>
+                  {analysis.peakKw !== undefined && (
+                    <p className="ac-size" title="Cooling load at the hottest design hour of a typical year; AC sizes come in half-ton steps">
+                      AC size about <strong>{acTons(analysis.peakKw)} tons</strong> ({Math.round(analysis.peakKw)} kW of cooling at the hottest hour)
+                    </p>
+                  )}
                   <p className="bill">
                     Electricity bill about <strong>{aed(bill(analysis.heat.total))}</strong> a year
                     <span className="muted"> (AC, lights and appliances; {tariff.utility})</span>

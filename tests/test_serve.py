@@ -37,6 +37,9 @@ def test_predictions_match_the_golden_cases(model):
         for element, per_m2 in case["expected_per_m2"].items():
             name = element.removeprefix("heat_").removesuffix("_m2")
             assert body["heat_kwh_per_m2"][name] == pytest.approx(per_m2, abs=0.01)
+        if "expected_peak_kw_m2" in case:
+            assert body["peak_kw"] == pytest.approx(case["expected_peak_kw_m2"] * case["floor_area_m2"], abs=0.01)
+            assert body["ac_tons"] * 3.517 >= body["peak_kw"]
 
 
 def test_the_encoding_matches_python_training(model):

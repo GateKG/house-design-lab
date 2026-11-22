@@ -18,6 +18,7 @@ export interface Option {
 export interface Analysis {
   design: Design;
   heat: Heat;
+  peakKw?: number; // cooling load at the hottest design hour, for sizing the AC
   options: Option[]; // largest saving first
   outOfRange: OutOfRange[];
 }
@@ -39,7 +40,8 @@ export function toHeat(byElement: Record<string, number>): Heat {
 export async function analyse(model: Predictor, design: Design): Promise<Analysis> {
   const changed = variants(design);
   const rows = [design, ...changed.map((v) => v.design)].map(designFeatures);
-  const heats = (await model.predict(rows)).map(toHeat);
+  const raw = await model.predict(rows);
+  const heats = raw.map(toHeat);
   const base = heats[0];
   const options = changed
     .map((v, i) => {
@@ -47,5 +49,6 @@ export async function analyse(model: Predictor, design: Design): Promise<Analysi
       return { change: v.change, design: v.design, heat: heats[i + 1], saving, savingPct: (100 * saving) / base.total };
     })
     .sort((a, b) => b.saving - a.saving);
-  return { design, heat: base, options, outOfRange: outOfRange(model.info, rows[0]) };
+  const peakKw = model.info.peak ? raw[0][model.info.peak] : undefined;
+  return { design, heat: base, peakKw, options, outOfRange: outOfRange(model.info, rows[0]) };
 }
