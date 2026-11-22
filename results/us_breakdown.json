@@ -1,0 +1,670 @@
+{
+ "summary": {
+  "target1_cv_rmse_pct": {
+   "mean": 8.072098128474432,
+   "std": 0.1675627891351868,
+   "runs": 5
+  },
+  "target1_nmbe_pct": {
+   "mean": 0.03548633601892845,
+   "std": 0.07022685980870058,
+   "runs": 5
+  },
+  "target1_r2": {
+   "mean": 0.9760658727390435,
+   "std": 0.0008891435161834755,
+   "runs": 5
+  },
+  "target1_within_10pct": {
+   "mean": 0.855448717948718,
+   "std": 0.0036029801464830522,
+   "runs": 5
+  },
+  "target2_accuracy": {
+   "mean": 0.8932692307692308,
+   "std": 0.0015878013133572785,
+   "runs": 5
+  },
+  "target2_macro_f1": {
+   "mean": 0.8026221843174441,
+   "std": 0.04605551211110824,
+   "runs": 5
+  },
+  "share_error_mean_pp": {
+   "mean": 1.7576090381564302,
+   "std": 0.021071262650983285,
+   "runs": 5
+  },
+  "share_error_p90_pp": {
+   "mean": 3.062674503086504,
+   "std": 0.02814872222344189,
+   "runs": 5
+  },
+  "baseline_mean_cv_rmse_pct": {
+   "mean": 52.183884634587685,
+   "std": 0.41710165148573836,
+   "runs": 5
+  },
+  "baseline_floor_area_cv_rmse_pct": {
+   "mean": 46.872582292338976,
+   "std": 0.30452084739001595,
+   "runs": 5
+  },
+  "baseline_linear_cv_rmse_pct": {
+   "mean": 17.47988671193539,
+   "std": 0.08305756498214925,
+   "runs": 5
+  },
+  "baseline_zone_shares_target2_accuracy": {
+   "mean": 0.4101998491704374,
+   "std": 0.004204522009720152,
+   "runs": 5
+  },
+  "baseline_zone_shares_error_mean_pp": {
+   "mean": 7.370840419607058,
+   "std": 0.05795272135187047,
+   "runs": 5
+  },
+  "baseline_majority_class_accuracy": {
+   "mean": 0.4103318250377074,
+   "std": 0.004158725190634535,
+   "runs": 5
+  }
+ },
+ "runs": [
+  {
+   "target1_total": {
+    "n": 10608,
+    "mean": 17235.656904462237,
+    "rmse": 1361.082421098959,
+    "cv_rmse_pct": 7.896899019535371,
+    "nmbe_pct": 0.03728770364520681,
+    "r2": 0.9764637177398366,
+    "median_abs_pct_error": 3.7635479633793225,
+    "within_10pct": 0.8543552036199095
+   },
+   "target2_largest_source": {
+    "accuracy": 0.8947021116138764,
+    "macro_f1": 0.8113908982878862,
+    "true_class_shares": {
+     "heat_indoor": 0.4145,
+     "heat_ducts": 0.2905,
+     "heat_windows": 0.2326,
+     "heat_roof": 0.0259,
+     "heat_walls": 0.0252,
+     "heat_floor": 0.0108,
+     "heat_air": 0.0005
+    }
+   },
+   "share_error": {
+    "mean_pp": 1.7414095934236804,
+    "median_pp": 1.0990648558398806,
+    "p90_pp": 3.0177180371719845,
+    "homes_scored": 10522,
+    "homes_left_out": 86
+   },
+   "per_element_rmse_pct_of_mean_total": {
+    "windows": 1.8985980662655069,
+    "walls": 2.00702523454438,
+    "roof": 1.6609951301552586,
+    "floor": 1.8461139744890414,
+    "air": 1.9214526234518965,
+    "ducts": 2.9327346416018156,
+    "indoor": 3.198194393539764
+   },
+   "sum_vs_direct_total_median_gap_pct": 2.624426288210159,
+   "n_train": 42430,
+   "n_test": 10608,
+   "baselines": {
+    "mean": {
+     "n": 10608,
+     "mean": 17235.656904462237,
+     "rmse": 8871.91042841959,
+     "cv_rmse_pct": 51.47416473649281,
+     "nmbe_pct": 0.1421226450800727,
+     "r2": -7.623444762794307e-06,
+     "median_abs_pct_error": 32.155534862484316,
+     "within_10pct": 0.16459276018099547
+    },
+    "floor_area_linear": {
+     "n": 10608,
+     "mean": 17235.656904462237,
+     "rmse": 8011.582473463082,
+     "cv_rmse_pct": 46.48260590165796,
+     "nmbe_pct": -0.23321059993913545,
+     "r2": 0.1845344297582533,
+     "median_abs_pct_error": 28.80850676888725,
+     "within_10pct": 0.17939291101055807
+    },
+    "all_inputs_linear": {
+     "n": 10608,
+     "mean": 17235.656904462237,
+     "rmse": 2993.032056926961,
+     "cv_rmse_pct": 17.36534948170196,
+     "nmbe_pct": 0.3637880193392674,
+     "r2": 0.8861870315718072,
+     "median_abs_pct_error": 9.287270177870868,
+     "within_10pct": 0.5305429864253394
+    },
+    "zone_average_shares": {
+     "target2_largest_source": {
+      "accuracy": 0.41440422322775267,
+      "macro_f1": 0.08372217037728304,
+      "true_class_shares": {
+       "heat_indoor": 0.4145,
+       "heat_ducts": 0.2905,
+       "heat_windows": 0.2326,
+       "heat_roof": 0.0259,
+       "heat_walls": 0.0252,
+       "heat_floor": 0.0108,
+       "heat_air": 0.0005
+      }
+     },
+     "share_error": {
+      "mean_pp": 7.317723479160924,
+      "median_pp": 6.203888580531167,
+      "p90_pp": 11.429681541298596,
+      "homes_scored": 10522,
+      "homes_left_out": 86
+     }
+    },
+    "majority_class_accuracy": 0.4144984917043741
+   }
+  },
+  {
+   "target1_total": {
+    "n": 10608,
+    "mean": 17221.073083543848,
+    "rmse": 1368.2636073850254,
+    "cv_rmse_pct": 7.945286572719523,
+    "nmbe_pct": -0.016884625803363945,
+    "r2": 0.9770801181953125,
+    "median_abs_pct_error": 3.7420928590807248,
+    "within_10pct": 0.8588800904977375
+   },
+   "target2_largest_source": {
+    "accuracy": 0.8914969834087482,
+    "macro_f1": 0.8185814976073181,
+    "true_class_shares": {
+     "heat_indoor": 0.4087,
+     "heat_ducts": 0.2869,
+     "heat_windows": 0.2368,
+     "heat_walls": 0.0318,
+     "heat_roof": 0.0256,
+     "heat_floor": 0.0099,
+     "heat_air": 0.0004
+    }
+   },
+   "share_error": {
+    "mean_pp": 1.7865928962902666,
+    "median_pp": 1.0987798500736499,
+    "p90_pp": 3.05521341570146,
+    "homes_scored": 10513,
+    "homes_left_out": 95
+   },
+   "per_element_rmse_pct_of_mean_total": {
+    "windows": 1.960433022119204,
+    "walls": 2.017885344884276,
+    "roof": 1.772096007266009,
+    "floor": 1.8992841421676645,
+    "air": 1.9306448816683401,
+    "ducts": 3.010543667179448,
+    "indoor": 3.1941175578521106
+   },
+   "sum_vs_direct_total_median_gap_pct": 2.672144088670108,
+   "n_train": 42430,
+   "n_test": 10608,
+   "baselines": {
+    "mean": {
+     "n": 10608,
+     "mean": 17221.073083543848,
+     "rmse": 9037.918941422715,
+     "cv_rmse_pct": 52.48174081590299,
+     "nmbe_pct": 0.24810137723521408,
+     "r2": -2.234866531414248e-05,
+     "median_abs_pct_error": 32.89269053211315,
+     "within_10pct": 0.1630844645550528
+    },
+    "floor_area_linear": {
+     "n": 10608,
+     "mean": 17221.073083543848,
+     "rmse": 8143.069802856808,
+     "cv_rmse_pct": 47.285495876782385,
+     "nmbe_pct": -0.029317689952091035,
+     "r2": 0.1881998315237,
+     "median_abs_pct_error": 29.257516553280073,
+     "within_10pct": 0.17609351432880846
+    },
+    "all_inputs_linear": {
+     "n": 10608,
+     "mean": 17221.073083543848,
+     "rmse": 3010.2281114482757,
+     "cv_rmse_pct": 17.479910205623575,
+     "nmbe_pct": -0.09602643899384691,
+     "r2": 0.8890642212973981,
+     "median_abs_pct_error": 9.21436563785543,
+     "within_10pct": 0.5314856711915535
+    },
+    "zone_average_shares": {
+     "target2_largest_source": {
+      "accuracy": 0.4084653092006033,
+      "macro_f1": 0.08287033938014592,
+      "true_class_shares": {
+       "heat_indoor": 0.4087,
+       "heat_ducts": 0.2869,
+       "heat_windows": 0.2368,
+       "heat_walls": 0.0318,
+       "heat_roof": 0.0256,
+       "heat_floor": 0.0099,
+       "heat_air": 0.0004
+      }
+     },
+     "share_error": {
+      "mean_pp": 7.452849165483748,
+      "median_pp": 6.259622287341746,
+      "p90_pp": 11.687187557935875,
+      "homes_scored": 10513,
+      "homes_left_out": 95
+     }
+    },
+    "majority_class_accuracy": 0.40865384615384615
+   }
+  },
+  {
+   "target1_total": {
+    "n": 10608,
+    "mean": 17261.28808289955,
+    "rmse": 1408.494877103804,
+    "cv_rmse_pct": 8.159848038798302,
+    "nmbe_pct": -0.03410002553830947,
+    "r2": 0.9758405853647291,
+    "median_abs_pct_error": 3.7202942292520524,
+    "within_10pct": 0.8524698340874811
+   },
+   "target2_largest_source": {
+    "accuracy": 0.8918740573152338,
+    "macro_f1": 0.8057595418067823,
+    "true_class_shares": {
+     "heat_indoor": 0.4039,
+     "heat_ducts": 0.2968,
+     "heat_windows": 0.2357,
+     "heat_walls": 0.0279,
+     "heat_roof": 0.0243,
+     "heat_floor": 0.0111,
+     "heat_air": 0.0003
+    }
+   },
+   "share_error": {
+    "mean_pp": 1.7362474034914883,
+    "median_pp": 1.0866482268143605,
+    "p90_pp": 3.071668238979343,
+    "homes_scored": 10527,
+    "homes_left_out": 81
+   },
+   "per_element_rmse_pct_of_mean_total": {
+    "windows": 1.932582371362724,
+    "walls": 2.126423403446693,
+    "roof": 1.5121107348479388,
+    "floor": 1.8678372254613158,
+    "air": 1.9445766702144966,
+    "ducts": 3.0080529047387645,
+    "indoor": 3.171688610808327
+   },
+   "sum_vs_direct_total_median_gap_pct": 2.591563368295581,
+   "n_train": 42430,
+   "n_test": 10608,
+   "baselines": {
+    "mean": {
+     "n": 10608,
+     "mean": 17261.28808289955,
+     "rmse": 9061.752963147683,
+     "cv_rmse_pct": 52.497547805398135,
+     "nmbe_pct": -0.04370185794723479,
+     "r2": -6.929821811940684e-07,
+     "median_abs_pct_error": 32.43100684506112,
+     "within_10pct": 0.16336726998491705
+    },
+    "floor_area_linear": {
+     "n": 10608,
+     "mean": 17261.28808289955,
+     "rmse": 8102.681509575833,
+     "cv_rmse_pct": 46.941349166190065,
+     "nmbe_pct": -0.5416140487955967,
+     "r2": 0.20047250924315008,
+     "median_abs_pct_error": 28.87525123843305,
+     "within_10pct": 0.18250377073906485
+    },
+    "all_inputs_linear": {
+     "n": 10608,
+     "mean": 17261.28808289955,
+     "rmse": 3038.004978883924,
+     "cv_rmse_pct": 17.60010588024205,
+     "nmbe_pct": -0.18606803300382987,
+     "r2": 0.8876034899291764,
+     "median_abs_pct_error": 9.172963075214923,
+     "within_10pct": 0.532051282051282
+    },
+    "zone_average_shares": {
+     "target2_largest_source": {
+      "accuracy": 0.40375188536953244,
+      "macro_f1": 0.08217811333787427,
+      "true_class_shares": {
+       "heat_indoor": 0.4039,
+       "heat_ducts": 0.2968,
+       "heat_windows": 0.2357,
+       "heat_walls": 0.0279,
+       "heat_roof": 0.0243,
+       "heat_floor": 0.0111,
+       "heat_air": 0.0003
+      }
+     },
+     "share_error": {
+      "mean_pp": 7.315199066569318,
+      "median_pp": 6.230580448979898,
+      "p90_pp": 11.421851996128845,
+      "homes_scored": 10527,
+      "homes_left_out": 81
+     }
+    },
+    "majority_class_accuracy": 0.40394042232277527
+   }
+  },
+  {
+   "target1_total": {
+    "n": 10608,
+    "mean": 17223.233099130484,
+    "rmse": 1385.9826921941901,
+    "cv_rmse_pct": 8.047169101277284,
+    "nmbe_pct": 0.145164194039478,
+    "r2": 0.9762536002201847,
+    "median_abs_pct_error": 3.6752403747985163,
+    "within_10pct": 0.859634238310709
+   },
+   "target2_largest_source": {
+    "accuracy": 0.8932880844645551,
+    "macro_f1": 0.8509581353847497,
+    "true_class_shares": {
+     "heat_indoor": 0.4118,
+     "heat_ducts": 0.2867,
+     "heat_windows": 0.2359,
+     "heat_walls": 0.0308,
+     "heat_roof": 0.0259,
+     "heat_floor": 0.0085,
+     "heat_air": 0.0005
+    }
+   },
+   "share_error": {
+    "mean_pp": 1.7524002123186548,
+    "median_pp": 1.0938182271689096,
+    "p90_pp": 3.0902579258349356,
+    "homes_scored": 10532,
+    "homes_left_out": 76
+   },
+   "per_element_rmse_pct_of_mean_total": {
+    "windows": 2.0482584036247085,
+    "walls": 2.1046633394831162,
+    "roof": 1.6350901753831328,
+    "floor": 1.9092983645520905,
+    "air": 1.9256377678362826,
+    "ducts": 2.97575187418115,
+    "indoor": 3.2047552572010725
+   },
+   "sum_vs_direct_total_median_gap_pct": 2.6076077145904617,
+   "n_train": 42430,
+   "n_test": 10608,
+   "baselines": {
+    "mean": {
+     "n": 10608,
+     "mean": 17223.233099130484,
+     "rmse": 8994.214067875027,
+     "cv_rmse_pct": 52.22140358960305,
+     "nmbe_pct": 0.23239350200635397,
+     "r2": -1.980429928849503e-05,
+     "median_abs_pct_error": 32.3412945163805,
+     "within_10pct": 0.16666666666666666
+    },
+    "floor_area_linear": {
+     "n": 10608,
+     "mean": 17223.233099130484,
+     "rmse": 8089.256653395444,
+     "cv_rmse_pct": 46.96712055649895,
+     "nmbe_pct": 0.16123516402310334,
+     "r2": 0.1910915153973749,
+     "median_abs_pct_error": 28.890652386142822,
+     "within_10pct": 0.18523755656108598
+    },
+    "all_inputs_linear": {
+     "n": 10608,
+     "mean": 17223.233099130484,
+     "rmse": 3010.4216192509934,
+     "cv_rmse_pct": 17.478841527163528,
+     "nmbe_pct": 0.0031700243179377534,
+     "r2": 0.8879693619206683,
+     "median_abs_pct_error": 9.190521747121904,
+     "within_10pct": 0.532051282051282
+    },
+    "zone_average_shares": {
+     "target2_largest_source": {
+      "accuracy": 0.4116704374057315,
+      "macro_f1": 0.08332538304489687,
+      "true_class_shares": {
+       "heat_indoor": 0.4118,
+       "heat_ducts": 0.2867,
+       "heat_windows": 0.2359,
+       "heat_walls": 0.0308,
+       "heat_roof": 0.0259,
+       "heat_floor": 0.0085,
+       "heat_air": 0.0005
+      }
+     },
+     "share_error": {
+      "mean_pp": 7.398937600979719,
+      "median_pp": 6.256481853236402,
+      "p90_pp": 11.553905716009723,
+      "homes_scored": 10532,
+      "homes_left_out": 76
+     }
+    },
+    "majority_class_accuracy": 0.4117647058823529
+   }
+  },
+  {
+   "target1_total": {
+    "n": 10608,
+    "mean": 17213.37513712772,
+    "rmse": 1430.6531666822166,
+    "cv_rmse_pct": 8.31128791004168,
+    "nmbe_pct": 0.04596443375163086,
+    "r2": 0.9746913421751545,
+    "median_abs_pct_error": 3.6876175625118197,
+    "within_10pct": 0.8519042232277526
+   },
+   "target2_largest_source": {
+    "accuracy": 0.8949849170437406,
+    "macro_f1": 0.7264208485004842,
+    "true_class_shares": {
+     "heat_indoor": 0.4128,
+     "heat_ducts": 0.2891,
+     "heat_windows": 0.2359,
+     "heat_walls": 0.0298,
+     "heat_roof": 0.0238,
+     "heat_floor": 0.0085,
+     "heat_air": 0.0002
+    }
+   },
+   "share_error": {
+    "mean_pp": 1.7713950852580616,
+    "median_pp": 1.0996009854761546,
+    "p90_pp": 3.0785148977447983,
+    "homes_scored": 10525,
+    "homes_left_out": 83
+   },
+   "per_element_rmse_pct_of_mean_total": {
+    "windows": 1.8992623120675747,
+    "walls": 2.1206353425928017,
+    "roof": 1.6232696389717236,
+    "floor": 1.9074617450674827,
+    "air": 1.9860504398539547,
+    "ducts": 3.052614513451167,
+    "indoor": 3.1486099971659924
+   },
+   "sum_vs_direct_total_median_gap_pct": 2.6565616510946506,
+   "n_train": 42430,
+   "n_test": 10608,
+   "baselines": {
+    "mean": {
+     "n": 10608,
+     "mean": 17213.37513712772,
+     "rmse": 8993.053173167573,
+     "cv_rmse_pct": 52.24456622554142,
+     "nmbe_pct": 0.3041137650900806,
+     "r2": -3.388477579879812e-05,
+     "median_abs_pct_error": 32.56600301258409,
+     "within_10pct": 0.16402714932126697
+    },
+    "floor_area_linear": {
+     "n": 10608,
+     "mean": 17213.37513712772,
+     "rmse": 8036.2948352069125,
+     "cv_rmse_pct": 46.68633996056554,
+     "nmbe_pct": 0.510328444644157,
+     "r2": 0.20143160762288714,
+     "median_abs_pct_error": 28.85269850404231,
+     "within_10pct": 0.1847662141779789
+    },
+    "all_inputs_linear": {
+     "n": 10608,
+     "mean": 17213.37513712772,
+     "rmse": 3008.0762874737493,
+     "cv_rmse_pct": 17.47522646494583,
+     "nmbe_pct": -0.17077858235063267,
+     "r2": 0.8881133977496636,
+     "median_abs_pct_error": 9.199584493601714,
+     "within_10pct": 0.5336538461538461
+    },
+    "zone_average_shares": {
+     "target2_largest_source": {
+      "accuracy": 0.4127073906485671,
+      "macro_f1": 0.08346838001182055,
+      "true_class_shares": {
+       "heat_indoor": 0.4128,
+       "heat_ducts": 0.2891,
+       "heat_windows": 0.2359,
+       "heat_walls": 0.0298,
+       "heat_roof": 0.0238,
+       "heat_floor": 0.0085,
+       "heat_air": 0.0002
+      }
+     },
+     "share_error": {
+      "mean_pp": 7.369492785841581,
+      "median_pp": 6.199997488479573,
+      "p90_pp": 11.466234597358078,
+      "homes_scored": 10525,
+      "homes_left_out": 83
+     }
+    },
+    "majority_class_accuracy": 0.4128016591251885
+   }
+  }
+ ],
+ "harder_splits": {
+  "leave_arizona_out": {
+   "target1_total": {
+    "n": 5143,
+    "mean": 25459.376417563162,
+    "rmse": 2801.8547253944753,
+    "cv_rmse_pct": 11.005197768558128,
+    "nmbe_pct": -6.537202625974078,
+    "r2": 0.924553151416975,
+    "median_abs_pct_error": 6.486492369964446,
+    "within_10pct": 0.7439237798950029
+   },
+   "target2_largest_source": {
+    "accuracy": 0.8343379350573595,
+    "macro_f1": 0.7169391475508277,
+    "true_class_shares": {
+     "heat_ducts": 0.5149,
+     "heat_windows": 0.2617,
+     "heat_indoor": 0.1287,
+     "heat_walls": 0.0461,
+     "heat_floor": 0.0332,
+     "heat_roof": 0.0154
+    }
+   },
+   "share_error": {
+    "mean_pp": 1.7825786394649779,
+    "median_pp": 1.6506093148965781,
+    "p90_pp": 2.6694276982381626,
+    "homes_scored": 5143,
+    "homes_left_out": 0
+   },
+   "per_element_rmse_pct_of_mean_total": {
+    "windows": 2.247731713558461,
+    "walls": 2.9549132591868608,
+    "roof": 1.921856671079768,
+    "floor": 4.450642484040258,
+    "air": 1.7842086462150681,
+    "ducts": 4.426487746541176,
+    "indoor": 2.7986633580855425
+   },
+   "sum_vs_direct_total_median_gap_pct": 3.32505257918291,
+   "n_train": 47895,
+   "n_test": 5143
+  },
+  "hottest_20pct_unseen": {
+   "target1_total": {
+    "n": 10846,
+    "mean": 24565.581526244016,
+    "rmse": 5829.114588290925,
+    "cv_rmse_pct": 23.728787295605187,
+    "nmbe_pct": -17.680038952466063,
+    "r2": 0.6475510250561639,
+    "median_abs_pct_error": 16.632592517074595,
+    "within_10pct": 0.29162825004609993
+   },
+   "target2_largest_source": {
+    "accuracy": 0.818735017517979,
+    "macro_f1": 0.6867356871433182,
+    "true_class_shares": {
+     "heat_ducts": 0.3979,
+     "heat_indoor": 0.2911,
+     "heat_windows": 0.2444,
+     "heat_walls": 0.0274,
+     "heat_floor": 0.0205,
+     "heat_roof": 0.018,
+     "heat_air": 0.0007
+    }
+   },
+   "share_error": {
+    "mean_pp": 1.923964765333323,
+    "median_pp": 1.7070482478795617,
+    "p90_pp": 3.280570106720518,
+    "homes_scored": 10846,
+    "homes_left_out": 0
+   },
+   "per_element_rmse_pct_of_mean_total": {
+    "windows": 4.96597339204875,
+    "walls": 4.333359047921946,
+    "roof": 1.9866112675787453,
+    "floor": 6.13943055166961,
+    "air": 2.43224957915378,
+    "ducts": 7.450889829131781,
+    "indoor": 2.591464788532185
+   },
+   "sum_vs_direct_total_median_gap_pct": 3.6216959614782502,
+   "n_train": 42192,
+   "n_test": 10846,
+   "cdd18_range_train": [
+    247.03188405797096,
+    1941.3954710144926
+   ],
+   "cdd18_range_test": [
+    1941.8768115942028,
+    2941.3458333333333
+   ]
+  }
+ },
+ "mlflow_run_id": "522af4ae7c3b42a194015c0c6f4fbc70",
+ "git_commit": "46b1a50cb5b24033b412f875d1f1c3a4e9976854"
+}
