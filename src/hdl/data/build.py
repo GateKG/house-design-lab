@@ -38,6 +38,10 @@ HEAT_UPGRADES = {
 }
 
 
+ORIENT_DECIMALS = 9
+ROUNDED = {"orient_sin", "orient_cos"}
+
+
 def _q(path: Path) -> str:
     return "'" + path.as_posix().replace("'", "''") + "'"
 
@@ -47,7 +51,12 @@ def us_homes_sql(source: Path) -> str:
         "(" + " + ".join(f"COALESCE(cl_{c}_kwh, 0)" for c in comps) + f") AS heat_{e}"
         for e, comps in ELEMENT_COMPONENTS.items()
     )
-    numeric = ",\n  ".join(f"CAST({c} AS DOUBLE) AS {c}" for c in NUMERIC)
+    # sin/cos of the orientation are rounded so that, for example, cos(90 deg) is exactly 0 instead of
+    # 6e-17: browser models compare in single precision, and such noise flips splits at zero.
+    numeric = ",\n  ".join(
+        f"ROUND(CAST({c} AS DOUBLE), {ORIENT_DECIMALS}) AS {c}" if c in ROUNDED else f"CAST({c} AS DOUBLE) AS {c}"
+        for c in NUMERIC
+    )
     categorical = ",\n  ".join(f"CAST({c} AS VARCHAR) AS {c}" for c in CATEGORICAL)
     return f"""
 SELECT

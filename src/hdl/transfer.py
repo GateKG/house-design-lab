@@ -19,6 +19,7 @@ import math
 import numpy as np
 import pandas as pd
 
+from .data.build import ORIENT_DECIMALS
 from .design import FRONT_AZIMUTH, Design, physical
 from .sim import geometry as geo
 from .sim.spec import FLOOR_HEIGHT_M, footprint_m2, north_axis, shape_params
@@ -79,8 +80,8 @@ def us_features(design: Design, climate: dict[str, float]) -> dict:
         window_area_m2=window_area,
         roof_area_m2=g["roof_area_m2"],
         envelope_to_floor=(wall_area + g["roof_area_m2"]) / area,
-        orient_sin=math.sin(math.radians(deg)),
-        orient_cos=math.cos(math.radians(deg)),
+        orient_sin=round(math.sin(math.radians(deg)), ORIENT_DECIMALS) + 0.0,  # + 0.0 turns -0.0 into 0.0
+        orient_cos=round(math.cos(math.radians(deg)), ORIENT_DECIMALS) + 0.0,
         wwr=window_area / wall_area,
         window_u_si=phys["glass_u"],
         window_shgc=phys["glass_shgc"],

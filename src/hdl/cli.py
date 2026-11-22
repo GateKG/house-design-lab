@@ -109,6 +109,34 @@ def _cmd_evaluate_us_ranking(args: argparse.Namespace) -> None:
     print(f"Written: {path}")
 
 
+def _cmd_evaluate_uae(args: argparse.Namespace) -> None:
+    from .evaluation import uae_transfer
+    from .models import tracking
+
+    path_in = config.DATA_DIR / "uae_testset" / "runs.jsonl"
+    with tracking.run("uae-transfer", "US model on Abu Dhabi villas", {"results": str(path_in)}) as t:
+        res = uae_transfer.run(path_in)
+        t.metrics(res["target1_total"], "t1_")
+        t.metrics({"t2_accuracy": res["target2_largest_source"]["accuracy"]})
+        t.metrics({k: v for k, v in res["target3"].items() if isinstance(v, float)}, "t3_")
+        res["mlflow_run_id"] = t.run_id
+    res["git_commit"] = tracking.git_commit()
+    out = _write_result("uae_transfer", res)
+    t1, t2, t3 = res["target1_total"], res["target2_largest_source"], res["target3"]
+    print(f"Abu Dhabi villas: {res['villas']} villas, {res['runs_scored']} runs")
+    print(
+        f"Target 1: CV(RMSE) {t1['cv_rmse_pct']:.1f}%, bias (NMBE) {t1['nmbe_pct']:+.1f}%, "
+        f"{t1['within_10pct']:.0%} of villas within 10%; villa order Spearman {res['villa_order_spearman']:.2f}"
+    )
+    print(f"Target 2: largest source right for {t2['accuracy']:.0%}")
+    print(
+        f"Target 3: best change in top 3 for {t3['target3_top3_hit']:.0%} "
+        f"(rule of thumb {t3['rule_of_thumb_top3_hit']:.0%}, random {t3['random_order_top3_expected']:.0%}); "
+        f"top-1 {t3['top1_hit']:.0%}"
+    )
+    print(f"Written: {out}")
+
+
 def _cmd_train(args: argparse.Namespace) -> None:
     import pandas as pd
 
@@ -117,10 +145,68 @@ def _cmd_train(args: argparse.Namespace) -> None:
 
     df = pd.read_parquet(config.DATA_DIR / "processed" / "us_homes.parquet")
     model = HeatModel.for_data(df, seed=0)
+    folder = config.ROOT / "models" / "us_heat"
     with tracking.run("us-heat-model", "final model, all US homes", model.params | {"rows": len(df)}) as t:
         model.fit(df)
-        model.save(config.ROOT / "models" / "us_heat")
+        model.save(folder)
         print(f"Saved {len(model.models)} models on {len(model.inputs)} inputs to models/us_heat (run {t.run_id})")
+        release = _export_and_check(model, df, folder)
+        t.metrics({f"parity_max_gap_kwh_{k}": v for k, v in release["parity_max_gap_kwh"].items()})
+    if not release["passed"]:
+        raise SystemExit(f"Release check failed: ONNX and Python differ by more than {release['limit_kwh']} kWh")
+
+
+def _export_and_check(model, df, folder: Path) -> dict:
+    """Export ONNX files for the browser and API, write golden cases, and check ONNX equals Python."""
+    import numpy as np
+    import pandas as pd
+
+    from . import climate, transfer
+    from .design import defaults
+    from .features import ELEMENTS
+    from .models.export import export_onnx, onnx_predict, write_json
+    from .sim.testset import sample_designs
+
+    elements = [f"heat_{e}" for e in ELEMENTS]
+    full = model.models
+    model.models = {t: full[t] for t in elements}  # the browser sums the elements; the direct total stays in Python
+    export_onnx(model, folder)
+    model.models = full
+    designs = [defaults()] + [defaults() | {"shape": s} for s in ["long_box", "l", "u", "courtyard"]]
+    designs += sample_designs(25, seed=7)
+    clim = climate.abu_dhabi()
+    rows = transfer.us_feature_frame(designs, clim)
+    golden = []
+    enc = model.encode(rows)
+    for i, design in enumerate(designs):
+        expected = {t: float(full[t].predict(enc.iloc[[i]])[0]) for t in elements}
+        golden.append({"design": design, "inputs": enc.iloc[i].replace({np.nan: None}).to_dict(), "expected": expected})
+    write_json(folder / "golden_cases.json", {"climate": clim, "cases": golden})
+    write_json(
+        folder / "inputs.json",
+        {
+            "inputs": model.inputs,
+            "categories": model.categories,
+            "ranges": model.ranges,
+            "uae_defaults": {
+                k: (None if isinstance(v, float) and np.isnan(v) else v) for k, v in transfer.UAE_DEFAULTS.items()
+            },
+            "climate": clim,
+        },
+    )
+    check = pd.concat([df, rows], ignore_index=True)
+    x = model.encode(check).to_numpy(np.float32)
+    onnx_out = onnx_predict(folder, x, elements)
+    gaps = {t: float(np.max(np.abs(onnx_out[t] - full[t].predict(model.encode(check))))) for t in elements}
+    limit = 1.0
+    release = {"rows_checked": int(len(check)), "parity_max_gap_kwh": gaps, "limit_kwh": limit}
+    release["passed"] = all(g <= limit for g in gaps.values())
+    write_json(folder / "parity.json", release)
+    print(
+        f"Release check: ONNX vs Python on {len(check):,} rows, largest gap {max(gaps.values()):.4f} kWh "
+        f"({'PASS' if release['passed'] else 'FAIL'}, limit {limit} kWh)"
+    )
+    return release
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -131,6 +217,8 @@ def build_parser() -> argparse.ArgumentParser:
     ev.set_defaults(func=_cmd_evaluate_us)
     rk = sub.add_parser("evaluate-us-ranking", help="Score target 3 on the Arizona upgrade simulations (5 folds).")
     rk.set_defaults(func=_cmd_evaluate_us_ranking)
+    ua = sub.add_parser("evaluate-uae", help="Score the US model on the Abu Dhabi villa test set (transfer).")
+    ua.set_defaults(func=_cmd_evaluate_uae)
     tr = sub.add_parser("train", help="Train the final heat models on all US homes and save them to models/.")
     tr.set_defaults(func=_cmd_train)
 

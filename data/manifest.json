@@ -8,9 +8,9 @@
   },
   {
    "path": "data/processed/us_homes.parquet",
-   "bytes": 2576439,
+   "bytes": 2576454,
    "rows": 53038,
-   "sha256": "52d3b6f91eee249e7e4b2df78988053090f6ef2cb10a6530e5f17b6d21957ab2"
+   "sha256": "e185c36d552f82ae99ab5c29c4399cbdb98fc718c9906e038dca17d45aa6c21d"
   },
   {
    "path": "data/source/egypt_energy_consumption_dataset.xlsx",

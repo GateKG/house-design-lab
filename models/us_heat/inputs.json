@@ -1,0 +1,277 @@
+{
+ "inputs": [
+  "floor_area_m2",
+  "stories",
+  "wall_area_ext_m2",
+  "window_area_m2",
+  "roof_area_m2",
+  "envelope_to_floor",
+  "orient_sin",
+  "orient_cos",
+  "wwr",
+  "window_u_si",
+  "window_shgc",
+  "window_solar_aperture_m2",
+  "wall_cavity_r_ip",
+  "wall_solar_abs",
+  "top_insulation_r_ip",
+  "roof_solar_abs",
+  "infiltration_ach50",
+  "duct_leakage_pct",
+  "duct_insulation_r_ip",
+  "cooling_setpoint_c",
+  "cooling_setpoint_offset_f",
+  "cooling_setpoint_mean_offset_f",
+  "occupants",
+  "bedrooms",
+  "plug_load_pct",
+  "tmy3_cdd18",
+  "tmy3_cdh26",
+  "tmy3_t_mean",
+  "tmy3_t_mean_jja",
+  "tmy3_t_cool_design_0p4",
+  "tmy3_w_mean_jja_gkg",
+  "tmy3_rh_mean_jja",
+  "tmy3_ghi_annual_kwh_m2",
+  "tmy3_wind_mean",
+  "garage",
+  "wall_structure",
+  "attic_type",
+  "foundation_type",
+  "slab_insulation",
+  "floor_insulation",
+  "cooling_type",
+  "usage_level",
+  "lighting",
+  "ceiling_fan"
+ ],
+ "categories": {
+  "garage": [
+   "1 Car",
+   "2 Car",
+   "3 Car",
+   "None"
+  ],
+  "wall_structure": [
+   "Brick",
+   "CMU",
+   "Wood Stud"
+  ],
+  "attic_type": [
+   "Finished Attic or Cathedral Ceilings",
+   "Vented Attic"
+  ],
+  "foundation_type": [
+   "Ambient",
+   "Heated Basement",
+   "Slab",
+   "Unheated Basement",
+   "Unvented Crawlspace",
+   "Vented Crawlspace"
+  ],
+  "slab_insulation": [
+   "2ft R10 Perimeter, Vertical",
+   "2ft R10 Under, Horizontal",
+   "2ft R5 Perimeter, Vertical",
+   "2ft R5 Under, Horizontal",
+   "None",
+   "Uninsulated"
+  ],
+  "floor_insulation": [
+   "Ceiling R-13",
+   "Ceiling R-19",
+   "Ceiling R-30",
+   "None",
+   "Uninsulated"
+  ],
+  "cooling_type": [
+   "Central AC",
+   "Heat Pump",
+   "Room AC"
+  ],
+  "usage_level": [
+   "High",
+   "Low",
+   "Medium"
+  ],
+  "lighting": [
+   "100% CFL",
+   "100% Incandescent",
+   "100% LED"
+  ],
+  "ceiling_fan": [
+   "None",
+   "Standard Efficiency"
+  ]
+ },
+ "ranges": {
+  "floor_area_m2": [
+   27.68510627746582,
+   519.04931640625
+  ],
+  "stories": [
+   1.0,
+   3.0
+  ],
+  "wall_area_ext_m2": [
+   57.3954963684082,
+   475.01324462890625
+  ],
+  "window_area_m2": [
+   2.7778007984161377,
+   120.02143859863281
+  ],
+  "roof_area_m2": [
+   15.477646827697754,
+   670.0538940429688
+  ],
+  "envelope_to_floor": [
+   0.9348487854003906,
+   5.553691387176514
+  ],
+  "orient_sin": [
+   -1.0,
+   1.0
+  ],
+  "orient_cos": [
+   -1.0,
+   1.0
+  ],
+  "wwr": [
+   0.05999999865889549,
+   0.30000001192092896
+  ],
+  "window_u_si": [
+   1.6466963291168213,
+   6.586785316467285
+  ],
+  "window_shgc": [
+   0.25999999046325684,
+   0.7599999904632568
+  ],
+  "window_solar_aperture_m2": [
+   1.2560490369796753,
+   91.21629333496094
+  ],
+  "wall_cavity_r_ip": [
+   0.0,
+   19.0
+  ],
+  "wall_solar_abs": [
+   0.550000011920929,
+   0.800000011920929
+  ],
+  "top_insulation_r_ip": [
+   0.0,
+   49.0
+  ],
+  "roof_solar_abs": [
+   0.75,
+   0.8999999761581421
+  ],
+  "infiltration_ach50": [
+   1.0,
+   50.0
+  ],
+  "duct_leakage_pct": [
+   0.0,
+   30.0
+  ],
+  "duct_insulation_r_ip": [
+   0.0,
+   8.0
+  ],
+  "cooling_setpoint_c": [
+   15.555556297302246,
+   26.666667938232422
+  ],
+  "cooling_setpoint_offset_f": [
+   0.0,
+   9.0
+  ],
+  "cooling_setpoint_mean_offset_f": [
+   -3.375,
+   5.517857074737549
+  ],
+  "occupants": [
+   1.0,
+   10.0
+  ],
+  "bedrooms": [
+   1.0,
+   5.0
+  ],
+  "plug_load_pct": [
+   84.0,
+   113.0
+  ],
+  "tmy3_cdd18": [
+   247.03188405797096,
+   2941.3458333333333
+  ],
+  "tmy3_cdh26": [
+   243.70000000000002,
+   30020.300000000003
+  ],
+  "tmy3_t_mean": [
+   13.812374429223743,
+   26.002123287671235
+  ],
+  "tmy3_t_mean_jja": [
+   19.839492753623187,
+   35.134692028985505
+  ],
+  "tmy3_t_cool_design_0p4": [
+   28.0,
+   45.0
+  ],
+  "tmy3_w_mean_jja_gkg": [
+   5.489951416809922,
+   19.984913085051886
+  ],
+  "tmy3_rh_mean_jja": [
+   20.647192028985508,
+   84.73414855072464
+  ],
+  "tmy3_ghi_annual_kwh_m2": [
+   1449.553,
+   2105.339
+  ],
+  "tmy3_wind_mean": [
+   1.8901826484018265,
+   5.823755707762558
+  ]
+ },
+ "uae_defaults": {
+  "garage": "None",
+  "wall_structure": "CMU",
+  "attic_type": "Finished Attic or Cathedral Ceilings",
+  "foundation_type": "Slab",
+  "slab_insulation": "Uninsulated",
+  "floor_insulation": "None",
+  "cooling_type": "Room AC",
+  "usage_level": "Medium",
+  "lighting": "100% LED",
+  "ceiling_fan": "None",
+  "eaves": "2 ft",
+  "overhangs": "None",
+  "cooling_setpoint_c": 24.0,
+  "cooling_setpoint_offset_f": 0.0,
+  "cooling_setpoint_mean_offset_f": 0.0,
+  "plug_load_pct": 100.0,
+  "duct_leakage_pct": null,
+  "duct_insulation_r_ip": null
+ },
+ "climate": {
+  "tmy3_cdd18": 3930.8166666666666,
+  "tmy3_hdd18": 5.304166666666671,
+  "tmy3_cdh26": 41817.899999999994,
+  "tmy3_t_mean": 29.054828767123286,
+  "tmy3_t_mean_jja": 35.997871376811595,
+  "tmy3_t_cool_design_0p4": 44.99279999999999,
+  "tmy3_w_mean_jja_gkg": 17.175518218884168,
+  "tmy3_rh_mean_jja": 48.060235507246375,
+  "tmy3_ghi_annual_kwh_m2": 2225.667,
+  "tmy3_wind_mean": 3.7756621004566213
+ }
+}

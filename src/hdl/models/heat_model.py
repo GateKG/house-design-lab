@@ -31,6 +31,27 @@ PARAMS = {
 }
 
 
+def float32_safe(booster: lgb.Booster) -> lgb.Booster:
+    """Round every split threshold down to the nearest single-precision number.
+
+    For any single-precision input x and threshold t, `x <= t` holds exactly when
+    `x <= round_down_to_float32(t)`, so the rounded model makes the same decisions as the original
+    on the inputs it actually receives, and ONNX (which stores thresholds in single precision)
+    reproduces it exactly instead of flipping splits that sit within half a float step of a value.
+    """
+    lines = []
+    for line in booster.model_to_string().splitlines():
+        if line.startswith("tree_sizes="):
+            continue  # byte sizes of the tree blocks change with the new numbers; the line is optional
+        if line.startswith("threshold="):
+            t = np.array(line[len("threshold=") :].split(), dtype=np.float64)
+            f = t.astype(np.float32)
+            down = np.where(f.astype(np.float64) > t, np.nextafter(f, np.float32(-np.inf)), f)
+            line = "threshold=" + " ".join(repr(float(v)) for v in down)
+        lines.append(line)
+    return lgb.Booster(model_str="\n".join(lines) + "\n")
+
+
 def drop_constant(columns: list[str], df: pd.DataFrame) -> list[str]:
     return [c for c in columns if df[c].nunique(dropna=False) > 1]
 
@@ -42,22 +63,37 @@ class HeatModel:
     categories: dict[str, list[str]]
     params: dict = field(default_factory=lambda: dict(PARAMS))
     seed: int = 0
-    models: dict[str, lgb.LGBMRegressor] = field(default_factory=dict)
+    ranges: dict[str, list[float]] = field(default_factory=dict)
+    models: dict[str, lgb.Booster] = field(default_factory=dict)
 
     @classmethod
     def for_data(cls, df: pd.DataFrame, seed: int = 0, params: dict | None = None) -> HeatModel:
         numeric = drop_constant(NUMERIC, df)
         categorical = drop_constant(CATEGORICAL, df)
         cats = {c: sorted(df[c].astype(str).unique().tolist()) for c in categorical}
-        return cls(numeric, categorical, cats, dict(params or PARAMS), seed)
+        ranges = {c: [float(df[c].min()), float(df[c].max())] for c in numeric}
+        return cls(numeric, categorical, cats, dict(params or PARAMS), seed, ranges)
+
+    @classmethod
+    def load(cls, folder: Path) -> HeatModel:
+        meta = json.loads((folder / "model.json").read_text(encoding="utf-8"))
+        model = cls(meta["numeric"], meta["categorical"], meta["categories"], meta["params"], meta["seed"])
+        model.ranges = meta["ranges"]
+        model.models = {t: lgb.Booster(model_file=str(folder / f"{t}.txt")) for t in meta["targets"]}
+        return model
 
     @property
     def inputs(self) -> list[str]:
         return self.numeric + self.categorical
 
     def encode(self, df: pd.DataFrame) -> pd.DataFrame:
-        """Model matrix: numeric columns as floats, categories as integer codes (unknown -> NaN)."""
-        x = df[self.numeric].astype(float).copy()
+        """Model matrix: numeric columns as floats, categories as integer codes (unknown -> NaN).
+
+        Numbers pass through single precision first. The browser and ONNX runtimes work in single
+        precision, so training and every prediction see exactly the same input values; otherwise a
+        value such as 0.35 (double) and 0.34999999 (single) can fall on opposite sides of a split.
+        """
+        x = df[self.numeric].astype(np.float32).astype(np.float64)
         for c in self.categorical:
             codes = {v: i for i, v in enumerate(self.categories[c])}
             x[c] = df[c].astype(str).map(codes).astype(float)
@@ -68,7 +104,7 @@ class HeatModel:
         for target in [f"heat_{e}" for e in ELEMENTS] + [TARGET_TOTAL]:
             model = lgb.LGBMRegressor(**self.params, random_state=self.seed)
             model.fit(x, df[target].to_numpy(float))
-            self.models[target] = model
+            self.models[target] = float32_safe(model.booster_)
         return self
 
     def predict_elements(self, df: pd.DataFrame) -> pd.DataFrame:
@@ -87,12 +123,13 @@ class HeatModel:
 
     def save(self, folder: Path) -> None:
         folder.mkdir(parents=True, exist_ok=True)
-        for target, model in self.models.items():
-            model.booster_.save_model(str(folder / f"{target}.txt"))
+        for target, booster in self.models.items():
+            booster.save_model(str(folder / f"{target}.txt"))
         meta = {
             "numeric": self.numeric,
             "categorical": self.categorical,
             "categories": self.categories,
+            "ranges": self.ranges,
             "params": self.params,
             "seed": self.seed,
             "targets": list(self.models),
