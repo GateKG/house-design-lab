@@ -12,7 +12,8 @@ import { pct } from "./format";
 
 type SetName = "generated" | "dev" | "heldout";
 type Results = Record<string, Record<SetName, Score>>;
-const sets: Record<SetName, Case[]> = { generated: generateCases(), ...(cases as unknown as { dev: Case[]; heldout: Case[] }) };
+const labelled = cases as unknown as { dev: Case[]; heldout: Case[] };
+const sets: Record<SetName, Case[]> = { generated: generateCases(), dev: labelled.dev, heldout: labelled.heldout };
 const SET_NAMES: [SetName, string][] = [
   ["generated", "generated"],
   ["dev", "dev"],
