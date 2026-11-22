@@ -112,6 +112,18 @@ export function AssistantEval() {
         device: [adapter?.info?.vendor, adapter?.info?.architecture].filter(Boolean).join(" ") || "unknown GPU",
       });
       setStatus(`Done: ${texts.length} messages in ${Math.round(seconds)} s.`);
+      if (import.meta.env.DEV) {
+        // on the dev server, save the scores to results/assistant_llm.json (see vite.config.ts)
+        const wordMatching = await scoreAll(parseRules);
+        const saved = {
+          word_matching: wordMatching,
+          ai_model: alone,
+          ai_model_as_deployed: asDeployed,
+          timing: { model: LLM_MODEL, messages: texts.length, seconds, refused: [...answers.values()].filter((a) => a === null).length },
+          answers: Object.fromEntries(answers),
+        };
+        void fetch("/__assistant-scores", { method: "POST", body: JSON.stringify(saved) });
+      }
     } catch (e) {
       setStatus(`Could not run the AI model: ${(e as Error).message}`);
     }
