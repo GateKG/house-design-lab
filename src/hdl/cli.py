@@ -125,8 +125,9 @@ def _cmd_evaluate_us_ranking(args: argparse.Namespace) -> None:
 def _cmd_evaluate_uae(args: argparse.Namespace) -> None:
     from .evaluation import uae_transfer
     from .models import tracking
+    from .sim.testset import results_file
 
-    path_in = config.DATA_DIR / "uae_testset" / "runs.jsonl"
+    path_in = results_file(config.DATA_DIR / "uae_testset")
     with tracking.run("uae-transfer", "US model on Abu Dhabi villas", {"results": str(path_in)}) as t:
         res = uae_transfer.run(path_in)
         t.metrics(res["target1_total"], "t1_")
@@ -150,6 +151,18 @@ def _cmd_evaluate_uae(args: argparse.Namespace) -> None:
     print(f"Written: {out}")
 
 
+def _cmd_pack_runs(args: argparse.Namespace) -> None:
+    import hashlib
+
+    from .sim.testset import pack_results, read_results
+
+    folder = config.DATA_DIR / ("uae_testset" if args.set == "test" else "uae_trainset")
+    out = pack_results(folder)
+    n = len(read_results(out))
+    sha = hashlib.sha256(out.read_bytes()).hexdigest()
+    print(f"Packed {n:,} runs into {out} ({out.stat().st_size / 1e6:.1f} MB, sha256 {sha[:16]}…)")
+
+
 def _cmd_serve(args: argparse.Namespace) -> None:
     from .serve import serve
 
@@ -165,8 +178,9 @@ def _cmd_serve(args: argparse.Namespace) -> None:
 def _cmd_evaluate_egypt(args: argparse.Namespace) -> None:
     from .evaluation import egypt_transfer
     from .models import tracking
+    from .sim.testset import results_file
 
-    path_in = config.DATA_DIR / "uae_testset" / "runs.jsonl"
+    path_in = results_file(config.DATA_DIR / "uae_testset")
     with tracking.run("egypt-transfer", "Egyptian (Cairo) model on UAE villas", {"results": str(path_in)}) as t:
         res = egypt_transfer.run(path_in)
         t.metrics(res["home_check"], "home_")
@@ -266,10 +280,11 @@ def _export_and_check(model, df, folder: Path) -> dict:
 def _cmd_evaluate_uae_model(args: argparse.Namespace) -> None:
     from .evaluation import uae_model_eval
     from .models import tracking
+    from .sim.testset import results_file
     from .uae_model import load_table
 
-    train = load_table(config.DATA_DIR / "uae_trainset" / "runs.jsonl")
-    test_path = config.DATA_DIR / "uae_testset" / "runs.jsonl"
+    train = load_table(results_file(config.DATA_DIR / "uae_trainset"))
+    test_path = results_file(config.DATA_DIR / "uae_testset")
     test = load_table(test_path) if test_path.exists() else None
     with tracking.run("uae-model", "UAE surrogate: validation, learning curve, test", {"tune": args.tune}) as t:
         res, final = uae_model_eval.run(train, test, tune_budget=args.tune)
@@ -391,6 +406,9 @@ def build_parser() -> argparse.ArgumentParser:
     ua.set_defaults(func=_cmd_evaluate_uae)
     eg = sub.add_parser("evaluate-egypt", help="Score a model trained on Egyptian (Cairo) runs on the UAE villas.")
     eg.set_defaults(func=_cmd_evaluate_egypt)
+    pk = sub.add_parser("pack-runs", help="Store a finished simulation set compactly as runs.jsonl.gz.")
+    pk.add_argument("--set", choices=["test", "train"], default="test")
+    pk.set_defaults(func=_cmd_pack_runs)
     sv = sub.add_parser("serve", help="Serve the UAE heat model as a JSON API (POST /predict, POST /rank).")
     sv.add_argument("--host", default="127.0.0.1")
     sv.add_argument("--port", type=int, default=8000)

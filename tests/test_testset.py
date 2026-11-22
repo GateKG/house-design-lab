@@ -1,5 +1,6 @@
 """Unit tests: the realistic and balanced villa samplers and the test/training plans (no EnergyPlus)."""
 
+import json
 from collections import Counter
 
 import pytest
@@ -98,3 +99,22 @@ def test_quality_check_flags_a_heat_breakdown_that_does_not_add_up():
     assert rec["peak_kw_design_day"] == 40.0
     annual["sensible_closure_err"] = 100.0
     assert ts.summarise(raw, _run())["qa_passed"]
+
+
+def test_packed_results_read_back_the_same_and_pack_identically(tmp_path):
+    from hdl.sim.testset import pack_results, read_results, results_file
+
+    recs = [
+        {"run_id": "v001__base", "villa_id": "v001", "cooling_kwh": 1.0},
+        {"run_id": "v000__base", "villa_id": "v000", "cooling_kwh": 2.0},
+        {"run_id": "v001__base", "villa_id": "v001", "cooling_kwh": 3.0},  # a retry: the later line wins
+    ]
+    (tmp_path / "runs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs), encoding="utf-8")
+    assert results_file(tmp_path).name == "runs.jsonl"
+    first = pack_results(tmp_path).read_bytes()
+    assert pack_results(tmp_path).read_bytes() == first  # byte-identical
+    packed = read_results(tmp_path / "runs.jsonl.gz")
+    assert packed == read_results(tmp_path / "runs.jsonl")
+    assert packed["v001__base"]["cooling_kwh"] == 3.0
+    (tmp_path / "runs.jsonl").unlink()
+    assert results_file(tmp_path).name == "runs.jsonl.gz"

@@ -45,3 +45,7 @@ models/uae_heat_dev/
 web/public/model/
 .claude/
 web/.claude/
+# Simulation working files: the packed runs.jsonl.gz is committed instead
+data/uae_testset/runs.jsonl
+data/uae_trainset/runs.jsonl
+data/uae_*set/run.log

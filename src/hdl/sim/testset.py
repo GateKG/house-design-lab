@@ -1,19 +1,20 @@
 """EnergyPlus batches of UAE villas: the test set and the training set.
 
-Both sets are drawn from the same representative population of UAE villas (`population.py`), with
-different random seeds, so they are independent samples of the same villas.
-- Test set (300 villas, at least 20 per climate zone): each villa plus every single change that
-  fits it, so the true best change is known. Used only to test models, never to train them.
-- Training set (10,000 villas in proportion to the villa stock): one run per villa.
+Both sets come from the UAE villa population in `population.py`, with different random seeds (see SETS).
+- Test set (925 villas sampled like the real villa stock, at least 30 per region): each villa plus every
+  single change that fits it, so the true best change is known. Used only to test models.
+- Training set (20,000 villas spread evenly over the options and regions): one run per villa, plus every
+  single change for the first 2,840 villas. No test villa or changed version of one is in it.
 
-Results are appended as one JSON line per run; running the same command again resumes, skipping
-runs already recorded.
+Results are appended as one JSON line per run (`runs.jsonl`); running the same command again resumes,
+skipping runs already recorded. `pack_results` stores a finished set compactly (`runs.jsonl.gz`).
 """
 
 from __future__ import annotations
 
 import concurrent.futures as cf
 import datetime as dt
+import gzip
 import hashlib
 import json
 import subprocess
@@ -145,13 +146,31 @@ def simulate(run: dict) -> dict:
 
 
 def read_results(path: Path) -> dict[str, dict]:
-    """Latest record per run_id (a retried run appends a newer line)."""
+    """Latest record per run_id (a retried run appends a newer line). Reads `.jsonl` or `.jsonl.gz`."""
     out: dict[str, dict] = {}
     if path.exists():
-        for line in path.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                rec = json.loads(line)
-                out[rec["run_id"]] = rec
+        opener = gzip.open if path.suffix == ".gz" else open
+        with opener(path, "rt", encoding="utf-8") as fh:
+            for line in fh:
+                if line.strip():
+                    rec = json.loads(line)
+                    out[rec["run_id"]] = rec
+    return out
+
+
+def results_file(folder: Path) -> Path:
+    """The run results of a set: the working `runs.jsonl` if present, else the packed `runs.jsonl.gz`."""
+    plain = folder / "runs.jsonl"
+    return plain if plain.exists() else folder / "runs.jsonl.gz"
+
+
+def pack_results(folder: Path) -> Path:
+    """Write `runs.jsonl.gz`: the latest record per run, sorted by run id, byte-identical on every run."""
+    recs = read_results(folder / "runs.jsonl")
+    body = "".join(json.dumps(recs[k], ensure_ascii=False) + "\n" for k in sorted(recs)).encode("utf-8")
+    out = folder / "runs.jsonl.gz"
+    with out.open("wb") as raw, gzip.GzipFile(filename="runs.jsonl", mode="wb", fileobj=raw, mtime=0) as gz:
+        gz.write(body)
     return out
 
 
