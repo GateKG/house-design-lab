@@ -18,14 +18,29 @@ into dirhams with each utility's published tariff. Everything runs in the visito
 
 ## Results at a glance
 
-| Target (from the proposal) | UAE villas, our model (test set) | US homes, US model ("Phoenix test") | UAE villas, US model (transfer) | UAE villas, Egyptian model (transfer) |
-|---|---|---|---|---|
-| 1. Yearly heat within 10% (CV(RMSE)) | pending | 8.07 ± 0.17% | `results/uae_transfer.json` | `results/egypt_transfer.json` |
-| 2. Largest heat source named correctly (≥ 90%) | pending | 89.3 ± 0.2% | `results/uae_transfer.json` | not expressible |
-| 3. Best change in the model's top 3 (≥ 90%) | pending | 99.1% (Arizona upgrades) | `results/uae_transfer.json` | `results/egypt_transfer.json` |
+The proposal's success criteria, measured on simulations the models never saw:
 
-Every number comes from a command below and is written to `results/` with the code version and the
-experiment-tracking run that produced it.
+| Criterion | Target | Result |
+|---|---|---|
+| 1. Yearly heat of unseen UAE villas, CV(RMSE) | ≤ 10% (ASHRAE Guideline 14 allows 15%) | pending: training set still simulating |
+| 1. Villas of a plan shape left out of training | reported separately | pending |
+| 2. Best change in the model's top three | ≥ 95% of villas | pending |
+| 3. Assistant fills the form from ~300 test descriptions (F1) | ≥ 0.90 | word matching 0.978 (300 generated), 0.947 (20 hand-written held-out); in-browser AI model: to be scored |
+| 3. No number in a reply differs from the model's | always | checked automatically on every test run |
+| 4. Usability: biggest heat source and best free change found within 5 minutes | 4 of 5 people | sessions to run (`docs/usability.md`) |
+
+Why the model is trained on our own UAE simulations: models trained on borrowed simulations are
+accurate at home but not on UAE villas (878 test villas, 14,198 runs):
+
+| Model | At home: yearly heat CV(RMSE) | On UAE villas: CV(RMSE), bias | Best change in its top three (rule of thumb) |
+|---|---|---|---|
+| US (ResStock, hot US climates), "Phoenix test" | 8.07 ± 0.17% | 72.6%, −63.2% | 70% (73%) |
+| Egyptian (12,000 runs, Cairo), "Cairo test" | 8.9% | 62.3%, −54.4% (site energy) | 38% (72%) |
+
+Across the 878 test villas (simulations only, `uv run hdl findings`): windows are the largest heat source
+in 69% of villas; the best single change cuts the yearly heat by a median 18%, the best free change by
+4.5%. Every number comes from a command below and is written to `results/` with the code version and
+the experiment-tracking run that produced it.
 
 ## How it works
 

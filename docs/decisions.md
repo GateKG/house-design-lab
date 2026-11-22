@@ -9,11 +9,14 @@ from the proposal.
 dataset) and apply the models to UAE villas.
 
 **What we found:** the US model is accurate at home (CV(RMSE) 8.1% on unseen US homes; best upgrade in
-its top three for 99% of Arizona homes), but on simulated UAE villas it under-predicts the heat by about
-half, misses the heat carried by humid outside air, and cannot see colours or shading at all: UAE
-villas sit outside the US data in climate, size and construction (`hdl evaluate-uae`). The Egyptian
-dataset has one weather file (Cairo), uninsulated walls only and glazing U-values of at most 1.2 W/m2K,
-below every glass type in our catalogue (`hdl evaluate-egypt`).
+its top three for 99% of Arizona homes), but on our 878 simulated UAE test villas it under-predicts the
+yearly heat by 63% on average (CV(RMSE) 73%), names the largest heat source correctly for only 64% of
+them, and its top three holds the best change for 70% of villas, below a fixed rule of thumb (73%). UAE
+villas sit outside the US data in climate, size and construction (`hdl evaluate-uae`). A model trained
+on the Egyptian dataset is as good at home (8.9%), but it has one weather file (Cairo), uninsulated walls
+only and glazing U-values of at most 1.2 W/m2K, below every glass type in our catalogue: every UAE villa
+falls outside its inputs, 30% of the changes are invisible to it, and its top three holds the best
+change for 38% of villas (`hdl evaluate-egypt`).
 
 **Decision:** simulate UAE villas ourselves (EnergyPlus 26.2, the weather of each region, a typical UAE
 household's usage) and train the shipped model on them. The US and Egyptian models stay in the project
