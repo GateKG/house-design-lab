@@ -263,15 +263,41 @@
   "duct_insulation_r_ip": null
  },
  "climate": {
-  "tmy3_cdd18": 3930.8166666666666,
-  "tmy3_hdd18": 5.304166666666671,
-  "tmy3_cdh26": 41817.899999999994,
-  "tmy3_t_mean": 29.054828767123286,
-  "tmy3_t_mean_jja": 35.997871376811595,
-  "tmy3_t_cool_design_0p4": 44.99279999999999,
-  "tmy3_w_mean_jja_gkg": 17.175518218884168,
-  "tmy3_rh_mean_jja": 48.060235507246375,
-  "tmy3_ghi_annual_kwh_m2": 2225.667,
-  "tmy3_wind_mean": 3.7756621004566213
+  "abu_dhabi": {
+   "tmy3_cdd18": 3930.8166666666666,
+   "tmy3_hdd18": 5.304166666666671,
+   "tmy3_cdh26": 41817.899999999994,
+   "tmy3_t_mean": 29.054828767123286,
+   "tmy3_t_mean_jja": 35.997871376811595,
+   "tmy3_t_cool_design_0p4": 44.99279999999999,
+   "tmy3_w_mean_jja_gkg": 17.175518218884168,
+   "tmy3_rh_mean_jja": 48.060235507246375,
+   "tmy3_ghi_annual_kwh_m2": 2225.667,
+   "tmy3_wind_mean": 3.7756621004566213
+  },
+  "al_ain": {
+   "tmy3_cdd18": 4095.4125000000004,
+   "tmy3_hdd18": 39.11666666666669,
+   "tmy3_cdh26": 47286.0,
+   "tmy3_t_mean": 29.413139269406393,
+   "tmy3_t_mean_jja": 37.411458333333336,
+   "tmy3_t_cool_design_0p4": 46.58199999999997,
+   "tmy3_w_mean_jja_gkg": 13.166875521935903,
+   "tmy3_rh_mean_jja": 35.30072463768116,
+   "tmy3_ghi_annual_kwh_m2": 2237.629,
+   "tmy3_wind_mean": 3.9815639269406393
+  },
+  "dubai": {
+   "tmy3_cdd18": 4178.375,
+   "tmy3_hdd18": 1.1875000000000036,
+   "tmy3_cdh26": 44214.4,
+   "tmy3_t_mean": 29.744349315068494,
+   "tmy3_t_mean_jja": 36.521874999999994,
+   "tmy3_t_cool_design_0p4": 44.0,
+   "tmy3_w_mean_jja_gkg": 19.252517377197087,
+   "tmy3_rh_mean_jja": 51.48822463768116,
+   "tmy3_ghi_annual_kwh_m2": 2192.318,
+   "tmy3_wind_mean": 3.597705479452055
+  }
  }
 }

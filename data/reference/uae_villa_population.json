@@ -1,0 +1,32 @@
+{
+ "description": "Where UAE villas are and how old they are, used to draw a representative sample of villas for simulation.",
+ "sources": {
+  "villas_by_emirate_and_age": "Akin et al. (2023), Zenodo DOI 10.5281/zenodo.7907754, file 6_UAE_Stock.xlsx (dwelling counts by emirate, typology and construction period), CC BY 4.0. Villas and traditional courtyard houses are counted; apartments are not.",
+  "abu_dhabi_region_split": "Statistics Centre Abu Dhabi, Real Estate 2024 (revised Census 2023): number of buildings by region in 2023, https://census.scad.gov.ae/home/realestate. A villa is one building, so buildings are the closest public proxy for villas by region.",
+  "weather": "Climate.OneBuilding.org, TMYx 2011-2025 typical-year weather files, one per climate zone."
+ },
+ "villas_by_emirate_and_age": {
+  "abu_dhabi":      {"pre1970": 25492, "1970_1990": 20825, "1990_2000": 12246, "2000_2014": 45582, "2014_2020": 6239,  "2020_2022": 1628},
+  "dubai":          {"pre1970": 5800,  "1970_1990": 11737, "1990_2000": 10507, "2000_2014": 45017, "2014_2020": 60882, "2020_2022": 930},
+  "sharjah":        {"pre1970": 12213, "1970_1990": 13402, "1990_2000": 5994,  "2000_2014": 34055, "2014_2020": 3776,  "2020_2022": 1101},
+  "ajman":          {"pre1970": 2731,  "1970_1990": 3994,  "1990_2000": 1134,  "2000_2014": 8058,  "2014_2020": 3460,  "2020_2022": 270},
+  "umm_al_quwain":  {"pre1970": 955,   "1970_1990": 1520,  "1990_2000": 154,   "2000_2014": 1538,  "2014_2020": 232,   "2020_2022": 67},
+  "ras_al_khaimah": {"pre1970": 5785,  "1970_1990": 7714,  "1990_2000": 2598,  "2000_2014": 11776, "2014_2020": 1536,  "2020_2022": 454},
+  "fujairah":       {"pre1970": 2172,  "1970_1990": 3230,  "1990_2000": 1748,  "2000_2014": 7062,  "2014_2020": 810,   "2020_2022": 247}
+ },
+ "abu_dhabi_buildings_by_region_2023": {"abu_dhabi": 148655, "al_ain": 110740, "al_dhafra": 22385},
+ "zones": {
+  "dubai":          {"label": "Dubai (Gulf coast)",                           "emirates": ["dubai"]},
+  "sharjah":        {"label": "Sharjah, Ajman, Umm Al Quwain (Gulf coast)",   "emirates": ["sharjah", "ajman", "umm_al_quwain"]},
+  "abu_dhabi":      {"label": "Abu Dhabi city (Gulf coast)",                  "emirates": ["abu_dhabi"], "abu_dhabi_region": "abu_dhabi"},
+  "al_ain":         {"label": "Al Ain (inland desert)",                       "emirates": ["abu_dhabi"], "abu_dhabi_region": "al_ain"},
+  "ras_al_khaimah": {"label": "Ras Al Khaimah (north, foot of the mountains)", "emirates": ["ras_al_khaimah"]},
+  "fujairah":       {"label": "Fujairah (east coast and mountains)",          "emirates": ["fujairah"]},
+  "al_dhafra":      {"label": "Al Dhafra (western desert)",                   "emirates": ["abu_dhabi"], "abu_dhabi_region": "al_dhafra"}
+ },
+ "notes": [
+  "The 1990-2000 column adds the study's villas and courtyard houses of that period; pre1970 are traditional courtyard houses.",
+  "No UAE weather station sits at altitude: villas in mountain areas are represented by Ras Al Khaimah and Fujairah, at the foot of the Hajar mountains.",
+  "Shares within Sharjah (west coast vs east-coast towns) and Dubai (coast vs inland suburbs) are not split for lack of public villa counts."
+ ]
+}

@@ -10,17 +10,30 @@ from pathlib import Path
 from . import config
 
 
-def _cmd_sim_testset(args: argparse.Namespace) -> None:
-    from .sim.testset import run_testset
+class _KeepAwake:
+    """Ask Windows not to sleep while a long batch runs (per process; settings are not changed)."""
 
-    manifest = run_testset(
-        n=args.n,
-        seed=args.seed,
-        out_dir=args.out,
-        workers=args.workers,
-        max_villas=args.max_villas,
-        retry_failed=args.retry_failed,
-    )
+    def __enter__(self):
+        if os.name == "nt":
+            import ctypes
+
+            ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)  # CONTINUOUS | SYSTEM_REQUIRED
+        return self
+
+    def __exit__(self, *exc):
+        if os.name == "nt":
+            import ctypes
+
+            ctypes.windll.kernel32.SetThreadExecutionState(0x80000000)  # back to normal
+        return False
+
+
+def _cmd_sim(args: argparse.Namespace) -> None:
+    from .sim.testset import run_set
+
+    out = args.out or config.DATA_DIR / ("uae_testset" if args.set == "test" else "uae_trainset")
+    with _KeepAwake():
+        manifest = run_set(args.set, out, args.workers, args.max_villas, args.retry_failed, args.only_available)
     print(json.dumps(manifest, indent=1))
 
 
@@ -161,7 +174,7 @@ def _export_and_check(model, df, folder: Path) -> dict:
     import numpy as np
     import pandas as pd
 
-    from . import climate, transfer
+    from . import transfer, weather
     from .design import defaults
     from .features import ELEMENTS
     from .models.export import export_onnx, onnx_predict, write_json
@@ -173,9 +186,10 @@ def _export_and_check(model, df, folder: Path) -> dict:
     export_onnx(model, folder)
     model.models = full
     designs = [defaults()] + [defaults() | {"shape": s} for s in ["long_box", "l", "u", "courtyard"]]
-    designs += sample_designs(25, seed=7)
-    clim = climate.abu_dhabi()
-    rows = transfer.us_feature_frame(designs, clim)
+    designs += sample_designs(25, seed=7, minimum_per_zone=0)
+    designs = [d for d in designs if weather.available(d["location"])]
+    rows = transfer.us_feature_frame(designs)
+    clim = {z: weather.climate(z) for z in sorted({d["location"] for d in designs})}
     golden = []
     enc = model.encode(rows)
     for i, design in enumerate(designs):
@@ -225,16 +239,20 @@ def build_parser() -> argparse.ArgumentParser:
     data = sub.add_parser("data", help="Build the model tables with SQL, run the data checks, write the manifest.")
     data.set_defaults(func=_cmd_data)
 
-    sim = sub.add_parser("sim-testset", help="Simulate the Abu Dhabi villa test set in EnergyPlus (resumable).")
-    sim.add_argument("--n", type=int, default=300, help="number of villas to sample (default 300)")
-    sim.add_argument("--seed", type=int, default=2026, help="random seed (default 2026)")
+    sim = sub.add_parser("sim", help="Simulate the UAE villa test or training set in EnergyPlus (resumable).")
+    sim.add_argument(
+        "--set",
+        choices=["test", "train"],
+        required=True,
+        help="test: 300 villas with every change; train: 10,000 villas, one run each",
+    )
     sim.add_argument(
         "--workers",
         type=int,
         default=max(1, (os.cpu_count() or 2) - 4),
         help="simulations run at the same time (default: CPU threads minus 4)",
     )
-    sim.add_argument("--out", type=Path, default=config.DATA_DIR / "uae_testset", help="output folder")
+    sim.add_argument("--out", type=Path, default=None, help="output folder (default data/uae_testset or uae_trainset)")
     sim.add_argument(
         "--max-villas",
         type=int,
@@ -242,7 +260,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="only the first K villas of the same sample (a pilot; results are reused later)",
     )
     sim.add_argument("--retry-failed", action="store_true", help="run failed runs again")
-    sim.set_defaults(func=_cmd_sim_testset)
+    sim.add_argument(
+        "--only-available",
+        action="store_true",
+        help="run the zones whose weather files are present now; the rest later (the batch resumes)",
+    )
+    sim.set_defaults(func=_cmd_sim)
     return parser
 
 

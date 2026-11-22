@@ -1,7 +1,7 @@
 {
- "rows_checked": 53068,
+ "rows_checked": 53059,
  "parity_max_gap_kwh": {
-  "heat_windows": 0.01330132867951761,
+  "heat_windows": 0.011114108619949548,
   "heat_walls": 0.007190401644038502,
   "heat_roof": 0.01154577303896076,
   "heat_floor": 0.005035137442973792,

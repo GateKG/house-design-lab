@@ -30,7 +30,8 @@ def run_case(spec: dict, name: str | None = None, keep: bool = False, high_prior
     idf, meta = vi.build(spec)
     (d / "in.idf").write_text(idf)
     (d / "meta.json").write_text(json.dumps(meta, indent=1))
-    cmd = [str(config.energyplus_exe()), "-w", str(config.WEATHER_EPW), "-d", str(d), str(d / "in.idf")]
+    epw = spec.get("epw", config.WEATHER_EPW)  # the villa's own weather station
+    cmd = [str(config.energyplus_exe()), "-w", str(epw), "-d", str(d), str(d / "in.idf")]
     # Windows: below-normal priority by default so the laptop stays usable during long batches
     flags = 0
     if os.name == "nt":

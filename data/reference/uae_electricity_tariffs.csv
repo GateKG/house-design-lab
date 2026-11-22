@@ -1,0 +1,25 @@
+utility,customer_type,slab_from_kwh,slab_to_kwh,fils_per_kwh,source_url,retrieved,component,slab_basis,notes
+TAQA Distribution (ex-ADDC/AADC),UAE national - villa,0,400,6.7,https://www.addc.ae/en-US/residential/Pages/RatesAndTariffs2025.aspx,2026-10-02,energy,kWh_per_day,Green band; allowance 400 kWh/day; page dated 26/05/2025; VAT 5% extra; applies to Abu Dhabi + Al Ain + Al Dhafra (ADDC and AADC merged into TAQA Distribution)
+TAQA Distribution (ex-ADDC/AADC),UAE national - villa,400,,7.5,https://www.addc.ae/en-US/residential/Pages/RatesAndTariffs2025.aspx,2026-10-02,energy,kWh_per_day,Red band (above green allowance)
+TAQA Distribution (ex-ADDC/AADC),UAE national - apartment,0,30,6.7,https://www.addc.ae/en-US/residential/Pages/RatesAndTariffs2025.aspx,2026-10-02,energy,kWh_per_day,Green band; allowance 30 kWh/day
+TAQA Distribution (ex-ADDC/AADC),UAE national - apartment,30,,7.5,https://www.addc.ae/en-US/residential/Pages/RatesAndTariffs2025.aspx,2026-10-02,energy,kWh_per_day,Red band
+TAQA Distribution (ex-ADDC/AADC),expatriate - villa,0,200,26.8,https://www.addc.ae/en-US/residential/Pages/RatesAndTariffs2025.aspx,2026-10-02,energy,kWh_per_day,Green band; allowance 200 kWh/day
+TAQA Distribution (ex-ADDC/AADC),expatriate - villa,200,,30.5,https://www.addc.ae/en-US/residential/Pages/RatesAndTariffs2025.aspx,2026-10-02,energy,kWh_per_day,Red band
+TAQA Distribution (ex-ADDC/AADC),expatriate - apartment,0,20,26.8,https://www.addc.ae/en-US/residential/Pages/RatesAndTariffs2025.aspx,2026-10-02,energy,kWh_per_day,Green band; allowance 20 kWh/day
+TAQA Distribution (ex-ADDC/AADC),expatriate - apartment,20,,30.5,https://www.addc.ae/en-US/residential/Pages/RatesAndTariffs2025.aspx,2026-10-02,energy,kWh_per_day,Red band
+DEWA,residential (single published schedule),0,2000,23,https://www.dewa.gov.ae/en/consumer/billing/slab-tariff,2026-10-02,energy,kWh_per_month,Green slab (AED 0.230); page lists one Residential/Commercial schedule (no separate nationals rate shown); VAT 5% extra
+DEWA,residential (single published schedule),2000,4000,28,https://www.dewa.gov.ae/en/consumer/billing/slab-tariff,2026-10-02,energy,kWh_per_month,Yellow slab (AED 0.280)
+DEWA,residential (single published schedule),4000,6000,32,https://www.dewa.gov.ae/en/consumer/billing/slab-tariff,2026-10-02,energy,kWh_per_month,Orange slab (AED 0.320)
+DEWA,residential (single published schedule),6000,,38,https://www.dewa.gov.ae/en/consumer/billing/slab-tariff,2026-10-02,energy,kWh_per_month,Red slab (AED 0.380)
+DEWA,residential (single published schedule),0,,6.0,https://www.dewa.gov.ae/en/consumer/billing/slab-tariff,2026-10-02,fuel_surcharge,kWh_per_month,Fuel surcharge October 2026 = AED 0.060/kWh on all kWh; varies monthly with fuel prices (was 6.5 fils for many years)
+SEWA,residential (local/expat - per SEWA calculator),0,2000,23,https://www.sewa.gov.ae/en/energy-calculator,2026-10-02,energy,kWh_per_month,Official SEWA energy calculator labels the category 'Residential (Local/Expat)'; VAT 5% extra
+SEWA,residential (local/expat - per SEWA calculator),2000,4000,28,https://www.sewa.gov.ae/en/energy-calculator,2026-10-02,energy,kWh_per_month,
+SEWA,residential (local/expat - per SEWA calculator),4000,6000,32,https://www.sewa.gov.ae/en/energy-calculator,2026-10-02,energy,kWh_per_month,
+SEWA,residential (local/expat - per SEWA calculator),6000,,38,https://www.sewa.gov.ae/en/energy-calculator,2026-10-02,energy,kWh_per_month,
+SEWA,residential (local/expat - per SEWA calculator),0,,6.0,https://www.sewa.gov.ae/en/energy-calculator,2026-10-02,fuel_surcharge,kWh_per_month,Electricity surcharge 6.0 fils/kWh shown in the SEWA calculator
+EtihadWE,UAE national (citizen) - residential,0,,7.5,https://etihadwe.ae/en/about/pages/tariff.aspx,2026-10-02,energy,kWh_per_month,Single slab; no surcharge listed; covers Ajman / Umm Al Quwain / Ras Al Khaimah / Fujairah; page updated 22 Aug 2026
+EtihadWE,non-citizen - residential,0,2000,23,https://etihadwe.ae/en/about/pages/tariff.aspx,2026-10-02,energy,kWh_per_month,
+EtihadWE,non-citizen - residential,2000,4000,28,https://etihadwe.ae/en/about/pages/tariff.aspx,2026-10-02,energy,kWh_per_month,
+EtihadWE,non-citizen - residential,4000,6000,32,https://etihadwe.ae/en/about/pages/tariff.aspx,2026-10-02,energy,kWh_per_month,
+EtihadWE,non-citizen - residential,6000,,38,https://etihadwe.ae/en/about/pages/tariff.aspx,2026-10-02,energy,kWh_per_month,
+EtihadWE,non-citizen - residential,0,,5.0,https://etihadwe.ae/en/about/pages/tariff.aspx,2026-10-02,fuel_surcharge,kWh_per_month,Surcharge 5 fils/kWh on every slab

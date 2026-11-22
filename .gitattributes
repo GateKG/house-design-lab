@@ -8,3 +8,4 @@
 *.pdf binary
 *.csv -text
 *.xlsx binary
+*.ddy -text

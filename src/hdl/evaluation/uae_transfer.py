@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import kendalltau, spearmanr
 
-from .. import climate, transfer
+from .. import transfer
 from ..design import change_catalog
 from ..features import ELEMENTS
 from ..models import metrics as M
@@ -54,8 +54,7 @@ def load_runs(path) -> pd.DataFrame:
 
 
 def predict(runs: pd.DataFrame, model: OnnxHeatModel) -> pd.DataFrame:
-    clim = climate.abu_dhabi()
-    feats = transfer.us_feature_frame(list(runs["design"]), clim)
+    feats = transfer.us_feature_frame(list(runs["design"]))  # each villa in its own climate
     pred = model.predict_elements(feats)
     pred.columns = [f"pred_{c}" for c in pred.columns]
     out = pd.concat([runs, pred], axis=1)

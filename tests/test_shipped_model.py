@@ -23,7 +23,7 @@ def golden():
 
 def test_onnx_files_reproduce_the_golden_cases(golden):
     model = OnnxHeatModel()
-    rows = transfer.us_feature_frame([c["design"] for c in golden["cases"]], golden["climate"])
+    rows = transfer.us_feature_frame([c["design"] for c in golden["cases"]])  # each in its own climate
     pred = model.predict_elements(rows)
     expected = pd.DataFrame([c["expected"] for c in golden["cases"]])
     assert np.max(np.abs(pred[expected.columns].to_numpy() - expected.to_numpy())) < 0.05  # kWh a year
@@ -31,7 +31,7 @@ def test_onnx_files_reproduce_the_golden_cases(golden):
 
 def test_feature_mapping_still_matches_the_golden_inputs(golden):
     model = OnnxHeatModel()
-    rows = transfer.us_feature_frame([c["design"] for c in golden["cases"]], golden["climate"])
+    rows = transfer.us_feature_frame([c["design"] for c in golden["cases"]])  # each in its own climate
     enc = model.encode(rows)
     stored = pd.DataFrame([c["inputs"] for c in golden["cases"]])[model.inputs].astype(float).to_numpy(np.float32)
     np.testing.assert_array_equal(np.nan_to_num(enc, nan=-1), np.nan_to_num(stored, nan=-1))

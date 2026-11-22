@@ -7,9 +7,20 @@ row counts for all of them are in [`manifest.json`](manifest.json), written by `
 |---|---|---|
 | `source/` | Small extracts of public simulation datasets (inputs to everything else) | yes |
 | `processed/` | Model tables built from `source/` with SQL by `uv run hdl data` | yes |
-| `uae_testset/` | Our EnergyPlus runs of Abu Dhabi villas (test only, never for training) | yes |
-| `weather/` | Abu Dhabi typical-year weather file | yes |
+| `uae_trainset/` | Our EnergyPlus runs of 10,000 representative UAE villas (training) | yes |
+| `uae_testset/` | Our EnergyPlus runs of 300 UAE villas with every single change (test only) | yes |
+| `reference/` | UAE villa usage, villa stock by emirate and age, Abu Dhabi villa outlines, tariffs | yes |
+| `weather/` | Typical-year weather for the seven UAE climate zones (see `weather/README.md`) | yes |
 | `raw/` | Full downloads, if you rebuild the extracts yourself | no (git-ignored) |
+
+## UAE reference data (`reference/`)
+
+| File | What | Source and licence |
+|---|---|---|
+| `uae_usage.json` | How a villa is used in every simulation: 9 people per 365 m2, lighting 6.8 W/m2, appliances 5.4 W/m2, hourly profiles, 22 C thermostat | Akin, Nwagwu, Heeren & Hertwich (2023), UAE residential archetypes, Zenodo DOI 10.5281/zenodo.7907754 (CC BY 4.0) |
+| `uae_villa_population.json` | Villas by emirate and building period; Abu Dhabi buildings by region; the seven climate zones | Same study (6_UAE_Stock.xlsx); Statistics Centre Abu Dhabi, Real Estate 2024 (revised Census 2023), <https://census.scad.gov.ae/home/realestate> |
+| `abu_dhabi_villa_footprints.csv` | 64,513 villa-sized building outlines (120-600 m2): area, corners, compactness | Derived from Microsoft Global ML Building Footprints (release 2026-02-03), ODbL 1.0; this derived table is shared under ODbL |
+| `uae_electricity_tariffs.csv` | Residential tariffs of the four UAE utilities | The utilities' own tariff pages (URLs in the file) |
 
 ## Source extracts (`source/`)
 
@@ -53,9 +64,29 @@ every run. Data checks (`src/hdl/data/checks.py`) stop the build if the tables b
 shape, types, missing values, duplicates, ranges, categories, leakage, plus physics checks (results in
 `results/data_checks.json`).
 
-## UAE test set (`uae_testset/`)
+## UAE villa simulations (`uae_trainset/`, `uae_testset/`)
 
-Abu Dhabi villas simulated with EnergyPlus 26.2.0 by `uv run hdl sim-testset`: 300 villas, each with
-every single change that fits it (4,060 runs). Used only to test how models trained on US and Egyptian
-homes carry over to UAE villas. Files: `designs.json` (the 300 villas), `runs.jsonl` (one line per run),
-`manifest.json` (seed, versions, weather checksum, counts). Released under CC BY 4.0.
+EnergyPlus 26.2.0 runs of UAE villas, made by `uv run hdl sim --set train` and `--set test`
+(`src/hdl/sim/`). Both sets are drawn from the same representative population of UAE villas
+(`src/hdl/sim/population.py`), with different random seeds:
+
+- **where:** seven climate zones in proportion to the villas there (villa stock by emirate; Abu Dhabi
+  emirate split by its census buildings per region);
+- **how old:** building period drawn from each emirate's villa stock, which sets the typical walls,
+  roof, glass and air-tightness of that period (replaced by a random option 30% of the time);
+- **how big and what shape:** drawn from the 64,513 real Abu Dhabi villa outlines;
+- **how used:** the same UAE usage for every villa (`reference/uae_usage.json`).
+
+| Set | Villas | Runs | Use |
+|---|---:|---:|---|
+| `uae_trainset/` | 10,000 | 10,000 (one per villa) | training the UAE heat models |
+| `uae_testset/` | 300 (at least 20 per zone) | 4,476 (each villa plus every single change that fits it) | testing only, never training |
+
+No test villa appears in the training set. Files in each folder: `designs.json` (the villas),
+`runs.jsonl` (one line per run: the design, heat by element, totals, peak, quality checks),
+`manifest.json` (seed, villas per zone, versions, weather and usage checksums, counts). Each run passes
+quality checks: no EnergyPlus errors, heat breakdown adding up to the heat removed within 3%, and a
+plausible heat per m2. Released under CC BY 4.0.
+
+`archive/uae_testset_generic_usage/` keeps 3,324 earlier test runs (Abu Dhabi only, generic usage
+assumptions) to show how much the usage assumptions change the heat.

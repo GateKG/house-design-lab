@@ -3,14 +3,36 @@
   "$id": "https://github.com/GateKG/house-design-lab/schema/design.schema.json",
   "title": "Villa design",
   "description": "The choices that describe a UAE villa. One schema drives the simulator, the models, the API and the website. Each option's physical values are in x-values.",
-  "x-version": "1.0.0",
+  "x-version": "1.1.0",
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "floor_area_m2", "floors", "shape", "front_faces", "glass_front_pct", "glass_other_pct",
+    "location", "floor_area_m2", "floors", "shape", "front_faces", "glass_front_pct", "glass_other_pct",
     "glass_type", "walls", "roof", "wall_colour", "roof_colour", "shading", "air_tightness"
   ],
   "properties": {
+    "location": {
+      "title": "Where the villa is",
+      "type": "string",
+      "enum": ["abu_dhabi", "al_ain", "al_dhafra", "dubai", "sharjah", "ras_al_khaimah", "fujairah"],
+      "default": "abu_dhabi",
+      "x-labels": {
+        "abu_dhabi": "Abu Dhabi city (Gulf coast)", "al_ain": "Al Ain (inland desert)",
+        "al_dhafra": "Al Dhafra (western desert)", "dubai": "Dubai (Gulf coast)",
+        "sharjah": "Sharjah, Ajman, Umm Al Quwain (Gulf coast)",
+        "ras_al_khaimah": "Ras Al Khaimah (north, foot of the mountains)",
+        "fujairah": "Fujairah (east coast and mountains)"
+      },
+      "x-values": {
+        "abu_dhabi": {"weather": "ARE_AZ_Abu.Dhabi.Intl.AP.412170_TMYx.2011-2025", "station": "Abu Dhabi Intl AP", "wmo": 412170},
+        "al_ain": {"weather": "ARE_AZ_Ain.Intl.AP.412180_TMYx.2011-2025", "station": "Al Ain Intl AP", "wmo": 412180},
+        "al_dhafra": {"weather": "ARE_AZ_Dhafra.AB.412162_TMYx.2011-2025", "station": "Al Dhafra AB", "wmo": 412162},
+        "dubai": {"weather": "ARE_DU_Dubai.Intl.AP.411940_TMYx.2011-2025", "station": "Dubai Intl AP", "wmo": 411940},
+        "sharjah": {"weather": "ARE_SH_Sharjah.Intl.AP.411960_TMYx.2011-2025", "station": "Sharjah Intl AP", "wmo": 411960},
+        "ras_al_khaimah": {"weather": "ARE_RK_Khaimah.Intl.AP.411840_TMYx.2011-2025", "station": "Ras Al Khaimah Intl AP", "wmo": 411840},
+        "fujairah": {"weather": "ARE_FU_Fujairah.Intl.AP.411980_TMYx.2011-2025", "station": "Fujairah Intl AP", "wmo": 411980}
+      }
+    },
     "floor_area_m2": {
       "title": "Built-up floor area",
       "type": "number", "minimum": 250, "maximum": 900, "default": 500,

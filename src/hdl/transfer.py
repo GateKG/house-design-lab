@@ -98,8 +98,11 @@ def us_features(design: Design, climate: dict[str, float]) -> dict:
     return row
 
 
-def us_feature_frame(designs: list[Design], climate: dict[str, float]) -> pd.DataFrame:
-    return pd.DataFrame([us_features(d, climate) for d in designs])
+def us_feature_frame(designs: list[Design], climate: dict[str, float] | None = None) -> pd.DataFrame:
+    """US-model inputs for many designs; without `climate`, each villa gets its own location's climate."""
+    from . import weather
+
+    return pd.DataFrame([us_features(d, climate or weather.climate(d["location"])) for d in designs])
 
 
 def out_of_range(row: dict, ranges: dict[str, list[float]], tol: float = 1e-9) -> list[str]:

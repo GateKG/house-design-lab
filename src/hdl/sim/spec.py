@@ -2,20 +2,31 @@
 
 Fixed assumptions, the same for every villa (stated on the model card):
 - storey height 3.6 m; the main front is the building's west side before rotation;
-- 24-hour occupancy: 6 people per 400 m2, lights 1 W/m2, equipment 1.5 W/m2;
-- ideal air conditioning at 24 C and 60% relative humidity, so the result is the heat removed;
-- Abu Dhabi International Airport TMYx 2011-2025 weather; Kiva ground model;
-- design day from the Abu Dhabi Cooling Load Manual (46.1 C dry bulb, 29.4 C wet bulb).
+- how the villa is used comes from the UAE villa archetype of Akin et al. (2023)
+  (`data/reference/uae_usage.json`): 9 people per 365 m2, lighting 6.8 W/m2, appliances 5.4 W/m2,
+  each following the study's hourly profile, and the air conditioner held at 22 C;
+- ideal air conditioning that also dehumidifies to 60% relative humidity, so the result is the
+  heat (sensible and moisture) the air conditioner must remove;
+- the weather, site and 0.4% cooling design day of the villa's own station (`location`); Kiva ground.
 """
 
 from __future__ import annotations
 
+import json
 import math
+from functools import lru_cache
 
+from .. import config, weather
 from ..design import FRONT_AZIMUTH, Design, physical
 from . import idf
 
 FLOOR_HEIGHT_M = 3.6
+USAGE_FILE = config.DATA_DIR / "reference" / "uae_usage.json"
+
+
+@lru_cache(maxsize=1)
+def uae_usage() -> dict:
+    return json.loads(USAGE_FILE.read_text(encoding="utf-8"))
 
 
 def _clamp(x: float, lo: float, hi: float) -> float:
@@ -48,11 +59,13 @@ def north_axis(front_faces: str) -> float:
 
 
 def to_spec(design: Design, outputs: str = "lean") -> dict:
-    """EnergyPlus specification for `idf.build()`."""
+    """EnergyPlus specification for `idf.build()` (includes the weather file to run with)."""
     phys = physical(design)
     fp = footprint_m2(design)
     family, shape_kw = shape_params(design["shape"], fp)
     front, other = design["glass_front_pct"] / 100.0, design["glass_other_pct"] / 100.0
+    use = uae_usage()
+    location = design["location"]
     return idf.spec_with(
         family=family,
         shape_kw=shape_kw,
@@ -68,6 +81,16 @@ def to_spec(design: Design, outputs: str = "lean") -> dict:
         roof_abs=phys["roof_absorptance"],
         overhang_frac=phys["overhang_fraction"],
         infiltration_ach=phys["ach"],
+        people_per_m2=use["people_per_m2"],
+        lights_w_m2=use["lighting_w_m2"],
+        equip_w_m2=use["equipment_w_m2"],
+        occ_profile=use["hourly"]["occupancy"],
+        light_profile=use["hourly"]["lighting"],
+        equip_profile=use["hourly"]["equipment"],
+        cool_sp=use["cooling_setpoint_c"],
+        epw=str(weather.epw_path(location)),
+        site=weather.site(location),
+        design_day="ddy",
+        ddy_object=weather.cooling_design_day(location),
         outputs=outputs,
-        design_day="clm",
     )

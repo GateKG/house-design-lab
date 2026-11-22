@@ -83,7 +83,8 @@ All commands run from the repository root. `uv run hdl --help` lists them.
 | `uv run hdl evaluate-us` | Targets 1 and 2 on unseen US homes: 5 random splits, baselines, two hotter-climate splits | ~10 min |
 | `uv run hdl evaluate-us-ranking` | Target 3 on the Arizona single-upgrade simulations (5 folds), against a fixed order | ~3 min |
 | `uv run hdl evaluate-uae` | The three targets for the US model on the Abu Dhabi villa test set | ~1 min |
-| `uv run hdl sim-testset` | Re-runs the Abu Dhabi EnergyPlus test set (needs EnergyPlus; resumable) | ~2 h |
+| `uv run hdl sim --set test` | Re-runs the UAE villa test set: 300 villas with every single change, 4,476 runs (needs EnergyPlus; resumable) | ~1 h |
+| `uv run hdl sim --set train` | Re-runs the UAE villa training set: 10,000 representative villas (needs EnergyPlus; resumable) | ~2-3 h |
 
 Set `HDL_THREADS` (for example `HDL_THREADS=4`) to limit the CPU threads the models use.
 

@@ -65,8 +65,33 @@ def obj(name: str, *fields) -> str:
     return name + ",\n    " + ",\n    ".join(vals) + ";\n"
 
 
+def hourly_schedule(name: str, fractions: list[float]) -> str:
+    """Schedule:Compact with the same 24 hourly fractions every day (hours ending 01:00 to 24:00)."""
+    if len(fractions) != 24:
+        raise ValueError("an hourly profile needs 24 values")
+    fields = ["Fraction", "Through: 12/31", "For: AllDays"]
+    for hour, value in enumerate(fractions, start=1):
+        fields += [f"Until: {hour:02d}:00", float(value)]
+    return obj("Schedule:Compact", name, *fields)
+
+
+def ddy_cooling_design_day(ddy_text: str, label: str = "Ann Clg .4% Condns DB=>MWB") -> str:
+    """The station's 0.4% cooling design day, copied from its .ddy file as one IDF object."""
+    lines = ddy_text.splitlines()
+    for i, line in enumerate(lines):
+        if label in line:
+            start = max(j for j in range(i + 1) if lines[j].strip().startswith("SizingPeriod:DesignDay"))
+            end = next(j for j in range(i, len(lines)) if lines[j].split("!")[0].rstrip().endswith(";"))
+            return "\n".join(lines[start : end + 1]) + "\n"
+    raise ValueError(f"design day {label!r} not found")
+
+
 # --------------------------------------------------------------------------- design days
-def design_day_objs(which: str) -> list[str]:
+def design_day_objs(which: str, ddy_object: str | None = None) -> list[str]:
+    if which == "ddy":
+        if not ddy_object:
+            raise ValueError("design_day='ddy' needs the design-day object from the station's .ddy file")
+        return [ddy_object]
     out = []
     if which in ("clm", "both"):
         # Abu Dhabi DoE Cooling Load Manual (Jul 2026) design condition 46.1 C DB / 29.4 C WB.
@@ -164,8 +189,9 @@ def build(spec: dict) -> tuple[str, dict]:
     A(obj("SurfaceConvectionAlgorithm:Inside", "TARP"))
     A(obj("SurfaceConvectionAlgorithm:Outside", "DOE-2"))
     A(obj("HeatBalanceAlgorithm", "ConductionTransferFunction"))
-    A(obj("Site:Location", "Abu Dhabi Intl AP 412170", 24.433, 54.651, 4.0, 26.8))
-    lines.extend(design_day_objs(s["design_day"]))
+    # site and design day of the villa's weather station (defaults: Abu Dhabi International Airport)
+    A(obj("Site:Location", *s.get("site", ("Abu Dhabi Intl AP 412170", 24.433, 54.651, 4.0, 26.8))))
+    lines.extend(design_day_objs(s["design_day"], s.get("ddy_object")))
     A(obj("RunPeriod", "Annual", 1, 1, "", 12, 31, "", "", "Yes", "Yes", "No", "Yes", "Yes"))
     if s["ground"] == "stat05":
         A(obj("Site:GroundTemperature:BuildingSurface", *GROUND_05M))
@@ -185,6 +211,10 @@ def build(spec: dict) -> tuple[str, dict]:
     A(obj("Schedule:Constant", "Activity", "AnyNumber", float(s["activity_w"])))
     A(obj("Schedule:Constant", "DehumRH", "Humidity", float(s["dehum_rh"])))
     A(obj("Schedule:Constant", "HumRH", "Humidity", 0.0))
+    # hourly use profiles (people, lighting, appliances); without them the gains are constant all day
+    for key, name in (("occ_profile", "OccSch"), ("light_profile", "LightSch"), ("equip_profile", "EquipSch")):
+        if s.get(key):
+            A(hourly_schedule(name, s[key]))
 
     # materials & constructions
     wall = env.wall_layers(s["wall_u"], s["wall_abs"])
@@ -329,7 +359,7 @@ def build(spec: dict) -> tuple[str, dict]:
                     "People",
                     f"{zn}_People",
                     zn,
-                    "AlwaysOn",
+                    "OccSch" if s.get("occ_profile") else "AlwaysOn",
                     "People/Area",
                     "",
                     s["people_per_m2"],
@@ -344,7 +374,7 @@ def build(spec: dict) -> tuple[str, dict]:
                     "Lights",
                     f"{zn}_Lights",
                     zn,
-                    "AlwaysOn",
+                    "LightSch" if s.get("light_profile") else "AlwaysOn",
                     "Watts/Area",
                     "",
                     s["lights_w_m2"],
@@ -361,7 +391,7 @@ def build(spec: dict) -> tuple[str, dict]:
                     "ElectricEquipment",
                     f"{zn}_Equip",
                     zn,
-                    "AlwaysOn",
+                    "EquipSch" if s.get("equip_profile") else "AlwaysOn",
                     "Watts/Area",
                     "",
                     s["equip_w_m2"],
@@ -462,7 +492,11 @@ def build(spec: dict) -> tuple[str, dict]:
 
     A(outputs(s["outputs"]))
     meta["floor_area_m2"] = sum(r.area for r in rects) * nf
-    meta["internal_elec_kwh"] = (s["lights_w_m2"] + s["equip_w_m2"]) * meta["floor_area_m2"] * 8.76
+    light_frac = sum(s["light_profile"]) / 24.0 if s.get("light_profile") else 1.0
+    equip_frac = sum(s["equip_profile"]) / 24.0 if s.get("equip_profile") else 1.0
+    meta["internal_elec_kwh"] = (
+        (s["lights_w_m2"] * light_frac + s["equip_w_m2"] * equip_frac) * meta["floor_area_m2"] * 8.76
+    )
     meta["features"] = geo.shape_features(rects, nf, fh, s["wwr"], na)
     return "".join(lines), meta
 
