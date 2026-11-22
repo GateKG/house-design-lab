@@ -128,7 +128,7 @@ def _cmd_evaluate_uae(args: argparse.Namespace) -> None:
     from .sim.testset import results_file
 
     path_in = results_file(config.DATA_DIR / "uae_testset")
-    with tracking.run("uae-transfer", "US model on Abu Dhabi villas", {"results": str(path_in)}) as t:
+    with tracking.run("uae-transfer", "US model on UAE villas", {"results": str(path_in)}) as t:
         res = uae_transfer.run(path_in)
         t.metrics(res["target1_total"], "t1_")
         t.metrics({"t2_accuracy": res["target2_largest_source"]["accuracy"]})
@@ -137,7 +137,7 @@ def _cmd_evaluate_uae(args: argparse.Namespace) -> None:
     res["git_commit"] = tracking.git_commit()
     out = _write_result("uae_transfer", res)
     t1, t2, t3 = res["target1_total"], res["target2_largest_source"], res["target3"]
-    print(f"Abu Dhabi villas: {res['villas']} villas, {res['runs_scored']} runs")
+    print(f"UAE test villas: {res['villas']} villas, {res['runs_scored']} runs")
     print(
         f"Target 1: CV(RMSE) {t1['cv_rmse_pct']:.1f}%, bias (NMBE) {t1['nmbe_pct']:+.1f}%, "
         f"{t1['within_10pct']:.0%} of villas within 10%; villa order Spearman {res['villa_order_spearman']:.2f}"

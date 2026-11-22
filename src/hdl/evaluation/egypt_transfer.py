@@ -115,7 +115,7 @@ def egypt_inputs(design: dict) -> dict:
 
 
 def fit(df: pd.DataFrame, seed: int = 0) -> lgb.LGBMRegressor:
-    return lgb.LGBMRegressor(**PARAMS, random_state=seed, verbose=-1).fit(df[INPUTS], df[LABEL])
+    return lgb.LGBMRegressor(**(PARAMS | {"random_state": seed, "verbose": -1})).fit(df[INPUTS], df[LABEL])
 
 
 def home_check(df: pd.DataFrame, seed: int = 0, share: float = 0.2) -> dict:

@@ -1,0 +1,400 @@
+{
+ "villas": 878,
+ "runs": 14198,
+ "heat_kwh_per_m2_median": 315.489633611233,
+ "element_share_pct_median": {
+  "windows": 31.931744825070126,
+  "walls": 18.17795015300359,
+  "roof": 5.659887653634227,
+  "floor": 6.465145012656552,
+  "air": 19.439332736717184,
+  "indoor": 15.311747377513552
+ },
+ "largest_source_share": {
+  "windows": 0.6902050113895216,
+  "walls": 0.18792710706150342,
+  "roof": 0.009111617312072893,
+  "floor": 0.0,
+  "air": 0.10022779043280182,
+  "indoor": 0.012528473804100227
+ },
+ "by_region": {
+  "abu_dhabi": {
+   "villas": 139,
+   "heat_kwh_per_m2_median": 341.72236,
+   "element_share_pct_median": {
+    "windows": 33.23741741435903,
+    "walls": 18.13316866239387,
+    "roof": 6.544549041260973,
+    "floor": 5.9988193837262855,
+    "air": 19.24856084184873,
+    "indoor": 14.139092332149408
+   }
+  },
+  "al_ain": {
+   "villas": 112,
+   "heat_kwh_per_m2_median": 317.24556625,
+   "element_share_pct_median": {
+    "windows": 35.15889294010135,
+    "walls": 22.150578861127887,
+    "roof": 7.037066897854916,
+    "floor": 5.494865705527204,
+    "air": 14.262265266384034,
+    "indoor": 15.229433140860731
+   }
+  },
+  "dubai": {
+   "villas": 279,
+   "heat_kwh_per_m2_median": 297.6251,
+   "element_share_pct_median": {
+    "windows": 31.63457593289517,
+    "walls": 13.033257516470604,
+    "roof": 4.328624951137849,
+    "floor": 8.748699066143425,
+    "air": 19.35223254912791,
+    "indoor": 16.234904246987234
+   }
+  },
+  "fujairah": {
+   "villas": 58,
+   "heat_kwh_per_m2_median": 324.4778,
+   "element_share_pct_median": {
+    "windows": 30.802872523485274,
+    "walls": 18.90524791292721,
+    "roof": 5.648591127856415,
+    "floor": 5.6638453813726635,
+    "air": 20.969490039494293,
+    "indoor": 14.901161314982058
+   }
+  },
+  "ras_al_khaimah": {
+   "villas": 85,
+   "heat_kwh_per_m2_median": 306.74834615384617,
+   "element_share_pct_median": {
+    "windows": 31.011141673378855,
+    "walls": 20.626827234499345,
+    "roof": 4.426167910523864,
+    "floor": 5.891034861469368,
+    "air": 19.88552548445649,
+    "indoor": 15.749028550965793
+   }
+  },
+  "sharjah": {
+   "villas": 205,
+   "heat_kwh_per_m2_median": 317.4075806451613,
+   "element_share_pct_median": {
+    "windows": 30.799560008735792,
+    "walls": 19.2026840691556,
+    "roof": 6.3921321119966095,
+    "floor": 5.93803700093457,
+    "air": 21.26508719649648,
+    "indoor": 15.221692674575834
+   }
+  }
+ },
+ "best_change_cut_pct_median": 17.993294933626963,
+ "best_free_change_cut_pct_median": 4.455882299366291,
+ "changes": [
+  {
+   "change_id": "walls_safat",
+   "label": "Insulate the walls to Al Sa'fat level (U 0.57)",
+   "cost": "paid",
+   "villas": 578,
+   "cut_pct_median": 15.450697003822576,
+   "cut_pct_p25": 12.337908777930238,
+   "cut_pct_p75": 19.1928255286552,
+   "cut_kwh_per_m2_median": 51.92708625336927,
+   "best_for_share": 0.0,
+   "best_free_for_share": 0.0,
+   "adds_heat_share": 0.0
+  },
+  {
+   "change_id": "walls_estidama",
+   "label": "Insulate the walls to Estidama level (U 0.32)",
+   "cost": "paid",
+   "villas": 781,
+   "cut_pct_median": 15.306861866519663,
+   "cut_pct_p25": 6.496433448892299,
+   "cut_pct_p75": 20.818967177333445,
+   "cut_kwh_per_m2_median": 52.32463541666663,
+   "best_for_share": 0.4886104783599089,
+   "best_free_for_share": 0.0,
+   "adds_heat_share": 0.0
+  },
+  {
+   "change_id": "air_tight",
+   "label": "Tight construction (0.20 air changes an hour)",
+   "cost": "paid",
+   "villas": 691,
+   "cut_pct_median": 9.652059315037878,
+   "cut_pct_p25": 7.9252957271380575,
+   "cut_pct_p75": 12.776472587528957,
+   "cut_kwh_per_m2_median": 29.40760714285716,
+   "best_for_share": 0.1492027334851936,
+   "best_free_for_share": 0.0,
+   "adds_heat_share": 0.0
+  },
+  {
+   "change_id": "glass_estidama_double",
+   "label": "Estidama double glass",
+   "cost": "paid",
+   "villas": 387,
+   "cut_pct_median": 8.145427173819199,
+   "cut_pct_p25": 6.097760904795763,
+   "cut_pct_p75": 14.480863268751468,
+   "cut_kwh_per_m2_median": 28.41569696969695,
+   "best_for_share": 0.0,
+   "best_free_for_share": 0.0,
+   "adds_heat_share": 0.0
+  },
+  {
+   "change_id": "glass_lowe_solar",
+   "label": "Solar-control low-e glass",
+   "cost": "paid",
+   "villas": 827,
+   "cut_pct_median": 7.27563064645737,
+   "cut_pct_p25": 4.528162229527039,
+   "cut_pct_p75": 12.799275297942017,
+   "cut_kwh_per_m2_median": 22.18834194084482,
+   "best_for_share": 0.21184510250569477,
+   "best_free_for_share": 0.0,
+   "adds_heat_share": 0.0
+  },
+  {
+   "change_id": "air_typical",
+   "label": "Seal the worst air leaks (0.35 air changes an hour)",
+   "cost": "paid",
+   "villas": 276,
+   "cut_pct_median": 6.88206964308671,
+   "cut_pct_p25": 5.9205932971608775,
+   "cut_pct_p75": 8.195517575165299,
+   "cut_kwh_per_m2_median": 26.48637225274722,
+   "best_for_share": 0.0,
+   "best_free_for_share": 0.0,
+   "adds_heat_share": 0.0
+  },
+  {
+   "change_id": "glass_safat_silver",
+   "label": "Al Sa'fat Silver glass",
+   "cost": "paid",
+   "villas": 679,
+   "cut_pct_median": 6.585073680537132,
+   "cut_pct_p25": 2.586938177673334,
+   "cut_pct_p75": 11.319539695097175,
+   "cut_kwh_per_m2_median": 21.555867924528275,
+   "best_for_share": 0.0,
+   "best_free_for_share": 0.0,
+   "adds_heat_share": 0.0
+  },
+  {
+   "change_id": "walls_light",
+   "label": "Light-coloured walls",
+   "cost": "paid",
+   "villas": 446,
+   "cut_pct_median": 6.3577352532278635,
+   "cut_pct_p25": 3.354308803321432,
+   "cut_pct_p75": 7.92165376282013,
+   "cut_kwh_per_m2_median": 22.407942817165058,
+   "best_for_share": 0.0,
+   "best_free_for_share": 0.0,
+   "adds_heat_share": 0.0
+  },
+  {
+   "change_id": "roof_safat",
+   "label": "Insulate the roof to Al Sa'fat level (U 0.30)",
+   "cost": "paid",
+   "villas": 576,
+   "cut_pct_median": 5.452712122175228,
+   "cut_pct_p25": 3.724257040737808,
+   "cut_pct_p75": 7.681978153433666,
+   "cut_kwh_per_m2_median": 17.32124363636363,
+   "best_for_share": 0.0,
+   "best_free_for_share": 0.0,
+   "adds_heat_share": 0.0
+  },
+  {
+   "change_id": "shape_box",
+   "label": "Compact box plan (same floor area)",
+   "cost": "free",
+   "villas": 560,
+   "cut_pct_median": 5.179246787471888,
+   "cut_pct_p25": 3.103935088975298,
+   "cut_pct_p75": 8.040920095137103,
+   "cut_kwh_per_m2_median": 15.774279411764697,
+   "best_for_share": 0.05239179954441914,
+   "best_free_for_share": 0.42369020501138954,
+   "adds_heat_share": 0.005357142857142857
+  },
+  {
+   "change_id": "roof_estidama",
+   "label": "Insulate the roof to Estidama level (U 0.14)",
+   "cost": "paid",
+   "villas": 772,
+   "cut_pct_median": 5.0436413468342085,
+   "cut_pct_p25": 2.1700726319320944,
+   "cut_pct_p75": 7.972638106050854,
+   "cut_kwh_per_m2_median": 16.31204802431612,
+   "best_for_share": 0.05353075170842825,
+   "best_free_for_share": 0.0,
+   "adds_heat_share": 0.0
+  },
+  {
+   "change_id": "glass_double_clear",
+   "label": "Double clear glass",
+   "cost": "paid",
+   "villas": 123,
+   "cut_pct_median": 4.793485210998809,
+   "cut_pct_p25": 4.1039881875875714,
+   "cut_pct_p75": 5.785265710520688,
+   "cut_kwh_per_m2_median": 19.742722222222234,
+   "best_for_share": 0.0,
+   "best_free_for_share": 0.0,
+   "adds_heat_share": 0.0
+  },
+  {
+   "change_id": "shading_deep",
+   "label": "Deep overhangs over every window",
+   "cost": "paid",
+   "villas": 589,
+   "cut_pct_median": 4.273120460320508,
+   "cut_pct_p25": 2.9187507597776436,
+   "cut_pct_p75": 6.1232764372324,
+   "cut_kwh_per_m2_median": 13.49336363636364,
+   "best_for_share": 0.023917995444191344,
+   "best_free_for_share": 0.0,
+   "adds_heat_share": 0.0
+  },
+  {
+   "change_id": "shading_small",
+   "label": "Small overhangs over every window",
+   "cost": "paid",
+   "villas": 262,
+   "cut_pct_median": 3.4363409516165495,
+   "cut_pct_p25": 2.7115738687270214,
+   "cut_pct_p75": 4.217020182230967,
+   "cut_kwh_per_m2_median": 11.038657289879906,
+   "best_for_share": 0.0,
+   "best_free_for_share": 0.0,
+   "adds_heat_share": 0.0
+  },
+  {
+   "change_id": "side_glass_less",
+   "label": "10 points less glass on both sides",
+   "cost": "free",
+   "villas": 437,
+   "cut_pct_median": 2.914405911121043,
+   "cut_pct_p25": 2.0309814561364337,
+   "cut_pct_p75": 4.22558541294293,
+   "cut_kwh_per_m2_median": 9.484679245283028,
+   "best_for_share": 0.00683371298405467,
+   "best_free_for_share": 0.17539863325740318,
+   "adds_heat_share": 0.0
+  },
+  {
+   "change_id": "roof_light",
+   "label": "Light-coloured (cool) roof",
+   "cost": "paid",
+   "villas": 438,
+   "cut_pct_median": 2.3363750494765907,
+   "cut_pct_p25": 1.2089540422751806,
+   "cut_pct_p75": 4.8152778753325975,
+   "cut_kwh_per_m2_median": 7.454095755693609,
+   "best_for_share": 0.0,
+   "best_free_for_share": 0.0,
+   "adds_heat_share": 0.0
+  },
+  {
+   "change_id": "front_glass_less",
+   "label": "10 points less glass on the front",
+   "cost": "free",
+   "villas": 667,
+   "cut_pct_median": 2.096354460666826,
+   "cut_pct_p25": 1.380426364118874,
+   "cut_pct_p75": 2.878899589274581,
+   "cut_kwh_per_m2_median": 6.498128205128228,
+   "best_for_share": 0.0011389521640091116,
+   "best_free_for_share": 0.08428246013667426,
+   "adds_heat_share": 0.0
+  },
+  {
+   "change_id": "back_glass_less",
+   "label": "10 points less glass on the back",
+   "cost": "free",
+   "villas": 695,
+   "cut_pct_median": 1.9931224844543447,
+   "cut_pct_p25": 1.3481322019314324,
+   "cut_pct_p75": 2.8618511595640976,
+   "cut_kwh_per_m2_median": 6.3574418604651095,
+   "best_for_share": 0.0011389521640091116,
+   "best_free_for_share": 0.1070615034168565,
+   "adds_heat_share": 0.0
+  },
+  {
+   "change_id": "roof_shade_full",
+   "label": "Shade the whole roof (canopy or pergola)",
+   "cost": "paid",
+   "villas": 594,
+   "cut_pct_median": 1.2930917697689384,
+   "cut_pct_p25": -0.10241496174520517,
+   "cut_pct_p75": 3.025861782003463,
+   "cut_kwh_per_m2_median": 3.7415440127344177,
+   "best_for_share": 0.0,
+   "best_free_for_share": 0.0,
+   "adds_heat_share": 0.26430976430976433
+  },
+  {
+   "change_id": "roof_shade_half",
+   "label": "Shade half the roof (canopy or pergola)",
+   "cost": "paid",
+   "villas": 308,
+   "cut_pct_median": 0.70214266305989,
+   "cut_pct_p25": -0.29898737923665764,
+   "cut_pct_p75": 2.2641614041530977,
+   "cut_kwh_per_m2_median": 2.0013192771084416,
+   "best_for_share": 0.0,
+   "best_free_for_share": 0.0,
+   "adds_heat_share": 0.36038961038961037
+  },
+  {
+   "change_id": "turn_270",
+   "label": "Turn the house a quarter turn anticlockwise",
+   "cost": "free",
+   "villas": 878,
+   "cut_pct_median": 0.1092105779877031,
+   "cut_pct_p25": -1.2149151806606586,
+   "cut_pct_p75": 1.8009099153525485,
+   "cut_kwh_per_m2_median": 0.33804427875837134,
+   "best_for_share": 0.004555808656036446,
+   "best_free_for_share": 0.08086560364464693,
+   "adds_heat_share": 0.4772209567198178
+  },
+  {
+   "change_id": "turn_90",
+   "label": "Turn the house a quarter turn clockwise",
+   "cost": "free",
+   "villas": 878,
+   "cut_pct_median": 0.08470138187526205,
+   "cut_pct_p25": -1.375654454389712,
+   "cut_pct_p75": 2.0409454201128305,
+   "cut_kwh_per_m2_median": 0.27223531553398594,
+   "best_for_share": 0.0056947608200455585,
+   "best_free_for_share": 0.0785876993166287,
+   "adds_heat_share": 0.48519362186788156
+  },
+  {
+   "change_id": "turn_180",
+   "label": "Turn the house to face the opposite way",
+   "cost": "free",
+   "villas": 878,
+   "cut_pct_median": 0.043782170191964453,
+   "cut_pct_p25": -1.1071593193710503,
+   "cut_pct_p75": 1.3125405201627465,
+   "cut_kwh_per_m2_median": 0.1530373376623379,
+   "best_for_share": 0.0011389521640091116,
+   "best_free_for_share": 0.05011389521640091,
+   "adds_heat_share": 0.4806378132118451
+  }
+ ],
+ "note": "EnergyPlus results of the test villas (data/uae_testset); no model is involved.",
+ "git_commit": "4eb1348a8eaa33a5d961c00182287a8710f47a82+uncommitted"
+}

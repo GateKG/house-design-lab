@@ -8,6 +8,7 @@ import { About } from "./ui/About";
 import { Assistant } from "./ui/Assistant";
 import { ChangeList } from "./ui/ChangeList";
 import { DesignForm } from "./ui/DesignForm";
+import { Findings } from "./ui/Findings";
 import { acTons, aed, kwh } from "./ui/format";
 import { HeatBreakdown } from "./ui/HeatBreakdown";
 import { PlanView } from "./ui/PlanView";
@@ -137,6 +138,7 @@ export default function App() {
               </div>
             </>
           )}
+          <Findings />
           <About />
         </div>
       </main>

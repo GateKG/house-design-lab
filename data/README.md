@@ -7,8 +7,8 @@ row counts for all of them are in [`manifest.json`](manifest.json), written by `
 |---|---|---|
 | `source/` | Small extracts of public simulation datasets (inputs to everything else) | yes |
 | `processed/` | Model tables built from `source/` with SQL by `uv run hdl data` | yes |
-| `uae_trainset/` | Our EnergyPlus runs of 10,000 representative UAE villas (training) | yes |
-| `uae_testset/` | Our EnergyPlus runs of 300 UAE villas with every single change (test only) | yes |
+| `uae_trainset/` | Our EnergyPlus runs of UAE villas spread over every option (training) | yes |
+| `uae_testset/` | Our EnergyPlus runs of UAE villas sampled like the real stock, with every single change (test only) | yes |
 | `reference/` | UAE villa usage, villa stock by emirate and age, Abu Dhabi villa outlines, tariffs | yes |
 | `weather/` | Typical-year weather for the seven UAE climate zones (see `weather/README.md`) | yes |
 | `raw/` | Full downloads, if you rebuild the extracts yourself | no (git-ignored) |
@@ -85,13 +85,17 @@ differently on purpose (`src/hdl/sim/population.py`):
 
 | Set | Villas | Runs | Share of runs |
 |---|---:|---:|---:|
-| `uae_trainset/` | 20,000 | about 60,000 (20,000 villas + every change of 2,840 of them) | 80% |
-| `uae_testset/` | 925 | about 15,000 (each villa plus every single change that fits it) | 20% |
+| `uae_trainset/` | 20,000 sampled; 18,952 simulated | 56,841 (each villa + every change of the first 2,840) | 80% |
+| `uae_testset/` | 925 sampled; 878 simulated | 14,198 (each villa plus every single change that fits it) | 20% |
+
+The villas of the Al Dhafra zone (2.3% of the stock) are sampled but not yet simulated: its weather
+file is still to be added (see `weather/README.md`).
 
 No test villa, nor any of its changes, appears in the training set. Within the training set, 20% of the
 villas (with their pairs) are held out as a validation set for tuning, so the test set is used once, for
-the final scores. Files in each folder: `designs.json` (the villas), `runs.jsonl` (one line per run: the
-design, heat by element, totals, peaks, quality checks), `manifest.json` (seed, villas per zone, versions,
+the final scores. Files in each folder: `designs.json` (the villas), `runs.jsonl.gz` (one line per run: the
+design, heat by element, totals, peaks, quality checks; `uv run hdl pack-runs` writes it from the
+working file `runs.jsonl`), `manifest.json` (seed, villas per zone, versions,
 weather and usage checksums, counts). Each run passes quality checks: no EnergyPlus errors, heat breakdown
 adding up to the heat removed within 3%, and a plausible heat per m2. Released under CC BY 4.0.
 

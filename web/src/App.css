@@ -672,3 +672,7 @@ table.eval tbody th {
     margin-right: auto;
   }
 }
+
+.findings h3 {
+  margin: 14px 0 4px;
+}
