@@ -298,6 +298,42 @@
    "tmy3_rh_mean_jja": 51.48822463768116,
    "tmy3_ghi_annual_kwh_m2": 2192.318,
    "tmy3_wind_mean": 3.597705479452055
+  },
+  "fujairah": {
+   "tmy3_cdd18": 3892.0374999999995,
+   "tmy3_hdd18": 0.0,
+   "tmy3_cdh26": 36521.100000000006,
+   "tmy3_t_mean": 28.96311643835616,
+   "tmy3_t_mean_jja": 34.07554347826087,
+   "tmy3_t_cool_design_0p4": 43.0,
+   "tmy3_w_mean_jja_gkg": 20.859107768964996,
+   "tmy3_rh_mean_jja": 62.76721014492754,
+   "tmy3_ghi_annual_kwh_m2": 2174.737,
+   "tmy3_wind_mean": 3.5428538812785395
+  },
+  "ras_al_khaimah": {
+   "tmy3_cdd18": 3749.033333333333,
+   "tmy3_hdd18": 11.229166666666671,
+   "tmy3_cdh26": 40778.1,
+   "tmy3_t_mean": 28.540559360730594,
+   "tmy3_t_mean_jja": 35.95298913043478,
+   "tmy3_t_cool_design_0p4": 45.0,
+   "tmy3_w_mean_jja_gkg": 19.065769670003686,
+   "tmy3_rh_mean_jja": 51.72509057971015,
+   "tmy3_ghi_annual_kwh_m2": 2187.067,
+   "tmy3_wind_mean": 2.8708561643835617
+  },
+  "sharjah": {
+   "tmy3_cdd18": 3824.0375,
+   "tmy3_hdd18": 10.554166666666681,
+   "tmy3_cdh26": 40233.7,
+   "tmy3_t_mean": 28.747899543378992,
+   "tmy3_t_mean_jja": 35.72608695652174,
+   "tmy3_t_cool_design_0p4": 43.7,
+   "tmy3_w_mean_jja_gkg": 17.988568705653464,
+   "tmy3_rh_mean_jja": 50.39221014492754,
+   "tmy3_ghi_annual_kwh_m2": 2199.894,
+   "tmy3_wind_mean": 3.148116438356164
   }
  }
 }

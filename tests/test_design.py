@@ -14,12 +14,14 @@ def test_default_design_is_valid():
     ("field", "value"),
     [
         ("floor_area_m2", 200),
-        ("floor_area_m2", 950),
-        ("floors", 3),
+        ("floor_area_m2", 1300),
         ("shape", "triangle"),
         ("front_faces", "up"),
         ("glass_front_pct", 60),
-        ("glass_other_pct", 0),
+        ("glass_back_pct", 0),
+        ("floors", 4),
+        ("upper_floor_pct", 50),
+        ("roof_shade", "solar"),
         ("glass_type", "triple"),
         ("air_tightness", "sealed"),
     ],
@@ -40,10 +42,11 @@ def test_missing_fields_are_rejected():
     assert not dz.is_valid(design)
 
 
-def test_single_storey_villas_are_capped_at_600_m2():
+def test_single_storey_villas_are_capped_and_have_no_upper_floor_setting():
     single = dz.defaults() | {"floors": 1}
-    assert not dz.is_valid(single | {"floor_area_m2": 700})
-    assert dz.is_valid(single | {"floor_area_m2": 600})
+    assert not dz.is_valid(single | {"floor_area_m2": 750})
+    assert dz.is_valid(single | {"floor_area_m2": 700})
+    assert not dz.is_valid(single | {"upper_floor_pct": 60})
 
 
 def test_physical_values_come_from_the_schema():
@@ -76,7 +79,7 @@ def test_an_older_villa_gets_every_relevant_change():
     assert "walls_estidama" in ids
     assert "turn_90" in ids
     assert "shape_box" not in ids  # it is already a compact box
-    assert len(ids) == 19
+    assert len(ids) == 22
 
 
 def test_each_change_alters_only_what_it_says():
@@ -92,10 +95,11 @@ def test_each_change_alters_only_what_it_says():
 
 
 def test_changes_that_would_break_the_schema_are_skipped():
-    design = dz.defaults() | {"glass_front_pct": 15, "glass_other_pct": 10}
+    design = dz.defaults() | {"glass_front_pct": 15, "glass_back_pct": 10, "glass_left_pct": 10}
     ids = {c["id"] for c, _ in dz.variants(design)}
     assert "front_glass_less" not in ids
-    assert "other_glass_less" not in ids
+    assert "back_glass_less" not in ids
+    assert "side_glass_less" not in ids  # both sides need room for 10 points less
 
 
 def test_a_fully_upgraded_villa_only_has_design_moves_left():
@@ -106,7 +110,8 @@ def test_a_fully_upgraded_villa_only_has_design_moves_left():
         "wall_colour": "light",
         "roof_colour": "light",
         "shading": "deep",
+        "roof_shade": "full",
         "air_tightness": "tight",
     }
     ids = {c["id"] for c, _ in dz.variants(upgraded)}
-    assert ids == {"front_glass_less", "other_glass_less", "turn_90", "turn_180", "turn_270"}
+    assert ids == {"front_glass_less", "back_glass_less", "side_glass_less", "turn_90", "turn_180", "turn_270"}

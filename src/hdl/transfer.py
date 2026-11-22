@@ -21,8 +21,7 @@ import pandas as pd
 
 from .data.build import ORIENT_DECIMALS
 from .design import FRONT_AZIMUTH, Design, physical
-from .sim import geometry as geo
-from .sim.spec import FLOOR_HEIGHT_M, footprint_m2, north_axis, shape_params
+from .sim import spec
 
 SI_TO_IP_R = 5.678
 BASE_WALL_R_SI = 1 / 2.2  # uninsulated concrete block wall
@@ -56,19 +55,15 @@ def added_r_ip(u_value: float, base_r_si: float) -> float:
 
 
 def geometry(design: Design) -> dict[str, float]:
-    fp = footprint_m2(design)
-    family, kw = shape_params(design["shape"], fp)
-    rects = geo.make_shape(family, fp, **kw)
-    front, other = design["glass_front_pct"] / 100.0, design["glass_other_pct"] / 100.0
-    wwr = {"W": front, "N": other, "E": other, "S": other}
-    return geo.shape_features(rects, int(design["floors"]), FLOOR_HEIGHT_M, wwr, north_axis(design["front_faces"]))
+    """Whole-villa geometry exactly as the simulator builds it."""
+    return spec.features(design)
 
 
 def us_features(design: Design, climate: dict[str, float]) -> dict:
     """One row of US-model inputs for a villa design in a given climate."""
     phys = physical(design)
     g = geometry(design)
-    area = float(design["floor_area_m2"])
+    area = float(g["floor_area_m2"])
     window_area = g["window_area_m2"]
     wall_area = g["ext_wall_area_m2"]
     deg = FRONT_AZIMUTH[design["front_faces"]]

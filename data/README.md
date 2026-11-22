@@ -67,26 +67,36 @@ shape, types, missing values, duplicates, ranges, categories, leakage, plus phys
 ## UAE villa simulations (`uae_trainset/`, `uae_testset/`)
 
 EnergyPlus 26.2.0 runs of UAE villas, made by `uv run hdl sim --set train` and `--set test`
-(`src/hdl/sim/`). Both sets are drawn from the same representative population of UAE villas
-(`src/hdl/sim/population.py`), with different random seeds:
+(`src/hdl/sim/`), split 80% training and 20% testing by runs. Every villa is used the same way
+(`reference/uae_usage.json`) and simulated with its own climate zone's weather. The two sets are drawn
+differently on purpose (`src/hdl/sim/population.py`):
 
-- **where:** seven climate zones in proportion to the villas there (villa stock by emirate; Abu Dhabi
-  emirate split by its census buildings per region);
-- **how old:** building period drawn from each emirate's villa stock, which sets the typical walls,
-  roof, glass and air-tightness of that period (replaced by a random option 30% of the time);
-- **how big and what shape:** drawn from the 64,513 real Abu Dhabi villa outlines;
-- **how used:** the same UAE usage for every villa (`reference/uae_usage.json`).
+- **Test set: realistic villas.** Location in proportion to the villas in each climate zone (villa stock
+  by emirate; Abu Dhabi emirate split by its census buildings per region), at least 30 per zone; building
+  period from each zone's villa stock, which sets the typical walls, roof, glass and air-tightness (kept
+  70% of the time); plan shape and footprint from the real Abu Dhabi villa outlines; floors, upper-floor
+  size and roof rooms from a stated assumption (no public counts). Each villa is simulated with every
+  single change that fits it, so the true best change is known.
+- **Training set: every option spread evenly.** Same locations (at least 700 villas per zone) and real
+  footprint sizes, but all eight plan shapes, 1-3 floors, upper-floor sizes, roof rooms, glass amounts,
+  glass types, insulation, colours, overhangs, roof shade, air-tightness and facing are spread evenly,
+  so the models see the upgrades that are rare in today's stock. The first 2,840 villas also get every
+  single change (before/after pairs).
 
-| Set | Villas | Runs | Use |
-|---|---:|---:|---|
-| `uae_trainset/` | 10,000 | 10,000 (one per villa) | training the UAE heat models |
-| `uae_testset/` | 300 (at least 20 per zone) | 4,476 (each villa plus every single change that fits it) | testing only, never training |
+| Set | Villas | Runs | Share of runs |
+|---|---:|---:|---:|
+| `uae_trainset/` | 20,000 | about 60,000 (20,000 villas + every change of 2,840 of them) | 80% |
+| `uae_testset/` | 925 | about 15,000 (each villa plus every single change that fits it) | 20% |
 
-No test villa appears in the training set. Files in each folder: `designs.json` (the villas),
-`runs.jsonl` (one line per run: the design, heat by element, totals, peak, quality checks),
-`manifest.json` (seed, villas per zone, versions, weather and usage checksums, counts). Each run passes
-quality checks: no EnergyPlus errors, heat breakdown adding up to the heat removed within 3%, and a
-plausible heat per m2. Released under CC BY 4.0.
+No test villa, nor any of its changes, appears in the training set. Within the training set, 20% of the
+villas (with their pairs) are held out as a validation set for tuning, so the test set is used once, for
+the final scores. Files in each folder: `designs.json` (the villas), `runs.jsonl` (one line per run: the
+design, heat by element, totals, peaks, quality checks), `manifest.json` (seed, villas per zone, versions,
+weather and usage checksums, counts). Each run passes quality checks: no EnergyPlus errors, heat breakdown
+adding up to the heat removed within 3%, and a plausible heat per m2. Released under CC BY 4.0.
 
-`archive/uae_testset_generic_usage/` keeps 3,324 earlier test runs (Abu Dhabi only, generic usage
-assumptions) to show how much the usage assumptions change the heat.
+**Plan shapes of real villas** (`reference/abu_dhabi_villa_footprints.csv`, made by
+`scripts/extract/classify_villa_outlines.py`): each villa-sized outline is straightened, snapped to right
+angles (jogs under 2.5 m ignored) and classified: box 38%, long box 33%, L 14%, Z 4%, T 4%, complex 4%
+(simulated as a courtyard plan), H 1%, U 1%. Machine-traced outlines miss courtyard holes and carry noise,
+so the rarer classes are approximate.

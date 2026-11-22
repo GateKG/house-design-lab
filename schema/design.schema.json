@@ -3,12 +3,13 @@
   "$id": "https://github.com/GateKG/house-design-lab/schema/design.schema.json",
   "title": "Villa design",
   "description": "The choices that describe a UAE villa. One schema drives the simulator, the models, the API and the website. Each option's physical values are in x-values.",
-  "x-version": "1.1.0",
+  "x-version": "2.0.0",
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "location", "floor_area_m2", "floors", "shape", "front_faces", "glass_front_pct", "glass_other_pct",
-    "glass_type", "walls", "roof", "wall_colour", "roof_colour", "shading", "air_tightness"
+    "location", "floor_area_m2", "floors", "upper_floor_pct", "roof_room", "shape", "front_faces",
+    "glass_front_pct", "glass_back_pct", "glass_left_pct", "glass_right_pct", "glass_type",
+    "walls", "roof", "wall_colour", "roof_colour", "shading", "roof_shade", "air_tightness"
   ],
   "properties": {
     "location": {
@@ -18,7 +19,7 @@
       "default": "abu_dhabi",
       "x-labels": {
         "abu_dhabi": "Abu Dhabi city (Gulf coast)", "al_ain": "Al Ain (inland desert)",
-        "al_dhafra": "Al Dhafra (western desert)", "dubai": "Dubai (Gulf coast)",
+        "al_dhafra": "Al Dhafra (western region)", "dubai": "Dubai (Gulf coast)",
         "sharjah": "Sharjah, Ajman, Umm Al Quwain (Gulf coast)",
         "ras_al_khaimah": "Ras Al Khaimah (north, foot of the mountains)",
         "fujairah": "Fujairah (east coast and mountains)"
@@ -26,7 +27,7 @@
       "x-values": {
         "abu_dhabi": {"weather": "ARE_AZ_Abu.Dhabi.Intl.AP.412170_TMYx.2011-2025", "station": "Abu Dhabi Intl AP", "wmo": 412170},
         "al_ain": {"weather": "ARE_AZ_Ain.Intl.AP.412180_TMYx.2011-2025", "station": "Al Ain Intl AP", "wmo": 412180},
-        "al_dhafra": {"weather": "ARE_AZ_Dhafra.AB.412162_TMYx.2011-2025", "station": "Al Dhafra AB", "wmo": 412162},
+        "al_dhafra": {"weather": "ARE_AZ_Al.Hamra.Aux.AP.412161_TMYx.2011-2025", "station": "Al Hamra Aux AP", "wmo": 412161},
         "dubai": {"weather": "ARE_DU_Dubai.Intl.AP.411940_TMYx.2011-2025", "station": "Dubai Intl AP", "wmo": 411940},
         "sharjah": {"weather": "ARE_SH_Sharjah.Intl.AP.411960_TMYx.2011-2025", "station": "Sharjah Intl AP", "wmo": 411960},
         "ras_al_khaimah": {"weather": "ARE_RK_Khaimah.Intl.AP.411840_TMYx.2011-2025", "station": "Ras Al Khaimah Intl AP", "wmo": 411840},
@@ -34,20 +35,31 @@
       }
     },
     "floor_area_m2": {
-      "title": "Built-up floor area",
-      "type": "number", "minimum": 250, "maximum": 900, "default": 500,
+      "title": "Built-up floor area (all floors and the roof room)",
+      "type": "number", "minimum": 250, "maximum": 1200, "default": 500,
       "x-unit": "m2"
     },
     "floors": {
       "title": "Floors",
-      "type": "integer", "enum": [1, 2], "default": 2
+      "type": "integer", "enum": [1, 2, 3], "default": 2,
+      "x-labels": {"1": "Ground floor only", "2": "Ground + 1", "3": "Ground + 2"}
+    },
+    "upper_floor_pct": {
+      "title": "Upper floors compared with the ground floor (%)",
+      "type": "integer", "enum": [100, 80, 60], "default": 100,
+      "x-labels": {"100": "Same size", "80": "A little smaller (80%)", "60": "Much smaller (60%)"}
+    },
+    "roof_room": {
+      "title": "Room on the roof",
+      "type": "string", "enum": ["none", "yes"], "default": "none",
+      "x-values": {"none": {"area_fraction": 0.0}, "yes": {"area_fraction": 0.15, "min_m2": 20, "max_m2": 60}}
     },
     "shape": {
       "title": "Plan shape",
-      "type": "string", "enum": ["box", "long_box", "l", "u", "courtyard"], "default": "box",
+      "type": "string", "enum": ["box", "long_box", "l", "t", "u", "h", "z", "courtyard"], "default": "box",
       "x-labels": {
-        "box": "Compact box", "long_box": "Long box (wide front)", "l": "L-shape",
-        "u": "U-shape", "courtyard": "Courtyard"
+        "box": "Compact box", "long_box": "Long box (wide front)", "l": "L-shape", "t": "T-shape",
+        "u": "U-shape", "h": "H-shape", "z": "Z-shape (staggered)", "courtyard": "Courtyard"
       }
     },
     "front_faces": {
@@ -56,13 +68,19 @@
     },
     "glass_front_pct": {
       "title": "Glass on the front (% of the wall)",
-      "type": "number", "minimum": 10, "maximum": 50, "default": 40,
-      "x-unit": "%"
+      "type": "number", "minimum": 10, "maximum": 50, "default": 40, "x-unit": "%"
     },
-    "glass_other_pct": {
-      "title": "Glass on the other sides (% of the wall)",
-      "type": "number", "minimum": 5, "maximum": 35, "default": 20,
-      "x-unit": "%"
+    "glass_back_pct": {
+      "title": "Glass on the back (% of the wall)",
+      "type": "number", "minimum": 5, "maximum": 50, "default": 20, "x-unit": "%"
+    },
+    "glass_left_pct": {
+      "title": "Glass on the left side, seen from the street (% of the wall)",
+      "type": "number", "minimum": 5, "maximum": 35, "default": 20, "x-unit": "%"
+    },
+    "glass_right_pct": {
+      "title": "Glass on the right side, seen from the street (% of the wall)",
+      "type": "number", "minimum": 5, "maximum": 35, "default": 20, "x-unit": "%"
     },
     "glass_type": {
       "title": "Glass type",
@@ -110,6 +128,12 @@
       "x-labels": {"none": "None", "small": "Small (a quarter of the window height)", "deep": "Deep (half the window height)"},
       "x-values": {"none": {"overhang_fraction": 0.0}, "small": {"overhang_fraction": 0.25}, "deep": {"overhang_fraction": 0.5}}
     },
+    "roof_shade": {
+      "title": "Shade over the roof",
+      "type": "string", "enum": ["none", "half", "full"], "default": "none",
+      "x-labels": {"none": "None", "half": "Half the roof (canopy or pergola)", "full": "The whole roof"},
+      "x-values": {"none": {"cover_fraction": 0.0}, "half": {"cover_fraction": 0.5}, "full": {"cover_fraction": 1.0}}
+    },
     "air_tightness": {
       "title": "Air-tightness",
       "type": "string", "enum": ["leaky", "typical", "tight"], "default": "leaky",
@@ -120,7 +144,7 @@
   "allOf": [
     {
       "if": {"properties": {"floors": {"const": 1}}, "required": ["floors"]},
-      "then": {"properties": {"floor_area_m2": {"maximum": 600}}}
+      "then": {"properties": {"floor_area_m2": {"maximum": 700}, "upper_floor_pct": {"const": 100}}}
     }
   ]
 }

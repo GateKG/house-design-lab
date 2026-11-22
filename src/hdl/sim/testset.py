@@ -38,36 +38,45 @@ ANNUAL_KEYS = (
 CLOSURE_LIMIT_PCT = 3.0  # the heat breakdown must add up to the heat removed within 3%
 EUI_RANGE = (30.0, 800.0)  # plausible yearly cooling heat per m2 for a UAE villa
 SETS = {
-    "test": {"n": 300, "seed": 2026, "minimum_per_zone": 20, "with_changes": True, "prefix": "v"},
-    "train": {"n": 10_000, "seed": 7001, "minimum_per_zone": 0, "with_changes": False, "prefix": "t"},
+    # 80% of all runs train, 20% test (about 60,000 and 15,000 runs).
+    # Test: realistic villas, each with every single change that fits it (the truth for all three targets).
+    "test": {"n": 925, "seed": 2026, "minimum_per_zone": 30, "mode": "realistic", "pairs": 925, "prefix": "v"},
+    # Training: every option spread evenly; the first 2,840 villas also get every single change (before/after pairs).
+    "train": {"n": 20_000, "seed": 7001, "minimum_per_zone": 700, "mode": "balanced", "pairs": 2_840, "prefix": "t"},
 }
 
 
-def sample_designs(n: int, seed: int = 2026, minimum_per_zone: int = 20) -> list[dz.Design]:
-    """Representative villa designs (see `population.sample`)."""
-    return [d for d, _ in population.sample(n, seed, minimum_per_zone)]
+def sample_designs(n: int, seed: int = 2026, minimum_per_zone: int = 30, mode: str = "realistic") -> list[dz.Design]:
+    """Villa designs from `population.sample` (realistic for testing, balanced for training)."""
+    return [d for d, _ in population.sample(n, seed, minimum_per_zone, mode)]
 
 
-def plan_runs(designs: list[dz.Design], with_changes: bool = True, prefix: str = "v", periods=None) -> list[dict]:
-    """One run per villa, plus one run per single change that fits it when `with_changes`."""
+def plan_runs(designs: list[dz.Design], with_changes=True, prefix: str = "v", periods=None) -> list[dict]:
+    """One run per villa, then one run per single change that fits it for the first `with_changes` villas
+    (True means all). Every villa's own run comes before any change run, so a partly finished batch
+    already holds a complete set of single villas."""
+    n_pairs = len(designs) if with_changes is True else int(with_changes or 0)
     width = max(3, len(str(len(designs) - 1)))
-    runs = []
-    for i, design in enumerate(designs):
-        villa = f"{prefix}{i:0{width}d}"
-        period = periods[i] if periods else None
-        runs.append(
-            {"run_id": f"{villa}__base", "villa_id": villa, "change_id": None, "design": design, "period": period}
-        )
-        if not with_changes:
-            continue
-        for change, changed in dz.variants(design):
+    ids = [f"{prefix}{i:0{width}d}" for i in range(len(designs))]
+    runs = [
+        {
+            "run_id": f"{v}__base",
+            "villa_id": v,
+            "change_id": None,
+            "design": d,
+            "period": periods[i] if periods else None,
+        }
+        for i, (v, d) in enumerate(zip(ids, designs, strict=True))
+    ]
+    for i in range(min(n_pairs, len(designs))):
+        for change, changed in dz.variants(designs[i]):
             runs.append(
                 {
-                    "run_id": f"{villa}__{change['id']}",
-                    "villa_id": villa,
+                    "run_id": f"{ids[i]}__{change['id']}",
+                    "villa_id": ids[i],
                     "change_id": change["id"],
                     "design": changed,
-                    "period": period,
+                    "period": periods[i] if periods else None,
                 }
             )
     return runs
@@ -75,15 +84,12 @@ def plan_runs(designs: list[dz.Design], with_changes: bool = True, prefix: str =
 
 def plan_set(kind: str) -> list[dict]:
     cfg = SETS[kind]
-    drawn = population.sample(cfg["n"], cfg["seed"], cfg["minimum_per_zone"])
-    designs = [d for d, _ in drawn]
-    if kind == "train":  # never train on a villa that is also in the test set
+    drawn = population.sample(cfg["n"], cfg["seed"], cfg["minimum_per_zone"], cfg["mode"])
+    if kind == "train":  # never train on a villa that is also in the test set, nor on one of its changes
         test_keys = {json.dumps(r["design"], sort_keys=True) for r in plan_set("test")}
-        designs_periods = [(d, p) for d, p in drawn if json.dumps(d, sort_keys=True) not in test_keys]
-        designs, periods = [d for d, _ in designs_periods], [p for _, p in designs_periods]
-    else:
-        periods = [p for _, p in drawn]
-    return plan_runs(designs, cfg["with_changes"], cfg["prefix"], periods)
+        drawn = [(d, p) for d, p in drawn if json.dumps(d, sort_keys=True) not in test_keys]
+    designs, periods = [d for d, _ in drawn], [p for _, p in drawn]
+    return plan_runs(designs, cfg["pairs"], cfg["prefix"], periods)
 
 
 def summarise(raw: dict, run: dict) -> dict:
@@ -186,6 +192,13 @@ def run_set(
 
     results_path = out_dir / "runs.jsonl"
     done = read_results(results_path)
+    planned = {r["run_id"]: r["design"] for r in runs}
+    stale = [rid for rid, rec in done.items() if rid in planned and rec["design"] != planned[rid]]
+    if stale:
+        raise SystemExit(
+            f"{len(stale)} recorded runs in {results_path} were made for different designs (e.g. {stale[0]}); "
+            "move that file aside before running this plan"
+        )
     skip = {rid for rid, rec in done.items() if rec["ok"] or not retry_failed}
     already = sum(r["run_id"] in skip for r in runs)
     deferred = [r for r in runs if r["run_id"] not in skip and r["design"]["location"] in missing]

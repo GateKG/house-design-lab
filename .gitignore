@@ -38,3 +38,6 @@ Thumbs.db
 models/**/*.txt
 build_tmp_onnx/
 results/*.log
+
+# Superseded simulation runs kept locally
+data/archive/

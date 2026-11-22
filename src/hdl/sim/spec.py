@@ -1,7 +1,11 @@
 """Turn a villa design (the shared schema) into an EnergyPlus model specification for `idf.build()`.
 
 Fixed assumptions, the same for every villa (stated on the model card):
-- storey height 3.6 m; the main front is the building's west side before rotation;
+- storey height 3.6 m; the main front is the building's west side before rotation, so the back is
+  east and, seen from the street, the left side is north and the right side south;
+- floors above the ground share one plan, which may be smaller than the ground floor (each wing loses
+  depth from its free outer side); an optional room on the roof covers 15% of the ground floor
+  (20-60 m2) at a corner of the largest block;
 - how the villa is used comes from the UAE villa archetype of Akin et al. (2023)
   (`data/reference/uae_usage.json`): 9 people per 365 m2, lighting 6.8 W/m2, appliances 5.4 W/m2,
   each following the study's hourly profile, and the air conditioner held at 22 C;
@@ -16,8 +20,9 @@ import json
 import math
 from functools import lru_cache
 
-from .. import config, weather
-from ..design import FRONT_AZIMUTH, Design, physical
+from .. import config
+from ..design import FRONT_AZIMUTH, Design, option_values, physical
+from . import geometry as geo
 from . import idf
 
 FLOOR_HEIGHT_M = 3.6
@@ -33,12 +38,8 @@ def _clamp(x: float, lo: float, hi: float) -> float:
     return max(lo, min(hi, x))
 
 
-def footprint_m2(design: Design) -> float:
-    return design["floor_area_m2"] / design["floors"]
-
-
 def shape_params(shape: str, footprint: float) -> tuple[str, dict]:
-    """Geometry family and its parameters, scaled to the footprint so every size gives a sensible plan."""
+    """Geometry family and its parameters, scaled to the footprint so every size gives a valid plan."""
     root = math.sqrt(footprint)
     if shape == "box":
         return "box", {"aspect": 1.2, "long_axis": "y"}
@@ -46,10 +47,17 @@ def shape_params(shape: str, footprint: float) -> tuple[str, dict]:
         return "box", {"aspect": 2.0, "long_axis": "y"}  # long side is the (west) front
     if shape == "l":
         return "l", {"depth": _clamp(0.55 * root, 6.5, 12.0)}
+    if shape == "t":
+        return "t", {"depth": _clamp(0.5 * root, 6.0, 11.0)}
     if shape == "u":
-        return "u", {"depth": _clamp(0.5 * root, 6.0, 12.0), "length": 1.3 * root}
+        depth = _clamp(0.5 * root, 4.0, 12.0)
+        return "u", {"depth": depth, "length": max(1.3 * root, 2.0 * depth + 2.0)}
+    if shape == "h":
+        return "h", {"depth": _clamp(0.35 * root, 4.0, 10.0)}
+    if shape == "z":
+        return "z", {"depth": _clamp(0.45 * root, 5.5, 11.0)}
     if shape == "courtyard":
-        return "courtyard", {"depth": _clamp(0.3 * root, 4.5, 8.0)}
+        return "courtyard", {"depth": _clamp(0.3 * root, 4.0, 8.0)}
     raise ValueError(f"unknown shape {shape!r}")
 
 
@@ -58,28 +66,71 @@ def north_axis(front_faces: str) -> float:
     return (FRONT_AZIMUTH[front_faces] - 270.0) % 360.0
 
 
+def wwr_by_side(design: Design) -> dict[str, float]:
+    """Glass share of each building-relative side: front W, back E, left N, right S."""
+    return {
+        "W": design["glass_front_pct"] / 100.0,
+        "E": design["glass_back_pct"] / 100.0,
+        "N": design["glass_left_pct"] / 100.0,
+        "S": design["glass_right_pct"] / 100.0,
+    }
+
+
+def _roof_room_m2(design: Design, footprint: float) -> float:
+    rr = option_values("roof_room", design["roof_room"])
+    if rr["area_fraction"] <= 0:
+        return 0.0
+    return _clamp(rr["area_fraction"] * footprint, rr["min_m2"], rr["max_m2"])
+
+
+def massing_params(design: Design) -> dict:
+    """Plan family, ground-floor footprint, floors, upper-floor share and roof room, sized so that all
+    floors plus the roof room add up to the design's floor area."""
+    area, floors = float(design["floor_area_m2"]), int(design["floors"])
+    share = design["upper_floor_pct"] / 100.0
+    footprint = area / (1.0 + share * (floors - 1) + (0.15 if design["roof_room"] == "yes" else 0.0))
+    for _ in range(8):  # the actual upper-floor share and roof room depend on the plan; converge on the area
+        family, kw = shape_params(design["shape"], footprint)
+        params = dict(
+            family=family,
+            shape_kw=kw,
+            footprint_m2=footprint,
+            n_floors=floors,
+            upper_share=share,
+            roof_room_m2=_roof_room_m2(design, footprint),
+        )
+        built = sum(r.area for level in idf.massing_levels(params) for r in level.values())
+        if abs(built - area) / area < 1e-4:
+            break
+        footprint *= area / built
+    return params
+
+
+def features(design: Design) -> dict:
+    """Whole-villa geometry (areas facing each direction, roof, compactness), as the simulator builds it."""
+    levels = idf.massing_levels(massing_params(design))
+    return geo.massing_features(levels, FLOOR_HEIGHT_M, wwr_by_side(design), north_axis(design["front_faces"]))
+
+
 def to_spec(design: Design, outputs: str = "lean") -> dict:
     """EnergyPlus specification for `idf.build()` (includes the weather file to run with)."""
+    from .. import weather
+
     phys = physical(design)
-    fp = footprint_m2(design)
-    family, shape_kw = shape_params(design["shape"], fp)
-    front, other = design["glass_front_pct"] / 100.0, design["glass_other_pct"] / 100.0
     use = uae_usage()
     location = design["location"]
     return idf.spec_with(
-        family=family,
-        shape_kw=shape_kw,
-        footprint_m2=fp,
-        n_floors=int(design["floors"]),
+        **massing_params(design),
         floor_h=FLOOR_HEIGHT_M,
         north_axis=north_axis(design["front_faces"]),
-        wwr={"W": front, "N": other, "E": other, "S": other},
+        wwr=wwr_by_side(design),
         glazing={"u": phys["glass_u"], "shgc": phys["glass_shgc"], "vt": phys["glass_vt"]},
         wall_u=phys["wall_u"],
         roof_u=phys["roof_u"],
         wall_abs=phys["wall_absorptance"],
         roof_abs=phys["roof_absorptance"],
         overhang_frac=phys["overhang_fraction"],
+        roof_shade=option_values("roof_shade", design["roof_shade"])["cover_fraction"],
         infiltration_ach=phys["ach"],
         people_per_m2=use["people_per_m2"],
         lights_w_m2=use["lighting_w_m2"],

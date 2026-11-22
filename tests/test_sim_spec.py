@@ -6,8 +6,10 @@ import pytest
 
 from hdl import design as dz
 from hdl.sim import geometry as geo
-from hdl.sim import idf
+from hdl.sim import idf, spec
 from hdl.sim.spec import north_axis, to_spec
+
+SHAPES = ["box", "long_box", "l", "t", "u", "h", "z", "courtyard"]
 
 
 @pytest.mark.parametrize(
@@ -22,29 +24,62 @@ def test_front_wall_ends_up_facing_the_chosen_direction(front):
     assert geo.true_orientation(geo.SIDE_AZ["W"], north_axis(front)) == front
 
 
-@pytest.mark.parametrize("shape", ["box", "long_box", "l", "u", "courtyard"])
-@pytest.mark.parametrize(("area", "floors"), [(250, 2), (900, 2), (250, 1), (600, 1)])
-def test_every_shape_builds_at_every_size(shape, area, floors):
-    design = dz.defaults() | {"shape": shape, "floor_area_m2": area, "floors": floors}
-    text, meta = idf.build(to_spec(design))
-    assert math.isclose(meta["floor_area_m2"], area, rel_tol=1e-9)
-    assert text.count("\nZone,") + text.startswith("Zone,") >= floors
-    assert "FenestrationSurface:Detailed" in text
+@pytest.mark.parametrize("shape", SHAPES)
+@pytest.mark.parametrize(
+    ("area", "floors", "upper", "room"),
+    [(250, 1, 100, "none"), (700, 1, 100, "yes"), (250, 2, 100, "none"), (900, 2, 60, "yes"),
+     (250, 3, 80, "none"), (1200, 3, 60, "yes")],
+)  # fmt: skip
+def test_every_shape_builds_at_every_size_and_height(shape, area, floors, upper, room):
+    design = dz.defaults() | {
+        "shape": shape, "floor_area_m2": area, "floors": floors, "upper_floor_pct": upper, "roof_room": room,
+    }  # fmt: skip
+    assert dz.is_valid(design)
+    params = spec.massing_params(design)
+    levels = idf.massing_levels(params)
+    built = sum(r.area for level in levels for r in level.values())
+    assert math.isclose(built, area, rel_tol=0.01)
+    assert len(levels) == floors + (room == "yes")
+    for lower, upper_level in zip(levels, levels[1:], strict=False):
+        for i, r in upper_level.items():  # every upper block stands on the block below it
+            below = lower[i]
+            assert below.x0 - 1e-6 <= r.x0 and r.x1 <= below.x1 + 1e-6
+            assert below.y0 - 1e-6 <= r.y0 and r.y1 <= below.y1 + 1e-6
 
 
-def test_window_shares_match_the_design():
-    design = dz.defaults() | {"shape": "box", "front_faces": "W", "glass_front_pct": 40, "glass_other_pct": 20}
-    _, meta = idf.build(to_spec(design))
-    f = meta["features"]
-    assert f["window_area_W_m2"] / f["wall_area_W_m2"] == pytest.approx(0.40)
-    assert f["window_area_N_m2"] / f["wall_area_N_m2"] == pytest.approx(0.20)
+def test_smaller_upper_floor_creates_a_roof_terrace():
+    same = spec.features(dz.defaults() | {"floors": 2, "upper_floor_pct": 100})
+    smaller = spec.features(dz.defaults() | {"floors": 2, "upper_floor_pct": 60})
+    assert smaller["roof_area_m2"] > same["roof_area_m2"]
+    assert smaller["footprint_m2"] > same["footprint_m2"]  # same floor area spread over a larger ground floor
 
 
-def test_glass_and_insulation_reach_the_model():
-    design = dz.defaults() | {"glass_type": "lowe_solar", "walls": "estidama", "air_tightness": "tight"}
-    spec = to_spec(design)
-    assert spec["glazing"] == {"u": 1.8, "shgc": 0.30, "vt": 0.45}
-    assert spec["wall_u"] == 0.32
-    assert spec["infiltration_ach"] == 0.2
-    text, _ = idf.build(spec)
+def test_window_shares_match_the_design_on_every_side():
+    design = dz.defaults() | {
+        "shape": "box", "front_faces": "W", "glass_front_pct": 40, "glass_back_pct": 30,
+        "glass_left_pct": 10, "glass_right_pct": 20,
+    }  # fmt: skip
+    f = spec.features(design)
+    assert f["window_area_W_m2"] / f["wall_area_W_m2"] == pytest.approx(0.40)  # front
+    assert f["window_area_E_m2"] / f["wall_area_E_m2"] == pytest.approx(0.30)  # back
+    assert f["window_area_N_m2"] / f["wall_area_N_m2"] == pytest.approx(0.10)  # left, seen from the street
+    assert f["window_area_S_m2"] / f["wall_area_S_m2"] == pytest.approx(0.20)  # right
+
+
+def test_glass_insulation_and_roof_shade_reach_the_model():
+    design = dz.defaults() | {"glass_type": "lowe_solar", "walls": "estidama", "air_tightness": "tight",
+                              "roof_shade": "half"}  # fmt: skip
+    s = to_spec(design)
+    assert s["glazing"] == {"u": 1.8, "shgc": 0.30, "vt": 0.45}
+    assert s["wall_u"] == 0.32
+    assert s["infiltration_ach"] == 0.2
+    text, meta = idf.build(s)
     assert "WindowMaterial:SimpleGlazingSystem,\n    Glass,\n    1.8,\n    0.3," in text
+    roofs = [x for x in meta["surfaces"] if x["element"] == "roof"]
+    assert text.count("Shading:Building:Detailed") == len(roofs)  # one canopy over every roof part
+
+
+def test_interzone_floors_and_ceilings_come_in_matching_pairs():
+    design = dz.defaults() | {"shape": "l", "floors": 3, "upper_floor_pct": 60, "roof_room": "yes"}
+    text, _ = idf.build(to_spec(design))
+    assert text.count("IntCeiling") == text.count("IntFloor")

@@ -160,13 +160,57 @@ def design_day_objs(which: str, ddy_object: str | None = None) -> list[str]:
     return out
 
 
+# --------------------------------------------------------------------------- massing
+ROOF_SHADE_HEIGHT_M = 2.5  # canopy height above the roof it shades
+
+
+def massing_levels(s: dict) -> list[dict[int, geo.Rect]]:
+    """The plan of every level, bottom to top, as {block index: rectangle}.
+
+    Level 0 is the ground floor. Floors above it share one plan, which may be smaller than the ground
+    floor (`upper_share`). An optional room on the roof (`roof_room_m2`) adds a small top level.
+    """
+    if s.get("levels"):
+        return s["levels"]
+    ground = geo.make_shape(s["family"], s["footprint_m2"], **s.get("shape_kw", {}))
+    levels = [dict(enumerate(ground))]
+    if s["n_floors"] > 1:
+        upper, _ = geo.upper_floor(ground, float(s.get("upper_share", 1.0)))
+        levels += [dict(enumerate(upper)) for _ in range(s["n_floors"] - 1)]
+    if float(s.get("roof_room_m2", 0.0)) > 0:
+        top_keys = sorted(levels[-1])
+        k, room = geo.roof_room([levels[-1][i] for i in top_keys], float(s["roof_room_m2"]))
+        levels.append({top_keys[k]: room})
+    return levels
+
+
+def _floor_verts(r: geo.Rect, z: float) -> list[tuple]:
+    return [(r.x1, r.y1, z), (r.x1, r.y0, z), (r.x0, r.y0, z), (r.x0, r.y1, z)]
+
+
+def _ceiling_verts(r: geo.Rect, z: float) -> list[tuple]:
+    return [(r.x0, r.y1, z), (r.x0, r.y0, z), (r.x1, r.y0, z), (r.x1, r.y1, z)]
+
+
+def _same(a: geo.Rect, b: geo.Rect, tol: float = 1e-6) -> bool:
+    return all(abs(p - q) < tol for p, q in zip((a.x0, a.y0, a.x1, a.y1), (b.x0, b.y0, b.x1, b.y1), strict=True))
+
+
+def _roof_shade(name: str, part: geo.Rect, z: float, cover: float) -> str:
+    """A horizontal canopy above a roof, centred, covering the fraction `cover` of its area."""
+    f = cover**0.5
+    cx, cy = (part.x0 + part.x1) / 2.0, (part.y0 + part.y1) / 2.0
+    hx, hy = f * (part.x1 - part.x0) / 2.0, f * (part.y1 - part.y0) / 2.0
+    verts = [(cx - hx, cy + hy, z), (cx - hx, cy - hy, z), (cx + hx, cy - hy, z), (cx + hx, cy + hy, z)]
+    flat = [round(c, 4) for v in verts for c in v]
+    return obj("Shading:Building:Detailed", name, "", 4, *flat)
+
+
 # --------------------------------------------------------------------------- builder
 def build(spec: dict) -> tuple[str, dict]:
     """Return (idf_text, meta). meta lists surfaces with element tags for parsing."""
     s = spec
-    rects = geo.make_shape(s["family"], s["footprint_m2"], **s.get("shape_kw", {}))
-    eds = geo.edges(rects)
-    nf, fh = s["n_floors"], s["floor_h"]
+    fh = s["floor_h"]
     na = float(s["north_axis"])
     lines: list[str] = []
     A = lines.append
@@ -244,16 +288,22 @@ def build(spec: dict) -> tuple[str, dict]:
 
     A(obj("GlobalGeometryRules", "UpperLeftCorner", "Counterclockwise", "Relative", "Relative", "Relative"))
 
-    meta = dict(surfaces=[], windows=[], zones=[], rects=[r.__dict__ for r in rects])
+    levels = massing_levels(s)
+    meta = dict(surfaces=[], windows=[], zones=[], rects=[r.__dict__ for r in levels[0].values()])
+    roof_shade = float(s.get("roof_shade", 0.0))
 
-    for fl in range(nf):
+    for fl, level in enumerate(levels):
         z0, z1 = fl * fh, (fl + 1) * fh
-        for ri, r in enumerate(rects):
+        order = sorted(level)
+        eds = geo.edges([level[i] for i in order])
+        above = levels[fl + 1] if fl + 1 < len(levels) else {}
+        for pos, ri in enumerate(order):
+            r = level[ri]
             zn = f"Z{ri}F{fl}"
             meta["zones"].append(dict(name=zn, rect=ri, floor=fl, area=r.area))
             A(obj("Zone", zn, 0, 0, 0, 0, 1, 1, "autocalculate", "autocalculate", "autocalculate", "", "", "Yes"))
             # walls
-            for k, e in enumerate([e for e in eds if e["rect"] == ri]):
+            for k, e in enumerate([e for e in eds if e["rect"] == pos]):
                 (x1, y1), (x2, y2) = e["p1"], e["p2"]
                 sn = f"{zn}_W{k}{e['side']}"
                 verts = [(x1, y1, z1), (x1, y1, z0), (x2, y2, z0), (x2, y2, z1)]
@@ -301,10 +351,8 @@ def build(spec: dict) -> tuple[str, dict]:
                         dict(name=sn, zone=zn, element="partition", side=e["side"], orient="", area=e["length"] * fh)
                     )
             # floor
-            X0, Y0, X1, Y1 = r.x0, r.y0, r.x1, r.y1
-            fverts = [(X1, Y1, z0), (X1, Y0, z0), (X0, Y0, z0), (X0, Y1, z0)]
-            cverts = [(X0, Y1, z1), (X0, Y0, z1), (X1, Y0, z1), (X1, Y1, z1)]
-            fname, cname = f"{zn}_Floor", f"{zn}_Ceil"
+            fverts = _floor_verts(r, z0)
+            fname = f"{zn}_Floor"
             if fl == 0:
                 if s["ground"] == "kiva":
                     A(
@@ -312,7 +360,7 @@ def build(spec: dict) -> tuple[str, dict]:
                             fname, "Floor", "GroundFloor", zn, "Foundation", "SlabFoundation", "NoSun", "NoWind", fverts
                         )
                     )
-                    exp_p = sum(e["length"] for e in eds if e["rect"] == ri and e["exterior"])
+                    exp_p = sum(e["length"] for e in eds if e["rect"] == pos and e["exterior"])
                     A(
                         obj(
                             "SurfaceProperty:ExposedFoundationPerimeter",
@@ -329,14 +377,20 @@ def build(spec: dict) -> tuple[str, dict]:
             else:
                 A(
                     _surface(
-                        fname, "Floor", "IntFloor", zn, "Surface", f"Z{ri}F{fl - 1}_Ceil", "NoSun", "NoWind", fverts
+                        fname, "Floor", "IntFloor", zn, "Surface", f"Z{ri}F{fl - 1}_CeilC", "NoSun", "NoWind", fverts
                     )
                 )
                 meta["surfaces"].append(dict(name=fname, zone=zn, element="interzone", side="", orient="", area=r.area))
-            if fl == nf - 1:
-                A(_surface(cname, "Roof", "Roof", zn, "Outdoors", "", "SunExposed", "WindExposed", cverts))
-                meta["surfaces"].append(dict(name=cname, zone=zn, element="roof", side="", orient="", area=r.area))
+            # ceiling: the part under the zone above (if any) is an inner ceiling, the rest is roof
+            up = above.get(ri)
+            if up is None:
+                covered, exposed = None, [r]
+            elif _same(up, r):
+                covered, exposed = r, []
             else:
+                covered, exposed = up, geo.rect_minus(r, up)
+            if covered is not None:
+                cname = f"{zn}_CeilC"
                 A(
                     _surface(
                         cname,
@@ -347,10 +401,22 @@ def build(spec: dict) -> tuple[str, dict]:
                         f"Z{ri}F{fl + 1}_Floor",
                         "NoSun",
                         "NoWind",
-                        cverts,
+                        _ceiling_verts(covered, z1),
                     )
                 )
-                meta["surfaces"].append(dict(name=cname, zone=zn, element="interzone", side="", orient="", area=r.area))
+                meta["surfaces"].append(
+                    dict(name=cname, zone=zn, element="interzone", side="", orient="", area=covered.area)
+                )
+            for k, part in enumerate(exposed):
+                rn = f"{zn}_Roof{k}"
+                A(
+                    _surface(
+                        rn, "Roof", "Roof", zn, "Outdoors", "", "SunExposed", "WindExposed", _ceiling_verts(part, z1)
+                    )
+                )
+                meta["surfaces"].append(dict(name=rn, zone=zn, element="roof", side="", orient="", area=part.area))
+                if roof_shade > 0:
+                    A(_roof_shade(rn + "_Shade", part, z1 + ROOF_SHADE_HEIGHT_M, roof_shade))
             if s["internal_mass_ratio"] > 0:
                 A(obj("InternalMass", f"{zn}_Mass", "Partition", zn, "", s["internal_mass_ratio"] * r.area))
             # gains
@@ -491,13 +557,14 @@ def build(spec: dict) -> tuple[str, dict]:
     A(obj("ThermostatSetpoint:DualSetpoint", "DualSP", "HeatSP", "CoolSP"))
 
     A(outputs(s["outputs"]))
-    meta["floor_area_m2"] = sum(r.area for r in rects) * nf
+    meta["floor_area_m2"] = sum(r.area for level in levels for r in level.values())
+    meta["levels"] = [{str(i): r.__dict__ for i, r in level.items()} for level in levels]
     light_frac = sum(s["light_profile"]) / 24.0 if s.get("light_profile") else 1.0
     equip_frac = sum(s["equip_profile"]) / 24.0 if s.get("equip_profile") else 1.0
     meta["internal_elec_kwh"] = (
         (s["lights_w_m2"] * light_frac + s["equip_w_m2"] * equip_frac) * meta["floor_area_m2"] * 8.76
     )
-    meta["features"] = geo.shape_features(rects, nf, fh, s["wwr"], na)
+    meta["features"] = geo.massing_features(levels, fh, s["wwr"], na)
     return "".join(lines), meta
 
 
