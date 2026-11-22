@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import cases from "../assistant/cases.json";
 import { type Case, type Score, score } from "../assistant/evaluate";
+import type { Intent } from "../assistant/intent";
 import { generateCases } from "../assistant/generate";
 import { LLM_MODEL, LlmParser, webgpuAvailable } from "../assistant/llm";
 import { parseRules } from "../assistant/rules";
@@ -60,17 +61,30 @@ function Table({ results }: { results: Results }) {
   );
 }
 
+interface Timing {
+  model: string;
+  messages: number;
+  seconds: number;
+  not_fitting_the_form: number; // answers the app refused (no valid JSON for the schema)
+  device: string;
+}
+
+async function scoreAll(parse: (text: string) => Intent | null): Promise<Record<SetName, Score>> {
+  return {
+    generated: await score(sets.generated, parse),
+    dev: await score(sets.dev, parse),
+    heldout: await score(sets.heldout, parse),
+  };
+}
+
 export function AssistantEval() {
   const [results, setResults] = useState<Results>({});
+  const [timing, setTiming] = useState<Timing | null>(null);
   const [status, setStatus] = useState("");
 
   useEffect(() => {
     void (async () => {
-      const rules = {
-        generated: await score(sets.generated, parseRules),
-        dev: await score(sets.dev, parseRules),
-        heldout: await score(sets.heldout, parseRules),
-      };
+      const rules = await scoreAll(parseRules);
       setResults((r) => ({ ...r, "Word matching": rules }));
     })();
   }, []);
@@ -78,15 +92,26 @@ export function AssistantEval() {
   async function runLlm() {
     try {
       const llm = await LlmParser.load((t) => setStatus(t));
-      const parse = (text: string) => llm.parse(text, defaults());
-      setStatus("Scoring…");
-      const res = {
-        generated: await score(sets.generated, parse),
-        dev: await score(sets.dev, parse),
-        heldout: await score(sets.heldout, parse),
-      };
-      setResults((r) => ({ ...r, [LLM_MODEL]: res }));
-      setStatus("Done.");
+      const texts = [...new Set(Object.values(sets).flatMap((s) => s.map((c) => c.text)))];
+      const answers = new Map<string, Intent | null>();
+      const started = performance.now();
+      for (const [i, text] of texts.entries()) {
+        setStatus(`Asking the AI model: ${i + 1} of ${texts.length}`);
+        answers.set(text, await llm.parse(text, defaults()).catch(() => null));
+      }
+      const seconds = (performance.now() - started) / 1000;
+      const alone = await scoreAll((t) => answers.get(t) ?? null);
+      const asDeployed = await scoreAll((t) => answers.get(t) ?? parseRules(t)); // what the site does
+      setResults((r) => ({ ...r, [LLM_MODEL]: alone, [`${LLM_MODEL}, word matching when refused`]: asDeployed }));
+      const adapter = await (navigator as unknown as { gpu?: { requestAdapter(): Promise<{ info?: { vendor?: string; architecture?: string } } | null> } }).gpu?.requestAdapter();
+      setTiming({
+        model: LLM_MODEL,
+        messages: texts.length,
+        seconds,
+        not_fitting_the_form: [...answers.values()].filter((a) => a === null).length,
+        device: [adapter?.info?.vendor, adapter?.info?.architecture].filter(Boolean).join(" ") || "unknown GPU",
+      });
+      setStatus(`Done: ${texts.length} messages in ${Math.round(seconds)} s.`);
     } catch (e) {
       setStatus(`Could not run the AI model: ${(e as Error).message}`);
     }
@@ -112,7 +137,7 @@ export function AssistantEval() {
       </p>
       <details>
         <summary>Raw results (JSON)</summary>
-        <pre className="raw">{JSON.stringify(results, null, 1)}</pre>
+        <pre className="raw" id="raw-results">{JSON.stringify({ results, timing }, null, 1)}</pre>
       </details>
     </main>
   );
