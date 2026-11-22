@@ -223,9 +223,91 @@ def _export_and_check(model, df, folder: Path) -> dict:
     return release
 
 
+def _cmd_evaluate_uae_model(args: argparse.Namespace) -> None:
+    from .evaluation import uae_model_eval
+    from .models import tracking
+    from .uae_model import load_table
+
+    train = load_table(config.DATA_DIR / "uae_trainset" / "runs.jsonl")
+    test_path = config.DATA_DIR / "uae_testset" / "runs.jsonl"
+    test = load_table(test_path) if test_path.exists() else None
+    with tracking.run("uae-model", "UAE surrogate: validation, learning curve, test", {"tune": args.tune}) as t:
+        res, final = uae_model_eval.run(train, test, tune_budget=args.tune)
+        for part in ("validation", "test"):
+            if part in res:
+                t.metrics(res[part]["target1_total"], f"{part}_t1_")
+                t.metrics({"t2_accuracy": res[part]["target2_largest_source"]["accuracy"]}, f"{part}_")
+                t.metrics({k: v for k, v in res[part]["target3"].items() if isinstance(v, float)}, f"{part}_t3_")
+        res["mlflow_run_id"] = t.run_id
+    res["git_commit"] = tracking.git_commit()
+    print(f"Written: {_write_result('uae_model', res)}")
+    folder = config.ROOT / "models" / "uae_heat"
+    final.save(folder)
+    release = _export_uae(final, train, folder)
+    if not release["passed"]:
+        raise SystemExit(f"Release check failed: ONNX and Python differ by more than {release['limit']}")
+
+
+def _export_uae(model, train, folder: Path) -> dict:
+    """ONNX files, input encoding and golden cases for the UAE model; check ONNX equals Python."""
+    import numpy as np
+    import pandas as pd
+
+    from .design import defaults
+    from .models.export import export_onnx, onnx_predict, write_json
+    from .sim.testset import sample_designs
+    from .uae_model import design_features
+
+    full = model.models
+    model.models = {t: full[t] for t in model.elements}
+    export_onnx(model, folder)
+    model.models = full
+    designs = [defaults()] + sample_designs(30, seed=11, minimum_per_zone=0, mode="balanced")
+    designs = [d for d in designs if d["location"] != "al_dhafra"]
+    rows = pd.DataFrame([design_features(d) for d in designs])
+    enc = model.encode(rows)
+    golden = [
+        {
+            "design": d,
+            "inputs": enc.iloc[i].replace({np.nan: None}).to_dict(),
+            "expected_per_m2": {t: float(full[t].predict(enc.iloc[[i]])[0]) for t in model.elements},
+            "floor_area_m2": float(rows["floor_area_m2"].iloc[i]),
+        }
+        for i, d in enumerate(designs)
+    ]
+    write_json(folder / "golden_cases.json", {"cases": golden})
+    write_json(
+        folder / "inputs.json",
+        {
+            "inputs": model.inputs,
+            "categories": model.categories,
+            "ranges": model.ranges,
+            "elements": model.elements,
+            "per_m2": True,
+        },  # fmt: skip
+    )
+    check = pd.concat([train, rows], ignore_index=True)
+    x = model.encode(check)
+    got = onnx_predict(folder, x.to_numpy(np.float32), model.elements)
+    gaps = {t: float(np.max(np.abs(got[t] - full[t].predict(x)))) for t in model.elements}
+    limit = 0.01  # kWh per m2 a year
+    release = {"rows_checked": int(len(check)), "parity_max_gap_kwh_per_m2": gaps, "limit": limit}
+    release["passed"] = all(g <= limit for g in gaps.values())
+    write_json(folder / "parity.json", release)
+    print(
+        f"Release check (UAE model): largest gap {max(gaps.values()):.5f} kWh/m2 over {len(check):,} rows "
+        f"({'PASS' if release['passed'] else 'FAIL'})"
+    )
+    return release
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="hdl", description="House Design Lab command line.")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    um = sub.add_parser("evaluate-uae-model", help="Train and score the UAE heat model; save it to models/uae_heat.")
+    um.add_argument("--tune", type=int, default=0, help="tuning trials per method (same budget for each)")
+    um.set_defaults(func=_cmd_evaluate_uae_model)
 
     ev = sub.add_parser("evaluate-us", help="Score targets 1 and 2 on unseen US homes (5 seeds, with baselines).")
     ev.set_defaults(func=_cmd_evaluate_us)

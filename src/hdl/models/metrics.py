@@ -13,13 +13,14 @@ def regression(y, p) -> dict[str, float]:
     mean = y.mean()
     rmse = float(np.sqrt(np.mean(err**2)))
     rel = np.abs(err) / np.abs(y)
+    spread = float(np.sum((y - mean) ** 2))
     return {
         "n": int(len(y)),
         "mean": float(mean),
         "rmse": rmse,
         "cv_rmse_pct": 100.0 * rmse / mean,
         "nmbe_pct": 100.0 * err.sum() / (len(y) * mean),
-        "r2": float(1.0 - np.sum(err**2) / np.sum((y - mean) ** 2)),
+        "r2": float(1.0 - np.sum(err**2) / spread) if spread > 0 else float("nan"),  # undefined for one value
         "median_abs_pct_error": 100.0 * float(np.median(rel)),
         "within_10pct": float(np.mean(rel <= 0.10)),
     }

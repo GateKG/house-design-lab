@@ -65,20 +65,39 @@ class HeatModel:
     seed: int = 0
     ranges: dict[str, list[float]] = field(default_factory=dict)
     models: dict[str, lgb.Booster] = field(default_factory=dict)
+    elements: list[str] = field(default_factory=lambda: [f"heat_{e}" for e in ELEMENTS])
+    total: str = TARGET_TOTAL
 
     @classmethod
-    def for_data(cls, df: pd.DataFrame, seed: int = 0, params: dict | None = None) -> HeatModel:
-        numeric = drop_constant(NUMERIC, df)
-        categorical = drop_constant(CATEGORICAL, df)
+    def for_data(
+        cls,
+        df: pd.DataFrame,
+        seed: int = 0,
+        params: dict | None = None,
+        numeric: list[str] | None = None,
+        categorical: list[str] | None = None,
+        elements: list[str] | None = None,
+        total: str | None = None,
+    ) -> HeatModel:
+        """A model for these data: the US inputs and heat elements unless others are given."""
+        numeric = drop_constant(numeric if numeric is not None else NUMERIC, df)
+        categorical = drop_constant(categorical if categorical is not None else CATEGORICAL, df)
         cats = {c: sorted(df[c].astype(str).unique().tolist()) for c in categorical}
         ranges = {c: [float(df[c].min()), float(df[c].max())] for c in numeric}
-        return cls(numeric, categorical, cats, dict(params or PARAMS), seed, ranges)
+        model = cls(numeric, categorical, cats, dict(params or PARAMS), seed, ranges)
+        if elements is not None:
+            model.elements = list(elements)
+        if total is not None:
+            model.total = total
+        return model
 
     @classmethod
     def load(cls, folder: Path) -> HeatModel:
         meta = json.loads((folder / "model.json").read_text(encoding="utf-8"))
         model = cls(meta["numeric"], meta["categorical"], meta["categories"], meta["params"], meta["seed"])
         model.ranges = meta["ranges"]
+        model.elements = meta.get("elements", model.elements)
+        model.total = meta.get("total", model.total)
         model.models = {t: lgb.Booster(model_file=str(folder / f"{t}.txt")) for t in meta["targets"]}
         return model
 
@@ -101,7 +120,7 @@ class HeatModel:
 
     def fit(self, df: pd.DataFrame) -> HeatModel:
         x = self.encode(df)
-        for target in [f"heat_{e}" for e in ELEMENTS] + [TARGET_TOTAL]:
+        for target in self.elements + [self.total]:
             model = lgb.LGBMRegressor(**self.params, random_state=self.seed)
             model.fit(x, df[target].to_numpy(float))
             self.models[target] = float32_safe(model.booster_)
@@ -109,17 +128,14 @@ class HeatModel:
 
     def predict_elements(self, df: pd.DataFrame) -> pd.DataFrame:
         x = self.encode(df)
-        return pd.DataFrame(
-            {f"heat_{e}": self.models[f"heat_{e}"].predict(x) for e in ELEMENTS},
-            index=df.index,
-        )
+        return pd.DataFrame({t: self.models[t].predict(x) for t in self.elements}, index=df.index)
 
     def predict_total(self, df: pd.DataFrame) -> np.ndarray:
         """Total heat = sum of the element predictions (the breakdown and the total always agree)."""
         return self.predict_elements(df).sum(axis=1).to_numpy()
 
     def predict_direct_total(self, df: pd.DataFrame) -> np.ndarray:
-        return self.models[TARGET_TOTAL].predict(self.encode(df))
+        return self.models[self.total].predict(self.encode(df))
 
     def save(self, folder: Path) -> None:
         folder.mkdir(parents=True, exist_ok=True)
@@ -133,5 +149,7 @@ class HeatModel:
             "params": self.params,
             "seed": self.seed,
             "targets": list(self.models),
+            "elements": self.elements,
+            "total": self.total,
         }
         (folder / "model.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8", newline="\n")
