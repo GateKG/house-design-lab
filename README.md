@@ -1,60 +1,90 @@
 # House Design Lab
 
-See where the heat gets into a UAE villa, and which design change keeps the most of it out.
+See where the heat gets into a UAE villa, and which single design change keeps the most of it out.
 
-A villa owner or architect describes a villa with about a dozen choices (size, shape, which way it
-faces, glass, insulation, colours, shading, air-tightness). Machine-learning models trained on
-simulated homes estimate the heat the air conditioner must remove each year, split by element
-(windows, walls, roof, floor, air leaks, indoor heat), and rank every single change by how much heat
-it keeps out, marked free (on the drawings) or paid (an upgrade).
+A villa owner or architect describes a villa with a few choices (where it is, size, floors, plan
+shape, which way it faces, glass on each side, insulation, colours, shading, air-tightness), on a form
+or in their own words. A surrogate model of the EnergyPlus building simulator, trained on our own
+simulations of UAE villas, estimates the heat the air conditioner must remove each year, split by
+element (windows, walls, roof, ground, outside air, people and appliances). It then ranks every single
+change by how much heat it keeps out, marks it free (on the drawings) or paid (an upgrade), and turns it
+into dirhams with each utility's published tariff. Everything runs in the visitor's browser.
 
 ## Team
 
 | Member | Contribution |
 |---|---|
-| Ghaith Al Mehairbi | Sole member: problem definition, data pipeline, simulation test set, models, evaluation, website, documentation and report |
+| Ghaith Al Mehairbi | Sole member: problem definition, simulation design, data pipeline, models, evaluation, website, assistant, API, documentation and report |
 
 ## Results at a glance
 
-| Target (from the proposal) | US homes the models never saw | Abu Dhabi villas (transfer) |
-|---|---|---|
-| 1. Yearly heat within 10% (CV(RMSE)) | see `results/us_breakdown.json` | see `results/uae_transfer.json` |
-| 2. Largest heat source named correctly (>= 90%) | see `results/us_breakdown.json` | see `results/uae_transfer.json` |
-| 3. Best change in the top 3 (>= 90%) | 99.1% of 5,446 Arizona homes (fixed order: 96.9%) | see `results/uae_transfer.json` |
+| Target (from the proposal) | UAE villas, our model (test set) | US homes, US model ("Phoenix test") | UAE villas, US model (transfer) | UAE villas, Egyptian model (transfer) |
+|---|---|---|---|---|
+| 1. Yearly heat within 10% (CV(RMSE)) | pending | 8.07 ± 0.17% | `results/uae_transfer.json` | `results/egypt_transfer.json` |
+| 2. Largest heat source named correctly (≥ 90%) | pending | 89.3 ± 0.2% | `results/uae_transfer.json` | not expressible |
+| 3. Best change in the model's top 3 (≥ 90%) | pending | 99.1% (Arizona upgrades) | `results/uae_transfer.json` | `results/egypt_transfer.json` |
 
-Every number comes from a command below and is written to `results/` with the code version and
-the experiment-tracking run that produced it.
+Every number comes from a command below and is written to `results/` with the code version and the
+experiment-tracking run that produced it.
+
+## How it works
+
+```mermaid
+flowchart LR
+  S[schema/design.schema.json<br/>schema/changes.json] --> P[Sampler: representative UAE villas<br/>src/hdl/sim/population.py]
+  P --> E[EnergyPlus 26.2 runs<br/>train ~60k / test ~14k]
+  E --> T[Tables + data checks<br/>src/hdl/uae_model.py]
+  T --> M[LightGBM per heat element<br/>tuned with Optuna, tracked in MLflow]
+  M --> O[ONNX files + golden cases<br/>models/uae_heat]
+  O --> W[Website: onnxruntime-web<br/>web/]
+  O --> A[JSON API: onnxruntime<br/>src/hdl/serve.py, Dockerfile]
+  W --> L[Assistant: owner's words to settings<br/>WebLLM Qwen3 or word matching]
+  L -->|checked against the schema| W
+```
+
+One schema describes a villa for every part (simulator, models, website, API, assistant). The website
+recomputes the plan geometry and model inputs in TypeScript, and tests check that it matches Python to
+1e-9 and that its ONNX predictions match Python's golden cases.
 
 ## Project structure
 
 ```
 house-design-lab/
 ├─ schema/                 design.schema.json (the villa description, shared by every part) and changes.json
-├─ src/hdl/                Python package
+├─ src/hdl/                Python package (the `hdl` command)
 │  ├─ design.py            schema loading, validation, single changes ("variants")
-│  ├─ data/                SQL build of the model tables (DuckDB), data checks, dataset manifest
-│  ├─ features.py          model inputs and heat elements
-│  ├─ models/              heat model (LightGBM per element), metrics, ONNX export, run tracking (MLflow)
-│  ├─ evaluation/          the three targets on US homes and on Abu Dhabi villas
-│  ├─ sim/                 EnergyPlus villa builder and runner, Abu Dhabi test-set batch
-│  ├─ transfer.py          a UAE villa described in the US models' terms
-│  ├─ climate.py           climate descriptors from a weather file
+│  ├─ sim/                 villa geometry, EnergyPlus model builder and runner, UAE villa population and run sets
+│  ├─ uae_model.py         UAE model inputs (physics per m2 of floor) and training tables
+│  ├─ models/              LightGBM per element, metrics, ONNX export, run tracking (MLflow)
+│  ├─ evaluation/          UAE model evaluation; US, US-to-UAE and Egypt-to-UAE transfer tests
+│  ├─ data/                SQL build of the US model tables (DuckDB), data checks, dataset manifest
+│  ├─ transfer.py          a UAE villa described in the US model's terms
+│  ├─ serve.py             JSON API over the exported model
 │  └─ cli.py               the `hdl` command
-├─ data/                   source extracts, processed tables, Abu Dhabi test set, weather (see data/README.md)
-├─ models/us_heat/         shipped ONNX models, input encoding, golden cases, release check
+├─ web/                    React + TypeScript website (see web/README.md)
+├─ data/                   sources, weather files, reference data, UAE simulation results (see data/README.md)
+├─ models/                 uae_heat (shipped to the website and API) and us_heat (Phoenix test)
 ├─ results/                evaluation results (JSON)
-├─ tests/                  unit, integration and regression tests (pytest)
-├─ scripts/extract/        rebuild the data extracts from the original NREL downloads (optional)
-└─ .github/                CI workflow (Linux and Windows) and pull-request template
+├─ tests/                  Python tests (pytest); website tests are in web/src/test
+├─ scripts/extract/        rebuild data extracts from the original downloads (optional)
+├─ examples/               an example API request
+└─ .github/                CI workflow and pull-request template
 ```
 
 ## Prerequisites
 
-- **Tested on:** Windows 11 Pro (development) and the `ubuntu-latest` and `windows-latest` GitHub Actions runners (CI).
-- **Python 3.12** (tested with 3.12.14) and **[uv](https://docs.astral.sh/uv/)** (tested with 0.12.10); uv installs Python 3.12 if needed.
-- **Hardware:** any recent laptop; 8 GB RAM is enough. No GPU.
-- **Optional:** EnergyPlus 26.2.0, only to re-run the Abu Dhabi simulations (their results are in the repository).
-- **No paid services or API keys** are used anywhere.
+- **Tested on:** Windows 11 Pro (development) and the `ubuntu-latest` and `windows-latest` GitHub
+  Actions runners (CI).
+- **Python 3.12** (tested 3.12.14) with **[uv](https://docs.astral.sh/uv/)** (tested 0.12.10); uv installs
+  Python 3.12 if needed.
+- **Node.js 22 or newer** for the website (tested 26.13.0).
+- **Optional:** Docker (tested 29.9.2) for the API image; EnergyPlus 26.2.0 only to re-run the
+  simulations (their results are in the repository).
+- **Hardware used:** Intel Core i9-12900H (14 cores), 32 GB RAM. Models, tests and the website need no
+  GPU and run on any recent laptop with 8 GB RAM. The simulations used 16 parallel EnergyPlus runs.
+- **No paid services or API keys.** The assistant's optional AI model (Qwen3 1.7B through WebLLM) is
+  downloaded once (about 1 GB, from Hugging Face) into the visitor's browser and runs on their GPU; the
+  assistant falls back to word matching when WebGPU is not available.
 
 ## Installation
 
@@ -62,31 +92,51 @@ house-design-lab/
 git clone https://github.com/GateKG/house-design-lab.git
 cd house-design-lab
 uv sync --locked
+cd web
+npm ci
 ```
 
-`uv sync --locked` creates `.venv` with the exact package versions in `uv.lock`.
+`uv sync --locked` and `npm ci` install the exact versions in `uv.lock` and `web/package-lock.json`.
 
 ## Configuration
 
-Nothing is needed for the models, evaluation and tests. To re-run the EnergyPlus simulations, copy
-`.env.example` to `.env` and set `HDL_ENERGYPLUS_DIR` to the folder that contains the EnergyPlus
-executable. `.env` is ignored by git and holds no secrets.
+Nothing is needed for the models, evaluation, tests, website or API. Optional settings:
+
+- `HDL_ENERGYPLUS_DIR` (in `.env`, copied from `.env.example`): the EnergyPlus folder, only for `hdl sim`.
+- `HDL_THREADS`: CPU threads the models use (for example `HDL_THREADS=4`).
+- `HDL_MODEL_DIR`: another model folder for the API and the website (relative to the repository root).
+
+`.env` is ignored by git and holds no secrets.
 
 ## Usage
 
-All commands run from the repository root. `uv run hdl --help` lists them.
+All `hdl` commands run from the repository root; `uv run hdl --help` lists them.
 
 | Command | What it does | Time |
 |---|---|---|
-| `uv run hdl data` | Builds the model tables with SQL from `data/source/`, runs 16 data checks, writes `data/manifest.json` | ~10 s |
-| `uv run hdl train` | Trains the heat models on all 53,038 US homes, exports ONNX, writes golden cases, runs the release check (ONNX = Python) | ~3 min |
-| `uv run hdl evaluate-us` | Targets 1 and 2 on unseen US homes: 5 random splits, baselines, two hotter-climate splits | ~10 min |
-| `uv run hdl evaluate-us-ranking` | Target 3 on the Arizona single-upgrade simulations (5 folds), against a fixed order | ~3 min |
-| `uv run hdl evaluate-uae` | The three targets for the US model on the Abu Dhabi villa test set | ~1 min |
-| `uv run hdl sim --set test` | Re-runs the UAE villa test set: 300 villas with every single change, 4,476 runs (needs EnergyPlus; resumable) | ~1 h |
-| `uv run hdl sim --set train` | Re-runs the UAE villa training set: 10,000 representative villas (needs EnergyPlus; resumable) | ~2-3 h |
+| `uv run hdl sim --set test` | Simulates the UAE test set: 925 representative villas with every single change that fits, ~14,100 runs (needs EnergyPlus; resumable) | ~3.5 h |
+| `uv run hdl sim --set train` | Simulates the UAE training set: 20,000 villas spread over every option, the first 2,840 with every change, ~60,000 runs (needs EnergyPlus; resumable) | ~14 h |
+| `uv run hdl evaluate-uae-model --tune 40` | Trains the UAE model (validation split, learning curve, tuning, test set, unseen shapes), exports `models/uae_heat` and runs the release check | ~1 h |
+| `uv run hdl evaluate-uae` | The US model on the UAE test villas (transfer) | ~2 min |
+| `uv run hdl evaluate-egypt` | A model trained on 12,000 Egyptian (Cairo) simulations on the UAE test villas (transfer) | ~2 min |
+| `uv run hdl data` | Builds the US model tables with SQL, runs the data checks, writes `data/manifest.json` | ~10 s |
+| `uv run hdl train` | Trains the US heat models, exports ONNX, golden cases, release check | ~3 min |
+| `uv run hdl evaluate-us` | Targets 1 and 2 on unseen US homes (5 splits, baselines, hotter-climate splits) | ~10 min |
+| `uv run hdl evaluate-us-ranking` | Target 3 on the Arizona single-upgrade simulations (5 folds) | ~3 min |
+| `uv run hdl web-fixtures` | Writes the climate data and golden designs the website's tests compare with | ~10 s |
+| `uv run hdl serve` | JSON API on http://127.0.0.1:8000 (`POST /predict`, `POST /rank`, `GET /schema`, `GET /health`) | starts in ~2 s |
 
-Set `HDL_THREADS` (for example `HDL_THREADS=4`) to limit the CPU threads the models use.
+Website (in `web/`): `npm run dev` for a local site at http://localhost:5173, `npm run build` for the
+static site in `web/dist/`. Open it with `#assistant-eval` at the end of the address to score the
+assistant.
+
+API in Docker:
+
+```
+docker build -t house-design-lab-api .
+docker run --rm -p 8000:8000 house-design-lab-api
+curl -X POST http://localhost:8000/rank -H "Content-Type: application/json" -d @examples/default_villa.json
+```
 
 ## Testing
 
@@ -94,35 +144,46 @@ Set `HDL_THREADS` (for example `HDL_THREADS=4`) to limit the CPU threads the mod
 uv run ruff check src tests scripts
 uv run ruff format --check src tests scripts
 uv run pytest
+cd web
+npm run typecheck
+npm run lint
+npm test
 ```
 
-The test suite covers, among others: the schema and change rules; turning a design into an EnergyPlus
-model; the test-set sampler; every metric against hand-worked values; the SQL build (twice, byte-identical)
-and the data checks; climate descriptors; the US-model input mapping; threshold rounding, save/load and
-ONNX export; the shipped models against their golden cases; and one real EnergyPlus run (skipped when
-EnergyPlus is not configured). CI runs everything on Linux and Windows for every push.
+The Python tests cover the schema and change rules, villa geometry and the EnergyPlus model builder,
+the villa sampler and run sets, every metric against hand-worked values, the SQL build (twice,
+byte-identical) and data checks, the transfer mappings, ONNX export and the shipped models against
+their golden cases, the API (requests, refusals, a real HTTP round trip) and one real EnergyPlus run
+(skipped when EnergyPlus is not configured). The website tests check that the TypeScript geometry, model
+inputs and ONNX predictions match Python, the ranking, the tariffs, and the assistant (schema checks of
+every request, labelled messages). CI runs both on every push.
 
 ## Evaluation
 
 Each evaluation command writes a JSON file in `results/` and logs the run (parameters, metrics, git
-commit) with MLflow. To browse the runs locally:
+commit) with MLflow. To browse the runs:
 
 ```
 uv run mlflow ui --backend-store-uri sqlite:///mlruns/mlflow.db
 ```
 
-- Ground truth is always a building simulation the models never saw: held-out NREL ResStock homes
-  (US), NREL's Arizona upgrade simulations, and our own EnergyPlus runs of 300 Abu Dhabi villas with
-  every single change that fits each villa (4,060 runs, `data/uae_testset/`).
+- Ground truth is always a simulation the model never saw. The UAE test villas were sampled to match
+  the UAE villa stock (by emirate, building age, size and plan shape) and none of them, nor any of their
+  changed versions, is in the training set; model choices use a separate validation split of training
+  villas.
+- The assistant is scored on labelled owner messages; the held-out messages were written before either
+  parser was run on them (`web/src/assistant/cases.json`).
 - Metric definitions are in `src/hdl/models/metrics.py`; each is unit-tested against hand calculations.
 
 ## Data, models and external services
 
-- Data sources, versions and licences: [`data/README.md`](data/README.md). All data are public
-  (CC BY 4.0 or free with attribution) and the extracts used are in the repository.
-- Models: `models/us_heat/` (ONNX; LightGBM text files are regenerated by `uv run hdl train`).
-- External services: none at run time.
+- Data sources, versions and licences: [`data/README.md`](data/README.md). All data are public (CC BY
+  4.0 or free with attribution) and the extracts and simulation results used are in the repository.
+- Models: `models/uae_heat/` and `models/us_heat/` (ONNX files, input encoding, golden cases, release
+  check; LightGBM text files are regenerated by the training commands).
+- External services: none at run time. The website is static; the assistant's AI model is fetched by
+  the visitor's browser only if they turn it on.
 
 ## Licence
 
-Code: MIT (see `LICENSE`). Our Abu Dhabi simulation results: CC BY 4.0.
+Code: MIT (see `LICENSE`). Our UAE simulation results: CC BY 4.0.
