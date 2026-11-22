@@ -296,6 +296,13 @@ def _cmd_evaluate_uae_model(args: argparse.Namespace) -> None:
         res["mlflow_run_id"] = t.run_id
     res["git_commit"] = tracking.git_commit()
     print(f"Written: {_write_result('uae_model', res)}")
+    if test is not None:  # every test run with its simulated and predicted heat, for figures and checks
+        pred = uae_model_eval.predict(final, test)
+        cols = ["run_id", "villa_id", "change_id", "location", "shape", "floors", "floor_area_m2", "heat_total"]
+        cols += ["pred_total"] + [f"{p}heat_{e}" for e in uae_model_eval.ELEMENTS for p in ("", "pred_")]
+        path = config.RESULTS_DIR / "uae_test_predictions.csv"
+        pred[cols].round(2).to_csv(path, index=False, lineterminator="\n")
+        print(f"Written: {path}")
     folder = config.ROOT / "models" / "uae_heat"
     final.save(folder)
     release = _export_uae(final, train, folder)
