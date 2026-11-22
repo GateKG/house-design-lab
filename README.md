@@ -59,7 +59,7 @@ house-design-lab/
 │  ├─ evaluation/          UAE model evaluation; US, US-to-UAE and Egypt-to-UAE transfer tests
 │  ├─ data/                SQL build of the US model tables (DuckDB), data checks, dataset manifest
 │  ├─ transfer.py          a UAE villa described in the US model's terms
-│  ├─ serve.py             JSON API over the exported model
+│  ├─ serve.py             JSON API (FastAPI) over the exported model
 │  └─ cli.py               the `hdl` command
 ├─ web/                    React + TypeScript website (see web/README.md)
 ├─ data/                   sources, weather files, reference data, UAE simulation results (see data/README.md)
@@ -124,7 +124,7 @@ All `hdl` commands run from the repository root; `uv run hdl --help` lists them.
 | `uv run hdl evaluate-us` | Targets 1 and 2 on unseen US homes (5 splits, baselines, hotter-climate splits) | ~10 min |
 | `uv run hdl evaluate-us-ranking` | Target 3 on the Arizona single-upgrade simulations (5 folds) | ~3 min |
 | `uv run hdl web-fixtures` | Writes the climate data and golden designs the website's tests compare with | ~10 s |
-| `uv run hdl serve` | JSON API on http://127.0.0.1:8000 (`POST /predict`, `POST /rank`, `GET /schema`, `GET /health`) | starts in ~2 s |
+| `uv run hdl serve` | JSON API (FastAPI) on http://127.0.0.1:8000: `POST /predict`, `POST /rank`, `GET /schema`, `GET /health`; interactive docs at `/docs` | starts in ~3 s |
 
 Website (in `web/`): `npm run dev` for a local site at http://localhost:5173, `npm run build` for the
 static site in `web/dist/`. Open it with `#assistant-eval` at the end of the address to score the

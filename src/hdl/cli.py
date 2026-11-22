@@ -178,15 +178,13 @@ def _cmd_pack_runs(args: argparse.Namespace) -> None:
 
 
 def _cmd_serve(args: argparse.Namespace) -> None:
-    from .serve import serve
+    import uvicorn
 
-    server = serve(args.host, args.port)
-    folder = server.RequestHandlerClass.model.folder
-    print(f"House Design Lab API on http://{args.host}:{server.server_address[1]} (model: {folder})")
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        server.shutdown()
+    from .serve import Model, create_app
+
+    model = Model()  # load now, so a missing model folder fails at start rather than on the first request
+    print(f"House Design Lab API on http://{args.host}:{args.port} (docs at /docs; model: {model.folder})")
+    uvicorn.run(create_app(model), host=args.host, port=args.port)
 
 
 def _cmd_evaluate_egypt(args: argparse.Namespace) -> None:

@@ -1,8 +1,8 @@
-"""The served route: the UAE heat model behind a small JSON-over-HTTP API.
+"""The served route: the UAE heat model behind a JSON API (FastAPI).
 
 The website runs the model in the visitor's browser; this API runs the very same ONNX files on a server,
-for other programs and for browsers that cannot run the model. It needs only the standard library and
-onnxruntime. Every request is checked against the design schema before the model sees it.
+for other programs and for browsers that cannot run the model. Every request is checked against the
+design schema before the model sees it. Interactive documentation is at /docs.
 
     GET  /health    status, model folder and the model's release check
     GET  /schema    the design schema and the change catalogue
@@ -17,15 +17,20 @@ from __future__ import annotations
 import json
 import math
 import os
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
+from typing import Any
 
 import jsonschema
 import numpy as np
 import onnxruntime as ort
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, Field
 
 from . import config, weather
-from .design import change_catalog, schema, validate, variants
+from .design import change_catalog, defaults, schema, validate, variants
 from .uae_model import ELEMENTS, design_features
 
 MAX_BODY_BYTES = 64 * 1024
@@ -96,99 +101,97 @@ class Model:
         ]
 
 
-def _design(body: bytes) -> tuple[dict | None, tuple[int, dict] | None]:
-    try:
-        payload = json.loads(body or b"{}")
-    except json.JSONDecodeError:
-        return None, (400, {"error": "The body is not JSON."})
-    design = payload.get("design") if isinstance(payload, dict) else None
-    if not isinstance(design, dict):
-        return None, (400, {"error": 'Send {"design": {...}}; GET /schema lists the fields.'})
+class DesignRequest(BaseModel):
+    design: dict[str, Any] = Field(
+        description="A villa design. GET /schema lists every field, its options and limits.",
+        examples=[defaults()],
+    )
+
+
+def _checked(design: dict) -> dict:
+    """The design if it fits the schema and its region has weather data; otherwise a 422 with the reason."""
     try:
         validate(design)
     except jsonschema.ValidationError as e:
         where = "/".join(str(p) for p in e.absolute_path) or "design"
-        return None, (422, {"error": "The design breaks the schema.", "field": where, "detail": e.message})
+        raise HTTPException(422, {"error": "The design breaks the schema.", "field": where, "detail": e.message}) from e
     if not weather.available(design["location"]):
-        return None, (422, {"error": f"No weather data for {design['location']} yet.", "field": "location"})
-    return design, None
+        raise HTTPException(422, {"error": f"No weather data for {design['location']} yet.", "field": "location"})
+    return design
 
 
-def handle(model: Model, method: str, path: str, body: bytes = b"") -> tuple[int, dict]:
-    """One request -> (HTTP status, JSON payload). Kept free of sockets so tests can call it directly."""
-    path = path.split("?", 1)[0].rstrip("/") or "/"
-    if method == "GET" and path == "/health":
-        return 200, {"status": "ok", "model": model.folder.name, "elements": ELEMENTS, "release_check": model.release}
-    if method == "GET" and path == "/schema":
-        return 200, {"design": schema(), "changes": list(change_catalog())}
-    if path not in ("/predict", "/rank"):
-        return 404, {"error": f"No such endpoint: {path}"}
-    if method != "POST":
-        return 405, {"error": f"Use POST for {path}."}
-    design, problem = _design(body)
-    if problem:
-        return problem
-    area = float(design["floor_area_m2"])
-    if path == "/predict":
-        heat = model.heat([design])[0]
-        peak = model.peak_kw(design)
-        return 200, {
+def _version() -> str:
+    try:
+        return version("house-design-lab")
+    except PackageNotFoundError:
+        return "0+unknown"
+
+
+def create_app(model: Model | None = None) -> FastAPI:
+    """The API. The model folder is read once, on the first request that needs it (or passed in)."""
+    app = FastAPI(
+        title="House Design Lab API",
+        version=_version(),
+        description="Yearly cooling heat of a UAE villa by element, AC size, and every single change ranked "
+        "by the heat it removes. A surrogate of EnergyPlus; the same model the website runs in the browser.",
+    )
+    app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"], allow_headers=["*"])
+    loaded: dict[str, Model] = {}
+
+    def current() -> Model:
+        if "model" not in loaded:
+            loaded["model"] = model or Model()
+        return loaded["model"]
+
+    @app.middleware("http")
+    async def limit_size(request: Request, call_next):
+        if int(request.headers.get("content-length") or 0) > MAX_BODY_BYTES:
+            return JSONResponse({"detail": {"error": "The request is too large."}}, status_code=413)
+        return await call_next(request)
+
+    @app.get("/health")
+    def health() -> dict:
+        m = current()
+        return {"status": "ok", "model": m.folder.name, "elements": ELEMENTS, "release_check": m.release}
+
+    @app.get("/schema")
+    def design_schema() -> dict:
+        return {"design": schema(), "changes": list(change_catalog())}
+
+    @app.post("/predict")
+    def predict(req: DesignRequest) -> dict:
+        design = _checked(req.design)
+        m = current()
+        heat = m.heat([design])[0]
+        area = float(design["floor_area_m2"])
+        peak = m.peak_kw(design)
+        return {
             "heat_kwh": heat,
             "heat_kwh_per_m2": {k: v / area for k, v in heat.items()},
             "peak_kw": peak,
             "ac_tons": None if peak is None else math.ceil(peak / KW_PER_TON * 2) / 2,
-            "outside_training": model.outside_training(design),
+            "outside_training": m.outside_training(design),
         }
-    changed = variants(design)
-    heats = model.heat([design] + [d for _, d in changed])
-    base = heats[0]["total"]
-    options = [
-        {
-            "change": c["id"],
-            "label": c["label"],
-            "cost": c["cost"],
-            "heat_kwh": h["total"],
-            "saving_kwh": base - h["total"],
-            "saving_pct": 100 * (base - h["total"]) / base,
-        }
-        for (c, _), h in zip(changed, heats[1:], strict=True)
-    ]
-    options.sort(key=lambda o: -o["saving_kwh"])
-    return 200, {"heat_kwh": heats[0], "options": options, "outside_training": model.outside_training(design)}
 
+    @app.post("/rank")
+    def rank(req: DesignRequest) -> dict:
+        design = _checked(req.design)
+        m = current()
+        changed = variants(design)
+        heats = m.heat([design] + [d for _, d in changed])
+        base = heats[0]["total"]
+        options = [
+            {
+                "change": c["id"],
+                "label": c["label"],
+                "cost": c["cost"],
+                "heat_kwh": h["total"],
+                "saving_kwh": base - h["total"],
+                "saving_pct": 100 * (base - h["total"]) / base,
+            }
+            for (c, _), h in zip(changed, heats[1:], strict=True)
+        ]
+        options.sort(key=lambda o: -o["saving_kwh"])
+        return {"heat_kwh": heats[0], "options": options, "outside_training": m.outside_training(design)}
 
-class _Handler(BaseHTTPRequestHandler):
-    model: Model  # set by serve()
-    server_version = "HouseDesignLab/1.0"
-
-    def _send(self, status: int, payload: dict) -> None:
-        body = json.dumps(payload).encode("utf-8")
-        self.send_response(status)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.end_headers()
-        self.wfile.write(body)
-
-    def do_OPTIONS(self) -> None:  # CORS preflight from browsers
-        self.send_response(204)
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
-        self.end_headers()
-
-    def do_GET(self) -> None:
-        self._send(*handle(self.model, "GET", self.path))
-
-    def do_POST(self) -> None:
-        size = int(self.headers.get("Content-Length") or 0)
-        if size > MAX_BODY_BYTES:
-            self._send(413, {"error": "The request is too large."})
-            return
-        self._send(*handle(self.model, "POST", self.path, self.rfile.read(size)))
-
-
-def serve(host: str = "127.0.0.1", port: int = 8000, model: Model | None = None) -> ThreadingHTTPServer:
-    """A ready server (call `serve_forever()` on it). Port 0 picks a free port."""
-    handler = type("Handler", (_Handler,), {"model": model or Model()})
-    return ThreadingHTTPServer((host, port), handler)
+    return app

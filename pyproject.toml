@@ -8,6 +8,7 @@ license = "MIT"
 authors = [{ name = "Ghaith Al Mehairbi" }]
 dependencies = [
     "duckdb>=1.1",
+    "fastapi>=0.115",
     "jsonschema>=4.23",
     "lightgbm>=4.5",
     "matplotlib>=3.9",
@@ -22,6 +23,7 @@ dependencies = [
     "pyarrow>=17",
     "requests>=2.32",
     "scikit-learn>=1.5",
+    "uvicorn>=0.32",
 ]
 
 [project.scripts]
@@ -29,6 +31,7 @@ hdl = "hdl.cli:main"
 
 [dependency-groups]
 dev = [
+    "httpx>=0.27",
     "pytest>=8.3",
     "pytest-cov>=6.0",
     "ruff>=0.8",
@@ -54,4 +57,8 @@ testpaths = ["tests"]
 addopts = "-q"
 markers = [
     "energyplus: needs EnergyPlus (set HDL_ENERGYPLUS_DIR); skipped otherwise",
+]
+filterwarnings = [
+    # Starlette's test client suggests a renamed HTTP library; httpx works the same for these tests
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
 ]

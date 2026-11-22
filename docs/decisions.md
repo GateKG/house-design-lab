@@ -73,8 +73,9 @@ The Al Dhafra region (about 2% of UAE villas) needs a weather file from a statio
 available nearby lacks a cooling design day. The region stays in the schema but is excluded from both
 run sets and disabled on the website until its weather file is added.
 
-## 9. A dependency-free API
+## 9. FastAPI for the served route
 
-Four endpoints do not justify a web framework: the API uses Python's standard HTTP server and
-onnxruntime, which keeps its image and its attack surface small. Requests are size-limited and checked
-against the schema before the model sees them.
+The API uses FastAPI with Uvicorn: requests are typed and validated, the interactive documentation at
+`/docs` doubles as the API contract, and both libraries were already installed as dependencies of
+MLflow, so the project gains no new code to trust. Requests are size-limited and checked against the
+design schema before the model sees them; errors name the field and the reason.

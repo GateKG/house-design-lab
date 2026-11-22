@@ -1,14 +1,18 @@
-"""The served route: same answers as Python's golden cases, schema checks, and a real HTTP round trip."""
+"""The served route: same answers as Python's golden cases, schema checks, docs, and a real HTTP round trip."""
 
 import json
+import socket
 import threading
+import time
 import urllib.request
 
 import numpy as np
 import pytest
+import uvicorn
+from fastapi.testclient import TestClient
 
 from hdl.design import defaults
-from hdl.serve import Model, handle, model_dir, serve
+from hdl.serve import Model, create_app, model_dir
 
 pytestmark = pytest.mark.skipif(not (model_dir() / "inputs.json").exists(), reason="no trained UAE model yet")
 
@@ -18,22 +22,25 @@ def model():
     return Model()
 
 
-def post(model, path, payload):
-    return handle(model, "POST", path, json.dumps(payload).encode())
+@pytest.fixture(scope="module")
+def client(model):
+    return TestClient(create_app(model))
 
 
-def test_health_and_schema(model):
-    status, body = handle(model, "GET", "/health")
-    assert status == 200 and body["status"] == "ok"
-    status, body = handle(model, "GET", "/schema")
-    assert status == 200 and "floor_area_m2" in body["design"]["properties"] and body["changes"]
+def test_health_schema_and_docs(client):
+    assert client.get("/health").json()["status"] == "ok"
+    body = client.get("/schema").json()
+    assert "floor_area_m2" in body["design"]["properties"] and body["changes"]
+    assert client.get("/docs").status_code == 200
+    assert {"/predict", "/rank"} <= set(client.get("/openapi.json").json()["paths"])
 
 
-def test_predictions_match_the_golden_cases(model):
+def test_predictions_match_the_golden_cases(model, client):
     golden = json.loads((model.folder / "golden_cases.json").read_text(encoding="utf-8"))["cases"]
     for case in golden:
-        status, body = post(model, "/predict", {"design": case["design"]})
-        assert status == 200
+        r = client.post("/predict", json={"design": case["design"]})
+        assert r.status_code == 200
+        body = r.json()
         for element, per_m2 in case["expected_per_m2"].items():
             name = element.removeprefix("heat_").removesuffix("_m2")
             assert body["heat_kwh_per_m2"][name] == pytest.approx(per_m2, abs=0.01)
@@ -52,34 +59,48 @@ def test_the_encoding_matches_python_training(model):
     np.testing.assert_array_equal(x, want)
 
 
-def test_bad_requests_are_refused_with_a_reason(model):
-    assert handle(model, "POST", "/predict", b"not json")[0] == 400
-    assert post(model, "/predict", {"villa": {}})[0] == 400
-    status, body = post(model, "/predict", {"design": defaults() | {"floors": 4}})
-    assert status == 422 and body["field"] == "floors"
-    assert handle(model, "GET", "/predict")[0] == 405
-    assert handle(model, "GET", "/nothing")[0] == 404
+def test_bad_requests_are_refused_with_a_reason(client):
+    assert client.post("/predict", content=b"not json", headers={"Content-Type": "application/json"}).status_code == 422
+    assert client.post("/predict", json={"villa": {}}).status_code == 422
+    r = client.post("/predict", json={"design": defaults() | {"floors": 4}})
+    assert r.status_code == 422 and r.json()["detail"]["field"] == "floors"
+    r = client.post("/predict", json={"design": defaults() | {"location": "al_dhafra"}})
+    assert r.status_code == 422 and r.json()["detail"]["field"] == "location"
+    too_big = json.dumps({"design": defaults(), "pad": "x" * 70_000})
+    assert client.post("/predict", content=too_big, headers={"Content-Type": "application/json"}).status_code == 413
+    assert client.get("/predict").status_code == 405
+    assert client.get("/nothing").status_code == 404
 
 
-def test_ranking_scores_every_change_biggest_first(model):
-    status, body = post(model, "/rank", {"design": defaults()})
-    assert status == 200
+def test_ranking_scores_every_change_biggest_first(client):
+    body = client.post("/rank", json={"design": defaults()}).json()
     savings = [o["saving_kwh"] for o in body["options"]]
     assert len(savings) == 22 and savings == sorted(savings, reverse=True)
     assert body["heat_kwh"]["total"] == pytest.approx(sum(v for k, v in body["heat_kwh"].items() if k != "total"))
 
 
 def test_http_round_trip(model):
-    server = serve(port=0, model=model)
-    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    with socket.socket() as s:  # a free port
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    server = uvicorn.Server(uvicorn.Config(create_app(model), host="127.0.0.1", port=port, log_level="warning"))
+    thread = threading.Thread(target=server.run, daemon=True)
     thread.start()
     try:
-        url = f"http://127.0.0.1:{server.server_address[1]}/predict"
-        req = urllib.request.Request(url, data=json.dumps({"design": defaults()}).encode(), method="POST")
-        req.add_header("Content-Type", "application/json")
+        for _ in range(100):
+            if server.started:
+                break
+            time.sleep(0.05)
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/predict",
+            data=json.dumps({"design": defaults()}).encode(),
+            headers={"Content-Type": "application/json", "Origin": "https://example.org"},
+            method="POST",
+        )
         with urllib.request.urlopen(req, timeout=30) as r:
             body = json.loads(r.read())
-            assert r.status == 200 and r.headers["Access-Control-Allow-Origin"] == "*"
+            assert r.status == 200 and r.headers["access-control-allow-origin"] == "*"
         assert body["heat_kwh"]["total"] > 0
     finally:
-        server.shutdown()
+        server.should_exit = True
+        thread.join(timeout=10)
