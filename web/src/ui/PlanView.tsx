@@ -1,0 +1,68 @@
+// A top-down drawing of the villa, built from the same geometry the simulator and the model use,
+// turned so that north is up and the front faces the way the owner chose.
+import type { Design } from "../domain/design";
+import { massingParams, northAxis } from "../domain/features";
+import { type Rect, massingLevels } from "../domain/geometry";
+
+interface Props {
+  design: Design;
+  size?: number;
+  compact?: boolean; // just the ground plan, front to the left (for the shape picker)
+}
+
+export function PlanView({ design, size = 200, compact = false }: Props) {
+  const levels = massingLevels(massingParams(design)).map((l) => [...l.values()]);
+  const room = design.roof_room === "yes" ? levels.pop()?.[0] : undefined;
+  const ground = levels[0];
+  const upper = levels.length > 1 ? levels[levels.length - 1] : [];
+  const all = levels.flat().concat(room ? [room] : []);
+  const x0 = Math.min(...all.map((r) => r.x0));
+  const x1 = Math.max(...all.map((r) => r.x1));
+  const y0 = Math.min(...all.map((r) => r.y0));
+  const y1 = Math.max(...all.map((r) => r.y1));
+  const cx = (x0 + x1) / 2;
+  const cy = (y0 + y1) / 2;
+  const theta = compact ? 0 : northAxis(String(design.front_faces));
+  const radius = Math.hypot(x1 - x0, y1 - y0) / 2;
+  const s = radius / 16; // markers grow with the villa so they keep the same size on screen
+  const half = compact ? (Math.max(x1 - x0, y1 - y0) / 2) * 1.08 : radius + 6 * s;
+
+  // the front marker sits just outside the local west side (the front), turned with the villa
+  const t = (theta * Math.PI) / 180;
+  const dx = x0 - cx - 2.6 * s;
+  const front = { x: dx * Math.cos(t), y: dx * Math.sin(t) };
+
+  const rect = (r: Rect, cls: string, key: string | number) => (
+    <rect key={key} className={cls} x={r.x0} y={r.y0} width={r.x1 - r.x0} height={r.y1 - r.y0} vectorEffect="non-scaling-stroke" />
+  );
+
+  return (
+    <svg
+      className={compact ? "plan plan-compact" : "plan"}
+      viewBox={`${-half} ${-half} ${2 * half} ${2 * half}`}
+      width={size}
+      height={size}
+      role="img"
+      aria-label={compact ? `${design.shape} plan` : "The villa from above, north up; the arrow marks the front"}
+    >
+      <g transform={`rotate(${theta}) scale(1,-1) translate(${-cx},${-cy})`}>
+        {ground.map((r, i) => rect(r, "plan-ground", `g${i}`))}
+        {!compact && upper.map((r, i) => rect(r, "plan-upper", `u${i}`))}
+        {!compact && room && rect(room, "plan-room", "room")}
+      </g>
+      {!compact && (
+        <>
+          <g transform={`translate(${front.x},${front.y}) rotate(${theta + 180}) scale(${s})`}>
+            <path className="plan-front" d="M -1.4 -1.6 L 1.6 0 L -1.4 1.6 Z" />
+          </g>
+          <g className="plan-north" transform={`translate(${half - 2.4 * s},${-half + 3.2 * s}) scale(${s})`}>
+            <path d="M 0 -2.6 L 1.3 1.3 L 0 0.5 L -1.3 1.3 Z" />
+            <text y={4.4} textAnchor="middle" fontSize={3}>
+              N
+            </text>
+          </g>
+        </>
+      )}
+    </svg>
+  );
+}

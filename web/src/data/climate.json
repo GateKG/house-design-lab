@@ -1,0 +1,74 @@
+{
+ "abu_dhabi": {
+  "tmy3_cdd18": 3930.8166666666666,
+  "tmy3_hdd18": 5.304166666666671,
+  "tmy3_cdh26": 41817.899999999994,
+  "tmy3_t_mean": 29.054828767123286,
+  "tmy3_t_mean_jja": 35.997871376811595,
+  "tmy3_t_cool_design_0p4": 44.99279999999999,
+  "tmy3_w_mean_jja_gkg": 17.175518218884168,
+  "tmy3_rh_mean_jja": 48.060235507246375,
+  "tmy3_ghi_annual_kwh_m2": 2225.667,
+  "tmy3_wind_mean": 3.7756621004566213
+ },
+ "al_ain": {
+  "tmy3_cdd18": 4095.4125000000004,
+  "tmy3_hdd18": 39.11666666666669,
+  "tmy3_cdh26": 47286.0,
+  "tmy3_t_mean": 29.413139269406393,
+  "tmy3_t_mean_jja": 37.411458333333336,
+  "tmy3_t_cool_design_0p4": 46.58199999999997,
+  "tmy3_w_mean_jja_gkg": 13.166875521935903,
+  "tmy3_rh_mean_jja": 35.30072463768116,
+  "tmy3_ghi_annual_kwh_m2": 2237.629,
+  "tmy3_wind_mean": 3.9815639269406393
+ },
+ "dubai": {
+  "tmy3_cdd18": 4178.375,
+  "tmy3_hdd18": 1.1875000000000036,
+  "tmy3_cdh26": 44214.4,
+  "tmy3_t_mean": 29.744349315068494,
+  "tmy3_t_mean_jja": 36.521874999999994,
+  "tmy3_t_cool_design_0p4": 44.0,
+  "tmy3_w_mean_jja_gkg": 19.252517377197087,
+  "tmy3_rh_mean_jja": 51.48822463768116,
+  "tmy3_ghi_annual_kwh_m2": 2192.318,
+  "tmy3_wind_mean": 3.597705479452055
+ },
+ "sharjah": {
+  "tmy3_cdd18": 3824.0375,
+  "tmy3_hdd18": 10.554166666666681,
+  "tmy3_cdh26": 40233.7,
+  "tmy3_t_mean": 28.747899543378992,
+  "tmy3_t_mean_jja": 35.72608695652174,
+  "tmy3_t_cool_design_0p4": 43.7,
+  "tmy3_w_mean_jja_gkg": 17.988568705653464,
+  "tmy3_rh_mean_jja": 50.39221014492754,
+  "tmy3_ghi_annual_kwh_m2": 2199.894,
+  "tmy3_wind_mean": 3.148116438356164
+ },
+ "ras_al_khaimah": {
+  "tmy3_cdd18": 3749.033333333333,
+  "tmy3_hdd18": 11.229166666666671,
+  "tmy3_cdh26": 40778.1,
+  "tmy3_t_mean": 28.540559360730594,
+  "tmy3_t_mean_jja": 35.95298913043478,
+  "tmy3_t_cool_design_0p4": 45.0,
+  "tmy3_w_mean_jja_gkg": 19.065769670003686,
+  "tmy3_rh_mean_jja": 51.72509057971015,
+  "tmy3_ghi_annual_kwh_m2": 2187.067,
+  "tmy3_wind_mean": 2.8708561643835617
+ },
+ "fujairah": {
+  "tmy3_cdd18": 3892.0374999999995,
+  "tmy3_hdd18": 0.0,
+  "tmy3_cdh26": 36521.100000000006,
+  "tmy3_t_mean": 28.96311643835616,
+  "tmy3_t_mean_jja": 34.07554347826087,
+  "tmy3_t_cool_design_0p4": 43.0,
+  "tmy3_w_mean_jja_gkg": 20.859107768964996,
+  "tmy3_rh_mean_jja": 62.76721014492754,
+  "tmy3_ghi_annual_kwh_m2": 2174.737,
+  "tmy3_wind_mean": 3.5428538812785395
+ }
+}

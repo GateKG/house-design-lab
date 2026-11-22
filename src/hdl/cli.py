@@ -301,9 +301,43 @@ def _export_uae(model, train, folder: Path) -> dict:
     return release
 
 
+def _cmd_web_fixtures(args: argparse.Namespace) -> None:
+    """Climate per location and golden cases that the website's TypeScript must reproduce exactly."""
+    from . import weather
+    from .design import defaults, variants
+    from .models.export import write_json
+    from .sim import spec
+    from .sim.testset import sample_designs
+    from .uae_model import design_features
+
+    data = config.ROOT / "web" / "src" / "data"
+    data.mkdir(parents=True, exist_ok=True)
+    available = [z for z in weather.locations() if weather.available(z)]
+    write_json(data / "climate.json", {z: weather.climate(z) for z in available})
+    designs = [defaults()]
+    designs += [
+        d for d in sample_designs(60, seed=21, minimum_per_zone=0, mode="balanced") if d["location"] in available
+    ]
+    designs += [d for d in sample_designs(60, seed=22, minimum_per_zone=0) if d["location"] in available]
+    cases = [
+        {
+            "design": d,
+            "variants": [{"id": c["id"], "design": v} for c, v in variants(d)],
+            "geometry": spec.features(d),
+            "features": design_features(d),
+        }
+        for d in designs[:80]
+    ]
+    write_json(data / "golden.json", {"cases": cases})
+    print(f"Wrote web/src/data/climate.json ({len(available)} locations) and golden.json ({len(cases)} designs)")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="hdl", description="House Design Lab command line.")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    wf = sub.add_parser("web-fixtures", help="Write climate data and golden cases for the website's tests.")
+    wf.set_defaults(func=_cmd_web_fixtures)
 
     um = sub.add_parser("evaluate-uae-model", help="Train and score the UAE heat model; save it to models/uae_heat.")
     um.add_argument("--tune", type=int, default=0, help="tuning trials per method (same budget for each)")

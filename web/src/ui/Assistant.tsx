@@ -1,0 +1,140 @@
+// "Ask in your own words": the owner describes the villa or asks a question; a parser turns the words
+// into settings and a question type, the app checks them against the schema, and the app writes the answer.
+import { useState } from "react";
+import { applyIntent, type Intent } from "../assistant/intent";
+import { LLM_MODEL, LlmParser, webgpuAvailable } from "../assistant/llm";
+import { reply } from "../assistant/reply";
+import { parseRules } from "../assistant/rules";
+import climate from "../data/climate.json";
+import type { Design } from "../domain/design";
+import { analyse, type Predictor } from "../domain/rank";
+
+interface Message {
+  from: "owner" | "app";
+  lines: string[];
+  via?: string;
+}
+
+const EXAMPLES = [
+  "A two-floor L-shaped villa in Dubai, 600 m², front facing south, single glazing",
+  "Where does most of the heat come in?",
+  "What can I change for free?",
+];
+
+interface Props {
+  model: Predictor;
+  design: Design;
+  onDesign: (d: Design) => void;
+  bill: (heatKwh: number) => number;
+}
+
+export function Assistant({ model, design, onDesign, bill }: Props) {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [llm, setLlm] = useState<LlmParser | null>(null);
+  const [progress, setProgress] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  async function turnOnAi() {
+    setProgress("Starting…");
+    setNotice(null);
+    try {
+      setLlm(await LlmParser.load((t, f) => setProgress(`${Math.round(100 * f)}% · ${t}`)));
+    } catch (e) {
+      setNotice(`The AI model could not start on this device (${(e as Error).message}), so word matching stays on.`);
+    } finally {
+      setProgress(null);
+    }
+  }
+
+  async function send(message: string) {
+    if (!message.trim() || busy) return;
+    setBusy(true);
+    setText("");
+    setMessages((m) => [...m, { from: "owner", lines: [message] }]);
+    try {
+      let intent: Intent | null = null;
+      let via = "word matching";
+      if (llm) {
+        intent = await llm.parse(message, design).catch(() => null);
+        via = intent ? "AI model" : "word matching (the AI's answer did not fit the form)";
+      }
+      intent ??= parseRules(message);
+      const applied = applyIntent(design, intent, (location) => location in climate);
+      const before = await analyse(model, design);
+      const after = applied.changed.length ? await analyse(model, applied.design) : before;
+      if (applied.changed.length) onDesign(applied.design);
+      const lines = reply({ before, after, changed: applied.changed, rejected: applied.rejected, question: intent.question, bill });
+      setMessages((m) => [...m, { from: "app", lines, via }]);
+    } catch (e) {
+      setMessages((m) => [...m, { from: "app", lines: [`Something went wrong: ${(e as Error).message}`] }]);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className="card assistant" aria-labelledby="assistant-title">
+      <h2 id="assistant-title">Ask in your own words</h2>
+      <p className="muted">
+        Describe the villa or ask what to change. The form updates, and every number in the answer comes from the heat model.
+      </p>
+      {messages.length > 0 && (
+        <ol className="messages" aria-live="polite">
+          {messages.map((m, i) => (
+            <li key={i} className={`message from-${m.from}`}>
+              {m.lines.map((line, k) => (
+                <p key={k}>{line}</p>
+              ))}
+              {m.via && <span className="via">Understood with {m.via}</span>}
+            </li>
+          ))}
+        </ol>
+      )}
+      <form
+        className="ask"
+        onSubmit={(e) => {
+          e.preventDefault();
+          void send(text);
+        }}
+      >
+        <input
+          aria-label="Your message"
+          placeholder="e.g. a G+1 courtyard villa in Al Ain facing east"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          disabled={busy}
+        />
+        <button type="submit" disabled={busy || !text.trim()}>
+          Send
+        </button>
+      </form>
+      <div className="examples">
+        {EXAMPLES.map((x) => (
+          <button type="button" key={x} onClick={() => void send(x)} disabled={busy}>
+            {x}
+          </button>
+        ))}
+      </div>
+      <p className="ai-status">
+        {llm ? (
+          <>Using the AI model ({LLM_MODEL.split("-q")[0]}), running on this device.</>
+        ) : progress ? (
+          <>Loading the AI model: {progress}</>
+        ) : webgpuAvailable() ? (
+          <>
+            Using word matching.{" "}
+            <button type="button" className="link" onClick={() => void turnOnAi()}>
+              Use the AI model instead
+            </button>{" "}
+            (downloads about 1 GB once and runs on this device; nothing is sent anywhere).
+          </>
+        ) : (
+          <>Using word matching: this browser cannot run the AI model (it needs WebGPU).</>
+        )}
+      </p>
+      {notice && <p className="warning">{notice}</p>}
+    </section>
+  );
+}

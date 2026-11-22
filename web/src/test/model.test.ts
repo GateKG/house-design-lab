@@ -1,0 +1,69 @@
+// The browser runs the exported ONNX files and must reproduce Python's golden cases: same model
+// matrix (encoding) and the same heat per element. Uses models/uae_heat, or HDL_MODEL_DIR.
+import { existsSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { beforeAll, describe, expect, test } from "vitest";
+import type { Design } from "../domain/design";
+import { designFeatures } from "../domain/features";
+import { HeatModel, type ModelInfo, encode, outOfRange } from "../domain/model";
+
+const root = fileURLToPath(new URL("../../../", import.meta.url));
+const dir = resolve(root, process.env.HDL_MODEL_DIR ?? join("models", "uae_heat"));
+const present = existsSync(join(dir, "inputs.json"));
+
+interface Golden {
+  design: Design;
+  inputs: Record<string, number | null>;
+  expected_per_m2: Record<string, number>;
+  floor_area_m2: number;
+}
+
+const info: ModelInfo = { inputs: ["a", "kind"], categories: { kind: ["x", "y"] }, ranges: { a: [1, 2] }, elements: [], per_m2: true };
+
+describe("encoding", () => {
+  test("numbers go to single precision and categories to their position", () => {
+    const x = encode(info, [
+      { a: 0.35, kind: "y" },
+      { a: 2, kind: "unknown" },
+    ]);
+    expect(Array.from(x.slice(0, 2))).toEqual([Math.fround(0.35), 1]);
+    expect(x[2]).toBe(2);
+    expect(Number.isNaN(x[3])).toBe(true);
+  });
+
+  test("inputs outside the training range are reported", () => {
+    expect(outOfRange(info, { a: 1.5 })).toEqual([]);
+    expect(outOfRange(info, { a: 3 })).toEqual([{ input: "a", value: 3, min: 1, max: 2 }]);
+  });
+});
+
+// In CI the trained model must be there; locally the check waits until it has been trained.
+test.runIf(process.env.CI)("the trained model is in the repository", () => {
+  expect(present, dir).toBe(true);
+});
+
+describe.runIf(present)("the browser reproduces the trained model", () => {
+  const golden: Golden[] = present ? JSON.parse(readFileSync(join(dir, "golden_cases.json"), "utf-8")).cases : [];
+  let model: HeatModel;
+  beforeAll(async () => {
+    const info = JSON.parse(readFileSync(join(dir, "inputs.json"), "utf-8"));
+    model = await HeatModel.load(info, async (e) => readFileSync(join(dir, `${e}.onnx`)));
+  });
+
+  test.each(golden.map((g, i) => [i, g] as const))("golden case %i", async (_, g) => {
+    const row = designFeatures(g.design);
+    const x = encode(model.info, [row]);
+    model.info.inputs.forEach((name, j) => {
+      const want = g.inputs[name];
+      if (want === null) expect(Number.isNaN(x[j]), name).toBe(true);
+      else expect(x[j], name).toBe(Math.fround(want));
+    });
+    const [got] = await model.predictRaw([row]);
+    for (const [element, want] of Object.entries(g.expected_per_m2)) {
+      expect(Math.abs(got[element] - want), element).toBeLessThanOrEqual(0.01); // kWh per m2 a year
+    }
+    const [kwh] = await model.predict([row]);
+    expect(kwh[model.info.elements[0]]).toBeCloseTo(got[model.info.elements[0]] * g.floor_area_m2, 6);
+  });
+});

@@ -1,0 +1,32 @@
+# House Design Lab website
+
+A static React + TypeScript site. It runs the UAE heat model in the browser (onnxruntime-web), so
+nothing a visitor enters leaves the page. The main README covers the whole project.
+
+## Commands (run in `web/`)
+
+| Command | What it does |
+| --- | --- |
+| `npm ci` | Install the exact versions in `package-lock.json` (Node 22 or newer) |
+| `npm run sync-model` | Copy the trained model from `../models/uae_heat` into `public/model/` (also runs before `dev` and `build`) |
+| `npm run dev` | Local site at http://localhost:5173 |
+| `npm test` | Unit, contract and integration tests (Vitest) |
+| `npm run typecheck` / `npm run lint` | TypeScript and oxlint checks |
+| `npm run build` | Production build in `dist/` |
+
+Set `HDL_MODEL_DIR` (a path relative to the repository root) to use another model folder.
+
+## Layout
+
+- `src/domain/`: the villa design, plan geometry and model inputs (ports of the Python code in
+  `src/hdl/`), the ONNX model runner, change ranking and electricity bills.
+- `src/assistant/`: "Ask in your own words". A parser turns the owner's message into settings and a
+  question type (`intent.ts`): the in-browser LLM (`llm.ts`, Qwen3 through WebLLM, optional) or word
+  matching (`rules.ts`). The app checks every request against the design schema and writes the answer
+  itself from the model's numbers (`reply.ts`).
+- `src/ui/`: the page's components.
+- `src/test/`: tests. `parity.test.ts` and `model.test.ts` check that the browser computes exactly what
+  Python computes, using fixtures from `uv run hdl web-fixtures` and the model's `golden_cases.json`.
+
+Open the site with `#assistant-eval` at the end of the address to score both parsers on the labelled
+messages in `src/assistant/cases.json`.

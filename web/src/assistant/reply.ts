@@ -1,0 +1,81 @@
+// The assistant's answers are written here, by the app, from the model's numbers. The LLM never
+// writes a sentence or a number the owner sees; it only chooses settings and a question type.
+import { type Design, label, schema } from "../domain/design";
+import { ELEMENTS, type Analysis, type Option } from "../domain/rank";
+import { ELEMENT_INFO, ORIENTATION_LABEL, aed, kwh, pct } from "../ui/format";
+import type { Question, Rejected } from "./intent";
+
+export function valueText(field: string, value: string | number): string {
+  const p = schema.properties[field];
+  if (field === "front_faces") return ORIENTATION_LABEL[String(value)] ?? String(value);
+  if (!p?.enum) return `${value}${p?.["x-unit"] === "m2" ? " m²" : p?.["x-unit"] === "%" ? "%" : ""}`;
+  const text = label(field, value);
+  return text === String(value) ? text.charAt(0).toUpperCase() + text.slice(1) : text;
+}
+
+// short names for replies: the form titles without their explanations in brackets
+export const fieldTitle = (field: string) => (schema.properties[field]?.title ?? field).replace(/\s*\(.*\)\s*$/, "");
+
+interface ReplyInput {
+  before: Analysis;
+  after: Analysis;
+  changed: string[];
+  rejected: Rejected[];
+  question: Question;
+  bill: (heatKwh: number) => number; // yearly bill in AED for a yearly heat
+}
+
+function optionLine(o: Option, bill: (heat: number) => number, base: number): string {
+  return `${o.change.label}: about ${kwh(o.saving, 2)} less heat a year (${pct(o.savingPct)}), roughly ${aed(bill(base) - bill(o.heat.total))} a year off the bill.`;
+}
+
+export function reply({ before, after, changed, rejected, question, bill }: ReplyInput): string[] {
+  const lines: string[] = [];
+  const design: Design = after.design;
+  if (changed.length) lines.push(`Updated: ${changed.map((f) => `${fieldTitle(f)} → ${valueText(f, design[f])}`).join("; ")}.`);
+  for (const r of rejected) lines.push(`Left as it was: ${fieldTitle(r.field)} ${valueText(r.field, r.value)}, ${r.reason}.`);
+
+  const total = after.heat.total;
+  if (changed.length) {
+    const diff = total - before.heat.total;
+    const money = bill(before.heat.total) - bill(total);
+    lines.push(
+      `Heat a year: ${kwh(before.heat.total)} → ${kwh(total)} (${diff <= 0 ? "−" : "+"}${pct((100 * Math.abs(diff)) / before.heat.total)}), ` +
+        `about ${aed(Math.abs(money))} ${money >= 0 ? "less" : "more"} a year on the bill.`,
+    );
+  }
+
+  const gains = ELEMENTS.filter((e) => after.heat[e] > 0).sort((a, b) => after.heat[b] - after.heat[a]);
+  const gross = gains.reduce((s, e) => s + after.heat[e], 0);
+  const share = (e: (typeof ELEMENTS)[number]) => `${ELEMENT_INFO[e].label.toLowerCase()} (${pct((100 * after.heat[e]) / gross)})`;
+  const helpful = after.options.filter((o) => o.saving > 0);
+  const top = (cost?: "free" | "paid") => helpful.filter((o) => !cost || o.change.cost === cost);
+
+  switch (question) {
+    case "biggest_source":
+      lines.push(`Most heat comes in through the ${share(gains[0])}, then the ${share(gains[1])} and the ${share(gains[2])}.`);
+      break;
+    case "best_free":
+    case "best_paid": {
+      const cost = question === "best_free" ? "free" : "paid";
+      const best = top(cost).slice(0, 2);
+      if (!best.length) lines.push(`No ${cost === "free" ? "free" : "paid"} single change lowers the heat for this villa.`);
+      else lines.push(`Best ${cost === "free" ? "free changes" : "upgrades"}:`, ...best.map((o) => optionLine(o, bill, total)));
+      break;
+    }
+    case "best_overall": {
+      const best = top().slice(0, 3);
+      if (!best.length) lines.push("No single change lowers the heat for this villa.");
+      else lines.push("Changes that would cut the heat most:", ...best.map((o) => optionLine(o, bill, total)));
+      break;
+    }
+    default:
+      if (!changed.length && !rejected.length) {
+        lines.push(
+          `Your villa takes in about ${kwh(total)} of heat a year (${kwh(total / Number(design.floor_area_m2))} per m²); most comes in through the ${share(gains[0])}.`,
+          "Tell me about the villa (for example: “a two-floor L-shaped villa in Dubai, 600 m², front facing south, single glazing”) or ask what to change.",
+        );
+      }
+  }
+  return lines;
+}

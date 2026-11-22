@@ -41,3 +41,7 @@ results/*.log
 
 # Superseded simulation runs kept locally
 data/archive/
+models/uae_heat_dev/
+web/public/model/
+.claude/
+web/.claude/
