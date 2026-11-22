@@ -1,0 +1,42 @@
+{
+ "set": "test",
+ "description": {
+  "n": 925,
+  "seed": 2026,
+  "minimum_per_zone": 30,
+  "mode": "realistic",
+  "pairs": 925,
+  "prefix": "v",
+  "note": "representative UAE villas; see src/hdl/sim/population.py"
+ },
+ "n_runs_planned": 14952,
+ "villas_by_zone": {
+  "abu_dhabi": 139,
+  "al_ain": 112,
+  "al_dhafra": 47,
+  "dubai": 279,
+  "fujairah": 58,
+  "ras_al_khaimah": 85,
+  "sharjah": 205
+ },
+ "schema_version": "2.0.0",
+ "usage_file_sha256": "28e07e7a0e141fb0c310990fee5890cceb6cf655f3c41cada9cff8daba6789ef",
+ "energyplus_version": "EnergyPlus, Version 26.2.0-4bd7a1f26f",
+ "weather_sha256": {
+  "abu_dhabi": "3a6cf5e9958594ded80aaeb680116863cb859255874480bf3b9b5c57223d9a70",
+  "al_ain": "7a627cc81272cfbe27e84e75e100be43c338d753ac8a6f174348be32d8a3481d",
+  "dubai": "3fcf76c41969177cf01b03d2c617688bae08fbfadca72b2592ca8792ec825960",
+  "fujairah": "86c3460ea245b800e461d00c0e218f1509815346560f5d9ff913a0701d575ddb",
+  "ras_al_khaimah": "a4570c1e767bea4de2b75f4c41a711037a8b16890dfec65e0593158c4b11a37e",
+  "sharjah": "1249b9a7eb49740666eeb905ed5d3fc697500e323b63dc190ad3da983f4dc0aa"
+ },
+ "zones_not_yet_simulated": [
+  "al_dhafra"
+ ],
+ "started": "2026-11-22T13:06:43",
+ "finished": "2026-11-22T16:13:06",
+ "n_runs_recorded": 14198,
+ "n_runs_ok": 14198,
+ "n_runs_qa_passed": 14198,
+ "results_sha256": "029e86518e6b3867460d3c78c70f25544a000985fea3c852b4f6952c17fd52f7"
+}
