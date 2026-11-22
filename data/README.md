@@ -19,7 +19,7 @@ row counts for all of them are in [`manifest.json`](manifest.json), written by `
 |---|---|---|
 | `uae_usage.json` | How a villa is used in every simulation: 9 people per 365 m2, lighting 6.8 W/m2, appliances 5.4 W/m2, hourly profiles, 22 C thermostat | Akin, Nwagwu, Heeren & Hertwich (2023), UAE residential archetypes, Zenodo DOI 10.5281/zenodo.7907754 (CC BY 4.0) |
 | `uae_villa_population.json` | Villas by emirate and building period; Abu Dhabi buildings by region; the seven climate zones | Same study (6_UAE_Stock.xlsx); Statistics Centre Abu Dhabi, Real Estate 2024 (revised Census 2023), <https://census.scad.gov.ae/home/realestate> |
-| `abu_dhabi_villa_footprints.csv` | 64,513 villa-sized building outlines (120-600 m2): area, corners, compactness | Derived from Microsoft Global ML Building Footprints (release 2026-02-03), ODbL 1.0; this derived table is shared under ODbL |
+| `abu_dhabi_villa_footprints.csv` | 64,530 villa-sized building outlines (120-600 m2): area, corners, compactness, plan shape | Derived from Microsoft Global ML Building Footprints (release 2026-02-03), ODbL 1.0; this derived table is shared under ODbL |
 | `uae_electricity_tariffs.csv` | Residential tariffs of the four UAE utilities | The utilities' own tariff pages (URLs in the file) |
 
 ## Source extracts (`source/`)

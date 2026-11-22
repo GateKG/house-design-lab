@@ -49,3 +49,5 @@ web/.claude/
 data/uae_testset/runs.jsonl
 data/uae_trainset/runs.jsonl
 data/uae_*set/run.log
+# Report build output (rebuilt by report/build.py)
+report/*.pdf
