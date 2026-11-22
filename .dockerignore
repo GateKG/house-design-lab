@@ -1,0 +1,16 @@
+# Only what the API image needs is copied (see Dockerfile); keep the build context small.
+.git
+.venv
+**/__pycache__
+**/node_modules
+web
+mlruns
+results
+data/raw
+data/source
+data/archive
+data/uae_testset
+data/uae_trainset
+models/uae_heat_dev
+models/**/*.txt
+.env

@@ -1,0 +1,23 @@
+{
+ "design": {
+  "location": "abu_dhabi",
+  "floor_area_m2": 500,
+  "floors": 2,
+  "upper_floor_pct": 100,
+  "roof_room": "none",
+  "shape": "box",
+  "front_faces": "W",
+  "glass_front_pct": 40,
+  "glass_back_pct": 20,
+  "glass_left_pct": 20,
+  "glass_right_pct": 20,
+  "glass_type": "single_clear",
+  "walls": "none",
+  "roof": "none",
+  "wall_colour": "dark",
+  "roof_colour": "dark",
+  "shading": "none",
+  "roof_shade": "none",
+  "air_tightness": "leaky"
+ }
+}

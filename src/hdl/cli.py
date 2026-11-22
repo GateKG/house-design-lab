@@ -150,6 +150,46 @@ def _cmd_evaluate_uae(args: argparse.Namespace) -> None:
     print(f"Written: {out}")
 
 
+def _cmd_serve(args: argparse.Namespace) -> None:
+    from .serve import serve
+
+    server = serve(args.host, args.port)
+    folder = server.RequestHandlerClass.model.folder
+    print(f"House Design Lab API on http://{args.host}:{server.server_address[1]} (model: {folder})")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        server.shutdown()
+
+
+def _cmd_evaluate_egypt(args: argparse.Namespace) -> None:
+    from .evaluation import egypt_transfer
+    from .models import tracking
+
+    path_in = config.DATA_DIR / "uae_testset" / "runs.jsonl"
+    with tracking.run("egypt-transfer", "Egyptian (Cairo) model on UAE villas", {"results": str(path_in)}) as t:
+        res = egypt_transfer.run(path_in)
+        t.metrics(res["home_check"], "home_")
+        t.metrics({k: v for k, v in res["level"].items() if isinstance(v, float)}, "uae_")
+        t.metrics({k: v for k, v in res["ranking"].items() if isinstance(v, float)}, "uae_t3_")
+        res["mlflow_run_id"] = t.run_id
+    res["git_commit"] = tracking.git_commit()
+    out = _write_result("egypt_transfer", res)
+    home, lvl, rk = res["home_check"], res["level"], res["ranking"]
+    print(f"Egyptian model on held-out Egyptian runs: CV(RMSE) {home['cv_rmse_pct']:.1f}%, R2 {home['r2']:.3f}")
+    print(
+        f"On {res['villas']} UAE villas (site energy): CV(RMSE) {lvl['cv_rmse_pct']:.1f}%, "
+        f"bias {lvl['nmbe_pct']:+.1f}%, Spearman {lvl['spearman']:.2f}; "
+        f"{res['villas_with_inputs_outside_training']:.0%} of villas outside its inputs"
+    )
+    print(
+        f"Best change in its top 3 for {rk['target3_top3_hit']:.0%} "
+        f"(rule of thumb {rk['rule_of_thumb_top3_hit']:.0%}); "
+        f"{res['change_runs_invisible_to_it']:.0%} of change runs look identical to it"
+    )
+    print(f"Written: {out}")
+
+
 def _cmd_train(args: argparse.Namespace) -> None:
     import pandas as pd
 
@@ -349,6 +389,12 @@ def build_parser() -> argparse.ArgumentParser:
     rk.set_defaults(func=_cmd_evaluate_us_ranking)
     ua = sub.add_parser("evaluate-uae", help="Score the US model on the Abu Dhabi villa test set (transfer).")
     ua.set_defaults(func=_cmd_evaluate_uae)
+    eg = sub.add_parser("evaluate-egypt", help="Score a model trained on Egyptian (Cairo) runs on the UAE villas.")
+    eg.set_defaults(func=_cmd_evaluate_egypt)
+    sv = sub.add_parser("serve", help="Serve the UAE heat model as a JSON API (POST /predict, POST /rank).")
+    sv.add_argument("--host", default="127.0.0.1")
+    sv.add_argument("--port", type=int, default=8000)
+    sv.set_defaults(func=_cmd_serve)
     tr = sub.add_parser("train", help="Train the final heat models on all US homes and save them to models/.")
     tr.set_defaults(func=_cmd_train)
 
