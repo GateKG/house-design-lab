@@ -3,18 +3,26 @@
 import { useEffect, useState } from "react";
 import cases from "../assistant/cases.json";
 import { type Case, type Score, score } from "../assistant/evaluate";
+import { generateCases } from "../assistant/generate";
 import { LLM_MODEL, LlmParser, webgpuAvailable } from "../assistant/llm";
 import { parseRules } from "../assistant/rules";
 import { defaults } from "../domain/design";
 import { pct } from "./format";
 
-type Results = Record<string, { dev: Score; heldout: Score }>;
-const sets = cases as unknown as { dev: Case[]; heldout: Case[] };
+type SetName = "generated" | "dev" | "heldout";
+type Results = Record<string, Record<SetName, Score>>;
+const sets: Record<SetName, Case[]> = { generated: generateCases(), ...(cases as unknown as { dev: Case[]; heldout: Case[] }) };
+const SET_NAMES: [SetName, string][] = [
+  ["generated", "generated"],
+  ["dev", "dev"],
+  ["heldout", "held-out"],
+];
 
 function Table({ results }: { results: Results }) {
   const rows: [string, (s: Score) => number][] = [
     ["Settings found (recall)", (s) => s.fieldRecall],
     ["Settings right (precision)", (s) => s.fieldPrecision],
+    ["F1 (target 0.90)", (s) => s.fieldF1],
     ["Question type right", (s) => s.questionAccuracy],
     ["Whole message right", (s) => s.exactMatch],
   ];
@@ -24,21 +32,27 @@ function Table({ results }: { results: Results }) {
         <tr>
           <th />
           {Object.keys(results).map((p) => (
-            <th key={p} colSpan={2}>
+            <th key={p} colSpan={3}>
               {p}
             </th>
           ))}
         </tr>
         <tr>
           <th />
-          {Object.keys(results).flatMap((p) => [<th key={`${p}d`}>dev ({sets.dev.length})</th>, <th key={`${p}h`}>held-out ({sets.heldout.length})</th>])}
+          {Object.keys(results).flatMap((p) =>
+            SET_NAMES.map(([k, name]) => (
+              <th key={`${p}${k}`}>
+                {name} ({sets[k].length})
+              </th>
+            )),
+          )}
         </tr>
       </thead>
       <tbody>
         {rows.map(([name, f]) => (
           <tr key={name}>
             <th>{name}</th>
-            {Object.values(results).flatMap((r) => [<td key={`${name}d`}>{pct(100 * f(r.dev))}</td>, <td key={`${name}h`}>{pct(100 * f(r.heldout))}</td>])}
+            {Object.entries(results).flatMap(([p, r]) => SET_NAMES.map(([k]) => <td key={`${p}${k}`}>{pct(100 * f(r[k]))}</td>))}
           </tr>
         ))}
       </tbody>
@@ -52,7 +66,11 @@ export function AssistantEval() {
 
   useEffect(() => {
     void (async () => {
-      const rules = { dev: await score(sets.dev, parseRules), heldout: await score(sets.heldout, parseRules) };
+      const rules = {
+        generated: await score(sets.generated, parseRules),
+        dev: await score(sets.dev, parseRules),
+        heldout: await score(sets.heldout, parseRules),
+      };
       setResults((r) => ({ ...r, "Word matching": rules }));
     })();
   }, []);
@@ -62,7 +80,11 @@ export function AssistantEval() {
       const llm = await LlmParser.load((t) => setStatus(t));
       const parse = (text: string) => llm.parse(text, defaults());
       setStatus("Scoring…");
-      const res = { dev: await score(sets.dev, parse), heldout: await score(sets.heldout, parse) };
+      const res = {
+        generated: await score(sets.generated, parse),
+        dev: await score(sets.dev, parse),
+        heldout: await score(sets.heldout, parse),
+      };
       setResults((r) => ({ ...r, [LLM_MODEL]: res }));
       setStatus("Done.");
     } catch (e) {
@@ -74,7 +96,8 @@ export function AssistantEval() {
     <main className="app">
       <h1>Assistant scores</h1>
       <p className="muted">
-        Labelled owner messages from src/assistant/cases.json. The dev set guided the word-matching rules; the held-out set did not.
+        300 generated owner messages (src/assistant/generate.ts) and hand-written ones (src/assistant/cases.json). The dev set guided the
+        word-matching rules; the generated and held-out sets did not.
       </p>
       <Table results={results} />
       <p>

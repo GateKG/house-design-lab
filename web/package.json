@@ -12,7 +12,8 @@
     "test": "vitest run",
     "sync-model": "node scripts/sync-model.mjs",
     "predev": "npm run sync-model",
-    "prebuild": "npm run sync-model"
+    "prebuild": "npm run sync-model",
+    "eval:assistant": "node scripts/eval-assistant.mjs"
   },
   "dependencies": {
     "@mlc-ai/web-llm": "0.2.87",

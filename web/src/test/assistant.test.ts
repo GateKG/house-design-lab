@@ -2,12 +2,13 @@ import { describe, expect, test } from "vitest";
 import cases from "../assistant/cases.json";
 import { type Case, score } from "../assistant/evaluate";
 import { applyIntent, intentSchema, readIntent } from "../assistant/intent";
-import { reply } from "../assistant/reply";
+import { generateCases } from "../assistant/generate";
+import { reply, valueText } from "../assistant/reply";
 import { parseRules } from "../assistant/rules";
 import { systemPrompt } from "../assistant/llm";
-import { defaults, isValid, schema } from "../domain/design";
-import { type Predictor, analyse } from "../domain/rank";
-import { kwh } from "../ui/format";
+import { catalogue, defaults, isValid, schema } from "../domain/design";
+import { ELEMENTS, type Predictor, analyse } from "../domain/rank";
+import { aed, kwh, pct } from "../ui/format";
 
 const sets = cases as unknown as { dev: Case[]; heldout: Case[] };
 const everywhere = () => true;
@@ -111,4 +112,36 @@ test("replies use the short name of a setting", async () => {
   expect(fieldTitle("floor_area_m2")).toBe("Built-up floor area");
   expect(fieldTitle("glass_front_pct")).toBe("Glass on the front");
   expect(fieldTitle("shape")).toBe("Plan shape");
+});
+
+describe("no number in a reply differs from the model's", () => {
+  // Every number the assistant shows must be one the app formatted from the analysis, the design or the
+  // change catalogue. A number made up anywhere (for example by a language model) would fail this check.
+  const bill = (h: number) => 2000 + h / 25;
+
+  function facts(before: Awaited<ReturnType<typeof analyse>>, after: Awaited<ReturnType<typeof analyse>>): string {
+    const out = [kwh(before.heat.total), kwh(after.heat.total), kwh(after.heat.total / Number(after.design.floor_area_m2))];
+    const diff = Math.abs(after.heat.total - before.heat.total);
+    out.push(pct((100 * diff) / before.heat.total), aed(Math.abs(bill(before.heat.total) - bill(after.heat.total))));
+    const gross = ELEMENTS.reduce((s, e) => s + Math.max(0, after.heat[e]), 0);
+    for (const e of ELEMENTS) out.push(pct((100 * after.heat[e]) / gross));
+    for (const o of after.options) out.push(kwh(o.saving, 2), pct(o.savingPct), aed(bill(after.heat.total) - bill(o.heat.total)));
+    for (const [k, v] of Object.entries(after.design)) out.push(valueText(k, v));
+    for (const c of catalogue) out.push(c.label);
+    out.push("“a two-floor L-shaped villa in Dubai, 600 m², front facing south, single glazing”", "250 to 1200 here", "250 to 700 here");
+    return out.join(" | ");
+  }
+
+  test.each(generateCases(40, 7).map((c, i) => [i, c] as const))("generated message %i", async (_, c) => {
+    const design = defaults();
+    const intent = parseRules(c.text);
+    const applied = applyIntent(design, intent, everywhere);
+    const before = await analyse(fake, design);
+    const after = await analyse(fake, applied.design);
+    const known = facts(before, after);
+    for (const question of ["summary", "biggest_source", "best_free", "best_paid", "best_overall"] as const) {
+      const text = reply({ before, after, changed: applied.changed, rejected: applied.rejected, question, bill }).join(" ");
+      for (const n of text.match(/\d[\d,]*(?:\.\d+)?/g) ?? []) expect(known, `${n} in: ${text}`).toContain(n);
+    }
+  });
 });

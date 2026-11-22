@@ -22,6 +22,7 @@ export interface Score {
   cases: number;
   fieldRecall: number; // stated settings recovered with the right value
   fieldPrecision: number; // settings returned that were stated and right
+  fieldF1: number; // harmonic mean of the two (the proposal's measure)
   questionAccuracy: number;
   exactMatch: number; // every setting and the question right
   failures: CaseResult[];
@@ -43,10 +44,13 @@ export async function score(cases: Case[], parse: (text: string) => Promise<Inte
   const stated = cases.reduce((s, c) => s + Object.keys(c.set).length, 0);
   const correct = results.reduce((s, r) => s + r.correct, 0);
   const returned = results.reduce((s, r) => s + r.correct + r.wrong.length + r.extra.length, 0);
+  const recall = stated ? correct / stated : 1;
+  const precision = returned ? correct / returned : 1;
   return {
     cases: cases.length,
-    fieldRecall: stated ? correct / stated : 1,
-    fieldPrecision: returned ? correct / returned : 1,
+    fieldRecall: recall,
+    fieldPrecision: precision,
+    fieldF1: recall + precision ? (2 * recall * precision) / (recall + precision) : 0,
     questionAccuracy: results.filter((r) => r.questionOk).length / cases.length,
     exactMatch: results.filter((r) => r.exact).length / cases.length,
     failures: results.filter((r) => !r.exact),
