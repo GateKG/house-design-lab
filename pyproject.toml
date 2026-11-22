@@ -1,0 +1,46 @@
+[project]
+name = "house-design-lab"
+version = "0.1.0"
+description = "See where the heat gets into a UAE villa, and which design change keeps the most of it out."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+authors = [{ name = "Ghaith Al Mehairbi" }]
+dependencies = [
+    "jsonschema>=4.23",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "pyarrow>=17",
+]
+
+[project.scripts]
+hdl = "hdl.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hdl"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "energyplus: needs EnergyPlus (set HDL_ENERGYPLUS_DIR); skipped otherwise",
+]

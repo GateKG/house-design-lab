@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Settings and secrets (copy .env.example to .env)
+.env
+
+# Node / website
+node_modules/
+web/dist/
+web/coverage/
+playwright-report/
+test-results/
+
+# Experiment tracking (summaries are committed under results/)
+mlruns/
+mlartifacts/
+
+# Large or downloaded data (see data/README.md for how to get it)
+data/raw/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

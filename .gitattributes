@@ -1,0 +1,8 @@
+# Normalise line endings; keep data files byte-for-byte (their SHA-256 values are recorded).
+* text=auto eol=lf
+*.epw -text
+*.jsonl -text
+*.parquet binary
+*.onnx binary
+*.png binary
+*.pdf binary
