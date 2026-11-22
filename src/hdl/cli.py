@@ -41,7 +41,9 @@ def _cmd_data(args: argparse.Namespace) -> None:
     }
     failed = [c for group in results.values() for c in group if not c["passed"]]
     config.RESULTS_DIR.mkdir(exist_ok=True)
-    (config.RESULTS_DIR / "data_checks.json").write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8")
+    (config.RESULTS_DIR / "data_checks.json").write_text(
+        json.dumps(results, indent=1) + "\n", encoding="utf-8", newline="\n"
+    )
     sources = sorted(p for p in build.SOURCE.iterdir() if p.is_file())
     manifest.write_manifest(sources + list(paths.values()))
     for group, items in results.items():
@@ -55,7 +57,7 @@ def _cmd_data(args: argparse.Namespace) -> None:
 def _write_result(name: str, payload: dict) -> Path:
     config.RESULTS_DIR.mkdir(exist_ok=True)
     path = config.RESULTS_DIR / f"{name}.json"
-    path.write_text(json.dumps(payload, indent=1, default=float) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(payload, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
     return path
 
 

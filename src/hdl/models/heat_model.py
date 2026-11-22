@@ -97,4 +97,4 @@ class HeatModel:
             "seed": self.seed,
             "targets": list(self.models),
         }
-        (folder / "model.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
+        (folder / "model.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8", newline="\n")

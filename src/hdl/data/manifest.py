@@ -41,5 +41,5 @@ def entry(path: Path) -> dict:
 def write_manifest(paths: list[Path], out: Path | None = None) -> dict:
     out = out or config.DATA_DIR / "manifest.json"
     data = {"files": [entry(p) for p in sorted(paths)]}
-    out.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+    out.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8", newline="\n")
     return data

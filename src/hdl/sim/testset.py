@@ -164,7 +164,7 @@ def run_testset(
     if max_villas is not None:
         keep = {f"v{i:03d}" for i in range(max_villas)}
         runs = [r for r in runs if r["villa_id"] in keep]
-    (out_dir / "designs.json").write_text(json.dumps(designs, indent=1), encoding="utf-8")
+    (out_dir / "designs.json").write_text(json.dumps(designs, indent=1), encoding="utf-8", newline="\n")
 
     results_path = out_dir / "runs.jsonl"
     done = read_results(results_path)
@@ -209,5 +209,5 @@ def run_testset(
         n_runs_qa_passed=sum(r["qa_passed"] for r in recs),
         results_sha256=sha256(results_path),
     )
-    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8", newline="\n")
     return manifest

@@ -6,3 +6,5 @@
 *.onnx binary
 *.png binary
 *.pdf binary
+*.csv -text
+*.xlsx binary
