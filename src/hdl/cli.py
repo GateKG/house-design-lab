@@ -151,6 +151,20 @@ def _cmd_evaluate_uae(args: argparse.Namespace) -> None:
     print(f"Written: {out}")
 
 
+def _cmd_findings(args: argparse.Namespace) -> None:
+    from .evaluation.findings import findings, top_lines
+    from .models import tracking
+    from .sim.testset import results_file
+    from .uae_model import load_table
+
+    res = findings(load_table(results_file(config.DATA_DIR / "uae_testset")))
+    res["git_commit"] = tracking.git_commit()
+    out = _write_result("findings", res)
+    for line in top_lines(res):
+        print(line)
+    print(f"Written: {out}")
+
+
 def _cmd_pack_runs(args: argparse.Namespace) -> None:
     import hashlib
 
@@ -426,6 +440,8 @@ def build_parser() -> argparse.ArgumentParser:
     ua.set_defaults(func=_cmd_evaluate_uae)
     eg = sub.add_parser("evaluate-egypt", help="Score a model trained on Egyptian (Cairo) runs on the UAE villas.")
     eg.set_defaults(func=_cmd_evaluate_egypt)
+    fd = sub.add_parser("findings", help="Which changes matter most: medians over the simulated test villas.")
+    fd.set_defaults(func=_cmd_findings)
     pk = sub.add_parser("pack-runs", help="Store a finished simulation set compactly as runs.jsonl.gz.")
     pk.add_argument("--set", choices=["test", "train"], default="test")
     pk.set_defaults(func=_cmd_pack_runs)
