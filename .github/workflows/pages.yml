@@ -16,7 +16,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  quality-gate:
+    # the accuracy check the proposal promised: no deploy unless the shipped model's scores clear the floors
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run pytest tests/test_quality_gate.py tests/test_serve.py
+
   build:
+    needs: quality-gate
     runs-on: ubuntu-latest
     defaults:
       run:
