@@ -1,0 +1,86 @@
+{
+ "us_homes": [
+  {
+   "check": "shape: enough homes",
+   "passed": true,
+   "detail": "53,038 homes x 59 columns"
+  },
+  {
+   "check": "shape: every model column present",
+   "passed": true,
+   "detail": "missing: []"
+  },
+  {
+   "check": "types: numeric inputs are numbers, categories are text",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "missing: no missing heat values",
+   "passed": true,
+   "detail": "0 missing"
+  },
+  {
+   "check": "missing: no input more than 50% missing",
+   "passed": true,
+   "detail": "most missing: duct_insulation_r_ip 1.6%"
+  },
+  {
+   "check": "duplicates: one row per home",
+   "passed": true,
+   "detail": "0 duplicate homes"
+  },
+  {
+   "check": "ranges: values inside physical limits",
+   "passed": true,
+   "detail": "all inside"
+  },
+  {
+   "check": "categories: every category has 1-40 levels",
+   "passed": true,
+   "detail": "garage=4, wall_structure=3, attic_type=2, foundation_type=6, slab_insulation=6, floor_insulation=5, cooling_type=3, usage_level=3, lighting=3, ceiling_fan=2, eaves=1, overhangs=1"
+  },
+  {
+   "check": "leakage: no simulation output used as an input",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "physics: heat elements add up to the total (median gap < 1%)",
+   "passed": true,
+   "detail": "median gap 0.26%, 95th percentile 1.67%"
+  },
+  {
+   "check": "physics: windows bring heat in for at least 95% of homes",
+   "passed": true,
+   "detail": "100.0%"
+  }
+ ],
+ "az_upgrades": [
+  {
+   "check": "shape: upgrade rows present",
+   "passed": true,
+   "detail": "23,793 rows, 5,500 homes"
+  },
+  {
+   "check": "duplicates: one row per home and upgrade",
+   "passed": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "check": "ranges: heat before and after is positive",
+   "passed": true,
+   "detail": "0 rows not positive"
+  },
+  {
+   "check": "physics: better windows cut heat in at least 90% of homes",
+   "passed": true,
+   "detail": "99.9%"
+  },
+  {
+   "check": "physics: a more efficient AC changes no heat (median change < 1%)",
+   "passed": true,
+   "detail": "median change 0.032%"
+  }
+ ]
+}

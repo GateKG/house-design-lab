@@ -7,10 +7,18 @@ requires-python = ">=3.12,<3.13"
 license = "MIT"
 authors = [{ name = "Ghaith Al Mehairbi" }]
 dependencies = [
+    "duckdb>=1.1",
     "jsonschema>=4.23",
+    "lightgbm>=4.5",
+    "matplotlib>=3.9",
+    "mlflow>=3.0",
     "numpy>=2.0",
+    "openpyxl>=3.1",
+    "optuna>=4.0",
     "pandas>=2.2",
     "pyarrow>=17",
+    "requests>=2.32",
+    "scikit-learn>=1.5",
 ]
 
 [project.scripts]

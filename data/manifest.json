@@ -1,0 +1,46 @@
+{
+ "files": [
+  {
+   "path": "data/processed/az_upgrades.parquet",
+   "bytes": 213628,
+   "rows": 23793,
+   "sha256": "147c277f50934e3237667b3cddafbc579f433f5c9177e97f1f03e809e4bb605a"
+  },
+  {
+   "path": "data/processed/us_homes.parquet",
+   "bytes": 2576439,
+   "rows": 53038,
+   "sha256": "52d3b6f91eee249e7e4b2df78988053090f6ef2cb10a6530e5f17b6d21957ab2"
+  },
+  {
+   "path": "data/source/egypt_energy_consumption_dataset.xlsx",
+   "bytes": 1963942,
+   "rows": null,
+   "sha256": "22d0fb276010c9ed7d4ffab4817826bb77f3081a63d2a697d524019f904dad94"
+  },
+  {
+   "path": "data/source/resstock_component_loads_hot.parquet",
+   "bytes": 7193836,
+   "rows": 55013,
+   "sha256": "1b836c86af12eb7ddb356a0607010bfd5e3eb40cf4799fc1877ec7ee9ae43d72"
+  },
+  {
+   "path": "data/source/resstock_hot_sfd.parquet",
+   "bytes": 5968936,
+   "rows": 57742,
+   "sha256": "557cc55032ce9b79ba7162aa929547cd6e7c1e5e3ea7cec527d67275700bd1b7"
+  },
+  {
+   "path": "data/source/resstock_upgrades_AZ.parquet",
+   "bytes": 1885433,
+   "rows": 55098,
+   "sha256": "b1c5803eba629fac57fbebf9f19537d68ff83e8412cab2f535ac771b6173fd8a"
+  },
+  {
+   "path": "data/source/uci_energy_efficiency.csv",
+   "bytes": 41791,
+   "rows": 768,
+   "sha256": "614b2ce32e9d7d1545b0ee6348d6a29e9380a90946d72e3519be8ae392ea2303"
+  }
+ ]
+}

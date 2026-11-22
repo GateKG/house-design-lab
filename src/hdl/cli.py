@@ -24,9 +24,116 @@ def _cmd_sim_testset(args: argparse.Namespace) -> None:
     print(json.dumps(manifest, indent=1))
 
 
+def _cmd_data(args: argparse.Namespace) -> None:
+    import duckdb
+    import pandas as pd
+
+    from .data import build, checks, manifest
+
+    paths = build.build()
+    us = pd.read_parquet(paths["us_homes"])
+    az = pd.read_parquet(paths["az_upgrades"])
+    with duckdb.connect() as con:
+        ac_change = con.execute(build.ac_upgrade_heat_change_sql(build.SOURCE)).fetchone()[0]
+    results = {
+        "us_homes": checks.check_us_homes(us),
+        "az_upgrades": checks.check_az_upgrades(az, float(ac_change)),
+    }
+    failed = [c for group in results.values() for c in group if not c["passed"]]
+    config.RESULTS_DIR.mkdir(exist_ok=True)
+    (config.RESULTS_DIR / "data_checks.json").write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8")
+    sources = sorted(p for p in build.SOURCE.iterdir() if p.is_file())
+    manifest.write_manifest(sources + list(paths.values()))
+    for group, items in results.items():
+        for c in items:
+            print(f"[{'PASS' if c['passed'] else 'FAIL'}] {group}: {c['check']} ({c['detail']})")
+    if failed:
+        raise SystemExit(f"{len(failed)} data check(s) failed")
+    print(f"Data ready: {len(us):,} US homes, {len(az):,} upgrade rows. Manifest: data/manifest.json")
+
+
+def _write_result(name: str, payload: dict) -> Path:
+    config.RESULTS_DIR.mkdir(exist_ok=True)
+    path = config.RESULTS_DIR / f"{name}.json"
+    path.write_text(json.dumps(payload, indent=1, default=float) + "\n", encoding="utf-8")
+    return path
+
+
+def _cmd_evaluate_us(args: argparse.Namespace) -> None:
+    import pandas as pd
+
+    from .evaluation import us_breakdown
+    from .models import tracking
+
+    df = pd.read_parquet(config.DATA_DIR / "processed" / "us_homes.parquet")
+    with tracking.run("us-breakdown", "targets 1-2 on US homes", {"seeds": us_breakdown.SEEDS}) as t:
+        res = us_breakdown.run(df)
+        for key, val in res["summary"].items():
+            t.metrics({f"{key}_mean": val["mean"], f"{key}_std": val["std"]})
+        res["mlflow_run_id"] = t.run_id
+    res["git_commit"] = tracking.git_commit()
+    path = _write_result("us_breakdown", res)
+    s = res["summary"]
+    print(
+        f"Target 1: CV(RMSE) {s['target1_cv_rmse_pct']['mean']:.2f} ± {s['target1_cv_rmse_pct']['std']:.2f}% "
+        f"(baseline linear {s['baseline_linear_cv_rmse_pct']['mean']:.1f}%)"
+    )
+    print(
+        f"Target 2: largest source right {s['target2_accuracy']['mean']:.1%} ± {s['target2_accuracy']['std']:.1%} "
+        f"(baseline {s['baseline_zone_shares_target2_accuracy']['mean']:.1%})"
+    )
+    print(f"Written: {path}")
+
+
+def _cmd_evaluate_us_ranking(args: argparse.Namespace) -> None:
+    import pandas as pd
+
+    from .evaluation import us_ranking
+    from .models import tracking
+
+    base = pd.read_parquet(config.DATA_DIR / "source" / "resstock_hot_sfd.parquet")
+    ups = pd.read_parquet(config.DATA_DIR / "processed" / "az_upgrades.parquet")
+    with tracking.run("us-ranking", "target 3 on Arizona upgrade simulations", {"folds": us_ranking.FOLDS}) as t:
+        res = us_ranking.run(base, ups)
+        t.metrics(res)
+        res["mlflow_run_id"] = t.run_id
+    res["git_commit"] = tracking.git_commit()
+    path = _write_result("us_ranking", res)
+    print(
+        f"Target 3: best upgrade in the model's top 3 for {res['target3_top3_hit']:.1%} of {res['homes']:,} homes "
+        f"(fixed order {res['fixed_order_top3_hit']:.1%}); top-1 {res['top1_hit']:.1%} "
+        f"(fixed order {res['fixed_order_top1_hit']:.1%})"
+    )
+    print(f"Written: {path}")
+
+
+def _cmd_train(args: argparse.Namespace) -> None:
+    import pandas as pd
+
+    from .models import tracking
+    from .models.heat_model import HeatModel
+
+    df = pd.read_parquet(config.DATA_DIR / "processed" / "us_homes.parquet")
+    model = HeatModel.for_data(df, seed=0)
+    with tracking.run("us-heat-model", "final model, all US homes", model.params | {"rows": len(df)}) as t:
+        model.fit(df)
+        model.save(config.ROOT / "models" / "us_heat")
+        print(f"Saved {len(model.models)} models on {len(model.inputs)} inputs to models/us_heat (run {t.run_id})")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="hdl", description="House Design Lab command line.")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    ev = sub.add_parser("evaluate-us", help="Score targets 1 and 2 on unseen US homes (5 seeds, with baselines).")
+    ev.set_defaults(func=_cmd_evaluate_us)
+    rk = sub.add_parser("evaluate-us-ranking", help="Score target 3 on the Arizona upgrade simulations (5 folds).")
+    rk.set_defaults(func=_cmd_evaluate_us_ranking)
+    tr = sub.add_parser("train", help="Train the final heat models on all US homes and save them to models/.")
+    tr.set_defaults(func=_cmd_train)
+
+    data = sub.add_parser("data", help="Build the model tables with SQL, run the data checks, write the manifest.")
+    data.set_defaults(func=_cmd_data)
 
     sim = sub.add_parser("sim-testset", help="Simulate the Abu Dhabi villa test set in EnergyPlus (resumable).")
     sim.add_argument("--n", type=int, default=300, help="number of villas to sample (default 300)")
