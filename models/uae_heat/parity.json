@@ -1,0 +1,15 @@
+{
+ "rows_checked": 56850,
+ "parity_max_gap_kwh_per_m2": {
+  "heat_windows_m2": 0.00030777510028201505,
+  "heat_walls_m2": 0.0001389040609467429,
+  "heat_roof_m2": 6.143821919124548e-05,
+  "heat_floor_m2": 3.621943549347861e-05,
+  "heat_air_m2": 6.654785978810196e-05,
+  "heat_indoor_m2": 4.1867365332848294e-05
+ },
+ "limit": 0.01,
+ "passed": true,
+ "peak_max_gap_kw_per_m2": 9.496939898379075e-08,
+ "peak_limit": 0.0001
+}

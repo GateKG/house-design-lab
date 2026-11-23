@@ -1,0 +1,308 @@
+{
+ "inputs": [
+  "floor_area_m2",
+  "floors",
+  "n_levels",
+  "upper_floor_share",
+  "roof_room",
+  "n_blocks",
+  "envelope_to_floor",
+  "relative_compactness",
+  "surface_to_volume",
+  "footprint_bbox_fill",
+  "ground_per_floor",
+  "roof_per_floor",
+  "wall_per_floor",
+  "glass_per_floor",
+  "glass_u",
+  "glass_shgc",
+  "wall_u",
+  "roof_u",
+  "wall_absorptance",
+  "roof_absorptance",
+  "overhang_fraction",
+  "roof_shade_cover",
+  "ach",
+  "ua_glass_per_floor",
+  "ua_wall_per_floor",
+  "ua_roof_per_floor",
+  "roof_sun_per_floor",
+  "air_volume_per_floor",
+  "front_sin",
+  "front_cos",
+  "glass_N_per_floor",
+  "sun_glass_N_per_floor",
+  "wall_N_per_floor",
+  "sun_wall_N_per_floor",
+  "glass_E_per_floor",
+  "sun_glass_E_per_floor",
+  "wall_E_per_floor",
+  "sun_wall_E_per_floor",
+  "glass_S_per_floor",
+  "sun_glass_S_per_floor",
+  "wall_S_per_floor",
+  "sun_wall_S_per_floor",
+  "glass_W_per_floor",
+  "sun_glass_W_per_floor",
+  "wall_W_per_floor",
+  "sun_wall_W_per_floor",
+  "tmy3_cdd18",
+  "tmy3_cdh26",
+  "tmy3_t_mean_jja",
+  "tmy3_t_cool_design_0p4",
+  "tmy3_w_mean_jja_gkg",
+  "tmy3_rh_mean_jja",
+  "tmy3_ghi_annual_kwh_m2",
+  "tmy3_wind_mean",
+  "shape",
+  "location"
+ ],
+ "categories": {
+  "shape": [
+   "box",
+   "courtyard",
+   "h",
+   "l",
+   "long_box",
+   "t",
+   "u",
+   "z"
+  ],
+  "location": [
+   "abu_dhabi",
+   "al_ain",
+   "dubai",
+   "fujairah",
+   "ras_al_khaimah",
+   "sharjah"
+  ]
+ },
+ "ranges": {
+  "floor_area_m2": [
+   249.99999999999997,
+   1200.0000000000005
+  ],
+  "floors": [
+   1.0,
+   3.0
+  ],
+  "n_levels": [
+   1.0,
+   4.0
+  ],
+  "upper_floor_share": [
+   0.6,
+   1.0
+  ],
+  "roof_room": [
+   0.0,
+   1.0
+  ],
+  "n_blocks": [
+   1.0,
+   4.0
+  ],
+  "envelope_to_floor": [
+   1.0563271092401525,
+   3.210452031053163
+  ],
+  "relative_compactness": [
+   0.5547847024791377,
+   0.997226350337303
+  ],
+  "surface_to_volume": [
+   0.3860167896037461,
+   1.0113561678930332
+  ],
+  "footprint_bbox_fill": [
+   0.5539282287622653,
+   1.0
+  ],
+  "ground_per_floor": [
+   0.3157897160010405,
+   1.0
+  ],
+  "roof_per_floor": [
+   0.3157897160010405,
+   1.0
+  ],
+  "wall_per_floor": [
+   0.5903219460599445,
+   2.787253777359787
+  ],
+  "glass_per_floor": [
+   0.04899229427123396,
+   1.1022198445166849
+  ],
+  "glass_u": [
+   1.8,
+   5.6
+  ],
+  "glass_shgc": [
+   0.3,
+   0.8
+  ],
+  "wall_u": [
+   0.32,
+   2.2
+  ],
+  "roof_u": [
+   0.14,
+   1.3
+  ],
+  "wall_absorptance": [
+   0.3,
+   0.6
+  ],
+  "roof_absorptance": [
+   0.3,
+   0.7
+  ],
+  "overhang_fraction": [
+   0.0,
+   0.5
+  ],
+  "roof_shade_cover": [
+   0.0,
+   1.0
+  ],
+  "ach": [
+   0.2,
+   0.5
+  ],
+  "ua_glass_per_floor": [
+   0.10272017253759773,
+   5.778850909090909
+  ],
+  "ua_wall_per_floor": [
+   0.1192111104178584,
+   5.412494368633113
+  ],
+  "ua_roof_per_floor": [
+   0.04421056024014568,
+   1.3000000000000003
+  ],
+  "roof_sun_per_floor": [
+   0.0,
+   0.7
+  ],
+  "air_volume_per_floor": [
+   0.7199999999999999,
+   1.8000000000000005
+  ],
+  "front_sin": [
+   -1.0,
+   1.0
+  ],
+  "front_cos": [
+   -1.0,
+   1.0
+  ],
+  "glass_N_per_floor": [
+   0.005244943656729228,
+   0.4553766233766233
+  ],
+  "sun_glass_N_per_floor": [
+   0.0015854945926896994,
+   0.3075478946661848
+  ],
+  "wall_N_per_floor": [
+   0.066,
+   0.86946635895763
+  ],
+  "sun_wall_N_per_floor": [
+   0.0198,
+   0.5210836363636364
+  ],
+  "glass_E_per_floor": [
+   0.005196152422706632,
+   0.46137524052258216
+  ],
+  "sun_glass_E_per_floor": [
+   0.0015734830970187683,
+   0.3439611903375742
+  ],
+  "wall_E_per_floor": [
+   0.0681200336395311,
+   0.8636253803884797
+  ],
+  "sun_wall_E_per_floor": [
+   0.020436010091859334,
+   0.5181752282330878
+  ],
+  "glass_S_per_floor": [
+   0.005244943656729228,
+   0.4553766233766233
+  ],
+  "sun_glass_S_per_floor": [
+   0.0016364471221745817,
+   0.31319144602935495
+  ],
+  "wall_S_per_floor": [
+   0.066,
+   0.86946635895763
+  ],
+  "sun_wall_S_per_floor": [
+   0.020267601046347665,
+   0.5191293506493505
+  ],
+  "glass_W_per_floor": [
+   0.005196152422706632,
+   0.4553766233766233
+  ],
+  "sun_glass_W_per_floor": [
+   0.0015588457268119894,
+   0.3278711688311689
+  ],
+  "wall_W_per_floor": [
+   0.06669434453700208,
+   0.86946635895763
+  ],
+  "sun_wall_W_per_floor": [
+   0.020436010091859334,
+   0.521679815374578
+  ],
+  "tmy3_cdd18": [
+   3749.033333333333,
+   4178.375
+  ],
+  "tmy3_cdh26": [
+   36521.100000000006,
+   47286.0
+  ],
+  "tmy3_t_mean_jja": [
+   34.07554347826087,
+   37.411458333333336
+  ],
+  "tmy3_t_cool_design_0p4": [
+   43.0,
+   46.58199999999997
+  ],
+  "tmy3_w_mean_jja_gkg": [
+   13.166875521935903,
+   20.859107768964996
+  ],
+  "tmy3_rh_mean_jja": [
+   35.30072463768116,
+   62.76721014492754
+  ],
+  "tmy3_ghi_annual_kwh_m2": [
+   2174.737,
+   2237.629
+  ],
+  "tmy3_wind_mean": [
+   2.8708561643835617,
+   3.9815639269406393
+  ]
+ },
+ "elements": [
+  "heat_windows_m2",
+  "heat_walls_m2",
+  "heat_roof_m2",
+  "heat_floor_m2",
+  "heat_air_m2",
+  "heat_indoor_m2"
+ ],
+ "per_m2": true,
+ "peak": "peak_kw_m2"
+}

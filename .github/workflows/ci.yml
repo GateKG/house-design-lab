@@ -33,3 +33,37 @@ jobs:
         run: uv run hdl data
       - name: Tests (EnergyPlus tests skip without EnergyPlus)
         run: uv run pytest --cov=hdl --cov-report=term
+
+  web:
+    name: website
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  api-image:
+    name: API container
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t house-design-lab-api .
+      - name: Smoke test (health, then a ranked villa)
+        run: |
+          docker run -d --name api -p 8000:8000 house-design-lab-api
+          for i in $(seq 1 60); do curl -sf http://localhost:8000/health && break; sleep 1; done
+          curl -sf -X POST http://localhost:8000/rank -H "Content-Type: application/json" -d @examples/default_villa.json \
+            | python3 -c "import json,sys; b=json.load(sys.stdin); assert len(b['options']) == 22, b; print('total heat', round(b['heat_kwh']['total']))"
+          docker rm -f api
