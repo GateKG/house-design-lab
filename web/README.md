@@ -21,12 +21,14 @@ Set `HDL_MODEL_DIR` (a path relative to the repository root) to use another mode
 - `src/domain/`: the villa design, plan geometry and model inputs (ports of the Python code in
   `src/hdl/`), the ONNX model runner, change ranking and electricity bills.
 - `src/assistant/`: "Ask in your own words". A parser turns the owner's message into settings and a
-  question type (`intent.ts`): the in-browser LLM (`llm.ts`, Qwen3 through WebLLM, optional) or word
-  matching (`rules.ts`). The app checks every request against the design schema and writes the answer
-  itself from the model's numbers (`reply.ts`).
+  question type (`intent.ts`): word matching (`rules.ts`) and, for messages it cannot read, the
+  optional in-browser LLM (`llm.ts`, Qwen3 through WebLLM). The app checks every request against the
+  design schema and writes the answer itself from the model's numbers (`reply.ts`).
 - `src/ui/`: the page's components.
 - `src/test/`: tests. `parity.test.ts` and `model.test.ts` check that the browser computes exactly what
   Python computes, using fixtures from `uv run hdl web-fixtures` and the model's `golden_cases.json`.
 
-Open the site with `#assistant-eval` at the end of the address to score both parsers on the labelled
-messages in `src/assistant/cases.json`.
+`npm run eval:assistant` scores word matching on the 300 generated messages (`src/assistant/generate.ts`)
+and the labelled ones in `src/assistant/cases.json`. To score the in-browser LLM as well, run
+`npm run dev`, open the site with `#assistant-eval` at the end of the address and press its button;
+the scores are saved to `../results/assistant_llm.json`.

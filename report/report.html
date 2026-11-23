@@ -61,36 +61,34 @@ heat source and best free change within five minutes.</p>
 
 <h2>2. Architecture and implementation</h2>
 <figure>
-<svg viewBox="0 0 640 178" width="100%" role="img" aria-label="Architecture of House Design Lab">
+<svg viewBox="0 0 640 180" width="100%" role="img" aria-label="Architecture of House Design Lab">
   <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
   <g fill="#fff" stroke="#000" stroke-width="1">
-    <rect x="2" y="8" width="92" height="44" rx="4"/>
-    <rect x="114" y="8" width="104" height="44" rx="4"/>
-    <rect x="238" y="8" width="112" height="44" rx="4"/>
-    <rect x="370" y="8" width="118" height="44" rx="4"/>
-    <rect x="508" y="8" width="130" height="44" rx="4"/>
-    <rect x="370" y="104" width="130" height="58" rx="4"/>
-    <rect x="520" y="104" width="118" height="58" rx="4"/>
-    <rect x="200" y="104" width="150" height="58" rx="4"/>
+    <rect x="2" y="8" width="114" height="44" rx="4"/>
+    <rect x="136" y="8" width="112" height="44" rx="4"/>
+    <rect x="268" y="8" width="112" height="44" rx="4"/>
+    <rect x="400" y="8" width="118" height="44" rx="4"/>
+    <rect x="538" y="8" width="100" height="44" rx="4"/>
+    <rect x="200" y="104" width="150" height="68" rx="4"/>
+    <rect x="370" y="104" width="130" height="68" rx="4"/>
+    <rect x="520" y="104" width="118" height="68" rx="4"/>
   </g>
   <g font-size="10.5" text-anchor="middle">
-    <text x="48" y="26">One design schema</text><text x="48" y="40">(fields, options, rules)</text>
-    <text x="166" y="26">Villa sampler</text><text x="166" y="40">(UAE stock, real plans)</text>
-    <text x="294" y="26">EnergyPlus 26.2</text><text x="294" y="40">71,039 runs, 6 regions</text>
-    <text x="429" y="26">LightGBM per element</text><text x="429" y="40">+ peak load (AC size)</text>
-    <text x="573" y="26">ONNX files</text><text x="573" y="40">+ golden cases</text>
-    <text x="435" y="124">Website (React, TS)</text><text x="435" y="138">onnxruntime-web, in</text><text x="435" y="152">the visitor's browser</text>
-    <text x="579" y="124">JSON API</text><text x="579" y="138">FastAPI, Docker</text><text x="579" y="152">same ONNX files</text>
-    <text x="275" y="124">Assistant</text><text x="275" y="138">Qwen3 (WebLLM) or word</text><text x="275" y="152">matching → settings only</text>
+    <text x="59" y="26">One design schema</text><text x="59" y="40">(fields, options, rules)</text>
+    <text x="192" y="26">Villa sampler</text><text x="192" y="40">(UAE stock, real plans)</text>
+    <text x="324" y="26">EnergyPlus 26.2</text><text x="324" y="40">71,039 runs, 6 regions</text>
+    <text x="459" y="26">LightGBM per element</text><text x="459" y="40">+ peak load (AC size)</text>
+    <text x="588" y="26">ONNX files</text><text x="588" y="40">+ golden cases</text>
+    <text x="275" y="120">Assistant</text><text x="275" y="133">word matching, then Qwen3</text><text x="275" y="146">(WebLLM) → settings only,</text><text x="275" y="159">checked against the schema</text>
+    <text x="435" y="125">Website (React, TS)</text><text x="435" y="139">onnxruntime-web, in</text><text x="435" y="153">the visitor's browser</text>
+    <text x="579" y="125">JSON API</text><text x="579" y="139">FastAPI, Docker</text><text x="579" y="153">same ONNX files</text>
   </g>
   <g stroke="#000" stroke-width="1" fill="none" marker-end="url(#a)">
-    <path d="M94 30H112"/><path d="M218 30H236"/><path d="M350 30H368"/><path d="M488 30H506"/>
-    <path d="M560 52V70H435V102"/><path d="M590 52V102"/><path d="M350 133H368"/>
+    <path d="M116 30H134"/><path d="M248 30H266"/><path d="M380 30H398"/><path d="M518 30H536"/>
+    <path d="M560 52V70H435V102"/><path d="M590 52V102"/><path d="M350 138H368"/>
   </g>
-  <text x="196" y="88" font-size="10" text-anchor="middle">checked against the schema</text>
-  <text x="497" y="84" font-size="10" text-anchor="middle">Python, browser and API reproduce the same golden cases</text>
 </svg>
-<figcaption>Figure 1. Architecture. The schema drives every part; the trained models ship as ONNX files that run in the browser and in the API.</figcaption>
+<figcaption>Figure 1. Architecture. The schema drives every part; the trained models ship as ONNX files that run in the browser and in the API, and Python, the browser and the API reproduce the same golden cases.</figcaption>
 </figure>
 
 <p><b>Simulation pipeline (Python, <code>src/hdl/sim</code>).</b> A villa is described by one JSON schema
@@ -114,9 +112,9 @@ the build if ONNX and Python differ by more than 0.01 kWh/m².</p>
 tests hold them to Python's values within 1e-9 and the ONNX predictions to Python's golden cases. It
 ranks every single change that fits the villa (up to 22), prices them with each utility's published tariff, sizes the AC, warns
 outside the training range, and keeps everything on the device. The assistant lets owners type a
-description: an in-browser LLM (Qwen3 1.7B via WebLLM, with JSON-schema-constrained output) or, without
-WebGPU, word matching turns it into settings and a question type; the app validates them against the
-schema and writes every reply itself from the model's numbers. A FastAPI service in Docker serves the
+description: word matching, or where it finds nothing an optional in-browser LLM (Qwen3 1.7B via WebLLM,
+with JSON-schema-constrained output), turns it into settings and a question type; the app validates
+them against the schema and writes every reply itself from the model's numbers. A FastAPI service in Docker serves the
 same ONNX files.</p>
 <p><b>Changes from the proposal.</b> The proposal planned to train on borrowed simulations (NREL ResStock,
 an Egyptian dataset, the UCI buildings). I built and tested those models first: both borrowed models are
@@ -134,14 +132,21 @@ contract tests between Python, TypeScript, ONNX and the API, page tests of the w
 regression gates on model and assistant scores. The website deploys only when they pass.</p>
 <p><b>Evaluation design.</b> All scores are on the 878 test villas, used once. Baselines: a fixed rule
 of thumb (each change's median effect on the other villas), a random order, and the two borrowed models.</p>
+<p><b>Model results.</b> With the same 40-trial tuning budget, LightGBM reached 1.24% on the validation
+villas and the challenger 2.07%. The error is similar in every region (0.90–1.48%) and plan shape, falls
+from 3.98% with 500 training villas to 1.24% with 15,155, and improves slightly with the before/after pairs
+(1.35% without them). The model names the largest heat source correctly for 97.9% of villas, and its AC
+size (design-day peak load, CV(RMSE) 1.8%) is within half a ton for 99.2%. These scores say how faithfully
+the model reproduces EnergyPlus, not how EnergyPlus compares with metered bills.</p>
 
 <table>
 <tr><th>Criterion (target)</th><th>Result</th></tr>
-<tr><td>1. Yearly heat, CV(RMSE) (≤ 10%)</td><td>1.04%; bias +0.39%; every villa within 10%</td></tr>
+<tr><td>1. Yearly heat, CV(RMSE) (≤&nbsp;10%)</td><td>1.04%; bias +0.39%; every villa within 10%</td></tr>
 <tr><td>1. Unseen plan shapes (reported)</td><td>courtyard 1.10%, H 1.48%, T 0.96%, Z 1.05% (each left out of training)</td></tr>
-<tr><td>2. Best change in the top three (≥ 95%)</td><td>100%; top one 95.0% (rule of thumb 72.8% and 7.9%; random 20.5%)</td></tr>
-<tr><td>3. Assistant F1 on 300 descriptions (≥ 0.90)</td><td>word matching 0.978; held-out hand-written 0.947; <span class="todo">LLM</span></td></tr>
+<tr><td>2. Best change in the top three (≥&nbsp;95%)</td><td>100%; top one 95.0% (rule of thumb 72.8% and 7.9%; random 20.5%)</td></tr>
+<tr><td>3. Assistant F1 on 300 descriptions (≥&nbsp;0.90)</td><td>word matching 0.975 (hand-written held-out 0.947); in-browser LLM alone 0.38 (0.50)</td></tr>
 <tr><td>3. Numbers differ from the model (never)</td><td>never: checked by tests on every build</td></tr>
+<tr><td>3. Sample of replies graded by hand</td><td><span class="todo">grades</span></td></tr>
 <tr><td>4. Usability (4 of 5 within 5 min)</td><td><span class="todo">sessions</span></td></tr>
 </table>
 <p class="caption">Table 1. Success criteria from the proposal and results on the UAE test villas.</p>
@@ -154,12 +159,14 @@ of thumb (each change's median effect on the other villas), a random order, and 
 </table>
 <p class="caption">Table 2. Borrowed simulations do not transfer: every UAE villa lies outside the Egyptian data (glass U-values above its maximum of 1.2 W/m²K) and 30% of the changes are invisible to it.</p>
 
-<p><b>Model results.</b> With the same 40-trial tuning budget, LightGBM reached 1.24% on the validation
-villas and the challenger 2.07%. The error is similar in every region (0.90–1.48%) and plan shape, falls
-from 3.98% with 500 training villas to 1.24% with 15,155, and improves slightly with the before/after pairs
-(1.35% without them). The model names the largest heat source correctly for 97.9% of villas, and its AC
-size (design-day peak load, CV(RMSE) 1.8%) is within half a ton for 99.2%. These scores say how faithfully
-the model reproduces EnergyPlus, not how EnergyPlus compares with metered bills.</p>
+<p><b>Assistant results.</b> Word matching meets the target (F1 0.975 on the 300 generated descriptions,
+0.947 on 20 hand-written held-out ones); the in-browser LLM does not. Run on the laptop's integrated GPU
+(about 10 s a message), Qwen3 1.7B reached 0.38 and 0.50: it added settings nobody had mentioned to 293
+of the 300 descriptions and picked the wrong question type for 42%. The site therefore reads every
+message with word matching and asks the LLM only when word matching finds nothing (3 held-out
+messages; F1 0.974). I chose this rule after the first full run, so that figure is not a clean test.
+The prompt was written on 31 development messages; one held-out message was seen while debugging, and
+nothing was changed because of it.</p>
 <p><b>What the simulations show.</b> Across the test villas, windows are the largest heat source for 69%
 of villas (median share 32%, then outside air 19% and walls 18%). The best single change cuts the yearly
 heat by a median 18%, the best free change by 4.5%; Estidama-level wall insulation is the best change for
@@ -180,7 +187,8 @@ three, in milliseconds and without sending anything off the device. The main les
 simulations were not good enough: models trained on US and Egyptian homes were accurate at home but wrong
 on UAE villas, and only simulating the villas that matter fixed it. Building the simulator inputs, the
 website, the API and the assistant around one schema, with contract tests between Python, TypeScript and
-ONNX, kept them in step. <span class="todo">LLM result sentence.</span> Next steps are the Al Dhafra
+ONNX, kept them in step. The in-browser language model was the one part that fell short: at 1.7 billion parameters it invented
+settings in almost every message, so word matching does the reading and the model is only a fallback. Next steps are the Al Dhafra
 region, combinations of changes, and calibrating the simulations against metered villas.</p>
 
 </body>

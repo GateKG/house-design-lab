@@ -25,13 +25,22 @@ The proposal's success criteria, measured on simulations the models never saw:
 | 1. Yearly heat of unseen UAE villas, CV(RMSE) | ≤ 10% (ASHRAE Guideline 14 allows 15%) | **1.04%** on 878 test villas (bias +0.39%; every villa within 10%) |
 | 1. Villas of a plan shape left out of training | reported separately | courtyard 1.10%, H 1.48%, T 0.96%, Z 1.05% (best change in the top three for all of them) |
 | 2. Best change in the model's top three | ≥ 95% of villas | **100%** (top one 95.0%; a fixed rule of thumb: 72.8% and 7.9%; random order: 20.5%) |
-| 3. Assistant fills the form from ~300 test descriptions (F1) | ≥ 0.90 | word matching 0.978 (300 generated), 0.947 (20 hand-written held-out); in-browser AI model: to be scored |
+| 3. Assistant fills the form from ~300 test descriptions (F1) | ≥ 0.90 | **0.975** with word matching on 300 generated messages (0.947 on 20 hand-written held-out ones); the in-browser AI model alone: 0.38 (0.50), so the site uses it only for messages word matching cannot read |
 | 3. No number in a reply differs from the model's | always | checked automatically on every test run |
+| 3. A sample of the assistant's replies graded by hand | 10 replies marked for correctness and clarity | to grade (`results/assistant_graded.csv`, see `docs/usability.md`) |
 | 4. Usability: biggest heat source and best free change found within 5 minutes | 4 of 5 people | sessions to run (`docs/usability.md`) |
 
 Also on the test villas: the largest heat source is named correctly for 97.9% of villas, and the AC size
 (design-day peak load) has a CV(RMSE) of 1.8%, within half a ton for 99.2% of villas. The model learns
 the simulator, so these numbers say how faithfully it reproduces EnergyPlus, not metered bills.
+
+The assistant's optional in-browser AI model (Qwen3 1.7B through WebLLM) was scored on the same 351
+messages (`results/assistant_llm.json`). On its own it reached F1 0.38 on the generated messages, 0.53
+on the 31 development messages its prompt was written on and 0.50 on the held-out ones: it added
+settings nobody had mentioned to 293 of the 300 generated messages and picked the wrong question type
+for 42%. So the site reads every message with word matching and asks the AI model only when word
+matching finds nothing; with that rule the held-out F1 is 0.974 (the rule was chosen after a first
+full run, so this is not a clean test). Word matching alone meets the target.
 
 Why the model is trained on our own UAE simulations: models trained on borrowed simulations are
 accurate at home but not on UAE villas (878 test villas, 14,198 runs):
@@ -58,7 +67,7 @@ flowchart LR
   M --> O[ONNX files + golden cases<br/>models/uae_heat]
   O --> W[Website: onnxruntime-web<br/>web/]
   O --> A[JSON API: onnxruntime<br/>src/hdl/serve.py, Dockerfile]
-  W --> L[Assistant: owner's words to settings<br/>WebLLM Qwen3 or word matching]
+  W --> L[Assistant: owner's words to settings<br/>word matching, then WebLLM Qwen3]
   L -->|checked against the schema| W
 ```
 
@@ -101,10 +110,11 @@ house-design-lab/
 - **Optional:** Docker (tested 29.9.2) for the API image; EnergyPlus 26.2.0 only to re-run the
   simulations (their results are in the repository).
 - **Hardware used:** Intel Core i9-12900H (14 cores), 32 GB RAM. Models, tests and the website need no
-  GPU and run on any recent laptop with 8 GB RAM. The simulations used 16 parallel EnergyPlus runs.
-- **No paid services or API keys.** The assistant's optional AI model (Qwen3 1.7B through WebLLM) is
-  downloaded once (about 1 GB, from Hugging Face) into the visitor's browser and runs on their GPU; the
-  assistant falls back to word matching when WebGPU is not available.
+  GPU and run on any recent laptop with 8 GB RAM. The simulations used 16 parallel EnergyPlus runs;
+  the assistant's AI model was scored on its Intel Iris Xe integrated GPU (about 10 s a message).
+- **No paid services or API keys.** The assistant reads messages with word matching. Its optional AI
+  model (Qwen3 1.7B through WebLLM), used only for messages word matching cannot read, is downloaded
+  once (about 1 GB, from Hugging Face) into the visitor's browser and runs on their GPU (it needs WebGPU).
 
 ## Installation
 
@@ -147,8 +157,10 @@ All `hdl` commands run from the repository root; `uv run hdl --help` lists them.
 | `uv run hdl serve` | JSON API (FastAPI) on http://127.0.0.1:8000: `POST /predict`, `POST /rank`, `GET /schema`, `GET /health`; interactive docs at `/docs` | starts in ~3 s |
 
 Website (in `web/`): `npm run dev` for a local site at http://localhost:5173, `npm run build` for the
-static site in `web/dist/`. Open it with `#assistant-eval` at the end of the address to score the
-assistant.
+static site in `web/dist/`. `npm run eval:assistant` scores word matching on the assistant's 351 test
+messages (`results/assistant_word_matching.json`). To score the AI model too, open the dev site with
+`#assistant-eval` at the end of the address and press its button (about an hour on an integrated GPU);
+the scores are saved to `results/assistant_llm.json`.
 
 API in Docker:
 

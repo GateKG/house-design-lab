@@ -56,4 +56,5 @@ models within 0.01 kWh/m² on every training row; the website and the API reprod
 ## Responsible use
 
 The site states that results are estimates for comparing designs. Nothing a visitor enters leaves the
-browser. The optional language model only fills in settings; every number shown comes from this model.
+browser. The optional language model only fills in settings, and only for messages word matching
+cannot read; every number shown comes from this model.

@@ -59,6 +59,12 @@ written by the app from the heat model. The language model (Qwen3 1.7B through W
 browser, so the privacy argument of decision 4 still holds; on devices without WebGPU, word matching
 does the same job. Both are scored on the same labelled messages, including a held-out set.
 
+Revisited after scoring: on the same messages the language model did far worse than word matching
+(F1 0.38 against 0.975 on 300 generated messages). It added settings the owner never mentioned and
+often picked the wrong question. Word matching therefore reads every message, and the language model
+reads only the ones word matching cannot. Whatever it sets still passes the schema check and shows in
+the form and in the reply's "Updated:" line, so the owner can see and correct it.
+
 ## 6. One schema for every part
 
 `schema/design.schema.json` (fields, options, physical values, rules) and `schema/changes.json` drive the
