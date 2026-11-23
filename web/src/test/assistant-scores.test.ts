@@ -5,7 +5,7 @@ import { writeFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import cases from "../assistant/cases.json";
 import { type Case, score } from "../assistant/evaluate";
-import { generateCases } from "../assistant/generate";
+import { fingerprint, generateCases } from "../assistant/generate";
 import { parseRules } from "../assistant/rules";
 import { defaults, isValid } from "../domain/design";
 
@@ -16,6 +16,8 @@ describe("generated owner messages", () => {
     const a = generateCases();
     expect(a).toHaveLength(300);
     expect(generateCases().map((c) => c.text)).toEqual(a.map((c) => c.text));
+    // pinned, so a different JavaScript engine (Node, a browser) cannot quietly score other messages
+    expect(fingerprint(a)).toBe("c67b8e7f");
     for (const c of a) expect(isValid({ ...defaults(), ...c.set }), c.text).toBe(true);
   });
 

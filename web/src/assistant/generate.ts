@@ -19,6 +19,20 @@ function rng(seed: number) {
 type Rand = () => number;
 const pick = <T,>(r: Rand, xs: readonly T[]): T => xs[Math.floor(r() * xs.length)];
 
+/** 1080 -> "1,080" without the engine's locale data. */
+const thousands = (n: number) => (n >= 1000 ? `${Math.floor(n / 1000)},${String(n % 1000).padStart(3, "0")}` : String(n));
+
+/** Fisher-Yates with the seeded generator: the same order in every JavaScript engine (sorting with a
+ *  random comparator is not, because engines call the comparator a different number of times). */
+function shuffle<T>(r: Rand, xs: readonly T[]): T[] {
+  const out = [...xs];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
 const PLACES: Record<string, string[]> = {
   abu_dhabi: ["Abu Dhabi", "Khalifa City", "Al Reem Island", "Abu Dhabi island"],
   al_ain: ["Al Ain"],
@@ -67,7 +81,7 @@ const clauseMakers: ((r: Rand, floors: number) => Clause | null)[] = [
     const max = floors === 1 ? 700 : 1200;
     const m2 = 250 + 10 * Math.floor(r() * ((max - 250) / 10 + 1));
     const how = pick(r, ["m2", "m²", "square metres", "sqm", "square meters"]);
-    return { set: { floor_area_m2: m2 }, text: `${pick(r, ["", "about ", "roughly "])}${m2.toLocaleString("en-US")} ${how}` };
+    return { set: { floor_area_m2: m2 }, text: `${pick(r, ["", "about ", "roughly "])}${thousands(m2)} ${how}` };
   },
   (r) => {
     const dir = pick(r, Object.keys(DIRECTIONS));
@@ -149,7 +163,7 @@ export function generateCases(n = 300, seed = 2026): Case[] {
       head = `${pick(r, SHAPES[shape])} ${head}`;
     }
     const k = 1 + Math.floor(r() * 4);
-    const makers = [...clauseMakers].sort(() => r() - 0.5);
+    const makers = shuffle(r, clauseMakers);
     for (const make of makers) {
       if (parts.length >= k) break;
       const c = make(r, floors);
@@ -171,4 +185,14 @@ export function generateCases(n = 300, seed = 2026): Case[] {
     out.push({ text, set, question });
   }
   return out;
+}
+
+/** A short fingerprint of a set of messages (FNV-1a), to confirm two runs scored the same messages. */
+export function fingerprint(cases: Case[]): string {
+  let h = 0x811c9dc5;
+  for (const ch of cases.map((c) => c.text).join("|")) {
+    h ^= ch.codePointAt(0) ?? 0;
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, "0");
 }

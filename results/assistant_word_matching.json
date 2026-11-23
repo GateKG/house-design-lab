@@ -2,15 +2,15 @@
  "parser": "word matching (src/assistant/rules.ts)",
  "generated": {
   "cases": 300,
-  "fieldRecall": 0.97571189279732,
-  "fieldPrecision": 0.9798149705634988,
-  "fieldF1": 0.9777591271506505,
+  "fieldRecall": 0.9773519163763066,
+  "fieldPrecision": 0.9722703639514731,
+  "fieldF1": 0.9748045178105994,
   "questionAccuracy": 1,
-  "exactMatch": 0.83,
+  "exactMatch": 0.8066666666666666,
   "failures": [
    {
-    "text": "We have a H-shaped single-storey villa, no roof insulation and with a white roof.",
-    "correct": 4,
+    "text": "I own a staggered two-storey villa, no roof insulation, located in Abu Dhabi island, with Estidama double glazing and with a black roof.",
+    "correct": 6,
     "missing": [],
     "wrong": [],
     "extra": [
@@ -20,7 +20,7 @@
     "exact": false
    },
    {
-    "text": "We have a G+1 villa, no roof insulation and with a black roof.",
+    "text": "We have a L-shaped villa with tinted single glass and no roof insulation. How do I lower my cooling bill?",
     "correct": 3,
     "missing": [],
     "wrong": [],
@@ -31,8 +31,41 @@
     "exact": false
    },
    {
-    "text": "It's a T-shaped ground-floor-only villa, the front faces northwest, roughly 580 sqm, no insulation and with tinted single glass.",
-    "correct": 6,
+    "text": "I own a G+1 villa with a room on the roof, based in Ras Al Khaimah, no roof insulation and facing east.",
+    "correct": 5,
+    "missing": [],
+    "wrong": [],
+    "extra": [
+     "walls"
+    ],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "Our house is a G+2 villa, the upper floors are much smaller, with a white roof, the back is 15% glass and no roof insulation. How do I lower my cooling bill?",
+    "correct": 5,
+    "missing": [],
+    "wrong": [],
+    "extra": [
+     "walls"
+    ],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "It's a H-shaped single-storey villa, no roof insulation.",
+    "correct": 3,
+    "missing": [],
+    "wrong": [],
+    "extra": [
+     "walls"
+    ],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "Our house is a ground-floor-only villa based in Dibba, the whole roof shaded by a canopy and very well insulated. Which upgrades are worth paying for?",
+    "correct": 4,
     "missing": [
      "floors"
     ],
@@ -42,7 +75,95 @@
     "exact": false
    },
    {
-    "text": "It's a ground-floor-only villa, the front is 15% glass. What lets in the most heat?",
+    "text": "We have a ground-floor-only villa, no shading on the windows, fully insulated and 300 sqm. What lets in the most heat?",
+    "correct": 4,
+    "missing": [
+     "floors"
+    ],
+    "wrong": [],
+    "extra": [],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "It's a long rectangular ground-floor-only villa located in Jumeirah and roughly 400 square metres.",
+    "correct": 3,
+    "missing": [
+     "floors"
+    ],
+    "wrong": [],
+    "extra": [],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "Our house is a box-shaped villa with single glazing, no roof insulation, the front faces south and 540 square metres.",
+    "correct": 5,
+    "missing": [],
+    "wrong": [],
+    "extra": [
+     "walls"
+    ],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "I own a long rectangular single-storey villa, no roof insulation, the front faces north-west, the back is 30% glass and a pergola over part of the roof.",
+    "correct": 6,
+    "missing": [],
+    "wrong": [],
+    "extra": [
+     "walls"
+    ],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "It's a villa, the back is 30% glass, 1,130 m2, the upper floors are much smaller and no roof insulation.",
+    "correct": 4,
+    "missing": [],
+    "wrong": [],
+    "extra": [
+     "walls"
+    ],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "Our house is a staggered three-floor villa, no roof insulation. Which upgrades are worth paying for?",
+    "correct": 3,
+    "missing": [],
+    "wrong": [],
+    "extra": [
+     "walls"
+    ],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "Our house is a U-shaped villa, no roof insulation and roughly 840 sqm. What should I change to cut the heat?",
+    "correct": 3,
+    "missing": [],
+    "wrong": [],
+    "extra": [
+     "walls"
+    ],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "We have a Z-shaped one-floor villa with a white roof, no roof insulation and a pergola over part of the roof.",
+    "correct": 5,
+    "missing": [],
+    "wrong": [],
+    "extra": [
+     "walls"
+    ],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "We have a ground-floor-only villa, 660 square metres.",
     "correct": 1,
     "missing": [
      "floors"
@@ -53,7 +174,73 @@
     "exact": false
    },
    {
-    "text": "It's a Z-shaped villa located in Ajman, no roof insulation, roughly 310 square metres and with tinted single glass.",
+    "text": "Our house is a T-shaped ground-floor-only villa with tinted single glass, the front faces southeast, with dark walls and the front is 45% glass. Any free changes?",
+    "correct": 5,
+    "missing": [
+     "floors"
+    ],
+    "wrong": [],
+    "extra": [],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "It's a long rectangular two-storey villa, no roof insulation and the whole roof shaded by a canopy.",
+    "correct": 4,
+    "missing": [],
+    "wrong": [],
+    "extra": [
+     "walls"
+    ],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "We have a U-shaped ground-floor-only villa, the whole roof shaded by a canopy, with tinted single glass, the front is 15% glass and no insulation.",
+    "correct": 6,
+    "missing": [
+     "floors"
+    ],
+    "wrong": [],
+    "extra": [],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "It's a single-storey villa, a pergola over part of the roof and no roof insulation.",
+    "correct": 3,
+    "missing": [],
+    "wrong": [],
+    "extra": [
+     "walls"
+    ],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "We have a ground-floor-only villa with brown walls and south-east-facing.",
+    "correct": 2,
+    "missing": [
+     "floors"
+    ],
+    "wrong": [],
+    "extra": [],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "We have a ground-floor-only villa, north-east-facing and with single clear glass. What lets in the most heat?",
+    "correct": 2,
+    "missing": [
+     "floors"
+    ],
+    "wrong": [],
+    "extra": [],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "Our house is a U-shaped villa, about 700 square metres, no roof insulation, with a black roof and in Khalifa City. How do I lower my cooling bill?",
     "correct": 5,
     "missing": [],
     "wrong": [],
@@ -64,29 +251,18 @@
     "exact": false
    },
    {
-    "text": "We have a ground-floor-only villa with a black roof, very well insulated and with tinted windows. What could I change for free?",
-    "correct": 4,
-    "missing": [
-     "floors"
-    ],
+    "text": "Our house is a villa, roughly 510 sqm, no roof insulation and with low-e glass.",
+    "correct": 3,
+    "missing": [],
     "wrong": [],
-    "extra": [],
+    "extra": [
+     "walls"
+    ],
     "questionOk": true,
     "exact": false
    },
    {
-    "text": "Our house is a courtyard ground-floor-only villa, very well insulated, located in Dibba and 500 m2.",
-    "correct": 5,
-    "missing": [
-     "floors"
-    ],
-    "wrong": [],
-    "extra": [],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "I own a courtyard two-floor villa located in Jumeirah, no roof insulation, roughly 530 m² and the front is 30% glass.",
+    "text": "It's a courtyard G+1 villa, the upper floors are much smaller, the front is 45% glass, no roof insulation and roughly 600 square meters.",
     "correct": 6,
     "missing": [],
     "wrong": [],
@@ -97,51 +273,7 @@
     "exact": false
    },
    {
-    "text": "I own a H-shaped ground-floor-only villa based in Al Ain.",
-    "correct": 2,
-    "missing": [
-     "floors"
-    ],
-    "wrong": [],
-    "extra": [],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "I own a T-shaped ground-floor-only villa, no insulation at all and with tinted windows.",
-    "correct": 4,
-    "missing": [
-     "floors"
-    ],
-    "wrong": [],
-    "extra": [],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "I own a staggered ground-floor-only villa in Khalifa City, 500 sqm, with a cool roof and north-facing.",
-    "correct": 5,
-    "missing": [
-     "floors"
-    ],
-    "wrong": [],
-    "extra": [],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "Our house is a ground-floor-only villa, well sealed, with double glazing, fully insulated and west-facing. What upgrade should I spend on?",
-    "correct": 5,
-    "missing": [
-     "floors"
-    ],
-    "wrong": [],
-    "extra": [],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "It's a ground-floor-only villa based in Khor Fakkan and no insulation at all. What should I change to cut the heat?",
+    "text": "It's a staggered ground-floor-only villa, the back is 25% glass and with solar control glass.",
     "correct": 3,
     "missing": [
      "floors"
@@ -152,97 +284,7 @@
     "exact": false
    },
    {
-    "text": "We have a villa, no roof insulation, facing west and the back is 15% glass. What could I change for free?",
-    "correct": 3,
-    "missing": [],
-    "wrong": [],
-    "extra": [
-     "walls"
-    ],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "We have a courtyard villa, about 390 sqm, no roof insulation and with a black roof. How do I lower my cooling bill?",
-    "correct": 4,
-    "missing": [],
-    "wrong": [],
-    "extra": [
-     "walls"
-    ],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "I own a H-shaped ground-floor-only villa with low-e glass, the front is 15% glass, based in Ras Al Khaimah and roughly 530 m2.",
-    "correct": 5,
-    "missing": [
-     "floors"
-    ],
-    "wrong": [],
-    "extra": [],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "Our house is a single-storey villa, no roof insulation and based in Mirdif.",
-    "correct": 3,
-    "missing": [],
-    "wrong": [],
-    "extra": [
-     "walls"
-    ],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "It's a villa, no roof insulation, with single clear glass, the front faces south-east and 610 m².",
-    "correct": 4,
-    "missing": [],
-    "wrong": [],
-    "extra": [
-     "walls"
-    ],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "We have a T-shaped ground-floor-only villa, facing northwest and with tinted windows.",
-    "correct": 3,
-    "missing": [
-     "floors"
-    ],
-    "wrong": [],
-    "extra": [],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "It's a villa with brown walls, no roof insulation and with low-e glass. Any free changes?",
-    "correct": 3,
-    "missing": [],
-    "wrong": [],
-    "extra": [
-     "walls"
-    ],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "I own a villa, the front faces north and the back is 25% glass.",
-    "correct": 1,
-    "missing": [
-     "glass_back_pct"
-    ],
-    "wrong": [],
-    "extra": [
-     "glass_front_pct"
-    ],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "It's a ground-floor-only villa, roughly 400 sqm, in Abu Dhabi island, with a dark roof and the back is 10% glass.",
+    "text": "It's a ground-floor-only villa, about 250 m2, the front is 20% glass, southwest-facing and with tinted single glass. What lets in the most heat?",
     "correct": 4,
     "missing": [
      "floors"
@@ -253,30 +295,8 @@
     "exact": false
    },
    {
-    "text": "Our house is a G+1 villa, the front is 35% glass, the whole roof shaded by a canopy, with a dark roof and no roof insulation.",
-    "correct": 5,
-    "missing": [],
-    "wrong": [],
-    "extra": [
-     "walls"
-    ],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "It's a long rectangular three-storey villa with Estidama double glazing, based in Jumeirah, the upper floors are much smaller and no roof insulation. What lets in the most heat?",
-    "correct": 6,
-    "missing": [],
-    "wrong": [],
-    "extra": [
-     "walls"
-    ],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "Our house is a ground-floor-only villa, the back is 15% glass and based in Sharjah.",
-    "correct": 2,
+    "text": "We have a Z-shaped ground-floor-only villa with beige walls, roughly 570 m² and the front faces west.",
+    "correct": 4,
     "missing": [
      "floors"
     ],
@@ -286,30 +306,8 @@
     "exact": false
    },
    {
-    "text": "Our house is a square ground-floor-only villa located in Khor Fakkan and the back is 15% glass.",
+    "text": "We have a L-shaped villa, no roof insulation and facing southeast. How do I lower my cooling bill?",
     "correct": 3,
-    "missing": [
-     "floors"
-    ],
-    "wrong": [],
-    "extra": [],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "Our house is a ground-floor-only villa with double glazing, no insulation and facing south-west.",
-    "correct": 4,
-    "missing": [
-     "floors"
-    ],
-    "wrong": [],
-    "extra": [],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "We have a villa with a dark roof and no roof insulation.",
-    "correct": 2,
     "missing": [],
     "wrong": [],
     "extra": [
@@ -319,109 +317,8 @@
     "exact": false
    },
    {
-    "text": "I own a single-storey villa with dark walls, in Al Barsha, north-facing and no roof insulation. What lets in the most heat?",
-    "correct": 5,
-    "missing": [],
-    "wrong": [],
-    "extra": [
-     "walls"
-    ],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "We have a ground-floor-only villa with a dark roof and the back is 25% glass.",
-    "correct": 2,
-    "missing": [
-     "floors"
-    ],
-    "wrong": [],
-    "extra": [],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "Our house is a box-shaped ground-floor-only villa, a pergola over part of the roof. Which upgrades are worth paying for?",
-    "correct": 2,
-    "missing": [
-     "floors"
-    ],
-    "wrong": [],
-    "extra": [],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "We have a ground-floor-only villa, the front is 30% glass and 600 square meters.",
-    "correct": 2,
-    "missing": [
-     "floors"
-    ],
-    "wrong": [],
-    "extra": [],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "I own a villa, no roof insulation and the front is 30% glass. Where does most heat get in?",
-    "correct": 2,
-    "missing": [],
-    "wrong": [],
-    "extra": [
-     "walls"
-    ],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "I own a courtyard ground-floor-only villa based in Al Ain, 420 sqm and south-facing.",
-    "correct": 4,
-    "missing": [
-     "floors"
-    ],
-    "wrong": [],
-    "extra": [],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "It's a T-shaped one-floor villa, no roof insulation, with Estidama double glazing, based in RAK and the back is 25% glass.",
-    "correct": 6,
-    "missing": [],
-    "wrong": [],
-    "extra": [
-     "walls"
-    ],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "It's a ground-floor-only villa with tinted windows, well sealed and in Al Ain.",
+    "text": "It's a three-floor villa with beige walls and no roof insulation.",
     "correct": 3,
-    "missing": [
-     "floors"
-    ],
-    "wrong": [],
-    "extra": [],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "Our house is a ground-floor-only villa, no overhangs over the windows, no roof insulation, with a white roof and based in Khor Fakkan.",
-    "correct": 4,
-    "missing": [
-     "floors"
-    ],
-    "wrong": [],
-    "extra": [
-     "walls"
-    ],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "It's a single-storey villa, the front is 20% glass, located in Abu Dhabi island, a pergola over part of the roof and no roof insulation.",
-    "correct": 5,
     "missing": [],
     "wrong": [],
     "extra": [
@@ -431,62 +328,7 @@
     "exact": false
    },
    {
-    "text": "Our house is a U-shaped G+1 villa located in Fujairah and no roof insulation.",
-    "correct": 4,
-    "missing": [],
-    "wrong": [],
-    "extra": [
-     "walls"
-    ],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "I own a ground-floor-only villa, roughly 590 m2 and south-west-facing.",
-    "correct": 2,
-    "missing": [
-     "floors"
-    ],
-    "wrong": [],
-    "extra": [],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "It's a courtyard single-storey villa, no roof insulation, roughly 310 sqm and airtight.",
-    "correct": 5,
-    "missing": [],
-    "wrong": [],
-    "extra": [
-     "walls"
-    ],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "I own a H-shaped ground-floor-only villa with single clear glass and the front is 30% glass.",
-    "correct": 3,
-    "missing": [
-     "floors"
-    ],
-    "wrong": [],
-    "extra": [],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "Our house is a Z-shaped single-storey villa in Khor Fakkan, the front is 20% glass, no roof insulation and west-facing.",
-    "correct": 6,
-    "missing": [],
-    "wrong": [],
-    "extra": [
-     "walls"
-    ],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "It's a ground-floor-only villa, about 410 m².",
+    "text": "It's a ground-floor-only villa with double glazing.",
     "correct": 1,
     "missing": [
      "floors"
@@ -497,18 +339,18 @@
     "exact": false
    },
    {
-    "text": "It's a three-floor villa, no roof insulation and located in Dubai. Which upgrades are worth paying for?",
-    "correct": 3,
-    "missing": [],
-    "wrong": [],
-    "extra": [
-     "walls"
+    "text": "I own a H-shaped ground-floor-only villa with low-e glass, a pergola over part of the roof, with dark walls and based in Al Barsha.",
+    "correct": 5,
+    "missing": [
+     "floors"
     ],
+    "wrong": [],
+    "extra": [],
     "questionOk": true,
     "exact": false
    },
    {
-    "text": "It's a long rectangular ground-floor-only villa with Estidama double glazing, the front is 35% glass and based in Sharjah.",
+    "text": "Our house is a ground-floor-only villa, deep overhangs over the windows, facing southeast, with a cool roof and the back is 15% glass.",
     "correct": 4,
     "missing": [
      "floors"
@@ -519,7 +361,7 @@
     "exact": false
    },
    {
-    "text": "It's a Z-shaped ground-floor-only villa, about 360 m², the front is 30% glass, with dark walls and the front faces east.",
+    "text": "It's a long rectangular ground-floor-only villa, the whole roof shaded by a canopy, the back is 30% glass and very well insulated.",
     "correct": 5,
     "missing": [
      "floors"
@@ -530,29 +372,7 @@
     "exact": false
    },
    {
-    "text": "I own a ground-floor-only villa with a white roof, a pergola over part of the roof and 390 m².",
-    "correct": 3,
-    "missing": [
-     "floors"
-    ],
-    "wrong": [],
-    "extra": [],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "It's a Z-shaped ground-floor-only villa, no insulation, in Ras Al Khaimah and 560 square metres.",
-    "correct": 5,
-    "missing": [
-     "floors"
-    ],
-    "wrong": [],
-    "extra": [],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "I own a U-shaped two-storey villa, no roof insulation, the front is 15% glass and located in Al Ain.",
+    "text": "It's a two-floor villa, southwest-facing, no roof insulation, in Fujairah and with double-glazed windows.",
     "correct": 5,
     "missing": [],
     "wrong": [],
@@ -563,8 +383,261 @@
     "exact": false
    },
    {
-    "text": "It's a three-storey villa with low-e glass, facing west and no roof insulation.",
+    "text": "I own a two-floor villa, no roof insulation.",
+    "correct": 2,
+    "missing": [],
+    "wrong": [],
+    "extra": [
+     "walls"
+    ],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "We have a L-shaped ground-floor-only villa with Estidama double glazing. Where does most heat get in?",
+    "correct": 2,
+    "missing": [
+     "floors"
+    ],
+    "wrong": [],
+    "extra": [],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "It's a T-shaped ground-floor-only villa, 410 square metres, west-facing and the front is 20% glass.",
     "correct": 4,
+    "missing": [
+     "floors"
+    ],
+    "wrong": [],
+    "extra": [],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "Our house is a elongated ground-floor-only villa with single clear glass. What could I change for free?",
+    "correct": 2,
+    "missing": [
+     "floors"
+    ],
+    "wrong": [],
+    "extra": [],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "It's a square three-floor villa based in Khor Fakkan, with white walls, draughty and no roof insulation.",
+    "correct": 6,
+    "missing": [],
+    "wrong": [],
+    "extra": [
+     "walls"
+    ],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "Our house is a two-storey villa, no roof insulation, with a roof room and in Ajman. What could I change for free?",
+    "correct": 4,
+    "missing": [],
+    "wrong": [],
+    "extra": [
+     "walls"
+    ],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "We have a box-shaped villa, no roof insulation, with a black roof, the back is 10% glass and northeast-facing.",
+    "correct": 5,
+    "missing": [],
+    "wrong": [],
+    "extra": [
+     "walls"
+    ],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "It's a single-storey villa, northwest-facing, no roof insulation, with single clear glass and draughty.",
+    "correct": 5,
+    "missing": [],
+    "wrong": [],
+    "extra": [
+     "walls"
+    ],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "We have a square ground-floor-only villa based in Arabian Ranches, northwest-facing, a pergola over part of the roof and roughly 640 m2. What could I change for free?",
+    "correct": 5,
+    "missing": [
+     "floors"
+    ],
+    "wrong": [],
+    "extra": [],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "Our house is a ground-floor-only villa, airtight, north-west-facing and with solar control glass.",
+    "correct": 3,
+    "missing": [
+     "floors"
+    ],
+    "wrong": [],
+    "extra": [],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "I own a U-shaped ground-floor-only villa, fully insulated and 470 square metres.",
+    "correct": 4,
+    "missing": [
+     "floors"
+    ],
+    "wrong": [],
+    "extra": [],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "I own a ground-floor-only villa, 270 m² and the back is 15% glass.",
+    "correct": 2,
+    "missing": [
+     "floors"
+    ],
+    "wrong": [],
+    "extra": [],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "We have a long rectangular three-floor villa, facing north-east, in Dubai and no roof insulation.",
+    "correct": 5,
+    "missing": [],
+    "wrong": [],
+    "extra": [
+     "walls"
+    ],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "I own a U-shaped one-floor villa, the front faces east, no roof insulation, with Estidama double glazing and the back is 10% glass. What should I change to cut the heat?",
+    "correct": 6,
+    "missing": [],
+    "wrong": [],
+    "extra": [
+     "walls"
+    ],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "It's a villa, the back is 15% glass, the upper floors are much smaller, based in Al Ain and no roof insulation.",
+    "correct": 4,
+    "missing": [],
+    "wrong": [],
+    "extra": [
+     "walls"
+    ],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "I own a staggered two-storey villa, no roof insulation, with a cool roof and about 460 m².",
+    "correct": 5,
+    "missing": [],
+    "wrong": [],
+    "extra": [
+     "walls"
+    ],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "Our house is a ground-floor-only villa with dark walls.",
+    "correct": 1,
+    "missing": [
+     "floors"
+    ],
+    "wrong": [],
+    "extra": [],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "We have a ground-floor-only villa, the front is 15% glass and roughly 480 sqm.",
+    "correct": 2,
+    "missing": [
+     "floors"
+    ],
+    "wrong": [],
+    "extra": [],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "Our house is a ground-floor-only villa, west-facing, with a cool roof, the whole roof shaded by a canopy and with low-e glass.",
+    "correct": 4,
+    "missing": [
+     "floors"
+    ],
+    "wrong": [],
+    "extra": [],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "We have a T-shaped three-storey villa, no roof insulation.",
+    "correct": 3,
+    "missing": [],
+    "wrong": [],
+    "extra": [
+     "walls"
+    ],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "Our house is a L-shaped ground-floor-only villa, the whole roof shaded by a canopy and the front is 45% glass. Which upgrades are worth paying for?",
+    "correct": 3,
+    "missing": [
+     "floors"
+    ],
+    "wrong": [],
+    "extra": [],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "We have a G+2 villa with light-coloured walls, no roof insulation, with single clear glass and based in Ajman. What should I change to cut the heat?",
+    "correct": 5,
+    "missing": [],
+    "wrong": [],
+    "extra": [
+     "walls"
+    ],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "Our house is a square villa, a pergola over part of the roof and no roof insulation.",
+    "correct": 3,
+    "missing": [],
+    "wrong": [],
+    "extra": [
+     "walls"
+    ],
+    "questionOk": true,
+    "exact": false
+   },
+   {
+    "text": "It's a T-shaped one-floor villa, about 610 sqm, the back is 30% glass, with single clear glass and no roof insulation.",
+    "correct": 6,
     "missing": [],
     "wrong": [],
     "extra": [

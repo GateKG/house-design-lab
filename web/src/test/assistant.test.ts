@@ -3,7 +3,7 @@ import cases from "../assistant/cases.json";
 import { type Case, score } from "../assistant/evaluate";
 import { applyIntent, intentSchema, readIntent } from "../assistant/intent";
 import { generateCases } from "../assistant/generate";
-import { reply, valueText } from "../assistant/reply";
+import { drivers, reply, valueText } from "../assistant/reply";
 import { parseRules } from "../assistant/rules";
 import { extractJson, systemPrompt } from "../assistant/llm";
 import { catalogue, defaults, isValid, schema } from "../domain/design";
@@ -134,6 +134,7 @@ describe("no number in a reply differs from the model's", () => {
     for (const o of after.options) out.push(kwh(o.saving, 2), pct(o.savingPct), aed(bill(after.heat.total) - bill(o.heat.total)));
     for (const [k, v] of Object.entries(after.design)) out.push(valueText(k, v));
     for (const c of catalogue) out.push(c.label);
+    for (const e of ELEMENTS) out.push(drivers(e, after.design)); // design facts from the schema, not model output
     out.push("“a two-floor L-shaped villa in Dubai, 600 m², front facing south, single glazing”", "250 to 1200 here", "250 to 700 here");
     return out.join(" | ");
   }
@@ -150,4 +151,12 @@ describe("no number in a reply differs from the model's", () => {
       for (const n of text.match(/\d[\d,]*(?:\.\d+)?/g) ?? []) expect(known, `${n} in: ${text}`).toContain(n);
     }
   });
+});
+
+test("a 'why' question is answered with the design facts behind the biggest sources", async () => {
+  expect(parseRules("Why is my villa so hot?").question).toBe("biggest_source");
+  const a = await analyse(fake, defaults());
+  const lines = reply({ before: a, after: a, changed: [], rejected: [], question: "biggest_source", bill: (h) => h / 10 });
+  expect(lines).toHaveLength(3);
+  expect(lines.slice(1).join(" ")).toMatch(/glass|insulation|air|heat inside/);
 });

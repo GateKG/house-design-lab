@@ -2,10 +2,10 @@
 // scored at once; the AI model is scored on the same messages when the visitor starts it.
 import { useEffect, useState } from "react";
 import cases from "../assistant/cases.json";
-import { combine } from "../assistant/combine";
+import { choose, combine } from "../assistant/combine";
 import { type Case, type Score, score } from "../assistant/evaluate";
 import type { Intent } from "../assistant/intent";
-import { generateCases } from "../assistant/generate";
+import { fingerprint, generateCases } from "../assistant/generate";
 import { LLM_MODEL, LlmParser, webgpuAvailable } from "../assistant/llm";
 import { parseRules } from "../assistant/rules";
 import { pct } from "./format";
@@ -109,12 +109,12 @@ export function AssistantEval() {
       }
       const seconds = (performance.now() - started) / 1000;
       const alone = await scoreAll((t) => answers.get(t) ?? null);
-      const fallback = await scoreAll((t) => answers.get(t) ?? parseRules(t));
+      const deployed = await scoreAll((t) => choose(parseRules(t), answers.get(t) ?? null)); // the site's policy
       const merged = await scoreAll((t) => combine(parseRules(t), answers.get(t) ?? null));
       setResults((r) => ({
         ...r,
         [LLM_MODEL]: alone,
-        "AI, word matching when refused": fallback,
+        "AI only where word matching finds nothing (the site)": deployed,
         "Word matching + AI additions": merged,
       }));
       const adapter = await (navigator as unknown as { gpu?: { requestAdapter(): Promise<{ info?: { vendor?: string; architecture?: string } } | null> } }).gpu?.requestAdapter();
@@ -132,8 +132,9 @@ export function AssistantEval() {
         const saved = {
           word_matching: wordMatching,
           ai_model: alone,
-          ai_with_fallback: fallback,
+          site_policy_ai_only_where_word_matching_finds_nothing: deployed,
           word_matching_plus_ai: merged,
+          generated_fingerprint: fingerprint(sets.generated),
           timing: { model: LLM_MODEL, messages: texts.length, seconds, refused: [...answers.values()].filter((a) => a === null).length },
           errors,
           answers: Object.fromEntries(answers),
@@ -149,8 +150,9 @@ export function AssistantEval() {
     <main className="app">
       <h1>Assistant scores</h1>
       <p className="muted">
-        300 generated owner messages (src/assistant/generate.ts) and hand-written ones (src/assistant/cases.json). The dev set guided the
-        word-matching rules; the generated and held-out sets did not.
+        300 generated owner messages (src/assistant/generate.ts, fingerprint {fingerprint(sets.generated)}) and hand-written ones
+        (src/assistant/cases.json). The dev set guided the word-matching rules and the AI prompt; the generated and held-out sets did
+        not.
       </p>
       <Table results={results} />
       <p>

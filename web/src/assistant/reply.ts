@@ -1,7 +1,7 @@
 // The assistant's answers are written here, by the app, from the model's numbers. The LLM never
 // writes a sentence or a number the owner sees; it only chooses settings and a question type.
-import { type Design, label, schema } from "../domain/design";
-import { ELEMENTS, type Analysis, type Option } from "../domain/rank";
+import { type Design, label, optionValues, schema } from "../domain/design";
+import { ELEMENTS, type Analysis, type Element, type Option } from "../domain/rank";
 import { ELEMENT_INFO, ORIENTATION_LABEL, aed, kwh, pct } from "../ui/format";
 import type { Question, Rejected } from "./intent";
 
@@ -15,6 +15,38 @@ export function valueText(field: string, value: string | number): string {
 
 // short names for replies: the form titles without their explanations in brackets
 export const fieldTitle = (field: string) => (schema.properties[field]?.title ?? field).replace(/\s*\(.*\)\s*$/, "");
+
+const SEALING: Record<string, string> = { leaky: "leaky", typical: "typically sealed", tight: "tightly sealed" };
+
+/** Why an element lets heat in: facts of the design and the schema's physical values, not model output. */
+export function drivers(e: Element, d: Design): string {
+  const v = (field: string) => optionValues(field, d[field]);
+  const facing = (ORIENTATION_LABEL[String(d.front_faces)] ?? String(d.front_faces)).toLowerCase();
+  switch (e) {
+    case "windows":
+      return (
+        `${d.glass_front_pct}% of the ${facing}-facing front is glass, and the glass (${label("glass_type", d.glass_type)}) ` +
+        `lets in ${Math.round(100 * Number(v("glass_type").shgc))}% of the sun's heat that reaches it` +
+        (d.shading === "none" ? ", with no overhangs" : "")
+      );
+    case "walls":
+      return d.walls === "none"
+        ? `the walls have no insulation (U ${v("walls").u} W/m²K) and are ${d.wall_colour}`
+        : `the walls are insulated to ${label("walls", d.walls)} (U ${v("walls").u} W/m²K) and are ${d.wall_colour}`;
+    case "roof":
+      return (
+        (d.roof === "none" ? "the roof has no insulation" : `the roof is insulated (U ${v("roof").u} W/m²K)`) +
+        `, is ${d.roof_colour}` +
+        (d.roof_shade === "none" ? " and has no shade" : "")
+      );
+    case "air":
+      return `the villa is ${SEALING[String(d.air_tightness)] ?? d.air_tightness}, so its air changes about ${v("air_tightness").ach} times an hour, and humid outside air has to be cooled and dried`;
+    case "floor":
+      return "the ground under the villa stays warmer than the cooled rooms for most of the year";
+    case "indoor":
+      return "people, lights and appliances give off heat inside the cooled rooms";
+  }
+}
 
 interface ReplyInput {
   before: Analysis;
@@ -54,6 +86,7 @@ export function reply({ before, after, changed, rejected, question, bill }: Repl
   switch (question) {
     case "biggest_source":
       lines.push(`Most heat comes in through the ${share(gains[0])}, then the ${share(gains[1])} and the ${share(gains[2])}.`);
+      for (const e of gains.slice(0, 2)) lines.push(`${ELEMENT_INFO[e].label}: ${drivers(e, design)}.`);
       break;
     case "best_free":
     case "best_paid": {

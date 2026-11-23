@@ -39,7 +39,7 @@ const SHAPES: [RegExp, string][] = [
 ];
 
 const QUESTION_RULES: [RegExp, Question][] = [
-  [/biggest (heat )?source|main source|most heat|where (does|do|is) .{0,20}heat|which part/, "biggest_source"],
+  [/biggest (heat )?source|main source|most heat|where (does|do|is) .{0,20}heat|which part|\bwhy\b/, "biggest_source"],
   [/\bfree\b|no cost|without (spending|paying)|cost nothing|design stage|cheap/, "best_free"],
   [/upgrade|\bpaid\b|pay for|spend|invest|retrofit|worth/, "best_paid"],
   [/what (should|can|could) i (do|change)|best (change|thing|option|way)|reduce|\bcut\b|lower|save|improve|recommend/, "best_overall"],

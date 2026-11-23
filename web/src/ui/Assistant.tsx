@@ -1,6 +1,7 @@
 // "Ask in your own words": the owner describes the villa or asks a question; a parser turns the words
 // into settings and a question type, the app checks them against the schema, and the app writes the answer.
 import { useState } from "react";
+import { foundNothing } from "../assistant/combine";
 import { applyIntent, type Intent } from "../assistant/intent";
 import { LLM_MODEL, LlmParser, webgpuAvailable } from "../assistant/llm";
 import { reply } from "../assistant/reply";
@@ -54,13 +55,17 @@ export function Assistant({ model, design, onDesign, bill }: Props) {
     setText("");
     setMessages((m) => [...m, { from: "owner", lines: [message] }]);
     try {
-      let intent: Intent | null = null;
+      // word matching first (it scored far better); the AI model only reads what word matching cannot
+      const rules = parseRules(message);
+      let intent: Intent = rules;
       let via = "word matching";
-      if (llm) {
-        intent = await llm.parse(message).catch(() => null);
-        via = intent ? "AI model" : "word matching (the AI's answer did not fit the form)";
+      if (llm && foundNothing(rules)) {
+        const ai = await llm.parse(message).catch(() => null);
+        if (ai) {
+          intent = ai;
+          via = "the AI model (word matching found nothing)";
+        }
       }
-      intent ??= parseRules(message);
       const applied = applyIntent(design, intent, (location) => location in climate);
       const before = await analyse(model, design);
       const after = applied.changed.length ? await analyse(model, applied.design) : before;
@@ -119,16 +124,20 @@ export function Assistant({ model, design, onDesign, bill }: Props) {
       </div>
       <p className="ai-status">
         {llm ? (
-          <>Using the AI model ({LLM_MODEL.split("-q")[0]}), running on this device.</>
+          <>
+            Word matching first; the AI model ({LLM_MODEL.split("-q")[0]}, running on this device) reads only messages word matching
+            cannot.
+          </>
         ) : progress ? (
           <>Loading the AI model: {progress}</>
         ) : webgpuAvailable() ? (
           <>
             Using word matching.{" "}
             <button type="button" className="link" onClick={() => void turnOnAi()}>
-              Use the AI model instead
+              Also use the AI model
             </button>{" "}
-            (downloads about 1 GB once and runs on this device; nothing is sent anywhere).
+            for messages word matching cannot read (experimental; downloads about 1 GB once and runs on this device; nothing is
+            sent anywhere).
           </>
         ) : (
           <>Using word matching: this browser cannot run the AI model (it needs WebGPU).</>
