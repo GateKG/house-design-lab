@@ -22,12 +22,16 @@ The proposal's success criteria, measured on simulations the models never saw:
 
 | Criterion | Target | Result |
 |---|---|---|
-| 1. Yearly heat of unseen UAE villas, CV(RMSE) | ≤ 10% (ASHRAE Guideline 14 allows 15%) | pending: training set still simulating |
-| 1. Villas of a plan shape left out of training | reported separately | pending |
-| 2. Best change in the model's top three | ≥ 95% of villas | pending |
+| 1. Yearly heat of unseen UAE villas, CV(RMSE) | ≤ 10% (ASHRAE Guideline 14 allows 15%) | **1.04%** on 878 test villas (bias +0.39%; every villa within 10%) |
+| 1. Villas of a plan shape left out of training | reported separately | courtyard 1.10%, H 1.48%, T 0.96%, Z 1.05% (best change in the top three for all of them) |
+| 2. Best change in the model's top three | ≥ 95% of villas | **100%** (top one 95.0%; a fixed rule of thumb: 72.8% and 7.9%; random order: 20.5%) |
 | 3. Assistant fills the form from ~300 test descriptions (F1) | ≥ 0.90 | word matching 0.978 (300 generated), 0.947 (20 hand-written held-out); in-browser AI model: to be scored |
 | 3. No number in a reply differs from the model's | always | checked automatically on every test run |
 | 4. Usability: biggest heat source and best free change found within 5 minutes | 4 of 5 people | sessions to run (`docs/usability.md`) |
+
+Also on the test villas: the largest heat source is named correctly for 97.9% of villas, and the AC size
+(design-day peak load) has a CV(RMSE) of 1.8%, within half a ton for 99.2% of villas. The model learns
+the simulator, so these numbers say how faithfully it reproduces EnergyPlus, not metered bills.
 
 Why the model is trained on our own UAE simulations: models trained on borrowed simulations are
 accurate at home but not on UAE villas (878 test villas, 14,198 runs):
@@ -36,6 +40,7 @@ accurate at home but not on UAE villas (878 test villas, 14,198 runs):
 |---|---|---|---|
 | US (ResStock, hot US climates), "Phoenix test" | 8.07 ± 0.17% | 72.6%, −63.2% | 70% (73%) |
 | Egyptian (12,000 runs, Cairo), "Cairo test" | 8.9% | 62.3%, −54.4% (site energy) | 38% (72%) |
+| Ours (our UAE simulations) | 1.24% (validation villas) | 1.04%, +0.39% | 100% (73%) |
 
 Across the 878 test villas (simulations only, `uv run hdl findings`): windows are the largest heat source
 in 69% of villas; the best single change cuts the yearly heat by a median 18%, the best free change by
