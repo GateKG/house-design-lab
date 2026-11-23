@@ -2,12 +2,12 @@
 // scored at once; the AI model is scored on the same messages when the visitor starts it.
 import { useEffect, useState } from "react";
 import cases from "../assistant/cases.json";
+import { combine } from "../assistant/combine";
 import { type Case, type Score, score } from "../assistant/evaluate";
 import type { Intent } from "../assistant/intent";
 import { generateCases } from "../assistant/generate";
 import { LLM_MODEL, LlmParser, webgpuAvailable } from "../assistant/llm";
 import { parseRules } from "../assistant/rules";
-import { defaults } from "../domain/design";
 import { pct } from "./format";
 
 type SetName = "generated" | "dev" | "heldout";
@@ -92,18 +92,31 @@ export function AssistantEval() {
 
   async function runLlm() {
     try {
-      const llm = await LlmParser.load((t) => setStatus(t));
+      let llm = await LlmParser.load((t) => setStatus(t));
       const texts = [...new Set(Object.values(sets).flatMap((s) => s.map((c) => c.text)))];
       const answers = new Map<string, Intent | null>();
+      const errors: Record<string, string> = {};
       const started = performance.now();
       for (const [i, text] of texts.entries()) {
         setStatus(`Asking the AI model: ${i + 1} of ${texts.length}`);
-        answers.set(text, await llm.parse(text, defaults()).catch(() => null));
+        try {
+          answers.set(text, await llm.parse(text));
+        } catch (e) {
+          errors[text] = (e as Error).message; // e.g. the GPU was reset: start the model again once
+          llm = await LlmParser.load(() => {});
+          answers.set(text, await llm.parse(text).catch(() => null));
+        }
       }
       const seconds = (performance.now() - started) / 1000;
       const alone = await scoreAll((t) => answers.get(t) ?? null);
-      const asDeployed = await scoreAll((t) => answers.get(t) ?? parseRules(t)); // what the site does
-      setResults((r) => ({ ...r, [LLM_MODEL]: alone, [`${LLM_MODEL}, word matching when refused`]: asDeployed }));
+      const fallback = await scoreAll((t) => answers.get(t) ?? parseRules(t));
+      const merged = await scoreAll((t) => combine(parseRules(t), answers.get(t) ?? null));
+      setResults((r) => ({
+        ...r,
+        [LLM_MODEL]: alone,
+        "AI, word matching when refused": fallback,
+        "Word matching + AI additions": merged,
+      }));
       const adapter = await (navigator as unknown as { gpu?: { requestAdapter(): Promise<{ info?: { vendor?: string; architecture?: string } } | null> } }).gpu?.requestAdapter();
       setTiming({
         model: LLM_MODEL,
@@ -119,8 +132,10 @@ export function AssistantEval() {
         const saved = {
           word_matching: wordMatching,
           ai_model: alone,
-          ai_model_as_deployed: asDeployed,
+          ai_with_fallback: fallback,
+          word_matching_plus_ai: merged,
           timing: { model: LLM_MODEL, messages: texts.length, seconds, refused: [...answers.values()].filter((a) => a === null).length },
+          errors,
           answers: Object.fromEntries(answers),
         };
         void fetch("/__assistant-scores", { method: "POST", body: JSON.stringify(saved) });

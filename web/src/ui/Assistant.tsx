@@ -57,7 +57,7 @@ export function Assistant({ model, design, onDesign, bill }: Props) {
       let intent: Intent | null = null;
       let via = "word matching";
       if (llm) {
-        intent = await llm.parse(message, design).catch(() => null);
+        intent = await llm.parse(message).catch(() => null);
         via = intent ? "AI model" : "word matching (the AI's answer did not fit the form)";
       }
       intent ??= parseRules(message);

@@ -5,7 +5,7 @@ import { applyIntent, intentSchema, readIntent } from "../assistant/intent";
 import { generateCases } from "../assistant/generate";
 import { reply, valueText } from "../assistant/reply";
 import { parseRules } from "../assistant/rules";
-import { systemPrompt } from "../assistant/llm";
+import { extractJson, systemPrompt } from "../assistant/llm";
 import { catalogue, defaults, isValid, schema } from "../domain/design";
 import { ELEMENTS, type Predictor, analyse } from "../domain/rank";
 import { aed, kwh, pct } from "../ui/format";
@@ -82,7 +82,13 @@ describe("the app checks what a parser asks for", () => {
   test("the LLM's output schema lists every design setting", () => {
     const fields = (intentSchema() as { properties: { set: { properties: object } } }).properties.set.properties;
     expect(Object.keys(fields).sort()).toEqual(Object.keys(schema.properties).sort());
-    expect(systemPrompt(defaults())).toContain("front_faces");
+    for (const field of Object.keys(schema.properties)) expect(systemPrompt()).toContain(field);
+  });
+
+  test("the JSON is taken out of a model answer that opens with an empty think block", () => {
+    const answer = ["<think>", "", "</think>", "", '{"set": {}, "question": "summary"}'].join("\n");
+    expect(extractJson(answer)).toBe('{"set": {}, "question": "summary"}');
+    expect(readIntent(extractJson(answer))).toEqual({ set: {}, question: "summary" });
   });
 });
 
