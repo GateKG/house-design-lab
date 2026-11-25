@@ -1,4 +1,9 @@
-"""Predict heat by element with the shipped ONNX files (the same files the website and the API use)."""
+"""Predict with the shipped ONNX files of a model folder (the same files the website and the API run).
+
+A model folder holds one `<target>.onnx` per target and `inputs.json` (input order, category codes, training
+ranges). The US model's targets are its seven heat elements in kWh; the UAE model's are its six elements per m2
+of floor (`elements` in inputs.json) plus the design-day peak (`peak`).
+"""
 
 from __future__ import annotations
 
@@ -12,42 +17,53 @@ import pandas as pd
 
 from .. import config
 from ..features import ELEMENTS
+from .encoding import encode
 
 DEFAULT_FOLDER = config.ROOT / "models" / "us_heat"
 
 
-class OnnxHeatModel:
-    def __init__(self, folder: Path = DEFAULT_FOLDER):
+class OnnxModel:
+    """The ONNX files of one model folder, with the shared input encoding."""
+
+    def __init__(self, folder: Path):
         self.folder = folder
         meta = json.loads((folder / "inputs.json").read_text(encoding="utf-8"))
         self.inputs: list[str] = meta["inputs"]
         self.categories: dict[str, list[str]] = meta["categories"]
         self.ranges: dict[str, list[float]] = meta["ranges"]
         self.numeric = [c for c in self.inputs if c not in self.categories]
+        self.elements: list[str] = meta.get("elements") or [f"heat_{e}" for e in ELEMENTS]
+        self.peak: str | None = meta.get("peak")
+        self.per_m2: bool = bool(meta.get("per_m2"))
 
     @cached_property
     def sessions(self) -> dict[str, ort.InferenceSession]:
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = 1
+        targets = self.elements + ([self.peak] if self.peak else [])
         return {
-            e: ort.InferenceSession(str(self.folder / f"heat_{e}.onnx"), opts, providers=["CPUExecutionProvider"])
-            for e in ELEMENTS
+            t: ort.InferenceSession(str(self.folder / f"{t}.onnx"), opts, providers=["CPUExecutionProvider"])
+            for t in targets
         }
 
-    def encode(self, rows: pd.DataFrame) -> np.ndarray:
-        """Same encoding as training: numbers in single precision, categories as fixed integer codes."""
-        x = pd.DataFrame(index=rows.index)
-        for c in self.inputs:
-            if c in self.categories:
-                codes = {v: i for i, v in enumerate(self.categories[c])}
-                x[c] = rows[c].astype(str).map(codes).astype(float)
-            else:
-                x[c] = rows[c].astype(float)
-        return x.to_numpy(np.float32)
+    def encode(self, rows: pd.DataFrame | list[dict]) -> np.ndarray:
+        return encode(rows, self.inputs, self.categories)
 
-    def predict_elements(self, rows: pd.DataFrame) -> pd.DataFrame:
+    def predict(self, rows: pd.DataFrame, targets: list[str] | None = None) -> pd.DataFrame:
+        """One column per target (default: the heat elements), in the file's own unit."""
         x = self.encode(rows)
         out = {}
-        for e, sess in self.sessions.items():
-            out[f"heat_{e}"] = sess.run(None, {sess.get_inputs()[0].name: x})[0].ravel().astype(float)
+        for t in targets or self.elements:
+            sess = self.sessions[t]
+            out[t] = sess.run(None, {sess.get_inputs()[0].name: x})[0].ravel().astype(float)
         return pd.DataFrame(out, index=rows.index)
+
+
+class OnnxHeatModel(OnnxModel):
+    """The US model (models/us_heat): heat per element in kWh a year."""
+
+    def __init__(self, folder: Path = DEFAULT_FOLDER):
+        super().__init__(folder)
+
+    def predict_elements(self, rows: pd.DataFrame) -> pd.DataFrame:
+        return self.predict(rows)

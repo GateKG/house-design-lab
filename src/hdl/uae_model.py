@@ -21,7 +21,7 @@ import numpy as np
 import pandas as pd
 
 from . import weather
-from .data.build import ORIENT_DECIMALS
+from .constants import ORIENT_DECIMALS
 from .design import FRONT_AZIMUTH, Design, option_values, physical
 from .sim import spec
 from .sim.testset import read_results

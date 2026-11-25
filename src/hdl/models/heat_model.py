@@ -1,7 +1,7 @@
 """The heat model: one LightGBM regressor per heat element, plus a direct total model as a cross-check.
 
-Categories are turned into fixed integer codes stored with the model, so Python, the API and the
-browser (ONNX) all encode inputs the same way.
+Categories are turned into fixed integer codes stored with the model, and every runtime (training, the API,
+the browser's ONNX files) encodes inputs with the same function (`hdl.models.encoding`).
 """
 
 from __future__ import annotations
@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 
 from ..features import CATEGORICAL, ELEMENTS, NUMERIC, TARGET_TOTAL
+from .encoding import encode
 
 PARAMS = {
     "n_estimators": 500,
@@ -106,21 +107,15 @@ class HeatModel:
         return self.numeric + self.categorical
 
     def encode(self, df: pd.DataFrame) -> pd.DataFrame:
-        """Model matrix: numeric columns as floats, categories as integer codes (unknown -> NaN).
+        """Model matrix (`hdl.models.encoding.encode`): numbers in single precision, categories as integer codes
+        (unknown -> NaN), held as float64 columns so LightGBM sees exactly the values the ONNX files will."""
+        x = encode(df, self.inputs, {c: self.categories[c] for c in self.categorical})
+        return pd.DataFrame(x.astype(np.float64), columns=self.inputs, index=df.index)
 
-        Numbers pass through single precision first. The browser and ONNX runtimes work in single
-        precision, so training and every prediction see exactly the same input values; otherwise a
-        value such as 0.35 (double) and 0.34999999 (single) can fall on opposite sides of a split.
-        """
-        x = df[self.numeric].astype(np.float32).astype(np.float64)
-        for c in self.categorical:
-            codes = {v: i for i, v in enumerate(self.categories[c])}
-            x[c] = df[c].astype(str).map(codes).astype(float)
-        return x[self.inputs]
-
-    def fit(self, df: pd.DataFrame) -> HeatModel:
+    def fit(self, df: pd.DataFrame, targets: list[str] | None = None) -> HeatModel:
+        """Train one regressor per target: by default every element and the direct total."""
         x = self.encode(df)
-        for target in dict.fromkeys(self.elements + [self.total]):  # each target once
+        for target in dict.fromkeys(targets or self.elements + [self.total]):  # each target once
             model = lgb.LGBMRegressor(**self.params, random_state=self.seed)
             model.fit(x, df[target].to_numpy(float))
             self.models[target] = float32_safe(model.booster_)

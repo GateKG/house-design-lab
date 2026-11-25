@@ -1,0 +1,26 @@
+{
+ "description": "Training settings for the UAE heat model, read by `hdl train-uae-model` and `hdl evaluate-unseen-shapes`. `hdl tune-uae-model` rewrites the LightGBM block with the settings its search chooses. LightGBM runs deterministically with a fixed seed and thread count, so training again from the same commit and data reproduces the model files.",
+ "lightgbm": {
+  "n_estimators": 900,
+  "learning_rate": 0.04442598185476979,
+  "num_leaves": 80,
+  "min_child_samples": 20,
+  "subsample": 0.8,
+  "subsample_freq": 1,
+  "colsample_bytree": 0.6977359365339932,
+  "reg_lambda": 0.038339469213926294,
+  "verbose": -1,
+  "deterministic": true,
+  "force_row_wise": true,
+  "n_jobs": 8
+ },
+ "seed": 0,
+ "validation": {
+  "share": 0.2,
+  "seed": 0
+ },
+ "tuned_by": {
+  "command": "hdl tune-uae-model --trials 40",
+  "results": "results/uae_tuning.json"
+ }
+}

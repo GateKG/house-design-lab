@@ -1,36 +1,54 @@
-"""Train and evaluate the UAE heat model: a fast stand-in for EnergyPlus for UAE villas.
+"""Train the UAE heat model and evaluate it on validation villas.
 
-Training data: `data/uae_trainset/` (balanced villas). Test data: `data/uae_testset/` (realistic villas,
-each with every single change), used once, for the final scores.
-1. Hold out 20% of the training villas (each villa with all its change runs) as a validation set.
-2. Tune LightGBM on the validation villas with a fixed budget, and give a challenger
-   (scikit-learn HistGradientBoosting) the same budget, so the comparison is fair.
-3. Learning curve on the validation villas, from 500 villas to all of them; and the effect of the
-   before/after pairs (the same villas with and without their change runs).
-4. Final model on all training villas; scored once on the test set (targets 1-3, by zone and shape).
-5. Unseen shapes: retrain without one plan shape and score the test villas of that shape.
+The test villas are never used here: `hdl score-uae-model` scores the shipped ONNX files on them
+(uae_model_test.py), and `hdl evaluate-unseen-shapes` holds out one plan shape at a time.
+
+Training data: `data/uae_trainset/` (20,000 balanced villas; 2,840 of them also with every single change).
+1. 20% of the training villas, each with all its change runs, are held out as validation villas.
+2. `hdl tune-uae-model`: LightGBM and a challenger (scikit-learn HistGradientBoosting) get the same budget of
+   tuning trials, judged on the validation villas' yearly heat. Both get the same inputs (plan shape and
+   location as categories) and the same targets (heat per m2 of each element, summed into the total), with no
+   early stopping. The chosen LightGBM settings are written to configs/uae_model.json.
+3. `hdl train-uae-model` reads that file: validation scores; a learning curve from 500 villas to all of them;
+   the effect of the before/after pairs (the same villas with and without their change runs); the sum of the
+   element models against one model of the total; then the final model on every training villa, its ONNX
+   export and the release check (models/export.py).
+LightGBM runs deterministically (fixed seed and thread count from the config), so training again from the same
+commit and data reproduces the model files exactly.
 """
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
+from .. import config, weather
+from ..constants import ac_tons
 from ..models import metrics as M
-from ..models.heat_model import PARAMS, HeatModel
-from ..uae_model import CATEGORICAL, ELEMENTS, PEAK, TARGETS, TOTAL, numeric_inputs, villa_split
+from ..models.heat_model import HeatModel
+from ..uae_model import CATEGORICAL, ELEMENTS, PEAK, TARGETS, TOTAL, design_features, numeric_inputs, villa_split
 from .uae_scores import score
 
-KW_PER_TON = 3.517  # one ton of refrigeration
+CONFIG_FILE = config.ROOT / "configs" / "uae_model.json"
 LEARNING_SIZES = [500, 1_000, 2_000, 5_000, 10_000]
 UNSEEN_SHAPES = ["courtyard", "h", "t", "z"]
+PARITY_LIMIT = 0.01  # kWh per m2 a year: largest allowed gap between an ONNX file and Python
+PEAK_PARITY_LIMIT = 1e-4  # kW per m2 (0.1 W per m2)
 
 
-def fit(df: pd.DataFrame, params: dict | None = None, seed: int = 0) -> HeatModel:
+def load_config(path: Path = CONFIG_FILE) -> dict:
+    """The training settings: LightGBM hyperparameters (chosen by tuning), seed, and the validation split."""
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def fit(df: pd.DataFrame, params: dict, seed: int = 0, targets: list[str] | None = None) -> HeatModel:
     model = HeatModel.for_data(
         df, seed, params, numeric=numeric_inputs(), categorical=CATEGORICAL, elements=TARGETS, total=TOTAL
     )
-    return model.fit(df)
+    return model.fit(df, targets)
 
 
 def predict(model: HeatModel, df: pd.DataFrame) -> pd.DataFrame:
@@ -57,23 +75,28 @@ def fit_peak(df: pd.DataFrame, like: HeatModel, params: dict | None = None, seed
     return model.fit(rows)
 
 
-def peak_scores(model: HeatModel, df: pd.DataFrame) -> dict:
-    """Peak load (kW) on the base villas: CV(RMSE), bias, within 10%, and AC size in half-ton steps."""
-    base = df[(df["change_id"] == "base") & df[PEAK].notna()]
-    pred = model.predict_elements(base)[PEAK].to_numpy() * base["floor_area_m2"].to_numpy()
-    true = base["peak_kw"].to_numpy()
-    tons = lambda kw: np.ceil(kw / KW_PER_TON * 2) / 2  # noqa: E731 - AC sizes come in half-ton steps
+def peak_scores(true_kw, pred_kw) -> dict:
+    """Peak cooling load (kW) on base villas: CV(RMSE), bias, within 10%, and the AC size in half-ton steps."""
+    true_kw, pred_kw = np.asarray(true_kw, float), np.asarray(pred_kw, float)
+    true_tons = np.array([ac_tons(k) for k in true_kw])
+    pred_tons = np.array([ac_tons(k) for k in pred_kw])
     return (
-        {"villas": int(len(base))}
-        | M.regression(true, pred)
+        {"villas": int(len(true_kw))}
+        | M.regression(true_kw, pred_kw)
         | {
-            "same_ac_size_half_ton": float(np.mean(tons(true) == tons(pred))),
-            "ac_size_within_half_ton": float(np.mean(np.abs(tons(true) - tons(pred)) <= 0.5)),
+            "same_ac_size_half_ton": float(np.mean(true_tons == pred_tons)),
+            "ac_size_within_half_ton": float(np.mean(np.abs(true_tons - pred_tons) <= 0.5)),
         }
     )
 
 
-def _headline(s: dict) -> dict:
+def model_peak_scores(model: HeatModel, df: pd.DataFrame) -> dict:
+    base = df[(df["change_id"] == "base") & df[PEAK].notna()]
+    pred = model.predict_elements(base)[PEAK].to_numpy() * base["floor_area_m2"].to_numpy()
+    return peak_scores(base["peak_kw"], pred)
+
+
+def headline(s: dict) -> dict:
     t3 = s.get("target3", {})
     return {
         "villas": s["villas"],
@@ -89,54 +112,59 @@ def _villas(df: pd.DataFrame, villas: set) -> pd.DataFrame:
     return df[df["villa_id"].isin(villas)]
 
 
-def learning_curve(train: pd.DataFrame, val: pd.DataFrame, params: dict, sizes=LEARNING_SIZES, seed: int = 0):
+def learning_curve(train: pd.DataFrame, val: pd.DataFrame, params: dict, seed: int = 0, sizes=LEARNING_SIZES):
     villas = np.array(sorted(train["villa_id"].unique()))
-    rng = np.random.default_rng(seed)
-    order = rng.permutation(villas)
+    order = np.random.default_rng(seed).permutation(villas)
     out = []
     for n in [s for s in sizes if s < len(villas)] + [len(villas)]:
         part = _villas(train, set(order[:n]))
-        out.append({"train_villas": int(n), "train_runs": int(len(part))} | _headline(scored(fit(part, params), val)))
+        model = fit(part, params, seed, TARGETS)
+        out.append({"train_villas": int(n), "train_runs": int(len(part))} | headline(scored(model, val)))
     return out
 
 
-def pairs_effect(train: pd.DataFrame, val: pd.DataFrame, params: dict) -> dict:
+def pairs_effect(train: pd.DataFrame, val: pd.DataFrame, params: dict, seed: int = 0) -> dict:
     """The same training villas with and without their before/after change runs."""
     singles = train[train["change_id"] == "base"]
     return {
-        "singles_only": {"train_runs": int(len(singles))} | _headline(scored(fit(singles, params), val)),
-        "with_pairs": {"train_runs": int(len(train))} | _headline(scored(fit(train, params), val)),
+        "singles_only": {"train_runs": int(len(singles))} | headline(scored(fit(singles, params, seed, TARGETS), val)),
+        "with_pairs": {"train_runs": int(len(train))} | headline(scored(fit(train, params, seed, TARGETS), val)),
     }
 
 
-def unseen_shapes(train: pd.DataFrame, test: pd.DataFrame, params: dict, shapes=UNSEEN_SHAPES) -> dict:
-    out = {}
-    for shape in shapes:
-        keep = train["shape"] != shape
-        part = test[test["design"].map(lambda d, s=shape: d["shape"] == s)]
-        if part.empty or keep.all():
-            continue
-        out[shape] = {"test_villas": int((part.change_id == "base").sum())} | _headline(
-            scored(fit(train[keep], params), part)
-        )
-    return out
-
-
-def _val_cv(model_predict, val: pd.DataFrame) -> float:
+def sum_vs_direct_total(model: HeatModel, val: pd.DataFrame) -> dict:
+    """Validation CV(RMSE) of the yearly heat: the sum of the element models (what ships) against one model of
+    the total trained on the same inputs, with the same learner and settings."""
     base = val[val.change_id == "base"]
-    return M.regression(base.heat_total, model_predict(base))["cv_rmse_pct"]
+    area = base["floor_area_m2"].to_numpy()
+    summed = model.predict_total(base) * area
+    direct = model.predict_direct_total(base) * area
+    return {
+        "villas": int(len(base)),
+        "sum_of_elements": M.regression(base.heat_total, summed),
+        "direct_total": M.regression(base.heat_total, direct),
+    }
 
 
-def tune(train: pd.DataFrame, val: pd.DataFrame, budget: int = 25, seed: int = 0) -> dict:
-    """Same tuning budget for LightGBM and the challenger, judged on validation CV(RMSE) of the yearly heat."""
+def _val_cv(pred_total_kwh: np.ndarray, val_base: pd.DataFrame) -> float:
+    return M.regression(val_base.heat_total, pred_total_kwh)["cv_rmse_pct"]
+
+
+def tune(train: pd.DataFrame, val: pd.DataFrame, trials: int, base_params: dict, seed: int = 0) -> dict:
+    """The same budget of Optuna trials for LightGBM and HistGradientBoosting, judged on the validation
+    villas' yearly heat (CV(RMSE) of the summed elements). Same inputs and targets for both."""
     import optuna
     from sklearn.ensemble import HistGradientBoostingRegressor
 
     optuna.logging.set_verbosity(optuna.logging.WARNING)
-    cols = numeric_inputs()
+    like = HeatModel.for_data(train, seed, base_params, numeric=numeric_inputs(), categorical=CATEGORICAL)
+    x_train, val_base = like.encode(train), val[val.change_id == "base"]
+    x_val, area = like.encode(val_base), val_base["floor_area_m2"].to_numpy()
+    is_cat = np.array([c in like.categorical for c in like.inputs])
+    threads = int(base_params.get("n_jobs", 1))
 
-    def lgbm(trial):
-        p = dict(PARAMS) | {
+    def lgbm(trial) -> float:
+        p = dict(base_params) | {
             "n_estimators": trial.suggest_int("n_estimators", 200, 900, step=100),
             "learning_rate": trial.suggest_float("learning_rate", 0.02, 0.15, log=True),
             "num_leaves": trial.suggest_int("num_leaves", 15, 127, log=True),
@@ -144,60 +172,134 @@ def tune(train: pd.DataFrame, val: pd.DataFrame, budget: int = 25, seed: int = 0
             "colsample_bytree": trial.suggest_float("colsample_bytree", 0.5, 1.0),
             "reg_lambda": trial.suggest_float("reg_lambda", 1e-3, 10.0, log=True),
         }
-        model = fit(train, p)
-        return _val_cv(lambda b: predict(model, b)["pred_total"].to_numpy(), val)
+        model = fit(train, p, seed, TARGETS)
+        return _val_cv(model.predict_total(val_base) * area, val_base)
 
-    def hgb(trial):
-        est = HistGradientBoostingRegressor(
-            max_iter=trial.suggest_int("max_iter", 200, 900, step=100),
-            learning_rate=trial.suggest_float("learning_rate", 0.02, 0.15, log=True),
-            max_leaf_nodes=trial.suggest_int("max_leaf_nodes", 15, 127, log=True),
-            min_samples_leaf=trial.suggest_int("min_samples_leaf", 5, 60),
-            l2_regularization=trial.suggest_float("l2_regularization", 1e-3, 10.0, log=True),
-            random_state=seed,
-        )
-        est.fit(train[cols], train[TOTAL])
-        return _val_cv(lambda b: est.predict(b[cols]) * b["floor_area_m2"].to_numpy(), val)
+    def hgb(trial) -> float:
+        settings = {
+            "max_iter": trial.suggest_int("max_iter", 200, 900, step=100),
+            "learning_rate": trial.suggest_float("learning_rate", 0.02, 0.15, log=True),
+            "max_leaf_nodes": trial.suggest_int("max_leaf_nodes", 15, 127, log=True),
+            "min_samples_leaf": trial.suggest_int("min_samples_leaf", 5, 60),
+            "l2_regularization": trial.suggest_float("l2_regularization", 1e-3, 10.0, log=True),
+        }
+        total = np.zeros(len(val_base))
+        for target in TARGETS:
+            est = HistGradientBoostingRegressor(
+                **settings, categorical_features=is_cat, early_stopping=False, random_state=seed
+            )
+            est.fit(x_train, train[target].to_numpy(float))
+            total += est.predict(x_val)
+        return _val_cv(total * area, val_base)
+
+    from threadpoolctl import threadpool_limits
 
     results = {}
     for name, objective in (("lightgbm", lgbm), ("hist_gradient_boosting", hgb)):
         study = optuna.create_study(direction="minimize", sampler=optuna.samplers.TPESampler(seed=seed))
-        study.optimize(objective, n_trials=budget)
-        results[name] = {"best_val_cv_rmse_pct": study.best_value, "best_params": study.best_params, "trials": budget}
-    best = results["lightgbm"]["best_params"]
-    results["chosen_params"] = dict(PARAMS) | best
+        with threadpool_limits(limits=threads):  # the same number of threads for both methods
+            study.optimize(objective, n_trials=trials)
+        results[name] = {"best_val_cv_rmse_pct": study.best_value, "best_params": study.best_params, "trials": trials}
+    results["chosen_params"] = dict(base_params) | results["lightgbm"]["best_params"]
     return results
 
 
-def run(
-    train_df: pd.DataFrame, test_df: pd.DataFrame | None, tune_budget: int = 0, log=print
-) -> tuple[dict, HeatModel, HeatModel]:
-    """Scores, the final heat model and the final peak-load model (both trained on every training villa)."""
-    tr, va = villa_split(train_df)
+def train_and_validate(train_df: pd.DataFrame, cfg: dict, log=print) -> tuple[dict, HeatModel, HeatModel]:
+    """Validation scores, learning curve, pairs effect and sum-versus-total on the validation villas; then the
+    final heat model and peak-load model on every training villa."""
+    params, seed = dict(cfg["lightgbm"]), int(cfg["seed"])
+    tr, va = villa_split(train_df, cfg["validation"]["share"], cfg["validation"]["seed"])
     train, val = train_df.iloc[tr], train_df.iloc[va]
     log(f"training villas {train.villa_id.nunique():,} ({len(train):,} runs); validation {val.villa_id.nunique():,}")
-    res: dict = {"train_villas": int(train.villa_id.nunique()), "val_villas": int(val.villa_id.nunique())}
-    params = dict(PARAMS)
-    if tune_budget:
-        res["tuning"] = tune(train, val, tune_budget)
-        params = res["tuning"]["chosen_params"]
-        log(
-            f"tuned: LightGBM {res['tuning']['lightgbm']['best_val_cv_rmse_pct']:.2f}% vs challenger "
-            f"{res['tuning']['hist_gradient_boosting']['best_val_cv_rmse_pct']:.2f}% (validation CV(RMSE))"
-        )
-    res["params"] = params
-    val_model = fit(train, params)
+    res: dict = {
+        "train_villas": int(train.villa_id.nunique()),
+        "train_runs": int(len(train)),
+        "val_villas": int(val.villa_id.nunique()),
+        "val_runs": int(len(val)),
+        "config": cfg,
+    }
+    val_model = fit(train, params, seed)
     res["validation"] = scored(val_model, val)
-    log(f"validation: {_headline(res['validation'])}")
-    res["peak"] = {"validation": peak_scores(fit_peak(train, val_model, params), val)}
-    res["learning_curve"] = learning_curve(train, val, params)
-    res["pairs_effect"] = pairs_effect(train, val, params)
-    final = fit(train_df, params)
-    final_peak = fit_peak(train_df, final, params)
-    if test_df is not None:
-        res["test"] = scored(final, test_df)
-        log(f"test: {_headline(res['test'])}")
-        res["peak"]["test"] = peak_scores(final_peak, test_df)
-        log(f"peak load (AC size) on test villas: CV(RMSE) {res['peak']['test']['cv_rmse_pct']:.1f}%")
-        res["unseen_shapes"] = unseen_shapes(train_df, test_df, params)
+    log(f"validation: {headline(res['validation'])}")
+    res["sum_vs_direct_total"] = sum_vs_direct_total(val_model, val)
+    res["peak"] = {"validation": model_peak_scores(fit_peak(train, val_model, params, seed), val)}
+    res["learning_curve"] = learning_curve(train, val, params, seed)
+    res["pairs_effect"] = pairs_effect(train, val, params, seed)
+    final = fit(train_df, params, seed)
+    final_peak = fit_peak(train_df, final, params, seed)
     return res, final, final_peak
+
+
+def golden_designs() -> list[dict]:
+    """The designs whose Python predictions every runtime must reproduce (golden_cases.json)."""
+    from ..design import defaults
+    from ..sim.testset import sample_designs
+
+    designs = [defaults()] + sample_designs(30, seed=11, minimum_per_zone=0, mode="balanced")
+    return [d for d in designs if weather.available(d["location"])]
+
+
+def release(model: HeatModel, peak: HeatModel, train_df: pd.DataFrame, folder: Path, extra: dict) -> dict:
+    """Save the models, export the ONNX files the website and the API run, write the golden cases and input
+    encoding, and run the release check on every training row and golden case. Returns parity.json."""
+    from ..models.export import export_onnx, golden_expected, golden_inputs, record_release, release_check, write_json
+
+    model.save(folder)
+    peak.save(folder / "peak")
+    files = list(export_onnx(model, folder, model.elements).values()) + list(export_onnx(peak, folder, [PEAK]).values())
+    designs = golden_designs()
+    rows = pd.DataFrame([design_features(d) for d in designs])
+    expected = golden_expected(model, rows, model.elements)
+    expected_peak = golden_expected(peak, rows, [PEAK])
+    cases = [
+        {
+            "design": d,
+            "inputs": inputs,
+            "expected_per_m2": exp,
+            "floor_area_m2": float(rows["floor_area_m2"].iloc[i]),
+            "expected_peak_kw_m2": exp_peak[PEAK],
+        }
+        for i, (d, inputs, exp, exp_peak) in enumerate(
+            zip(designs, golden_inputs(model, rows), expected, expected_peak, strict=True)
+        )
+    ]
+    write_json(folder / "golden_cases.json", {"cases": cases})
+    write_json(
+        folder / "inputs.json",
+        {
+            "inputs": model.inputs,
+            "categories": model.categories,
+            "ranges": model.ranges,
+            "elements": model.elements,
+            "per_m2": True,
+            "peak": PEAK,
+        },
+    )
+    check = pd.concat([train_df, rows], ignore_index=True)
+    heat = release_check(model, folder, check, model.elements, PARITY_LIMIT)
+    peak_check = release_check(peak, folder, check, [PEAK], PEAK_PARITY_LIMIT)
+    parity = {
+        "rows_checked": heat["rows_checked"],
+        "parity_max_gap_kwh_per_m2": heat["max_gap"],
+        "limit": PARITY_LIMIT,
+        "peak_max_gap_kw_per_m2": peak_check["max_gap"][PEAK],
+        "peak_limit": PEAK_PARITY_LIMIT,
+        "passed": heat["passed"] and peak_check["passed"],
+    }
+    write_json(folder / "parity.json", parity)
+    parity["release"] = record_release(folder, files, extra)
+    return parity
+
+
+def unseen_shapes(train: pd.DataFrame, test: pd.DataFrame, params: dict, seed: int = 0, shapes=UNSEEN_SHAPES) -> dict:
+    """Retrain without one plan shape and score the test villas of that shape (with bootstrap intervals)."""
+    out = {}
+    for shape in shapes:
+        keep = train["shape"] != shape
+        part = test[test["design"].map(lambda d, s=shape: d["shape"] == s)]
+        if part.empty or keep.all():
+            continue
+        s = score(predict(fit(train[keep], params, seed, TARGETS), part), ELEMENTS, intervals=True)
+        villas = int((part.change_id == "base").sum())
+        out[shape] = {"test_villas": villas} | headline(s) | {"bootstrap": s["bootstrap"]}
+    return out

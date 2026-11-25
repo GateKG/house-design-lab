@@ -20,6 +20,7 @@ from pathlib import Path
 import duckdb
 
 from .. import config
+from ..constants import ORIENT_DECIMALS
 from ..features import CATEGORICAL, ELEMENT_COMPONENTS, NUMERIC
 
 SOURCE = config.DATA_DIR / "source"
@@ -38,7 +39,6 @@ HEAT_UPGRADES = {
 }
 
 
-ORIENT_DECIMALS = 9
 ROUNDED = {"orient_sin", "orient_cos"}
 
 

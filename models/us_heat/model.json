@@ -266,5 +266,21 @@
   "heat_ducts",
   "heat_indoor",
   "heat_total"
- ]
+ ],
+ "release": {
+  "onnx_sha256": {
+   "heat_air.onnx": "fd2fff7d0cdfbb64f9454475eccc0d56f9b3e81e21738da6acd5ef5f0c9dcacd",
+   "heat_ducts.onnx": "158f4ff8f9a11574276560b63615e0894f5086e1dfa97a2e972b214e8bc64a91",
+   "heat_floor.onnx": "24cc4dc8318d060238fbfc6a8d71cb94a57a9bec8c865c8b77596723442ecb21",
+   "heat_indoor.onnx": "c85f644d4600a2965454dbedc3ee0024c63c26178da4fcb84c00a9cb876d84ec",
+   "heat_roof.onnx": "1ffe56684e7302e24a5239069b5860171d1fbaf993e22b1211e835142d63d883",
+   "heat_walls.onnx": "7490518d2e83579789e3e806784ae3b555fd7a450ac1ec925646539fc5bed389",
+   "heat_windows.onnx": "2c099baa6d37cb59fb6649c9ce38bfcd3f4626f370d4ef822ed24f969b5855e0"
+  },
+  "versions": {
+   "lightgbm": "4.7.0",
+   "onnxmltools": "1.16.0",
+   "onnxruntime": "1.32.0"
+  }
+ }
 }

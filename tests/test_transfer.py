@@ -45,3 +45,15 @@ def test_out_of_range_inputs_are_flagged():
     ranges = {"tmy3_cdd18": [0.0, 2941.0], "wwr": [0.06, 0.30]}
     assert T.out_of_range({"tmy3_cdd18": 3931.0, "wwr": 0.2}, ranges) == ["tmy3_cdd18"]
     assert T.out_of_range({"tmy3_cdd18": 2000.0, "wwr": math.nan}, ranges) == []
+
+
+def test_the_us_model_gets_the_simulators_own_household():
+    """The thermostat and the number of people match what every UAE EnergyPlus run used."""
+    from hdl.sim import spec
+
+    design = dz.defaults()
+    simulated = spec.to_spec(design)
+    row = T.us_features(design, CLIMATE)
+    assert row["cooling_setpoint_c"] == simulated["cool_sp"] == 22.0
+    assert row["occupants"] == pytest.approx(simulated["people_per_m2"] * row["floor_area_m2"])
+    assert row["occupants"] == pytest.approx(9 / 365 * row["floor_area_m2"], rel=1e-3)

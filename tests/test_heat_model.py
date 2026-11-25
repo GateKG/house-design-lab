@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from hdl.features import ELEMENTS, TARGET_TOTAL
-from hdl.models.export import export_onnx, onnx_predict
+from hdl.models.export import export_onnx, onnx_predict, record_release, release_check, sha256
 from hdl.models.heat_model import HeatModel
 
 FAST = {"n_estimators": 30, "learning_rate": 0.2, "num_leaves": 15, "min_child_samples": 5, "verbose": -1, "n_jobs": 1}
@@ -46,9 +46,38 @@ def test_save_and_load_give_identical_predictions(data, tmp_path):
 
 def test_onnx_export_reproduces_python(data, tmp_path):
     df, model = data
-    export_onnx(model, tmp_path)
+    export_onnx(model, tmp_path, list(model.models))
     x = model.encode(df)
     got = onnx_predict(tmp_path, x.to_numpy(np.float32), list(model.models))
     for target, booster in model.models.items():
         # single-precision rounding of the summed leaves only; a flipped split would show as a large gap
         np.testing.assert_allclose(got[target], booster.predict(x), rtol=1e-6, atol=0.01, err_msg=target)
+
+
+def test_exporting_twice_gives_identical_files(data, tmp_path):
+    _, model = data
+    first = export_onnx(model, tmp_path / "a", list(model.models))
+    second = export_onnx(model, tmp_path / "b", list(model.models))
+    assert {t: sha256(p) for t, p in first.items()} == {t: sha256(p) for t, p in second.items()}
+
+
+def test_the_release_check_passes_matching_files_and_fails_others(data, tmp_path):
+    df, model = data
+    targets = [f"heat_{e}" for e in ELEMENTS]
+    export_onnx(model, tmp_path, targets)
+    assert release_check(model, tmp_path, df, targets, limit=0.01)["passed"]
+    other = HeatModel(model.numeric, model.categorical, model.categories, FAST | {"n_estimators": 5}, 1)
+    other.fit(df)
+    export_onnx(other, tmp_path, targets[:1])  # one shipped file now comes from a different model
+    check = release_check(model, tmp_path, df, targets, limit=0.01)
+    assert not check["passed"]
+    assert check["max_gap"][targets[0]] > 0.01 and check["max_gap"][targets[1]] <= 0.01
+
+
+def test_the_release_record_holds_each_files_fingerprint(data, tmp_path):
+    _, model = data
+    model.save(tmp_path)
+    files = list(export_onnx(model, tmp_path, list(model.models)).values())
+    record = record_release(tmp_path, files, {"git_commit": "abc"})
+    assert record["onnx_sha256"] == {p.name: sha256(p) for p in files}
+    assert record["git_commit"] == "abc" and set(record["versions"]) == {"lightgbm", "onnxmltools", "onnxruntime"}

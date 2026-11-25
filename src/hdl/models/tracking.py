@@ -30,24 +30,29 @@ def git_commit() -> str:
 
 @contextmanager
 def run(experiment: str, name: str, params: dict | None = None):
-    """Start an MLflow run; yields a logger with `.metrics(dict)` and the run id (None if MLflow is off)."""
+    """Start an MLflow run; yields a logger with `.metrics(dict)`, the run id and the code version.
+
+    The code version (`git_commit`) is read when the run starts, so edits made while a long run is going
+    cannot change what it records."""
     import mlflow
 
     folder = config.ROOT / "mlruns"
     folder.mkdir(exist_ok=True)
     mlflow.set_tracking_uri(f"sqlite:///{(folder / 'mlflow.db').as_posix()}")
     mlflow.set_experiment(experiment)
+    commit = git_commit()
     with mlflow.start_run(run_name=name) as active:
-        mlflow.set_tag("git_commit", git_commit())
+        mlflow.set_tag("git_commit", commit)
         if params:
             mlflow.log_params({k: str(v)[:250] for k, v in params.items()})
-        yield _Logger(mlflow, active.info.run_id)
+        yield _Logger(mlflow, active.info.run_id, commit)
 
 
 class _Logger:
-    def __init__(self, mlflow, run_id: str):
+    def __init__(self, mlflow, run_id: str, git_commit: str):
         self._mlflow = mlflow
         self.run_id = run_id
+        self.git_commit = git_commit
 
     def metrics(self, values: dict, prefix: str = "") -> None:
         flat = {f"{prefix}{k}": float(v) for k, v in values.items() if isinstance(v, (int, float))}

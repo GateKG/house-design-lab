@@ -255,12 +255,13 @@
   "ceiling_fan": "None",
   "eaves": "2 ft",
   "overhangs": "None",
-  "cooling_setpoint_c": 24.0,
   "cooling_setpoint_offset_f": 0.0,
   "cooling_setpoint_mean_offset_f": 0.0,
   "plug_load_pct": 100.0,
   "duct_leakage_pct": null,
-  "duct_insulation_r_ip": null
+  "duct_insulation_r_ip": null,
+  "cooling_setpoint_c": 22.0,
+  "occupants": 0.024658
  },
  "climate": {
   "abu_dhabi": {

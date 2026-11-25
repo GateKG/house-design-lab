@@ -116,10 +116,10 @@
     "infiltration_ach50": 10.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 7.5,
+    "occupants": 12.329000473022461,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 3930.816650390625,
@@ -143,13 +143,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 29731.021644185574,
-    "heat_walls": 9835.701288849592,
-    "heat_roof": 17105.572849300697,
-    "heat_floor": 5299.623813894931,
-    "heat_air": 2917.612776349277,
-    "heat_ducts": 5800.175850457918,
-    "heat_indoor": 6770.395306208267
+    "heat_windows": 31865.07368831069,
+    "heat_walls": 10341.869555518406,
+    "heat_roof": 17142.43000389226,
+    "heat_floor": 6453.375527059719,
+    "heat_air": 3636.4677347305587,
+    "heat_ducts": 7192.796619622981,
+    "heat_indoor": 9091.791176109502
    }
   },
   {
@@ -194,10 +194,10 @@
     "infiltration_ach50": 10.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 7.5,
+    "occupants": 12.329000473022461,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 3930.816650390625,
@@ -221,13 +221,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 29622.622477102792,
-    "heat_walls": 9835.701288849592,
-    "heat_roof": 16737.287049900893,
-    "heat_floor": 5311.755853415601,
-    "heat_air": 2893.583044805692,
-    "heat_ducts": 5811.3834849099985,
-    "heat_indoor": 6769.073454929838
+    "heat_windows": 31756.67452122791,
+    "heat_walls": 10370.31509697243,
+    "heat_roof": 16765.950687293232,
+    "heat_floor": 6465.50756658039,
+    "heat_air": 3612.438003186973,
+    "heat_ducts": 7204.004254075061,
+    "heat_indoor": 9138.216142099252
    }
   },
   {
@@ -272,10 +272,10 @@
     "infiltration_ach50": 10.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 7.5,
+    "occupants": 12.329000473022461,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 3930.816650390625,
@@ -299,13 +299,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 29584.462767518344,
-    "heat_walls": 9768.209792658656,
-    "heat_roof": 16686.98902141063,
-    "heat_floor": 5306.79570272571,
-    "heat_air": 2869.4511574314884,
-    "heat_ducts": 5829.728586420913,
-    "heat_indoor": 6694.480188287716
+    "heat_windows": 31718.51481164346,
+    "heat_walls": 10302.823600781494,
+    "heat_roof": 16715.652658802977,
+    "heat_floor": 6482.62172599348,
+    "heat_air": 3567.730208444934,
+    "heat_ducts": 7214.813250316415,
+    "heat_indoor": 9063.622875457133
    }
   },
   {
@@ -350,10 +350,10 @@
     "infiltration_ach50": 10.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 7.5,
+    "occupants": 12.329000473022461,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 3930.816650390625,
@@ -377,13 +377,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 29509.99250941177,
-    "heat_walls": 9704.21214485343,
-    "heat_roof": 16748.234876589788,
-    "heat_floor": 5279.639088533024,
-    "heat_air": 2869.4511574314884,
-    "heat_ducts": 5837.216502169358,
-    "heat_indoor": 6637.1207813862875
+    "heat_windows": 31616.93583266216,
+    "heat_walls": 10238.825952976269,
+    "heat_roof": 16773.74278480998,
+    "heat_floor": 6455.465111800794,
+    "heat_air": 3567.730208444934,
+    "heat_ducts": 7222.30116606486,
+    "heat_indoor": 9006.263468555702
    }
   },
   {
@@ -428,10 +428,10 @@
     "infiltration_ach50": 10.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 7.5,
+    "occupants": 12.329000473022461,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 3930.816650390625,
@@ -455,13 +455,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 29428.27124713528,
-    "heat_walls": 9096.739529758008,
-    "heat_roof": 16670.532840518506,
-    "heat_floor": 5306.006689753504,
-    "heat_air": 2627.388300945177,
-    "heat_ducts": 5704.087141353372,
-    "heat_indoor": 6580.878565655865
+    "heat_windows": 31358.89996747436,
+    "heat_walls": 9574.03858437115,
+    "heat_roof": 16665.8571698582,
+    "heat_floor": 6470.902821320054,
+    "heat_air": 3199.1028371548355,
+    "heat_ducts": 7007.835083129137,
+    "heat_indoor": 9000.47624527334
    }
   },
   {
@@ -506,10 +506,10 @@
     "infiltration_ach50": 4.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 6.300000190734863,
+    "occupants": 10.35636043548584,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 4178.375,
@@ -533,13 +533,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 22916.11896624904,
-    "heat_walls": 8376.398241635588,
-    "heat_roof": 22214.473426586792,
-    "heat_floor": 6372.385472627517,
-    "heat_air": 1443.5258319327368,
-    "heat_ducts": 5592.311367561403,
-    "heat_indoor": 6692.6528276032195
+    "heat_windows": 24436.5033839157,
+    "heat_walls": 8863.841049912291,
+    "heat_roof": 22162.386161879334,
+    "heat_floor": 7970.214021006466,
+    "heat_air": 1955.8698344012098,
+    "heat_ducts": 7444.491130977646,
+    "heat_indoor": 9669.936397360792
    }
   },
   {
@@ -584,10 +584,10 @@
     "infiltration_ach50": 4.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 7.650000095367432,
+    "occupants": 12.575579643249512,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 3824.03759765625,
@@ -611,13 +611,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 8677.224500000248,
-    "heat_walls": 11887.577002746053,
-    "heat_roof": 18262.515750276616,
-    "heat_floor": 6710.9279297022795,
-    "heat_air": 1665.9605182982061,
-    "heat_ducts": 3946.520463812309,
-    "heat_indoor": 7626.691429476399
+    "heat_windows": 9474.098992462727,
+    "heat_walls": 12519.57799128702,
+    "heat_roof": 18352.350194771076,
+    "heat_floor": 7846.615014449094,
+    "heat_air": 2263.7142150806853,
+    "heat_ducts": 5569.578935467231,
+    "heat_indoor": 9561.501741073615
    }
   },
   {
@@ -662,10 +662,10 @@
     "infiltration_ach50": 7.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 7.650000095367432,
+    "occupants": 12.575579643249512,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 3824.03759765625,
@@ -689,13 +689,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 13294.725329330478,
-    "heat_walls": 10771.522552172939,
-    "heat_roof": 16977.867333296577,
-    "heat_floor": 6624.614323637629,
-    "heat_air": 1996.1028410560627,
-    "heat_ducts": 3921.9315150154052,
-    "heat_indoor": 7330.034540224537
+    "heat_windows": 15038.71167680307,
+    "heat_walls": 11406.640865057654,
+    "heat_roof": 17050.171602946353,
+    "heat_floor": 7636.2294720023565,
+    "heat_air": 2856.5631357972698,
+    "heat_ducts": 5537.357039289695,
+    "heat_indoor": 9316.338115615032
    }
   },
   {
@@ -740,10 +740,10 @@
     "infiltration_ach50": 7.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 8.850000381469727,
+    "occupants": 14.548219680786133,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 4178.375,
@@ -767,13 +767,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 27539.764723171087,
-    "heat_walls": 9362.577988107581,
-    "heat_roof": 16742.817141400792,
-    "heat_floor": 5427.314957395497,
-    "heat_air": 1876.6591169700698,
-    "heat_ducts": 5716.658849173511,
-    "heat_indoor": 7665.624419011795
+    "heat_windows": 29405.49979148586,
+    "heat_walls": 9933.419778676767,
+    "heat_roof": 17020.14868518916,
+    "heat_floor": 6516.926415382936,
+    "heat_air": 2980.9241724544336,
+    "heat_ducts": 6850.916299777381,
+    "heat_indoor": 9145.797676771384
    }
   },
   {
@@ -818,10 +818,10 @@
     "infiltration_ach50": 4.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 7.949999809265137,
+    "occupants": 13.068739891052246,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 4178.375,
@@ -845,13 +845,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 14106.019718246753,
-    "heat_walls": 3386.8056950163846,
-    "heat_roof": 6733.260925786449,
-    "heat_floor": 7969.61742138463,
-    "heat_air": 829.8837630985438,
-    "heat_ducts": 6905.7276742581225,
-    "heat_indoor": 9221.049014821248
+    "heat_windows": 14879.536772559966,
+    "heat_walls": 4267.116128119885,
+    "heat_roof": 7442.464585809158,
+    "heat_floor": 9985.674350138424,
+    "heat_air": 1444.401472447791,
+    "heat_ducts": 9150.191107432225,
+    "heat_indoor": 11130.791283283645
    }
   },
   {
@@ -896,10 +896,10 @@
     "infiltration_ach50": 4.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 4.950109481811523,
+    "occupants": 8.137319564819336,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 4178.375,
@@ -923,13 +923,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 27593.89262616103,
-    "heat_walls": 2884.043405034685,
-    "heat_roof": 2741.6012292037162,
-    "heat_floor": 4815.40880694661,
-    "heat_air": 547.6008862315539,
-    "heat_ducts": 3282.7314666687685,
-    "heat_indoor": 5852.085692125591
+    "heat_windows": 29588.316918306322,
+    "heat_walls": 3765.6566669582317,
+    "heat_roof": 2951.50964211391,
+    "heat_floor": 5365.9546915379215,
+    "heat_air": 1239.3589575712917,
+    "heat_ducts": 4432.662045689721,
+    "heat_indoor": 8091.629942626105
    }
   },
   {
@@ -974,10 +974,10 @@
     "infiltration_ach50": 10.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 4.050000190734863,
+    "occupants": 6.657660007476807,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 4095.41259765625,
@@ -1001,13 +1001,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 10731.279432637388,
-    "heat_walls": 7004.108640220789,
-    "heat_roof": 18033.116056411738,
-    "heat_floor": 4432.878697414637,
-    "heat_air": 2027.113614179279,
-    "heat_ducts": 596.4876304740294,
-    "heat_indoor": 4309.167945679592
+    "heat_windows": 11638.971325676388,
+    "heat_walls": 6903.560573531885,
+    "heat_roof": 18684.44650331298,
+    "heat_floor": 5532.854606730164,
+    "heat_air": 2594.815493980762,
+    "heat_ducts": 1850.3249294632417,
+    "heat_indoor": 6469.425431056369
    }
   },
   {
@@ -1052,10 +1052,10 @@
     "infiltration_ach50": 4.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 5.550000190734863,
+    "occupants": 9.123459815979004,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 3749.033447265625,
@@ -1079,13 +1079,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 30633.055429893513,
-    "heat_walls": 8241.979729037059,
-    "heat_roof": 20644.932924815566,
-    "heat_floor": 4919.28428746744,
-    "heat_air": 1263.886646307301,
-    "heat_ducts": 5386.971472634907,
-    "heat_indoor": 5900.242755305974
+    "heat_windows": 32648.433095591445,
+    "heat_walls": 8543.273911845348,
+    "heat_roof": 21371.007081429067,
+    "heat_floor": 6764.366437687298,
+    "heat_air": 1785.194206152047,
+    "heat_ducts": 6760.46339025284,
+    "heat_indoor": 7722.528071571894
    }
   },
   {
@@ -1130,10 +1130,10 @@
     "infiltration_ach50": 4.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 5.550000190734863,
+    "occupants": 9.123459815979004,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 4178.375,
@@ -1157,13 +1157,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 14317.422713246504,
-    "heat_walls": 3787.8105960558773,
-    "heat_roof": 20932.146857421478,
-    "heat_floor": 5475.977085816959,
-    "heat_air": 1260.3276618681996,
-    "heat_ducts": 3011.9951145820023,
-    "heat_indoor": 6395.559604758735
+    "heat_windows": 15303.100467772752,
+    "heat_walls": 4715.493712876812,
+    "heat_roof": 21550.877686289343,
+    "heat_floor": 7077.492662873829,
+    "heat_air": 1746.4793826427508,
+    "heat_ducts": 4603.127558691646,
+    "heat_indoor": 8424.429644005699
    }
   },
   {
@@ -1208,10 +1208,10 @@
     "infiltration_ach50": 4.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 5.849999904632568,
+    "occupants": 9.616620063781738,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 3930.816650390625,
@@ -1235,13 +1235,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 25198.375494174663,
-    "heat_walls": 4348.249230357685,
-    "heat_roof": 16624.72001378744,
-    "heat_floor": 5225.4822334272585,
-    "heat_air": 1378.7726545551611,
-    "heat_ducts": 3577.415105913257,
-    "heat_indoor": 5838.125860898273
+    "heat_windows": 26153.222428718433,
+    "heat_walls": 5432.73367281047,
+    "heat_roof": 16415.059510757677,
+    "heat_floor": 6101.28685935013,
+    "heat_air": 1916.5838984520456,
+    "heat_ducts": 4489.625697165673,
+    "heat_indoor": 9194.69713002143
    }
   },
   {
@@ -1286,10 +1286,10 @@
     "infiltration_ach50": 4.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 9.75,
+    "occupants": 16.027700424194336,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 4178.375,
@@ -1313,13 +1313,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 27533.603244519498,
-    "heat_walls": 4639.12690404075,
-    "heat_roof": 16715.586996060316,
-    "heat_floor": 6104.624903792447,
-    "heat_air": 1183.5424530591654,
-    "heat_ducts": 5292.729302157904,
-    "heat_indoor": 8869.124124672398
+    "heat_windows": 29445.64821045461,
+    "heat_walls": 5915.8511705806095,
+    "heat_roof": 17249.84173566981,
+    "heat_floor": 7223.91383719913,
+    "heat_air": 2087.39774436271,
+    "heat_ducts": 6242.329193055253,
+    "heat_indoor": 9261.015317457179
    }
   },
   {
@@ -1364,10 +1364,10 @@
     "infiltration_ach50": 10.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 4.050000190734863,
+    "occupants": 6.657660007476807,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 3824.03759765625,
@@ -1391,13 +1391,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 27707.163206765883,
-    "heat_walls": 7674.540113111414,
-    "heat_roof": 1522.2191956696272,
-    "heat_floor": 4166.708768901913,
-    "heat_air": 1701.1503444177063,
-    "heat_ducts": 2835.6389689665575,
-    "heat_indoor": 4936.894035387464
+    "heat_windows": 29573.579655203197,
+    "heat_walls": 8201.47947695308,
+    "heat_roof": 1687.7453143768973,
+    "heat_floor": 5383.3514502067255,
+    "heat_air": 2133.469429471964,
+    "heat_ducts": 3812.3461084800147,
+    "heat_indoor": 7232.943461993947
    }
   },
   {
@@ -1442,10 +1442,10 @@
     "infiltration_ach50": 10.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 4.050000190734863,
+    "occupants": 6.657660007476807,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 3749.033447265625,
@@ -1469,13 +1469,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 12376.963957854845,
-    "heat_walls": 7134.245325041358,
-    "heat_roof": 17989.913676058695,
-    "heat_floor": 4494.301386836111,
-    "heat_air": 2138.656799750722,
-    "heat_ducts": 783.7530831649942,
-    "heat_indoor": 4507.347144895858
+    "heat_windows": 13255.370943363318,
+    "heat_walls": 7179.790288382919,
+    "heat_roof": 18504.918565565826,
+    "heat_floor": 5648.406114273641,
+    "heat_air": 2586.188362948331,
+    "heat_ducts": 2034.0253884917474,
+    "heat_indoor": 6785.46181401046
    }
   },
   {
@@ -1520,10 +1520,10 @@
     "infiltration_ach50": 7.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 16.049299240112305,
+    "occupants": 26.38290786743164,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 3824.03759765625,
@@ -1547,13 +1547,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 21032.70866611356,
-    "heat_walls": 5316.2074365751205,
-    "heat_roof": 6175.550590858484,
-    "heat_floor": 7354.183524562295,
-    "heat_air": 1259.9721067565406,
-    "heat_ducts": 6702.295806780436,
-    "heat_indoor": 10383.242594646481
+    "heat_windows": 22408.750926078967,
+    "heat_walls": 6575.157021230801,
+    "heat_roof": 7095.280219187067,
+    "heat_floor": 9173.70388956838,
+    "heat_air": 2417.0038964455093,
+    "heat_ducts": 8155.149367727117,
+    "heat_indoor": 10475.452502443823
    }
   },
   {
@@ -1598,10 +1598,10 @@
     "infiltration_ach50": 7.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 5.699999809265137,
+    "occupants": 9.370039939880371,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 3824.03759765625,
@@ -1625,13 +1625,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 27830.98195291383,
-    "heat_walls": 6292.526253031982,
-    "heat_roof": 23389.166617900773,
-    "heat_floor": 4124.592611046196,
-    "heat_air": 1739.554490758973,
-    "heat_ducts": 5002.657032525816,
-    "heat_indoor": 6292.118971226942
+    "heat_windows": 29831.326933487133,
+    "heat_walls": 6410.1382237057915,
+    "heat_roof": 24021.988840985676,
+    "heat_floor": 5970.856624265561,
+    "heat_air": 2572.6000398714696,
+    "heat_ducts": 6381.472197137968,
+    "heat_indoor": 8150.1184854545445
    }
   },
   {
@@ -1676,10 +1676,10 @@
     "infiltration_ach50": 7.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 16.64922332763672,
+    "occupants": 27.369102478027344,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 3930.816650390625,
@@ -1703,13 +1703,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 27050.83576800212,
-    "heat_walls": 9735.532835195356,
-    "heat_roof": 23815.763441496918,
-    "heat_floor": 6129.457091260595,
-    "heat_air": 1733.8791379882964,
-    "heat_ducts": 8576.717423434546,
-    "heat_indoor": 9102.585579323784
+    "heat_windows": 29007.435606594936,
+    "heat_walls": 10368.38628357601,
+    "heat_roof": 24462.403605270756,
+    "heat_floor": 8230.23627230795,
+    "heat_air": 2823.989762369137,
+    "heat_ducts": 10742.478965331207,
+    "heat_indoor": 9397.371410364362
    }
   },
   {
@@ -1754,10 +1754,10 @@
     "infiltration_ach50": 4.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 13.350000381469727,
+    "occupants": 21.945619583129883,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 4178.375,
@@ -1781,13 +1781,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 28672.29944740677,
-    "heat_walls": 4575.206890878129,
-    "heat_roof": 19491.849028466328,
-    "heat_floor": 5886.5262041505275,
-    "heat_air": 1244.0186099429761,
-    "heat_ducts": 6630.456095949254,
-    "heat_indoor": 9060.810337102524
+    "heat_windows": 30737.753025385115,
+    "heat_walls": 5773.996871533147,
+    "heat_roof": 20231.530171129718,
+    "heat_floor": 7561.799922959685,
+    "heat_air": 2177.1231707543266,
+    "heat_ducts": 8025.435079557449,
+    "heat_indoor": 9400.356909749395
    }
   },
   {
@@ -1832,10 +1832,10 @@
     "infiltration_ach50": 7.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 7.050000190734863,
+    "occupants": 11.58926010131836,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 4095.41259765625,
@@ -1859,13 +1859,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 14137.197040938589,
-    "heat_walls": 7648.031455983436,
-    "heat_roof": 24897.088894079836,
-    "heat_floor": 6042.254119688947,
-    "heat_air": 1661.577639228265,
-    "heat_ducts": 4304.227476019648,
-    "heat_indoor": 6541.865908771448
+    "heat_windows": 15520.870099645099,
+    "heat_walls": 7855.952189704398,
+    "heat_roof": 24722.265136166312,
+    "heat_floor": 7825.008261149647,
+    "heat_air": 2514.865938314497,
+    "heat_ducts": 6346.670380278048,
+    "heat_indoor": 9216.81746856935
    }
   },
   {
@@ -1910,10 +1910,10 @@
     "infiltration_ach50": 10.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 4.349999904632568,
+    "occupants": 7.150819778442383,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 3824.03759765625,
@@ -1937,13 +1937,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 15706.026350155846,
-    "heat_walls": 9524.28219376337,
-    "heat_roof": 11232.227029157213,
-    "heat_floor": 4781.5419781390565,
-    "heat_air": 2906.032565173463,
-    "heat_ducts": 1430.8323768945459,
-    "heat_indoor": 4520.380285696023
+    "heat_windows": 17498.57295492239,
+    "heat_walls": 9861.028911853678,
+    "heat_roof": 11870.520298778525,
+    "heat_floor": 5412.274500390479,
+    "heat_air": 3526.887378205572,
+    "heat_ducts": 3255.016946791569,
+    "heat_indoor": 6808.821104110931
    }
   },
   {
@@ -1988,10 +1988,10 @@
     "infiltration_ach50": 10.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 7.349999904632568,
+    "occupants": 12.082420349121094,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 4178.375,
@@ -2015,13 +2015,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 14736.34868777488,
-    "heat_walls": 5329.304711612015,
-    "heat_roof": 5977.329551506401,
-    "heat_floor": 7131.896245018204,
-    "heat_air": 2040.814265227733,
-    "heat_ducts": 4829.5487969923515,
-    "heat_indoor": 8513.150939129988
+    "heat_windows": 16411.77257552586,
+    "heat_walls": 6441.8678157986415,
+    "heat_roof": 5938.347244559189,
+    "heat_floor": 8698.761559905099,
+    "heat_air": 2700.0495927716743,
+    "heat_ducts": 6885.857690359861,
+    "heat_indoor": 10763.800228004444
    }
   },
   {
@@ -2066,10 +2066,10 @@
     "infiltration_ach50": 7.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 5.099999904632568,
+    "occupants": 8.383720397949219,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 3930.816650390625,
@@ -2093,13 +2093,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 16734.140038669047,
-    "heat_walls": 6554.544027150634,
-    "heat_roof": 21149.68062587561,
-    "heat_floor": 4668.41543840234,
-    "heat_air": 1746.242933356086,
-    "heat_ducts": 2914.612356466136,
-    "heat_indoor": 5418.043058699317
+    "heat_windows": 18104.165925980793,
+    "heat_walls": 6666.378218220396,
+    "heat_roof": 21809.713998282692,
+    "heat_floor": 6308.52564939113,
+    "heat_air": 2489.192654164553,
+    "heat_ducts": 4290.501919458293,
+    "heat_indoor": 7493.133093818098
    }
   },
   {
@@ -2144,10 +2144,10 @@
     "infiltration_ach50": 10.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 15.149439811706543,
+    "occupants": 24.90365982055664,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 3930.816650390625,
@@ -2171,13 +2171,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 27976.120576872476,
-    "heat_walls": 9282.922142042435,
-    "heat_roof": 23477.87801775806,
-    "heat_floor": 5411.804325667749,
-    "heat_air": 2750.3177721746756,
-    "heat_ducts": 6990.342869821946,
-    "heat_indoor": 8968.862342204222
+    "heat_windows": 30180.31372214626,
+    "heat_walls": 9844.38056690047,
+    "heat_roof": 23967.461375650088,
+    "heat_floor": 7459.374071973565,
+    "heat_air": 3595.4600061740125,
+    "heat_ducts": 8619.95430911371,
+    "heat_indoor": 9265.565216425843
    }
   },
   {
@@ -2222,10 +2222,10 @@
     "infiltration_ach50": 7.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 14.25,
+    "occupants": 23.425100326538086,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 3892.03759765625,
@@ -2249,13 +2249,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 26658.593249270434,
-    "heat_walls": 9623.71694173399,
-    "heat_roof": 23009.182802246367,
-    "heat_floor": 5988.472211085375,
-    "heat_air": 1502.6429553844757,
-    "heat_ducts": 6927.613671633464,
-    "heat_indoor": 9292.856138560288
+    "heat_windows": 28561.01281462021,
+    "heat_walls": 10303.279877819457,
+    "heat_roof": 23550.332177391225,
+    "heat_floor": 7866.631498750155,
+    "heat_air": 2547.1057625893554,
+    "heat_ducts": 8394.55258385493,
+    "heat_indoor": 9631.824773971006
    }
   },
   {
@@ -2300,10 +2300,10 @@
     "infiltration_ach50": 4.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 11.550000190734863,
+    "occupants": 18.98666000366211,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 4178.375,
@@ -2327,13 +2327,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 28660.659618926704,
-    "heat_walls": 5140.3338596657395,
-    "heat_roof": 2744.437284992573,
-    "heat_floor": 6772.176850168257,
-    "heat_air": 936.1437608833444,
-    "heat_ducts": 6732.043578937151,
-    "heat_indoor": 11064.293377791095
+    "heat_windows": 30758.338975339047,
+    "heat_walls": 6445.694707850202,
+    "heat_roof": 2942.161177498575,
+    "heat_floor": 8629.115156371525,
+    "heat_air": 1787.1334950055882,
+    "heat_ducts": 8148.56656391577,
+    "heat_indoor": 11163.243352570584
    }
   },
   {
@@ -2378,10 +2378,10 @@
     "infiltration_ach50": 4.0,
     "duct_leakage_pct": null,
     "duct_insulation_r_ip": null,
-    "cooling_setpoint_c": 24.0,
+    "cooling_setpoint_c": 22.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
-    "occupants": 6.0,
+    "occupants": 9.863200187683105,
     "bedrooms": 5.0,
     "plug_load_pct": 100.0,
     "tmy3_cdd18": 4095.41259765625,
@@ -2405,13 +2405,13 @@
     "ceiling_fan": 0.0
    },
    "expected": {
-    "heat_windows": 23604.59970780273,
-    "heat_walls": 3103.253298099377,
-    "heat_roof": 4214.4208842994885,
-    "heat_floor": 5632.41557560244,
-    "heat_air": 500.9334120015915,
-    "heat_ducts": 4011.3189862575937,
-    "heat_indoor": 6183.723001753988
+    "heat_windows": 24405.553054159274,
+    "heat_walls": 4058.125625905049,
+    "heat_roof": 3996.856407328682,
+    "heat_floor": 6377.769638778293,
+    "heat_air": 910.5048127216781,
+    "heat_ducts": 4840.41627800697,
+    "heat_indoor": 9822.908796060767
    }
   }
  ]

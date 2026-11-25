@@ -8,7 +8,8 @@ Each mapping is an assumption. They are listed here and on the model card:
 - Concrete block walls are "CMU"; the villa sits on a slab; there is no garage.
 - Ducts run inside the cooled space. ResStock only has that as "Room AC" (no duct losses).
 - Air changes per hour at normal pressure x 20 = air changes at 50 Pa (a common rule of thumb).
-- 24 C thermostat with no setback; 6 people per 400 m2, as in the simulator.
+- The household is the simulator's own (data/reference/uae_usage.json, read through spec.uae_usage()):
+  the thermostat setpoint (22 C, no setback) and the number of people (9 per 365 m2 of floor).
 - Climate descriptors come from each villa's own station weather file; several lie outside the US range.
 """
 
@@ -19,7 +20,7 @@ import math
 import numpy as np
 import pandas as pd
 
-from .data.build import ORIENT_DECIMALS
+from .constants import ORIENT_DECIMALS
 from .design import FRONT_AZIMUTH, Design, physical
 from .sim import spec
 
@@ -40,13 +41,18 @@ UAE_DEFAULTS = {
     "ceiling_fan": "None",
     "eaves": "2 ft",
     "overhangs": "None",
-    "cooling_setpoint_c": 24.0,
     "cooling_setpoint_offset_f": 0.0,
     "cooling_setpoint_mean_offset_f": 0.0,
     "plug_load_pct": 100.0,
     "duct_leakage_pct": np.nan,
     "duct_insulation_r_ip": np.nan,
 }
+
+
+def household(floor_area_m2: float) -> dict[str, float]:
+    """The thermostat setpoint and number of people every UAE simulation uses, in the US model's inputs."""
+    use = spec.uae_usage()
+    return {"cooling_setpoint_c": float(use["cooling_setpoint_c"]), "occupants": floor_area_m2 * use["people_per_m2"]}
 
 
 def added_r_ip(u_value: float, base_r_si: float) -> float:
@@ -86,7 +92,7 @@ def us_features(design: Design, climate: dict[str, float]) -> dict:
         top_insulation_r_ip=added_r_ip(phys["roof_u"], BASE_ROOF_R_SI),
         roof_solar_abs=phys["roof_absorptance"],
         infiltration_ach50=phys["ach"] * ACH50_PER_ACH,
-        occupants=area * 6.0 / 400.0,
+        **household(area),
         bedrooms=5.0,
         **climate,
     )
