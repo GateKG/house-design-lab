@@ -22,6 +22,7 @@ from __future__ import annotations
 import json
 import random
 from functools import lru_cache
+from typing import Any
 
 import pandas as pd
 
@@ -40,7 +41,7 @@ GLASS_STEPS = {
     "glass_right_pct": range(5, 36, 5),
 }
 # No public counts of floors or roof rooms for UAE villas: assumed shares for the realistic sample
-ASSUMED_REALISTIC = {
+ASSUMED_REALISTIC: dict[str, dict[Any, float]] = {
     "floors": {1: 0.15, 2: 0.60, 3: 0.25},
     "upper_floor_pct": {100: 0.50, 80: 0.35, 60: 0.15},
     "roof_room": {"none": 0.65, "yes": 0.35},
@@ -103,7 +104,7 @@ def age_shares(zone: str) -> dict[str, float]:
 
 
 def plan_shares() -> dict[str, float]:
-    return footprints()["plan"].value_counts(normalize=True).to_dict()
+    return {str(k): float(v) for k, v in footprints()["plan"].value_counts(normalize=True).items()}
 
 
 def allocate(n: int, shares: dict, minimum: int = 0) -> dict:
@@ -140,7 +141,7 @@ def _size_villa(rng: random.Random, design: dict, plan: str | None = None) -> di
     """Pick a real footprint (of the given plan if any) and set the floor area it implies."""
     fps = footprints()
     pool = fps[fps["plan"] == plan] if plan is not None else fps
-    rr = 0.15 if design["roof_room"] == "yes" else 0.0
+    rr = dz.option_values("roof_room", design["roof_room"])["area_fraction"]  # roof room per m2 of ground
     share = design["upper_floor_pct"] / 100.0
     for _ in range(200):
         footprint = float(pool["area_m2"].iloc[rng.randrange(len(pool))])

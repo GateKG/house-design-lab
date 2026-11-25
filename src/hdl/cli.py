@@ -47,7 +47,10 @@ def _cmd_data(args: argparse.Namespace) -> None:
     us = pd.read_parquet(paths["us_homes"])
     az = pd.read_parquet(paths["az_upgrades"])
     with duckdb.connect() as con:
-        ac_change = con.execute(build.ac_upgrade_heat_change_sql(build.SOURCE)).fetchone()[0]
+        row = con.execute(build.ac_upgrade_heat_change_sql(build.SOURCE)).fetchone()
+    if row is None:
+        raise SystemExit("The AC-upgrade check returned no rows")
+    ac_change = row[0]
     results = {
         "us_homes": checks.check_us_homes(us),
         "az_upgrades": checks.check_az_upgrades(az, float(ac_change)),

@@ -50,11 +50,12 @@ because the model only knows the options it was trained on.
    sets' plans change: move `data/uae_testset/runs.jsonl` and `data/uae_trainset/runs.jsonl` aside (a run
    refuses records made for other designs), run `uv run hdl sim --set test` and
    `uv run hdl sim --set train`, then pack each with `uv run hdl pack-runs --set test` (and `--set train`).
-2. Retrain: `uv run hdl evaluate-uae-model --tune 40`. A new shape or region is a category the old model
-   has never seen (it reads it as missing). The command exports `models/uae_heat/` and stops if ONNX and
-   Python disagree.
-3. Website: `uv run hdl web-fixtures` rewrites `web/src/data/climate.json` and the golden cases
-   (`golden.json`) that the website's tests compare with.
+2. Retrain: `uv run hdl tune-uae-model` (optional; it rewrites `configs/uae_model.json`), commit, then
+   `uv run hdl train-uae-model`. A new shape or region is a category the old model has never seen (it reads
+   it as missing). The command exports `models/uae_heat/` and stops if ONNX and Python disagree. Commit the
+   model, then score it once on the test villas with `uv run hdl score-uae-model`.
+3. Website: `uv run hdl web-fixtures` rewrites `web/src/data/climate.json`, the golden cases
+   (`golden.json`) and the API's ranking (`rank_golden.json`) that the website's tests compare with.
 4. Tests: `uv run pytest`, then in `web/`: `npm test`, `npm run typecheck` and `npm run lint`. The shape
    tests take the list of shapes from the schema, so they cover a new one.
 5. Commit it all together (`docs/deployment.md`) and update the counts quoted in `README.md`,

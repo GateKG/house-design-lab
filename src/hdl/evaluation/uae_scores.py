@@ -54,12 +54,12 @@ def _villa_ranking(g: pd.DataFrame, rule: pd.Series, free: set[str], exclusive: 
     true_cut = dict(zip(g.change_id, g.true_cut, strict=True))
     pred_cut = dict(zip(g.change_id, g.pred_cut, strict=True))
     fixed = {c: rule.get(c, 0.0) for c in g.change_id}
-    best = max(true_cut, key=true_cut.get)
+    best = max(true_cut, key=true_cut.__getitem__)
     # each set of options that replace one another, shown only by the option the model rates best
     shown: dict[str, str] = {}
-    for c in sorted(pred_cut, key=pred_cut.get, reverse=True):
+    for c in sorted(pred_cut, key=pred_cut.__getitem__, reverse=True):
         shown.setdefault(exclusive.get(c, c), c)
-    shown_order = sorted(shown.values(), key=pred_cut.get, reverse=True)
+    shown_order = sorted(shown.values(), key=pred_cut.__getitem__, reverse=True)
     row = {
         "changes": len(g),
         "top3": M.top_k_hit(true_cut, pred_cut, 3),
@@ -72,7 +72,7 @@ def _villa_ranking(g: pd.DataFrame, rule: pd.Series, free: set[str], exclusive: 
     free_true = {c: v for c, v in true_cut.items() if c in free}
     if len(free_true) >= 2:
         free_pred = {c: pred_cut[c] for c in free_true}
-        pick = max(free_pred, key=free_pred.get)
+        pick = max(free_pred, key=free_pred.__getitem__)
         base = float(g.base_true.iloc[0])
         row |= {
             "free_changes": len(free_true),

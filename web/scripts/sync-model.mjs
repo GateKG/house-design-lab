@@ -13,7 +13,7 @@ const from = resolve(root, process.env.HDL_MODEL_DIR ?? join("models", "uae_heat
 const to = process.argv[2] ? resolve(process.argv[2]) : join(web, "public", "model");
 
 if (!existsSync(join(from, "inputs.json"))) {
-  console.error(`No model in ${from}. Train it first: uv run hdl evaluate-uae-model`);
+  console.error(`No model in ${from}. Train it first: uv run hdl train-uae-model`);
   process.exit(1);
 }
 if (!process.argv[2]) rmSync(to, { recursive: true, force: true }); // public/model holds only these files
@@ -22,6 +22,6 @@ for (const f of readdirSync(from)) {
   if (f.endsWith(".onnx")) writeFileSync(join(to, `${f}.gz`), gzipSync(readFileSync(join(from, f))));
   else if (f === "inputs.json" || f === "parity.json") copyFileSync(join(from, f), join(to, f));
 }
-const scores = join(root, "results", "uae_model.json");
+const scores = join(root, "results", "uae_model_test.json"); // the shipped files' test scores (hdl score-uae-model)
 if (existsSync(scores)) copyFileSync(scores, join(to, "scores.json"));
 console.log(`Model copied from ${from} to ${to}`);

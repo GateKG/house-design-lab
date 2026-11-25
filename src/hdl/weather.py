@@ -1,8 +1,8 @@
 """Weather stations: one typical-year file per climate zone (Climate.OneBuilding.org TMYx 2011-2025).
 
-For a villa's `location` this gives the EnergyPlus weather file, the station's site details, its
-0.4% cooling design day (for a station without a published one, the nearest station's: design_day.py)
-and the climate descriptors the models use.
+For a villa's `location` this gives the EnergyPlus weather file, the station's site details and the
+climate descriptors the models use. The 0.4% cooling design day the villa is sized on is picked by
+design_day.py, which reads these files (this module does not import it).
 """
 
 from __future__ import annotations
@@ -14,6 +14,10 @@ from . import config
 from .design import option_values, schema
 
 WEATHER_DIR = config.DATA_DIR / "weather"
+# A station not in the ASHRAE tables -> the nearest station that is, whose published design day it borrows
+# (design_day.py; tests/test_design_day.py checks the distance). Fixed here so the choice never depends on
+# which weather files happen to be present.
+LENDERS = {"al_dhafra": "abu_dhabi"}
 
 
 def locations() -> list[str]:
@@ -34,8 +38,6 @@ def ddy_path(location: str) -> Path:
 
 def available(location: str) -> bool:
     """True when the zone can be simulated: its .epw and .ddy files, and its design-day lender's .ddy."""
-    from .design_day import LENDERS
-
     lender = LENDERS.get(location)
     own = epw_path(location).exists() and ddy_path(location).exists()
     return own and (lender is None or ddy_path(lender).exists())
@@ -47,15 +49,6 @@ def site(location: str) -> tuple:
     header = epw_path(location).read_text(encoding="latin-1").splitlines()[0].split(",")
     _, city, _state, _country, _src, wmo, lat, lon, tz, elev = header[:10]
     return (f"{city} {wmo}", float(lat), float(lon), float(tz), float(elev))
-
-
-@cache
-def cooling_design_day(location: str) -> str:
-    """The published ASHRAE 0.4% cooling design day the villa is sized on: its station's, or for a
-    station not in the ASHRAE tables (Al Hamra, for Al Dhafra) the nearest station's (design_day.py)."""
-    from . import design_day
-
-    return design_day.cooling_design_day(location)
 
 
 @cache

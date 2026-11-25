@@ -112,7 +112,7 @@ def features(design: Design) -> dict:
 
 def to_spec(design: Design, outputs: str = "lean") -> dict:
     """EnergyPlus specification for `idf.build()` (includes the weather file to run with)."""
-    from .. import weather
+    from .. import design_day, weather
 
     phys = physical(design)
     use = uae_usage()
@@ -140,6 +140,6 @@ def to_spec(design: Design, outputs: str = "lean") -> dict:
         epw=str(weather.epw_path(location)),
         site=weather.site(location),
         design_day="ddy",
-        ddy_object=weather.cooling_design_day(location),
+        ddy_object=design_day.cooling_design_day(location),
         outputs=outputs,
     )

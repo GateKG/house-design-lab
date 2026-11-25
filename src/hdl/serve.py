@@ -81,8 +81,8 @@ class Model:
         if self.onnx.peak is None:
             return None
         row = pd.DataFrame([design_features(design)])
-        per_m2 = float(self.onnx.predict(row, [self.onnx.peak]).iloc[0, 0])
-        return per_m2 * float(row["floor_area_m2"].iloc[0])
+        per_m2 = float(self.onnx.predict(row, [self.onnx.peak]).to_numpy(dtype=float)[0, 0])
+        return per_m2 * float(row["floor_area_m2"].to_numpy(dtype=float)[0])
 
     def outside_training(self, design: dict) -> list[dict]:
         row = design_features(design)
@@ -243,7 +243,7 @@ def create_app(model: Model | None = None) -> FastAPI:
     )
     app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"], allow_headers=["*"])
     app.add_middleware(BodySizeLimit, max_bytes=MAX_BODY_BYTES)
-    app.openapi = lambda: _openapi(app)
+    app.openapi = lambda: _openapi(app)  # type: ignore[method-assign]  # FastAPI's documented override
     loaded: dict[str, Model] = {}
 
     def current() -> Model:

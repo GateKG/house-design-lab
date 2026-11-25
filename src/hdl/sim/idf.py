@@ -94,7 +94,7 @@ def hourly_schedule(name: str, fractions: list[float]) -> str:
     """Schedule:Compact with the same 24 hourly fractions every day (hours ending 01:00 to 24:00)."""
     if len(fractions) != 24:
         raise ValueError("an hourly profile needs 24 values")
-    fields = ["Fraction", "Through: 12/31", "For: AllDays"]
+    fields: list[str | float] = ["Fraction", "Through: 12/31", "For: AllDays"]
     for hour, value in enumerate(fractions, start=1):
         fields += [f"Until: {hour:02d}:00", float(value)]
     return obj("Schedule:Compact", name, *fields)
@@ -275,7 +275,7 @@ def _constructions(s: dict) -> list[str]:
     gfl = env.ground_floor_layers()
     ifl = env.interior_floor_layers()
     part = env.partition_layers()
-    mats = {}
+    mats: dict[str, env.Mat] = {}
     for m in wall + roof + gfl + ifl + part:
         mats.setdefault(m.name, m)  # a layer used in several constructions is written once
     g = s["glazing"]

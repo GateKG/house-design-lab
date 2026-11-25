@@ -57,7 +57,7 @@ def align(p: np.ndarray) -> np.ndarray:
     return p @ np.array([[c, s], [-s, c]])
 
 
-def orthogonalize(p: np.ndarray) -> list[tuple[float, float]] | None:
+def orthogonalize(p: np.ndarray) -> list[tuple[float, float]] | None:  # noqa: C901 - unchanged: it made the committed table
     """Right-angled version of the outline: alternating horizontal and vertical segments."""
     segs = []  # [direction, coordinate, length]
     n = len(p)

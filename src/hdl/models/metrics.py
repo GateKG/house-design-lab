@@ -69,8 +69,8 @@ def largest_source(true_parts: pd.DataFrame, pred_parts: pd.DataFrame) -> dict:
 
 def top_k_hit(true_cut: dict[str, float], pred_cut: dict[str, float], k: int = 3) -> bool:
     """Is the change with the largest true heat cut among the k changes predicted to cut the most?"""
-    best = max(true_cut, key=true_cut.get)
-    ranked = sorted(pred_cut, key=pred_cut.get, reverse=True)[:k]
+    best = max(true_cut, key=true_cut.__getitem__)
+    ranked = sorted(pred_cut, key=pred_cut.__getitem__, reverse=True)[:k]
     return best in ranked
 
 

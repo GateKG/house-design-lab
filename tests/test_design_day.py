@@ -19,15 +19,15 @@ def test_every_other_region_is_sized_on_its_own_station_day():
             continue
         assert dd.source(z) == z
         own = ddy_cooling_design_day(weather.ddy_path(z).read_text(encoding="latin-1"))
-        assert weather.cooling_design_day(z) == own
+        assert dd.cooling_design_day(z) == own
 
 
 def test_al_dhafra_is_sized_on_the_nearest_published_day():
     assert dd.LENDERS == {"al_dhafra": "abu_dhabi"}
     assert dd.nearest_published("al_dhafra") == "abu_dhabi"  # about 225 km east; the next is over 300 km
     assert dd.source("al_dhafra") == "abu_dhabi"
-    day = weather.cooling_design_day("al_dhafra")
-    assert day == weather.cooling_design_day("abu_dhabi")
+    day = dd.cooling_design_day("al_dhafra")
+    assert day == dd.cooling_design_day("abu_dhabi")
     assert "Abu.Dhabi.Intl.AP Ann Clg .4% Condns DB=>MWB" in day and "45.2" in day
 
 
@@ -39,7 +39,7 @@ def test_a_zone_whose_lender_lacks_its_design_day_file_is_not_available(monkeypa
 
 
 def test_the_published_day_is_copied_whole_past_a_semicolon_in_a_comment():
-    day = weather.cooling_design_day("abu_dhabi")  # its wind-direction comment holds "{Degrees; N=0, S=180}"
+    day = dd.cooling_design_day("abu_dhabi")  # its wind-direction comment holds "{Degrees; N=0, S=180}"
     last_line_code = day.rstrip().splitlines()[-1].split("!")[0].rstrip()
     assert day.strip().startswith("SizingPeriod:DesignDay,") and last_line_code.endswith(";")
     assert "ASHRAETau2017" in day and "0.774" in day and "1.423" in day

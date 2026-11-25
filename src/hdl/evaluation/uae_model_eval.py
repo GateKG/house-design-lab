@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -194,7 +195,7 @@ def tune(train: pd.DataFrame, val: pd.DataFrame, trials: int, base_params: dict,
 
     from threadpoolctl import threadpool_limits
 
-    results = {}
+    results: dict[str, Any] = {}
     for name, objective in (("lightgbm", lgbm), ("hist_gradient_boosting", hgb)):
         study = optuna.create_study(direction="minimize", sampler=optuna.samplers.TPESampler(seed=seed))
         with threadpool_limits(limits=threads):  # the same number of threads for both methods

@@ -10,6 +10,7 @@ import json
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 import lightgbm as lgb
 import numpy as np
@@ -18,7 +19,7 @@ import pandas as pd
 from ..features import CATEGORICAL, ELEMENTS, NUMERIC, TARGET_TOTAL
 from .encoding import encode
 
-PARAMS = {
+PARAMS: dict[str, Any] = {
     "n_estimators": 500,
     "learning_rate": 0.06,
     "num_leaves": 48,
@@ -130,7 +131,7 @@ class HeatModel:
         return self.predict_elements(df).sum(axis=1).to_numpy()
 
     def predict_direct_total(self, df: pd.DataFrame) -> np.ndarray:
-        return self.models[self.total].predict(self.encode(df))
+        return np.asarray(self.models[self.total].predict(self.encode(df)), dtype=float)
 
     def save(self, folder: Path) -> None:
         folder.mkdir(parents=True, exist_ok=True)

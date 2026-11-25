@@ -13,6 +13,8 @@ and train on the cooler 80% of homes, test on the hottest 20% by cooling degree-
 
 from __future__ import annotations
 
+from typing import Any
+
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
@@ -62,7 +64,7 @@ def _linear_all(model: HeatModel):
 
 def baselines(train: pd.DataFrame, test: pd.DataFrame, model: HeatModel, model_total: np.ndarray) -> dict:
     y = train[TARGET_TOTAL]
-    out = {"mean": M.regression(test[TARGET_TOTAL], np.full(len(test), y.mean()))}
+    out: dict[str, Any] = {"mean": M.regression(test[TARGET_TOTAL], np.full(len(test), y.mean()))}
     lin_area = LinearRegression().fit(train[["floor_area_m2"]], y)
     out["floor_area_linear"] = M.regression(test[TARGET_TOTAL], lin_area.predict(test[["floor_area_m2"]]))
     cols = model.numeric + model.categorical

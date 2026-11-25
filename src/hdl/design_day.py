@@ -14,15 +14,13 @@ from __future__ import annotations
 import math
 from functools import cache
 
+from . import weather
+
 LABEL = "Ann Clg .4% Condns DB=>MWB"
-# A station not in the ASHRAE tables -> the nearest station that is (tests/test_design_day.py checks the
-# distance). Fixed here so the choice never depends on which weather files happen to be present.
-LENDERS = {"al_dhafra": "abu_dhabi"}
+LENDERS = weather.LENDERS  # a station without a published day -> the station whose day it borrows
 
 
 def _ddy(location: str) -> str:
-    from . import weather
-
     return weather.ddy_path(location).read_text(encoding="latin-1")
 
 
@@ -40,8 +38,6 @@ def _distance_km(a: tuple[float, float], b: tuple[float, float]) -> float:
 def nearest_published(location: str) -> str:
     """The nearest other station with a published day, by great-circle distance between EPW coordinates
     (how LENDERS was chosen)."""
-    from . import weather
-
     here = weather.site(location)[1:3]
     refs = [z for z in weather.locations() if z != location and weather.available(z) and has_published_day(z)]
     return min(refs, key=lambda z: _distance_km(here, weather.site(z)[1:3]))
@@ -59,8 +55,11 @@ def source(location: str) -> str:
     return lender
 
 
+@cache
 def cooling_design_day(location: str) -> str:
-    """The SizingPeriod:DesignDay object, copied unchanged from the source station's .ddy file."""
+    """The published ASHRAE 0.4% cooling design day a villa at `location` is sized on, as the
+    SizingPeriod:DesignDay object copied unchanged from the source station's .ddy file: its own station's,
+    or for a station not in the ASHRAE tables (Al Hamra, for Al Dhafra) its lender's."""
     from .sim.idf import ddy_cooling_design_day
 
     return ddy_cooling_design_day(_ddy(source(location)), LABEL)

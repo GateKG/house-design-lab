@@ -11,14 +11,15 @@ import time
 import uuid
 from contextlib import closing
 from pathlib import Path
+from typing import Any, cast
 
 import pandas as pd
 
 from .. import config
+from ..constants import KW_PER_TON
 from . import idf as vi
 
 J_TO_KWH = 1.0 / 3.6e6
-KW_PER_TON = 3.517
 COP = 3.4  # Estidama PVRS minimum seasonal COP
 WEATHER_FILE_RUN = 3  # EnvironmentPeriods.EnvironmentType of the weather-file year (a design day is 1)
 
@@ -164,7 +165,7 @@ def parse_sql(sql: Path, meta: dict) -> dict:
         env = _env_ids(con)
         rp = _run_period_vars(con)
         hr = _vars(con, "Hourly")
-        res = {"environments": env.to_dict("records")}
+        res: dict[str, Any] = {"environments": env.to_dict("records")}
         for _, e in env.iterrows():
             tag = "annual" if e["type"] == WEATHER_FILE_RUN else "dd_dd"  # the year, or the cooling design day
             res[f"{tag}_breakdown_kwh"] = breakdown(rp, meta, int(e["env"]))
@@ -183,7 +184,7 @@ def _peak(hr: pd.DataFrame, tag: str, floor_area: float) -> dict:
         return {}
     by_hour = total.groupby(["month", "day", "hour"])["value"].sum()
     sensible = hr[hr["var"] == vi.SENSIBLE_COOLING_RATE].groupby(["month", "day", "hour"])["value"].sum()
-    when = by_hour.idxmax()
+    when = cast(tuple[int, int, int], by_hour.idxmax())  # (month, day, hour)
     peak_kw = float(by_hour.max() / 1000.0)
     tons = peak_kw / KW_PER_TON
     return {

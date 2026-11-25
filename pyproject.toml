@@ -76,3 +76,9 @@ filterwarnings = [
     # Starlette's test client suggests a renamed HTTP library; httpx works the same for these tests
     "ignore:Using `httpx` with `starlette.testclient` is deprecated",
 ]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src/hdl"]
+ignore_missing_imports = true  # LightGBM, ONNX tools and MLflow ship no type information
+warn_unused_ignores = true

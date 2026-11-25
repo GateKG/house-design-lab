@@ -20,6 +20,7 @@ import json
 import subprocess
 import time
 from pathlib import Path
+from typing import Any
 
 from .. import config
 from .. import design as dz
@@ -38,7 +39,7 @@ ANNUAL_KEYS = (
 )
 CLOSURE_LIMIT_PCT = 3.0  # the heat breakdown must add up to the heat removed within 3%
 EUI_RANGE = (30.0, 800.0)  # plausible yearly cooling heat per m2 for a UAE villa
-SETS = {
+SETS: dict[str, dict[str, Any]] = {
     # 80% of all runs train, 20% test (about 60,000 and 15,000 runs).
     # Test: realistic villas, each with every single change that fits it (the truth for all three targets).
     "test": {"n": 925, "seed": 2026, "minimum_per_zone": 30, "mode": "realistic", "pairs": 925, "prefix": "v"},
@@ -209,9 +210,9 @@ def design_day_conflicts(records, current: dict[str, str], before: dict[str, str
 
 def design_day_sha256(location: str) -> str:
     """Fingerprint of the cooling design day a zone's villas are sized on (it is not in the run records)."""
-    from .. import weather
+    from .. import design_day
 
-    return hashlib.sha256(weather.cooling_design_day(location).encode("utf-8")).hexdigest()
+    return hashlib.sha256(design_day.cooling_design_day(location).encode("utf-8")).hexdigest()
 
 
 def run_set(
@@ -307,8 +308,8 @@ def run_set(
                 )
 
     final = read_results(results_path)
-    planned = {r["run_id"] for r in runs}
-    recs = [rec for rid, rec in final.items() if rid in planned]
+    planned_ids = {r["run_id"] for r in runs}
+    recs = [rec for rid, rec in final.items() if rid in planned_ids]
     manifest.update(
         finished=dt.datetime.now().isoformat(timespec="seconds"),
         n_runs_recorded=len(recs),
