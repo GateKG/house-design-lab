@@ -27,7 +27,20 @@ export interface Change {
   when?: Record<string, { in?: (string | number)[]; not_in?: (string | number)[]; gte?: number; lte?: number }>;
 }
 
-export const schema = schemaFile as unknown as { properties: Record<string, Property>; required: string[] };
+/** How one plan shape is drawn (the schema's x-geometry, whose description explains each value). */
+export interface ShapeGeometry {
+  family: string;
+  aspect?: number;
+  long_axis?: "x" | "y";
+  depth?: { sqrt_area_factor: number; min_m: number; max_m: number };
+  length?: { sqrt_area_factor: number; min_opening_m: number };
+}
+
+export const schema = schemaFile as unknown as {
+  properties: Record<string, Property>;
+  required: string[];
+  "x-geometry": { storey_height_m: number; shapes: Record<string, ShapeGeometry> };
+};
 export const catalogue = (changesFile as unknown as { changes: Change[] }).changes;
 export const ORIENTATIONS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
 export const FRONT_AZIMUTH: Record<string, number> = Object.fromEntries(ORIENTATIONS.map((o, i) => [o, 45 * i]));

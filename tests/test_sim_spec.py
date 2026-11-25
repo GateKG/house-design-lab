@@ -1,5 +1,6 @@
 """Unit tests: turning a design into an EnergyPlus model (no EnergyPlus needed)."""
 
+import copy
 import math
 
 import pytest
@@ -9,7 +10,33 @@ from hdl.sim import geometry as geo
 from hdl.sim import idf, spec
 from hdl.sim.spec import north_axis, to_spec
 
-SHAPES = ["box", "long_box", "l", "t", "u", "h", "z", "courtyard"]
+GEOMETRY = dz.schema()["x-geometry"]
+SHAPES = dz.schema()["properties"]["shape"]["enum"]
+
+
+def test_every_plan_shape_has_its_sizes_in_the_schema():
+    assert set(GEOMETRY["shapes"]) == set(SHAPES)
+
+
+def test_storey_height_comes_from_the_schema():
+    assert spec.FLOOR_HEIGHT_M == GEOMETRY["storey_height_m"]
+    assert to_spec(dz.defaults())["floor_h"] == GEOMETRY["storey_height_m"]
+    f = spec.features(dz.defaults())
+    assert f["volume_m3"] == pytest.approx(f["floor_area_m2"] * GEOMETRY["storey_height_m"])
+
+
+def test_plan_follows_a_changed_copy_of_the_schema(monkeypatch):
+    shapes = copy.deepcopy(GEOMETRY["shapes"])
+    shapes["long_box"]["aspect"] = 3.0
+    shapes["l"]["depth"] |= {"min_m": 9.0, "max_m": 9.0}
+    monkeypatch.setitem(GEOMETRY, "shapes", shapes)
+    monkeypatch.setitem(dz.option_values("roof_room", "yes"), "area_fraction", 0.25)
+    assert spec.shape_params("l", 300.0) == ("l", {"depth": 9.0})
+    params = spec.massing_params(dz.defaults() | {"shape": "long_box", "floor_area_m2": 400, "roof_room": "yes"})
+    assert params["shape_kw"] == {"aspect": 3.0, "long_axis": "y"}
+    assert params["roof_room_m2"] == pytest.approx(0.25 * params["footprint_m2"])
+    built = sum(r.area for level in idf.massing_levels(params) for r in level.values())
+    assert built == pytest.approx(400, rel=1e-4)
 
 
 @pytest.mark.parametrize(
