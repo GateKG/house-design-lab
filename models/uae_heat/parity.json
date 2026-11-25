@@ -9,7 +9,7 @@
   "heat_indoor_m2": 3.717741642361716e-05
  },
  "limit": 0.01,
- "passed": true,
  "peak_max_gap_kw_per_m2": 9.398891531731124e-08,
- "peak_limit": 0.0001
+ "peak_limit": 0.0001,
+ "passed": true
 }
