@@ -331,6 +331,7 @@ def _export_uae(model, train, folder: Path, peak=None) -> dict:
     import numpy as np
     import pandas as pd
 
+    from . import weather
     from .design import defaults
     from .models.export import export_onnx, onnx_predict, write_json
     from .sim.testset import sample_designs
@@ -343,7 +344,7 @@ def _export_uae(model, train, folder: Path, peak=None) -> dict:
     if peak is not None:
         export_onnx(peak, folder)  # one file: peak_kw_m2.onnx
     designs = [defaults()] + sample_designs(30, seed=11, minimum_per_zone=0, mode="balanced")
-    designs = [d for d in designs if d["location"] != "al_dhafra"]
+    designs = [d for d in designs if weather.available(d["location"])]
     rows = pd.DataFrame([design_features(d) for d in designs])
     enc = model.encode(rows)
     golden = [

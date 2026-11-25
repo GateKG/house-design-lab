@@ -1,0 +1,147 @@
+{
+ "description": "Ten replies from the shipped model for grading (web/src/test/assistant-sample.test.ts)",
+ "replies": [
+  {
+   "message": "Which part of the house lets in the most heat?",
+   "understood": {
+    "set": {},
+    "question": "biggest_source"
+   },
+   "reply": [
+    "The largest share of heat comes in through the windows (43%), then the outside air (18%) and the walls (17%).",
+    "Windows: 40% of the west-facing front is glass, and its single clear glass lets in 80% of the sun's heat that reaches it, with no overhangs.",
+    "Outside air: the villa is leaky, so the air inside is replaced about 0.5 times an hour by hot, humid outside air that has to be cooled and dried."
+   ]
+  },
+  {
+   "message": "What is the cheapest thing I can do to cool it down?",
+   "understood": {
+    "set": {},
+    "question": "best_free"
+   },
+   "reply": [
+    "Best free changes:",
+    "Turn the house a quarter turn clockwise: about 9,600 kWh less heat a year (4.3%), roughly AED 220 a year off the bill.",
+    "10 points less glass on the back: about 7,000 kWh less heat a year (3.1%), roughly AED 160 a year off the bill."
+   ]
+  },
+  {
+   "message": "Should I invest in better insulation?",
+   "understood": {
+    "set": {
+     "walls": "safat",
+     "roof": "safat"
+    },
+    "question": "best_paid"
+   },
+   "reply": [
+    "Updated: Wall insulation → Al Sa'fat Silver level; Roof insulation → Al Sa'fat level.",
+    "Heat a year: 225,000 kWh on the villa as it was → 186,000 kWh now (−17%), about AED 910 less a year on the bill.",
+    "Best upgrades:",
+    "Solar-control low-e glass: about 55,000 kWh less heat a year (29%), roughly AED 1,300 a year off the bill.",
+    "Al Sa'fat Silver glass: about 49,000 kWh less heat a year (26%), roughly AED 1,200 a year off the bill."
+   ]
+  },
+  {
+   "message": "What would give me the biggest reduction in heat?",
+   "understood": {
+    "set": {},
+    "question": "summary"
+   },
+   "reply": [
+    "Your villa takes in about 225,000 kWh of heat a year (451 kWh per m²); the largest share comes in through the windows (43%).",
+    "Tell me about the villa (for example: “a two-floor L-shaped villa in Dubai, 600 m², front facing south, single glazing”) or ask what to change."
+   ]
+  },
+  {
+   "message": "Why is my villa so hot?",
+   "understood": {
+    "set": {},
+    "question": "biggest_source"
+   },
+   "reply": [
+    "The largest share of heat comes in through the windows (43%), then the outside air (18%) and the walls (17%).",
+    "Windows: 40% of the west-facing front is glass, and its single clear glass lets in 80% of the sun's heat that reaches it, with no overhangs.",
+    "Outside air: the villa is leaky, so the air inside is replaced about 0.5 times an hour by hot, humid outside air that has to be cooled and dried."
+   ]
+  },
+  {
+   "message": "Our home is a 2 storey villa in Mirdif, roughly 550 square meters, and it faces the east.",
+   "understood": {
+    "set": {
+     "location": "dubai",
+     "floor_area_m2": 550,
+     "floors": 2,
+     "front_faces": "E"
+    },
+    "question": "summary"
+   },
+   "reply": [
+    "Updated: Where the villa is → Dubai (Gulf coast); Built-up floor area → 550 m²; Main front faces → East.",
+    "Already set as you said: Floors → Ground + 1.",
+    "Heat a year: 225,000 kWh on the villa as it was → 257,000 kWh now (+14%), and its electricity bill is about AED 42,000 a year."
+   ]
+  },
+  {
+   "message": "The house in Al Ain gets really hot; it's L shaped with a roof that's dark grey.",
+   "understood": {
+    "set": {
+     "location": "al_ain",
+     "shape": "l",
+     "roof_colour": "dark"
+    },
+    "question": "summary"
+   },
+   "reply": [
+    "Updated: Where the villa is → Al Ain (inland desert); Plan shape → L-shape.",
+    "Already set as you said: Roof colour → Dark.",
+    "Heat a year: 225,000 kWh on the villa as it was → 231,000 kWh now (+2.5%), and its electricity bill is about AED 6,900 a year."
+   ]
+  },
+  {
+   "message": "I have a bungalow in Umm Al Quwain, 320m2.",
+   "understood": {
+    "set": {
+     "location": "sharjah",
+     "floor_area_m2": 320,
+     "floors": 1
+    },
+    "question": "summary"
+   },
+   "reply": [
+    "Updated: Where the villa is → Sharjah, Ajman, Umm Al Quwain (Gulf coast); Built-up floor area → 320 m²; Floors → Ground floor only.",
+    "Heat a year: 225,000 kWh on the villa as it was → 151,000 kWh now (−33%), and its electricity bill is about AED 22,000 a year."
+   ]
+  },
+  {
+   "message": "Ground floor plus two upper floors, with a small room on top of the roof, in Abu Dhabi",
+   "understood": {
+    "set": {
+     "location": "abu_dhabi",
+     "floors": 3,
+     "roof_room": "yes"
+    },
+    "question": "summary"
+   },
+   "reply": [
+    "Updated: Floors → Ground + 2; Room on the roof → Yes.",
+    "Already set as you said: Where the villa is → Abu Dhabi city (Gulf coast).",
+    "Heat a year: 225,000 kWh on the villa as it was → 258,000 kWh now (+15%), about AED 770 more a year on the bill."
+   ]
+  },
+  {
+   "message": "Our windows are double glazed and the walls are a light sand colour.",
+   "understood": {
+    "set": {
+     "glass_type": "double_clear",
+     "wall_colour": "light"
+    },
+    "question": "summary"
+   },
+   "reply": [
+    "Updated: Glass type → Double clear; Wall colour → Light.",
+    "Heat a year: 225,000 kWh on the villa as it was → 201,000 kWh now (−11%), about AED 560 less a year on the bill."
+   ]
+  }
+ ]
+}

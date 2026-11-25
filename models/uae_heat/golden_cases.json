@@ -81,15 +81,15 @@
     "location": 0.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 192.85544218950608,
-    "heat_walls_m2": 76.02071537023247,
-    "heat_roof_m2": 36.7662990213953,
-    "heat_floor_m2": 13.275209590123584,
-    "heat_air_m2": 82.71608807330712,
-    "heat_indoor_m2": 48.30331920921669
+    "heat_windows_m2": 195.07108587974474,
+    "heat_walls_m2": 74.91780929240092,
+    "heat_roof_m2": 36.66887316735529,
+    "heat_floor_m2": 12.870360961023428,
+    "heat_air_m2": 82.72122123233783,
+    "heat_indoor_m2": 48.303272542234836
    },
    "floor_area_m2": 500.0,
-   "expected_peak_kw_m2": 0.09475701258012027
+   "expected_peak_kw_m2": 0.0949222485761827
   },
   {
    "design": {
@@ -172,15 +172,15 @@
     "location": 0.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 53.95855206232153,
-    "heat_walls_m2": 18.77596338337943,
-    "heat_roof_m2": 3.800429246351539,
-    "heat_floor_m2": 13.820915877984067,
-    "heat_air_m2": 32.558772825804134,
-    "heat_indoor_m2": 48.32919095370025
+    "heat_windows_m2": 52.36409653952037,
+    "heat_walls_m2": 19.06400826554811,
+    "heat_roof_m2": 3.789619156163426,
+    "heat_floor_m2": 13.741633454738723,
+    "heat_air_m2": 32.57834250320532,
+    "heat_indoor_m2": 48.32976496611725
    },
    "floor_area_m2": 849.9999999999999,
-   "expected_peak_kw_m2": 0.030050734732633796
+   "expected_peak_kw_m2": 0.030568078146632403
   },
   {
    "design": {
@@ -263,15 +263,15 @@
     "location": 1.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 62.18555262019812,
-    "heat_walls_m2": 13.140064841716715,
-    "heat_roof_m2": 8.864464129550065,
-    "heat_floor_m2": 12.14969184910163,
-    "heat_air_m2": 37.78385144276528,
-    "heat_indoor_m2": 48.30723565413474
+    "heat_windows_m2": 64.29731734926766,
+    "heat_walls_m2": 12.831132754360517,
+    "heat_roof_m2": 8.846996775769,
+    "heat_floor_m2": 12.546492770057288,
+    "heat_air_m2": 37.82021045025498,
+    "heat_indoor_m2": 48.30938008590777
    },
    "floor_area_m2": 640.0,
-   "expected_peak_kw_m2": 0.03945358092841688
+   "expected_peak_kw_m2": 0.03963912971880519
   },
   {
    "design": {
@@ -351,18 +351,18 @@
     "tmy3_ghi_annual_kwh_m2": 2174.737060546875,
     "tmy3_wind_mean": 3.542853832244873,
     "shape": 0.0,
-    "location": 3.0
+    "location": 4.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 45.54275065105439,
-    "heat_walls_m2": 102.48231658450533,
-    "heat_roof_m2": 86.02751834306345,
-    "heat_floor_m2": 29.414306608375036,
-    "heat_air_m2": 98.08387672807207,
-    "heat_indoor_m2": 48.335620776452345
+    "heat_windows_m2": 52.262873754996555,
+    "heat_walls_m2": 104.84461003468908,
+    "heat_roof_m2": 83.28985357118285,
+    "heat_floor_m2": 29.175702096463674,
+    "heat_air_m2": 97.8777377642066,
+    "heat_indoor_m2": 48.33412607484861
    },
    "floor_area_m2": 250.0,
-   "expected_peak_kw_m2": 0.07615944372051567
+   "expected_peak_kw_m2": 0.07492092684873324
   },
   {
    "design": {
@@ -445,15 +445,15 @@
     "location": 1.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 40.51195284435355,
-    "heat_walls_m2": 24.473618926998427,
-    "heat_roof_m2": 38.23934715370656,
-    "heat_floor_m2": 20.3957318542906,
-    "heat_air_m2": 54.91114305936735,
-    "heat_indoor_m2": 48.31934604702147
+    "heat_windows_m2": 41.16003320186288,
+    "heat_walls_m2": 25.33945412874116,
+    "heat_roof_m2": 38.09898703799231,
+    "heat_floor_m2": 20.244022664515423,
+    "heat_air_m2": 54.891793283429706,
+    "heat_indoor_m2": 48.32110246258692
    },
    "floor_area_m2": 639.9798390720995,
-   "expected_peak_kw_m2": 0.050402696740231706
+   "expected_peak_kw_m2": 0.049110890521010475
   },
   {
    "design": {
@@ -533,18 +533,18 @@
     "tmy3_ghi_annual_kwh_m2": 2192.318115234375,
     "tmy3_wind_mean": 3.597705364227295,
     "shape": 7.0,
-    "location": 2.0
+    "location": 3.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 280.44743061364335,
-    "heat_walls_m2": 84.023160401219,
-    "heat_roof_m2": 5.8537907871977675,
-    "heat_floor_m2": 31.60791321141517,
-    "heat_air_m2": 40.103327015025194,
-    "heat_indoor_m2": 48.288871467297724
+    "heat_windows_m2": 276.8953878779941,
+    "heat_walls_m2": 84.7079597159225,
+    "heat_roof_m2": 5.677928490554242,
+    "heat_floor_m2": 30.904000256557712,
+    "heat_air_m2": 39.98084209953501,
+    "heat_indoor_m2": 48.28890208763855
    },
    "floor_area_m2": 270.0,
-   "expected_peak_kw_m2": 0.09657680427544314
+   "expected_peak_kw_m2": 0.09385248299149783
   },
   {
    "design": {
@@ -627,15 +627,15 @@
     "location": 0.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 115.60884066883477,
-    "heat_walls_m2": 15.762452766083438,
-    "heat_roof_m2": 14.949370971538231,
-    "heat_floor_m2": 27.044834733880073,
-    "heat_air_m2": 57.54163900785187,
-    "heat_indoor_m2": 48.32159905303626
+    "heat_windows_m2": 114.53241189285308,
+    "heat_walls_m2": 15.28573294220921,
+    "heat_roof_m2": 14.83982433854324,
+    "heat_floor_m2": 26.924097147226103,
+    "heat_air_m2": 57.58248383466808,
+    "heat_indoor_m2": 48.32072014466924
    },
    "floor_area_m2": 619.9803541408648,
-   "expected_peak_kw_m2": 0.05019178798910647
+   "expected_peak_kw_m2": 0.05115117837954138
   },
   {
    "design": {
@@ -715,18 +715,18 @@
     "tmy3_ghi_annual_kwh_m2": 2199.89404296875,
     "tmy3_wind_mean": 3.14811635017395,
     "shape": 7.0,
-    "location": 5.0
+    "location": 6.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 176.63107111042245,
-    "heat_walls_m2": 12.451588150689943,
-    "heat_roof_m2": 22.528594173053058,
-    "heat_floor_m2": 26.84909952006965,
-    "heat_air_m2": 89.019772919387,
-    "heat_indoor_m2": 48.29929605749905
+    "heat_windows_m2": 179.10748492237528,
+    "heat_walls_m2": 12.944981883728715,
+    "heat_roof_m2": 23.42447355512153,
+    "heat_floor_m2": 26.40017308956957,
+    "heat_air_m2": 88.87330044078544,
+    "heat_indoor_m2": 48.29907232450226
    },
    "floor_area_m2": 440.0,
-   "expected_peak_kw_m2": 0.07162618408420597
+   "expected_peak_kw_m2": 0.07108493958640207
   },
   {
    "design": {
@@ -806,18 +806,18 @@
     "tmy3_ghi_annual_kwh_m2": 2199.89404296875,
     "tmy3_wind_mean": 3.14811635017395,
     "shape": 5.0,
-    "location": 5.0
+    "location": 6.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 40.20683486734738,
-    "heat_walls_m2": 13.591247692655548,
-    "heat_roof_m2": 54.72358972464751,
-    "heat_floor_m2": 32.31273214956233,
-    "heat_air_m2": 35.493999683469106,
-    "heat_indoor_m2": 48.31992723649848
+    "heat_windows_m2": 39.70997725317775,
+    "heat_walls_m2": 13.583194893731863,
+    "heat_roof_m2": 54.162989170932654,
+    "heat_floor_m2": 31.974610750776023,
+    "heat_air_m2": 35.423239782251144,
+    "heat_indoor_m2": 48.320126407564196
    },
    "floor_area_m2": 480.0,
-   "expected_peak_kw_m2": 0.040069774463697645
+   "expected_peak_kw_m2": 0.04009190293529882
   },
   {
    "design": {
@@ -897,18 +897,18 @@
     "tmy3_ghi_annual_kwh_m2": 2192.318115234375,
     "tmy3_wind_mean": 3.597705364227295,
     "shape": 6.0,
-    "location": 2.0
+    "location": 3.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 47.18699302503431,
-    "heat_walls_m2": 84.93214407652142,
-    "heat_roof_m2": 38.92156643052002,
-    "heat_floor_m2": 45.815450539496425,
-    "heat_air_m2": 69.22634165692683,
-    "heat_indoor_m2": 48.318753390442716
+    "heat_windows_m2": 44.78597174649842,
+    "heat_walls_m2": 84.39462092377255,
+    "heat_roof_m2": 39.49886810022624,
+    "heat_floor_m2": 45.54209449723533,
+    "heat_air_m2": 69.0101412420704,
+    "heat_indoor_m2": 48.3178639499344
    },
    "floor_area_m2": 509.99999999999994,
-   "expected_peak_kw_m2": 0.06372098947765319
+   "expected_peak_kw_m2": 0.06408457277968481
   },
   {
    "design": {
@@ -988,18 +988,18 @@
     "tmy3_ghi_annual_kwh_m2": 2199.89404296875,
     "tmy3_wind_mean": 3.14811635017395,
     "shape": 4.0,
-    "location": 5.0
+    "location": 6.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 202.81200235900718,
-    "heat_walls_m2": 84.97998577852991,
-    "heat_roof_m2": 34.05562019005366,
-    "heat_floor_m2": 22.353347070814383,
-    "heat_air_m2": 36.09170508749158,
-    "heat_indoor_m2": 48.27816163049748
+    "heat_windows_m2": 200.16057017274136,
+    "heat_walls_m2": 85.45491893955447,
+    "heat_roof_m2": 31.96302236234807,
+    "heat_floor_m2": 22.29217639833338,
+    "heat_air_m2": 36.09333093470553,
+    "heat_indoor_m2": 48.27767460272357
    },
    "floor_area_m2": 320.00000000000006,
-   "expected_peak_kw_m2": 0.0915677627717209
+   "expected_peak_kw_m2": 0.09013150097645041
   },
   {
    "design": {
@@ -1079,18 +1079,18 @@
     "tmy3_ghi_annual_kwh_m2": 2187.06689453125,
     "tmy3_wind_mean": 2.8708560466766357,
     "shape": 0.0,
-    "location": 4.0
+    "location": 5.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 47.50726350887008,
-    "heat_walls_m2": 79.05395264283115,
-    "heat_roof_m2": 16.548083404257188,
-    "heat_floor_m2": 18.76116558866437,
-    "heat_air_m2": 82.55840402059798,
-    "heat_indoor_m2": 48.277542214620716
+    "heat_windows_m2": 49.525063876759084,
+    "heat_walls_m2": 79.78026003143273,
+    "heat_roof_m2": 16.513719164806822,
+    "heat_floor_m2": 18.537759196341174,
+    "heat_air_m2": 82.50153402758623,
+    "heat_indoor_m2": 48.27590840793497
    },
    "floor_area_m2": 530.0,
-   "expected_peak_kw_m2": 0.06896229690334385
+   "expected_peak_kw_m2": 0.07026249348272676
   },
   {
    "design": {
@@ -1173,15 +1173,15 @@
     "location": 0.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 69.29778160622935,
-    "heat_walls_m2": 111.77303363919881,
-    "heat_roof_m2": 4.658295902653717,
-    "heat_floor_m2": 22.187022125404308,
-    "heat_air_m2": 82.54426162454416,
-    "heat_indoor_m2": 48.324551302924334
+    "heat_windows_m2": 68.7225430906574,
+    "heat_walls_m2": 110.40605077451673,
+    "heat_roof_m2": 5.027545031060505,
+    "heat_floor_m2": 22.288549091731724,
+    "heat_air_m2": 82.52553239847467,
+    "heat_indoor_m2": 48.32364239067418
    },
    "floor_area_m2": 680.0,
-   "expected_peak_kw_m2": 0.07198809212711772
+   "expected_peak_kw_m2": 0.07334313938723752
   },
   {
    "design": {
@@ -1261,18 +1261,18 @@
     "tmy3_ghi_annual_kwh_m2": 2192.318115234375,
     "tmy3_wind_mean": 3.597705364227295,
     "shape": 5.0,
-    "location": 2.0
+    "location": 3.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 184.87195726476833,
-    "heat_walls_m2": 13.39793647472748,
-    "heat_roof_m2": 18.2784988572568,
-    "heat_floor_m2": 21.81340008392817,
-    "heat_air_m2": 39.78602361021247,
-    "heat_indoor_m2": 48.303393783921926
+    "heat_windows_m2": 182.07185878428166,
+    "heat_walls_m2": 13.213582176236255,
+    "heat_roof_m2": 17.767847945207823,
+    "heat_floor_m2": 21.889274696987663,
+    "heat_air_m2": 39.968955734354985,
+    "heat_indoor_m2": 48.30339567547828
    },
    "floor_area_m2": 490.0,
-   "expected_peak_kw_m2": 0.06278887812476135
+   "expected_peak_kw_m2": 0.0621306618745478
   },
   {
    "design": {
@@ -1355,15 +1355,15 @@
     "location": 0.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 100.75994044068894,
-    "heat_walls_m2": 12.21133298592681,
-    "heat_roof_m2": 64.1660288937361,
-    "heat_floor_m2": 26.105966243182074,
-    "heat_air_m2": 82.42275026290577,
-    "heat_indoor_m2": 48.31752942330659
+    "heat_windows_m2": 98.93750164484038,
+    "heat_walls_m2": 12.040961086285229,
+    "heat_roof_m2": 64.51122999862194,
+    "heat_floor_m2": 25.784613140351578,
+    "heat_air_m2": 82.45800342807074,
+    "heat_indoor_m2": 48.31735278725172
    },
    "floor_area_m2": 400.0,
-   "expected_peak_kw_m2": 0.05763288467805325
+   "expected_peak_kw_m2": 0.05826377062635955
   },
   {
    "design": {
@@ -1443,18 +1443,18 @@
     "tmy3_ghi_annual_kwh_m2": 2192.318115234375,
     "tmy3_wind_mean": 3.597705364227295,
     "shape": 4.0,
-    "location": 2.0
+    "location": 3.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 76.56528820546752,
-    "heat_walls_m2": 14.765509471104098,
-    "heat_roof_m2": 51.53979452429112,
-    "heat_floor_m2": 40.98212005502145,
-    "heat_air_m2": 39.589821261843454,
-    "heat_indoor_m2": 48.315722288550546
+    "heat_windows_m2": 77.25200098849179,
+    "heat_walls_m2": 14.400767833330569,
+    "heat_roof_m2": 50.76121933507099,
+    "heat_floor_m2": 40.59251653238167,
+    "heat_air_m2": 39.69650872373638,
+    "heat_indoor_m2": 48.314743780412094
    },
    "floor_area_m2": 280.0,
-   "expected_peak_kw_m2": 0.04864607418108486
+   "expected_peak_kw_m2": 0.05037397644177709
   },
   {
    "design": {
@@ -1534,18 +1534,18 @@
     "tmy3_ghi_annual_kwh_m2": 2192.318115234375,
     "tmy3_wind_mean": 3.597705364227295,
     "shape": 1.0,
-    "location": 2.0
+    "location": 3.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 118.69698883210008,
-    "heat_walls_m2": 34.79727810202641,
-    "heat_roof_m2": 5.342708239526077,
-    "heat_floor_m2": 31.608674105611207,
-    "heat_air_m2": 98.6191077494878,
-    "heat_indoor_m2": 48.30998141657998
+    "heat_windows_m2": 119.24782441330476,
+    "heat_walls_m2": 35.70738312503158,
+    "heat_roof_m2": 5.683520581211062,
+    "heat_floor_m2": 31.155318624485247,
+    "heat_air_m2": 98.70365782720957,
+    "heat_indoor_m2": 48.31056195507981
    },
    "floor_area_m2": 410.0,
-   "expected_peak_kw_m2": 0.06153824351682313
+   "expected_peak_kw_m2": 0.06118331147192884
   },
   {
    "design": {
@@ -1625,18 +1625,18 @@
     "tmy3_ghi_annual_kwh_m2": 2199.89404296875,
     "tmy3_wind_mean": 3.14811635017395,
     "shape": 2.0,
-    "location": 5.0
+    "location": 6.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 75.4009564740377,
-    "heat_walls_m2": 18.02355312353673,
-    "heat_roof_m2": 11.090169495252985,
-    "heat_floor_m2": 23.723289170372976,
-    "heat_air_m2": 61.94139212870988,
-    "heat_indoor_m2": 48.313814468994806
+    "heat_windows_m2": 75.51608020554211,
+    "heat_walls_m2": 18.201566766237725,
+    "heat_roof_m2": 10.96565467591621,
+    "heat_floor_m2": 23.682075652974337,
+    "heat_air_m2": 61.71396958644034,
+    "heat_indoor_m2": 48.313612827318316
    },
    "floor_area_m2": 899.9999999999999,
-   "expected_peak_kw_m2": 0.042173415877261755
+   "expected_peak_kw_m2": 0.042597351308596466
   },
   {
    "design": {
@@ -1716,18 +1716,18 @@
     "tmy3_ghi_annual_kwh_m2": 2192.318115234375,
     "tmy3_wind_mean": 3.597705364227295,
     "shape": 3.0,
-    "location": 2.0
+    "location": 3.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 81.30173465970516,
-    "heat_walls_m2": 91.56854146866009,
-    "heat_roof_m2": 65.86941646630022,
-    "heat_floor_m2": 42.326315572053325,
-    "heat_air_m2": 69.43602058654103,
-    "heat_indoor_m2": 48.30928833246074
+    "heat_windows_m2": 82.87854776338621,
+    "heat_walls_m2": 89.91122243178485,
+    "heat_roof_m2": 64.81377524371389,
+    "heat_floor_m2": 41.62773706459301,
+    "heat_air_m2": 69.38077657335157,
+    "heat_indoor_m2": 48.31058241307926
    },
    "floor_area_m2": 410.00000000000006,
-   "expected_peak_kw_m2": 0.07664792052301897
+   "expected_peak_kw_m2": 0.07607504446976353
   },
   {
    "design": {
@@ -1807,18 +1807,18 @@
     "tmy3_ghi_annual_kwh_m2": 2199.89404296875,
     "tmy3_wind_mean": 3.14811635017395,
     "shape": 6.0,
-    "location": 5.0
+    "location": 6.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 59.954028709773695,
-    "heat_walls_m2": 20.69319721988925,
-    "heat_roof_m2": 4.111119809191367,
-    "heat_floor_m2": 14.290975269900791,
-    "heat_air_m2": 88.39751512926223,
-    "heat_indoor_m2": 48.30628907414166
+    "heat_windows_m2": 58.77851237306627,
+    "heat_walls_m2": 20.86832755075993,
+    "heat_roof_m2": 4.06213852893208,
+    "heat_floor_m2": 14.424715047103593,
+    "heat_air_m2": 88.32591363214999,
+    "heat_indoor_m2": 48.30560865357453
    },
    "floor_area_m2": 1030.0000000000002,
-   "expected_peak_kw_m2": 0.042175785251320694
+   "expected_peak_kw_m2": 0.04231943974403061
   },
   {
    "design": {
@@ -1898,18 +1898,18 @@
     "tmy3_ghi_annual_kwh_m2": 2192.318115234375,
     "tmy3_wind_mean": 3.597705364227295,
     "shape": 3.0,
-    "location": 2.0
+    "location": 3.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 65.17760843659352,
-    "heat_walls_m2": 91.26759735331233,
-    "heat_roof_m2": 4.1379733408532635,
-    "heat_floor_m2": 18.27381354241645,
-    "heat_air_m2": 69.01231452874136,
-    "heat_indoor_m2": 48.29738179431588
+    "heat_windows_m2": 67.16688802958983,
+    "heat_walls_m2": 91.77484588469196,
+    "heat_roof_m2": 4.122662152108034,
+    "heat_floor_m2": 18.453912928095214,
+    "heat_air_m2": 69.07217852247939,
+    "heat_indoor_m2": 48.297123047129816
    },
    "floor_area_m2": 1200.0,
-   "expected_peak_kw_m2": 0.05736869524830907
+   "expected_peak_kw_m2": 0.058033984421651634
   },
   {
    "design": {
@@ -1989,18 +1989,18 @@
     "tmy3_ghi_annual_kwh_m2": 2199.89404296875,
     "tmy3_wind_mean": 3.14811635017395,
     "shape": 3.0,
-    "location": 5.0
+    "location": 6.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 63.47564837801486,
-    "heat_walls_m2": 116.70583822647527,
-    "heat_roof_m2": 1.3729558109979263,
-    "heat_floor_m2": 11.732756414074005,
-    "heat_air_m2": 88.79209989937648,
-    "heat_indoor_m2": 48.25967475568145
+    "heat_windows_m2": 61.9978445340752,
+    "heat_walls_m2": 117.30633561238315,
+    "heat_roof_m2": 1.4457940757215189,
+    "heat_floor_m2": 12.03337268177586,
+    "heat_air_m2": 88.8582630480492,
+    "heat_indoor_m2": 48.26070493945874
    },
    "floor_area_m2": 1019.9999999999999,
-   "expected_peak_kw_m2": 0.06970481552227922
+   "expected_peak_kw_m2": 0.07059415493824649
   },
   {
    "design": {
@@ -2083,15 +2083,15 @@
     "location": 0.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 42.43195257233038,
-    "heat_walls_m2": 135.01677757786908,
-    "heat_roof_m2": 18.966115183968117,
-    "heat_floor_m2": 21.53761249379872,
-    "heat_air_m2": 57.8366570669738,
-    "heat_indoor_m2": 48.32336737070036
+    "heat_windows_m2": 42.293243139073674,
+    "heat_walls_m2": 135.69528043965548,
+    "heat_roof_m2": 20.224713771733885,
+    "heat_floor_m2": 21.475060151125138,
+    "heat_air_m2": 57.83591587229175,
+    "heat_indoor_m2": 48.322180090651266
    },
    "floor_area_m2": 479.99999999999983,
-   "expected_peak_kw_m2": 0.07251099108537243
+   "expected_peak_kw_m2": 0.07254536695292495
   },
   {
    "design": {
@@ -2171,18 +2171,18 @@
     "tmy3_ghi_annual_kwh_m2": 2199.89404296875,
     "tmy3_wind_mean": 3.14811635017395,
     "shape": 0.0,
-    "location": 5.0
+    "location": 6.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 98.1502180288818,
-    "heat_walls_m2": 65.19012961814876,
-    "heat_roof_m2": 4.620884759534343,
-    "heat_floor_m2": 14.365108398883061,
-    "heat_air_m2": 62.14082691074426,
-    "heat_indoor_m2": 48.28360339009691
+    "heat_windows_m2": 98.88287081836889,
+    "heat_walls_m2": 64.47647268156369,
+    "heat_roof_m2": 4.389981391893918,
+    "heat_floor_m2": 14.452298589800122,
+    "heat_air_m2": 62.10388480537492,
+    "heat_indoor_m2": 48.286804889327485
    },
    "floor_area_m2": 680.0,
-   "expected_peak_kw_m2": 0.059888374757497115
+   "expected_peak_kw_m2": 0.06046641299144215
   },
   {
    "design": {
@@ -2265,15 +2265,15 @@
     "location": 1.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 77.44214948916172,
-    "heat_walls_m2": 109.44331901499369,
-    "heat_roof_m2": 3.8337588321657154,
-    "heat_floor_m2": 16.77599044906878,
-    "heat_air_m2": 21.357107178705395,
-    "heat_indoor_m2": 48.29527264725683
+    "heat_windows_m2": 76.83478944091796,
+    "heat_walls_m2": 110.15395532850364,
+    "heat_roof_m2": 3.742667126103885,
+    "heat_floor_m2": 16.387271948357853,
+    "heat_air_m2": 21.363518390334345,
+    "heat_indoor_m2": 48.29516880663491
    },
    "floor_area_m2": 750.0,
-   "expected_peak_kw_m2": 0.06291454034666356
+   "expected_peak_kw_m2": 0.06226114877387491
   },
   {
    "design": {
@@ -2353,18 +2353,18 @@
     "tmy3_ghi_annual_kwh_m2": 2192.318115234375,
     "tmy3_wind_mean": 3.597705364227295,
     "shape": 4.0,
-    "location": 2.0
+    "location": 3.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 83.89422110293425,
-    "heat_walls_m2": 28.98657224607576,
-    "heat_roof_m2": 5.011716351743394,
-    "heat_floor_m2": 26.381433815837802,
-    "heat_air_m2": 68.99605918186697,
-    "heat_indoor_m2": 48.31657743372305
+    "heat_windows_m2": 84.2959045421914,
+    "heat_walls_m2": 29.343201731293693,
+    "heat_roof_m2": 5.1603920064488475,
+    "heat_floor_m2": 26.628379439115115,
+    "heat_air_m2": 69.01745909760196,
+    "heat_indoor_m2": 48.31752028720365
    },
    "floor_area_m2": 670.0,
-   "expected_peak_kw_m2": 0.043759314002904524
+   "expected_peak_kw_m2": 0.043705932121753284
   },
   {
    "design": {
@@ -2444,18 +2444,18 @@
     "tmy3_ghi_annual_kwh_m2": 2192.318115234375,
     "tmy3_wind_mean": 3.597705364227295,
     "shape": 0.0,
-    "location": 2.0
+    "location": 3.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 287.14933520156086,
-    "heat_walls_m2": 9.803268542922096,
-    "heat_roof_m2": 5.460697358368937,
-    "heat_floor_m2": 10.96161828519092,
-    "heat_air_m2": 99.01177536669489,
-    "heat_indoor_m2": 48.30789256967166
+    "heat_windows_m2": 288.21171031631735,
+    "heat_walls_m2": 9.522154014324332,
+    "heat_roof_m2": 5.596099751502326,
+    "heat_floor_m2": 11.050454648440349,
+    "heat_air_m2": 98.823326948333,
+    "heat_indoor_m2": 48.308787561269284
    },
    "floor_area_m2": 430.0,
-   "expected_peak_kw_m2": 0.0842781874488816
+   "expected_peak_kw_m2": 0.08124446047972549
   },
   {
    "design": {
@@ -2535,18 +2535,18 @@
     "tmy3_ghi_annual_kwh_m2": 2187.06689453125,
     "tmy3_wind_mean": 2.8708560466766357,
     "shape": 4.0,
-    "location": 4.0
+    "location": 5.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 46.440410506568085,
-    "heat_walls_m2": 25.938096301128443,
-    "heat_roof_m2": 16.618130330165343,
-    "heat_floor_m2": 30.984533656575103,
-    "heat_air_m2": 57.37142837286744,
-    "heat_indoor_m2": 48.320015743799644
+    "heat_windows_m2": 56.05392321046044,
+    "heat_walls_m2": 25.78718372793913,
+    "heat_roof_m2": 18.088912915681277,
+    "heat_floor_m2": 31.264198624989447,
+    "heat_air_m2": 57.42811054276786,
+    "heat_indoor_m2": 48.32229020699433
    },
    "floor_area_m2": 330.0,
-   "expected_peak_kw_m2": 0.04045975947422904
+   "expected_peak_kw_m2": 0.041245798629003745
   },
   {
    "design": {
@@ -2626,18 +2626,109 @@
     "tmy3_ghi_annual_kwh_m2": 2192.318115234375,
     "tmy3_wind_mean": 3.597705364227295,
     "shape": 2.0,
+    "location": 3.0
+   },
+   "expected_per_m2": {
+    "heat_windows_m2": 83.60016810284459,
+    "heat_walls_m2": 39.75597274098766,
+    "heat_roof_m2": 1.6545646477181906,
+    "heat_floor_m2": 21.196732282533148,
+    "heat_air_m2": 98.56907618902295,
+    "heat_indoor_m2": 48.30211254793808
+   },
+   "floor_area_m2": 660.0,
+   "expected_peak_kw_m2": 0.057774466412160025
+  },
+  {
+   "design": {
+    "location": "al_dhafra",
+    "floor_area_m2": 480.0,
+    "floors": 1,
+    "upper_floor_pct": 100,
+    "roof_room": "none",
+    "shape": "box",
+    "front_faces": "N",
+    "glass_front_pct": 10.0,
+    "glass_back_pct": 5.0,
+    "glass_left_pct": 5.0,
+    "glass_right_pct": 5.0,
+    "glass_type": "single_clear",
+    "walls": "none",
+    "roof": "none",
+    "wall_colour": "dark",
+    "roof_colour": "dark",
+    "shading": "none",
+    "roof_shade": "none",
+    "air_tightness": "leaky"
+   },
+   "inputs": {
+    "floor_area_m2": 480.0,
+    "floors": 1.0,
+    "n_levels": 1.0,
+    "upper_floor_share": 1.0,
+    "roof_room": 0.0,
+    "n_blocks": 1.0,
+    "envelope_to_floor": 1.659999966621399,
+    "relative_compactness": 0.6766917109489441,
+    "surface_to_volume": 0.7388888597488403,
+    "footprint_bbox_fill": 1.0,
+    "ground_per_floor": 1.0,
+    "roof_per_floor": 1.0,
+    "wall_per_floor": 0.6600000262260437,
+    "glass_per_floor": 0.041999999433755875,
+    "glass_u": 5.599999904632568,
+    "glass_shgc": 0.800000011920929,
+    "wall_u": 2.200000047683716,
+    "roof_u": 1.2999999523162842,
+    "wall_absorptance": 0.6000000238418579,
+    "roof_absorptance": 0.699999988079071,
+    "overhang_fraction": 0.0,
+    "roof_shade_cover": 0.0,
+    "ach": 0.5,
+    "ua_glass_per_floor": 0.23520000278949738,
+    "ua_wall_per_floor": 1.3595999479293823,
+    "ua_roof_per_floor": 1.2999999523162842,
+    "roof_sun_per_floor": 0.699999988079071,
+    "air_volume_per_floor": 1.7999999523162842,
+    "front_sin": 0.0,
+    "front_cos": 1.0,
+    "glass_N_per_floor": 0.017999999225139618,
+    "sun_glass_N_per_floor": 0.014399999752640724,
+    "wall_N_per_floor": 0.16200000047683716,
+    "sun_wall_N_per_floor": 0.09719999879598618,
+    "glass_E_per_floor": 0.007499999832361937,
+    "sun_glass_E_per_floor": 0.006000000052154064,
+    "wall_E_per_floor": 0.14249999821186066,
+    "sun_wall_E_per_floor": 0.08550000190734863,
+    "glass_S_per_floor": 0.008999999612569809,
+    "sun_glass_S_per_floor": 0.007199999876320362,
+    "wall_S_per_floor": 0.17100000381469727,
+    "sun_wall_S_per_floor": 0.10260000079870224,
+    "glass_W_per_floor": 0.007499999832361937,
+    "sun_glass_W_per_floor": 0.006000000052154064,
+    "wall_W_per_floor": 0.14249999821186066,
+    "sun_wall_W_per_floor": 0.08550000190734863,
+    "tmy3_cdd18": 3475.520751953125,
+    "tmy3_cdh26": 33178.3984375,
+    "tmy3_t_mean_jja": 34.40769958496094,
+    "tmy3_t_cool_design_0p4": 43.0,
+    "tmy3_w_mean_jja_gkg": 18.555524826049805,
+    "tmy3_rh_mean_jja": 55.81929397583008,
+    "tmy3_ghi_annual_kwh_m2": 2215.613037109375,
+    "tmy3_wind_mean": 4.257294654846191,
+    "shape": 0.0,
     "location": 2.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 84.93095463685093,
-    "heat_walls_m2": 39.582599250700206,
-    "heat_roof_m2": 1.5306011466680618,
-    "heat_floor_m2": 21.326775967916053,
-    "heat_air_m2": 98.43135602527869,
-    "heat_indoor_m2": 48.30086889118237
+    "heat_windows_m2": 39.410425257444764,
+    "heat_walls_m2": 68.04890065053391,
+    "heat_roof_m2": 79.95211313473703,
+    "heat_floor_m2": 23.380004544802492,
+    "heat_air_m2": 84.51189988731306,
+    "heat_indoor_m2": 48.332700200663005
    },
-   "floor_area_m2": 660.0,
-   "expected_peak_kw_m2": 0.05853779332986082
+   "floor_area_m2": 480.0,
+   "expected_peak_kw_m2": 0.0712586151145924
   },
   {
    "design": {
@@ -2717,18 +2808,18 @@
     "tmy3_ghi_annual_kwh_m2": 2192.318115234375,
     "tmy3_wind_mean": 3.597705364227295,
     "shape": 0.0,
-    "location": 2.0
+    "location": 3.0
    },
    "expected_per_m2": {
-    "heat_windows_m2": 70.62071599928693,
-    "heat_walls_m2": 41.25140143593547,
-    "heat_roof_m2": 9.638661671283993,
-    "heat_floor_m2": 29.247486331711823,
-    "heat_air_m2": 98.51020240623947,
-    "heat_indoor_m2": 48.31297834268234
+    "heat_windows_m2": 72.44370659833234,
+    "heat_walls_m2": 41.5165032870965,
+    "heat_roof_m2": 9.363746895645928,
+    "heat_floor_m2": 29.36108641035606,
+    "heat_air_m2": 98.47283511938922,
+    "heat_indoor_m2": 48.3127604138544
    },
    "floor_area_m2": 340.0,
-   "expected_peak_kw_m2": 0.051070080684370134
+   "expected_peak_kw_m2": 0.051200567055734086
   }
  ]
 }

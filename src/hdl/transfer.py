@@ -9,7 +9,7 @@ Each mapping is an assumption. They are listed here and on the model card:
 - Ducts run inside the cooled space. ResStock only has that as "Room AC" (no duct losses).
 - Air changes per hour at normal pressure x 20 = air changes at 50 Pa (a common rule of thumb).
 - 24 C thermostat with no setback; 6 people per 400 m2, as in the simulator.
-- Climate descriptors come from the Abu Dhabi weather file; several lie outside the US range.
+- Climate descriptors come from each villa's own station weather file; several lie outside the US range.
 """
 
 from __future__ import annotations

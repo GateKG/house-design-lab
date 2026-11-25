@@ -17,29 +17,29 @@ villas, or combinations of changes (each change is scored alone).
 
 ## Training data
 
-Our own EnergyPlus 26.2 simulations (`data/uae_trainset/`): 18,952 villas spread evenly over every
-option of the schema in six UAE regions (Abu Dhabi, Al Ain, Dubai, Sharjah, Ras Al Khaimah, Fujairah),
-56,820 quality-checked runs including every single change for the first 2,840 of them. Usage is a typical UAE household (Akin et
+Our own EnergyPlus 26.2 simulations (`data/uae_trainset/`): 20,000 villas spread evenly over every
+design option, in all seven UAE regions (at least 700 per region, the rest in proportion to the stock) (Abu Dhabi, Al Ain, Al Dhafra, Dubai, Sharjah, Ras Al
+Khaimah, Fujairah), 59,961 quality-checked runs including every single change for the first 2,840 of them. Usage is a typical UAE household (Akin et
 al., 2023): 9 people per 365 m², lighting 6.8 W/m², appliances 5.4 W/m², cooling to 22 °C, typical-year
 weather of each region. Targets are heat per m² of floor; inputs are physical descriptors of the design
 plus the region's climate statistics (`src/hdl/uae_model.py`).
 
 ## Evaluation
 
-On 878 test villas sampled like the UAE villa stock, each simulated with every single change that fits
-it (14,198 runs, `data/uae_testset/`), never used for training or model choices:
+On 925 test villas sampled like the UAE villa stock, each simulated with every single change that fits
+it (14,952 runs, `data/uae_testset/`), never used for training or model choices:
 
 | Measure | Result |
 |---|---|
-| Yearly heat, CV(RMSE) / bias (NMBE) / within 10% | 1.04% / +0.39% / 100% of villas (all 14,198 runs: 1.02%) |
-| Largest heat source named correctly | 97.9% of villas |
-| Best change in the model's top three (rule of thumb, random) | 100% (72.8%, 20.5%); top one 95.0% (7.9%) |
-| Plan shapes left out of training (courtyard, H, T, Z) | CV(RMSE) 1.10%, 1.48%, 0.96%, 1.05%; top three 100% for each |
-| Peak load (AC size), CV(RMSE) | 1.8%; same half-ton AC size for 77%, within half a ton for 99.2% |
+| Yearly heat, CV(RMSE) / bias (NMBE) / within 10% | 0.99% / +0.36% / 100% of villas (all 14,952 runs: 0.98%) |
+| Largest heat source named correctly | 97.8% of villas |
+| Best change in the model's top three (rule of thumb, random) | 100% (73.3%, 20.5%); top one 96.2% (39.9%) |
+| Plan shapes left out of training (courtyard, H, T, Z) | CV(RMSE) 1.04%, 1.42%, 0.92%, 1.34%; top three 100% for each |
+| Peak load (AC size), CV(RMSE) | 1.6%; same half-ton AC size for 77%, within half a ton for 99.7% |
 
-Tuning used a validation split of 3,789 whole training villas: LightGBM reached 1.24% and the challenger
-(scikit-learn HistGradientBoosting) 2.07% with the same 40-trial Optuna budget. The learning curve falls
-from 3.98% with 500 villas to 1.24% with 15,155; the before/after pairs improve it slightly (1.35% with
+Tuning used a validation split of 3,998 whole training villas: LightGBM reached 1.31% and the challenger
+(scikit-learn HistGradientBoosting) 2.14% with the same 40-trial Optuna budget. The learning curve falls
+from 3.46% with 500 villas to 1.31% with 15,994; the before/after pairs improve it slightly (1.41% with
 single runs only). Full results: `results/uae_model.json`, `results/uae_test_predictions.csv`.
 
 The release check (`models/uae_heat/parity.json`) confirms that the ONNX files reproduce the trained
@@ -49,7 +49,9 @@ models within 0.01 kWh/m² on every training row; the website and the API reprod
 
 - It learns a simulator, not measured villas: it inherits EnergyPlus's assumptions and the usage profile
   above. Real bills depend on occupants, set-points and equipment.
-- The Al Dhafra region is not covered yet (no suitable weather file); the website disables it.
+- Al Dhafra villas rest on weaker weather data: ten of the twelve typical months of its station (Al
+  Hamra) are reanalysis fill, which smooths daily highs, and the AC is sized on Abu Dhabi's design day
+  because Al Hamra has none (`data/weather/README.md`).
 - Inputs outside the training ranges trigger a warning; results there are rough.
 - Single changes only: two changes together usually save less than the sum of both.
 

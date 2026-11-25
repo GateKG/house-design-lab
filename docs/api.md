@@ -27,7 +27,7 @@ refrigeration (3.517 kW) for the AC size.
 | Status | When | Body |
 |---|---|---|
 | 422 | the body is not JSON, has no `design`, or the design breaks the schema | `detail.error`, `detail.field`, `detail.detail` (for schema errors) |
-| 422 | the region has no weather data yet (Al Dhafra) | `detail.error`, `detail.field` = `location` |
+| 422 | the region has no weather data (every region has it now; the check guards future regions) | `detail.error`, `detail.field` = `location` |
 | 413 | the body is over 64 KB | `detail.error` |
 | 404 / 405 | unknown path / wrong method | FastAPI's default body |
 

@@ -9,8 +9,8 @@ from the proposal.
 dataset) and apply the models to UAE villas.
 
 **What we found:** the US model is accurate at home (CV(RMSE) 8.1% on unseen US homes; best upgrade in
-its top three for 99% of Arizona homes), but on our 878 simulated UAE test villas it under-predicts the
-yearly heat by 63% on average (CV(RMSE) 73%), names the largest heat source correctly for only 64% of
+its top three for 99% of Arizona homes), but on our 925 simulated UAE test villas it under-predicts the
+yearly heat by 63% on average (CV(RMSE) 72.5%), names the largest heat source correctly for only 64% of
 them, and its top three holds the best change for 70% of villas, below a fixed rule of thumb (73%). UAE
 villas sit outside the US data in climate, size and construction (`hdl evaluate-uae`). A model trained
 on the Egyptian dataset is as good at home (8.9%), but it has one weather file (Cairo), uninsulated walls
@@ -22,7 +22,7 @@ change for 38% of villas (`hdl evaluate-egypt`).
 household's usage) and train the shipped model on them. The US and Egyptian models stay in the project
 as transfer tests ("Phoenix test", "Cairo test").
 
-**Cost:** about 74,000 EnergyPlus runs (about 18 hours on one laptop), and a simulator in the code base.
+**Cost:** 74,934 EnergyPlus runs (about 19 hours on one laptop), and a simulator in the code base.
 
 ## 2. Test villas like the real stock, training villas spread over every option
 
@@ -76,11 +76,18 @@ output shape. Adding an option is one edit plus new simulations.
 The proposal ranks single changes. Two changes together usually save less than the sum of both, so
 combinations would need their own simulations; they are left for later work, and the website says so.
 
-## 8. Al Dhafra deferred
+## 8. Al Dhafra: its own weather, Abu Dhabi's design day
 
-The Al Dhafra region (about 2% of UAE villas) needs a weather file from a station in the region; the one
-available nearby lacks a cooling design day. The region stays in the schema but is excluded from both
-run sets and disabled on the website until its weather file is added.
+The Al Dhafra region (about 2% of UAE villas) has three stations with typical-year files: Al Hamra on
+the coast near Ruwais, where much of the region's housing is (used here), Dalma (an island) and Buhasa
+(an inland oil field). Al Hamra is not in the ASHRAE tables, so it has no published cooling design day.
+A design day derived from its own hours, calibrated on the six other stations, was tried and dropped:
+ten of its twelve typical months are reanalysis fill that smooths the daily highs, so the derived day
+came out about 1-2 C too mild and would have under-sized the AC. Al Dhafra villas are therefore
+simulated with Al Hamra's hourly weather and sized on the published day of the nearest station that
+has one, Abu Dhabi (`src/hdl/design_day.py`). Their yearly heat is less certain than elsewhere, and the
+model card says so. Each set's manifest records which design day every region used, and a resumed
+batch refuses to mix runs made on different days.
 
 ## 9. FastAPI for the served route
 

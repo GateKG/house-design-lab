@@ -105,6 +105,7 @@ def summarise(raw: dict, run: dict) -> dict:
         "severe": raw.get("severe"),
         "warnings": raw.get("warnings"),
         "wall_s": round(float(raw.get("wall_s", 0.0)), 2),
+        "design_day_sha256": run.get("design_day_sha256"),  # which design day sized it (see run_set)
     }
     if not rec["ok"]:
         rec["error"] = (raw.get("parse_error") or raw.get("stdout_tail") or "unknown error")[-800:]
@@ -127,7 +128,10 @@ def summarise(raw: dict, run: dict) -> dict:
         closure_pct=round(closure_pct, 3),
     )
     rec["qa_passed"] = bool(
-        rec["severe"] == 0 and closure_pct <= CLOSURE_LIMIT_PCT and EUI_RANGE[0] <= eui <= EUI_RANGE[1]
+        rec["severe"] == 0
+        and closure_pct <= CLOSURE_LIMIT_PCT
+        and EUI_RANGE[0] <= eui <= EUI_RANGE[1]
+        and (rec["peak_kw_design_day"] or 0.0) > 0.0  # the AC-size target must exist
     )
     return rec
 
@@ -186,6 +190,30 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def design_day_conflicts(records, current: dict[str, str], before: dict[str, str]) -> dict[str, str]:
+    """Zones whose recorded runs were made on another design day than today's ("changed") or on one that
+    cannot be told ("unknown"). A record's own fingerprint counts first; records from before fingerprints
+    were stamped fall back to the previous manifest. Zones not run now (deferred) are skipped."""
+    problems: dict[str, str] = {}
+    for rec in records:
+        zone = rec["design"]["location"]
+        if zone not in current:
+            continue
+        used = rec.get("design_day_sha256") or before.get(zone)
+        if used is None:
+            problems.setdefault(zone, "unknown")
+        elif used != current[zone]:
+            problems[zone] = "changed"
+    return problems
+
+
+def design_day_sha256(location: str) -> str:
+    """Fingerprint of the cooling design day a zone's villas are sized on (it is not in the run records)."""
+    from .. import weather
+
+    return hashlib.sha256(weather.cooling_design_day(location).encode("utf-8")).hexdigest()
+
+
 def run_set(
     kind: str,
     out_dir: Path,
@@ -196,7 +224,7 @@ def run_set(
     log=print,
 ) -> dict:
     """Plan and run (or resume) the test or training set. Returns its manifest."""
-    from .. import weather
+    from .. import design_day, weather
 
     out_dir.mkdir(parents=True, exist_ok=True)
     runs = plan_set(kind)
@@ -218,6 +246,19 @@ def run_set(
             f"{len(stale)} recorded runs in {results_path} were made for different designs (e.g. {stale[0]}); "
             "move that file aside before running this plan"
         )
+    design_days = {z: design_day_sha256(z) for z in sorted({d["location"] for d in designs}) if z not in missing}
+    old_manifest = out_dir / "manifest.json"
+    previous = json.loads(old_manifest.read_text(encoding="utf-8")) if old_manifest.exists() else {}
+    before = previous.get("design_day_sha256", {})
+    problems = design_day_conflicts((rec for rid, rec in done.items() if rid in planned), design_days, before)
+    if problems:
+        listed = ", ".join(f"{z} ({p})" for z, p in sorted(problems.items()))
+        raise SystemExit(
+            f"Recorded runs were made on another or an unknown design day for {listed}; "
+            "move those records aside before running this plan"
+        )
+    for r in runs:  # stamped on each record, so an interrupted or partial batch stays checkable
+        r["design_day_sha256"] = design_days.get(r["design"]["location"])
     skip = {rid for rid, rec in done.items() if rec["ok"] or not retry_failed}
     already = sum(r["run_id"] in skip for r in runs)
     deferred = [r for r in runs if r["run_id"] not in skip and r["design"]["location"] in missing]
@@ -240,6 +281,11 @@ def run_set(
         "energyplus_version": energyplus_version(),
         "weather_sha256": {
             z: sha256(weather.epw_path(z)) for z in sorted({d["location"] for d in designs}) if z not in missing
+        },
+        "design_day_sha256": {**before, **design_days},  # zones not run now keep their entry
+        "design_day_source": {
+            **previous.get("design_day_source", {}),
+            **{z: design_day.source(z) for z in design_days},
         },
         "zones_not_yet_simulated": missing,
         "started": dt.datetime.now().isoformat(timespec="seconds"),

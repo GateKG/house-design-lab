@@ -64,12 +64,33 @@ def test_bad_requests_are_refused_with_a_reason(client):
     assert client.post("/predict", json={"villa": {}}).status_code == 422
     r = client.post("/predict", json={"design": defaults() | {"floors": 4}})
     assert r.status_code == 422 and r.json()["detail"]["field"] == "floors"
-    r = client.post("/predict", json={"design": defaults() | {"location": "al_dhafra"}})
+    r = client.post("/predict", json={"design": defaults() | {"location": "atlantis"}})
     assert r.status_code == 422 and r.json()["detail"]["field"] == "location"
     too_big = json.dumps({"design": defaults(), "pad": "x" * 70_000})
     assert client.post("/predict", content=too_big, headers={"Content-Type": "application/json"}).status_code == 413
     assert client.get("/predict").status_code == 405
     assert client.get("/nothing").status_code == 404
+
+
+def test_every_region_is_served_including_al_dhafra(client):
+    r = client.post("/predict", json={"design": defaults() | {"location": "al_dhafra"}})
+    assert r.status_code == 200 and r.json()["heat_kwh"]["total"] > 0 and r.json()["ac_tons"] > 0
+
+
+def test_the_model_knows_every_region_the_api_serves(model):
+    from hdl import weather
+
+    served = {z for z in weather.locations() if weather.available(z)}
+    assert served <= set(model.info["categories"]["location"])
+
+
+def test_a_region_without_weather_data_is_refused(client, monkeypatch):
+    from hdl import weather
+
+    monkeypatch.setattr(weather, "available", lambda location: location != "al_dhafra")
+    r = client.post("/predict", json={"design": defaults() | {"location": "al_dhafra"}})
+    assert r.status_code == 422 and r.json()["detail"]["field"] == "location"
+    assert "weather" in r.json()["detail"]["error"].lower()
 
 
 def test_ranking_scores_every_change_biggest_first(client):

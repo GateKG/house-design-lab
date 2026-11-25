@@ -50,8 +50,8 @@ export function About() {
         <li>Bills use each utility's published residential tariff with 5% VAT, and treat every month as the yearly average, so summer bills are higher and winter bills lower.</li>
       </ul>
       <p className="muted">
-        Changes are scored one at a time; two changes together usually save less than the sum of both. Al Dhafra is not available
-        yet because its weather file has not been added.
+        Changes are scored one at a time; two changes together usually save less than the sum of both. Al Dhafra uses its own
+        weather station (Al Hamra), whose records are partly filled in, and Abu Dhabi's hottest design day for the AC size.
       </p>
     </details>
   );

@@ -74,6 +74,42 @@ def _run():
     return {"run_id": "v000__base", "villa_id": "v000", "change_id": None, "design": dz.defaults()}
 
 
+def _ok_raw(**extra):
+    annual = dict.fromkeys(ts.ANNUAL_KEYS, 0.0) | {"cooling_total": 100_000.0, "sensible_closure_err": 100.0}
+    raw = {"ok": True, "severe": 0, "warnings": 0, "wall_s": 1.0, "floor_area_m2": 500.0}
+    return raw | {"annual_breakdown_kwh": annual, "features": {}} | extra
+
+
+def test_a_run_without_a_design_day_peak_fails_the_quality_check():
+    assert ts.summarise(_ok_raw(dd_dd_peak_kw=40.0), _run())["qa_passed"]
+    assert not ts.summarise(_ok_raw(), _run())["qa_passed"]  # no design-day peak at all
+    assert not ts.summarise(_ok_raw(dd_dd_peak_kw=0.0), _run())["qa_passed"]
+
+
+def test_each_record_carries_the_design_day_it_was_sized_on():
+    run = _run() | {"design_day_sha256": "abc"}
+    assert ts.summarise(_ok_raw(dd_dd_peak_kw=40.0), run)["design_day_sha256"] == "abc"
+
+
+def _rec(zone, stamp=None):
+    return {"design": dz.defaults() | {"location": zone}, "design_day_sha256": stamp}
+
+
+def test_resuming_refuses_runs_made_on_another_or_an_unknown_design_day():
+    now = {"al_dhafra": "new", "dubai": "d"}
+    # the records' own fingerprints decide, whatever the last manifest says
+    assert ts.design_day_conflicts([_rec("al_dhafra", "new"), _rec("dubai", "d")], now, {}) == {}
+    assert ts.design_day_conflicts([_rec("al_dhafra", "old")], now, {"al_dhafra": "new"}) == {"al_dhafra": "changed"}
+    # a pilot or a partial run left a manifest without the zone: stamped records still catch the change
+    assert ts.design_day_conflicts([_rec("al_dhafra", "old")], now, {"dubai": "d"}) == {"al_dhafra": "changed"}
+    # records from before stamping fall back to the manifest, or are unknown without it
+    assert ts.design_day_conflicts([_rec("al_dhafra")], now, {"al_dhafra": "new"}) == {}
+    assert ts.design_day_conflicts([_rec("al_dhafra")], now, {"al_dhafra": "old"}) == {"al_dhafra": "changed"}
+    assert ts.design_day_conflicts([_rec("al_dhafra")], now, {}) == {"al_dhafra": "unknown"}
+    # a zone deferred this time (not in today's days) is left alone
+    assert ts.design_day_conflicts([_rec("fujairah", "x")], now, {}) == {}
+
+
 def test_failed_runs_are_recorded_not_raised():
     rec = ts.summarise({"ok": False, "parse_error": "boom"}, _run())
     assert rec["ok"] is False

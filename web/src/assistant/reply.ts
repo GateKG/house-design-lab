@@ -23,12 +23,15 @@ export function drivers(e: Element, d: Design): string {
   const v = (field: string) => optionValues(field, d[field]);
   const facing = (ORIENTATION_LABEL[String(d.front_faces)] ?? String(d.front_faces)).toLowerCase();
   switch (e) {
-    case "windows":
+    case "windows": {
+      const g = label("glass_type", d.glass_type);
+      const glass = /^(Al |Estidama)/.test(g) ? g : g.charAt(0).toLowerCase() + g.slice(1); // names keep capitals
       return (
-        `${d.glass_front_pct}% of the ${facing}-facing front is glass, and the glass (${label("glass_type", d.glass_type)}) ` +
+        `${d.glass_front_pct}% of the ${facing}-facing front is glass, and its ${glass} glass ` +
         `lets in ${Math.round(100 * Number(v("glass_type").shgc))}% of the sun's heat that reaches it` +
         (d.shading === "none" ? ", with no overhangs" : "")
       );
+    }
     case "walls":
       return d.walls === "none"
         ? `the walls have no insulation (U ${v("walls").u} W/m²K) and are ${d.wall_colour}`
@@ -40,7 +43,7 @@ export function drivers(e: Element, d: Design): string {
         (d.roof_shade === "none" ? " and has no shade" : "")
       );
     case "air":
-      return `the villa is ${SEALING[String(d.air_tightness)] ?? d.air_tightness}, so its air changes about ${v("air_tightness").ach} times an hour, and humid outside air has to be cooled and dried`;
+      return `the villa is ${SEALING[String(d.air_tightness)] ?? d.air_tightness}, so the air inside is replaced about ${v("air_tightness").ach} times an hour by hot, humid outside air that has to be cooled and dried`;
     case "floor":
       return "the ground under the villa stays warmer than the cooled rooms for most of the year";
     case "indoor":
@@ -52,28 +55,35 @@ interface ReplyInput {
   before: Analysis;
   after: Analysis;
   changed: string[];
+  kept?: string[]; // settings the message stated that the villa already had
   rejected: Rejected[];
   question: Question;
-  bill: (heatKwh: number) => number; // yearly bill in AED for a yearly heat
+  bill: (heatKwh: number) => number; // yearly bill in AED for a yearly heat of the villa as it is now
 }
 
 function optionLine(o: Option, bill: (heat: number) => number, base: number): string {
   return `${o.change.label}: about ${kwh(o.saving, 2)} less heat a year (${pct(o.savingPct)}), roughly ${aed(bill(base) - bill(o.heat.total))} a year off the bill.`;
 }
 
-export function reply({ before, after, changed, rejected, question, bill }: ReplyInput): string[] {
+export function reply({ before, after, changed, kept = [], rejected, question, bill }: ReplyInput): string[] {
   const lines: string[] = [];
   const design: Design = after.design;
   if (changed.length) lines.push(`Updated: ${changed.map((f) => `${fieldTitle(f)} → ${valueText(f, design[f])}`).join("; ")}.`);
+  if (kept.length) lines.push(`Already set as you said: ${kept.map((f) => `${fieldTitle(f)} → ${valueText(f, design[f])}`).join("; ")}.`);
   for (const r of rejected) lines.push(`Left as it was: ${fieldTitle(r.field)} ${valueText(r.field, r.value)}, ${r.reason}.`);
 
   const total = after.heat.total;
   if (changed.length) {
     const diff = total - before.heat.total;
+    // A new region or size changes the tariff and the base use, so a bill difference would mostly be the
+    // tariff; give the villa's new bill then, and the saving only when the same villa changes.
+    const moved = changed.includes("location") || changed.includes("floor_area_m2");
     const money = bill(before.heat.total) - bill(total);
     lines.push(
-      `Heat a year: ${kwh(before.heat.total)} → ${kwh(total)} (${diff <= 0 ? "−" : "+"}${pct((100 * Math.abs(diff)) / before.heat.total)}), ` +
-        `about ${aed(Math.abs(money))} ${money >= 0 ? "less" : "more"} a year on the bill.`,
+      `Heat a year: ${kwh(before.heat.total)} on the villa as it was → ${kwh(total)} now (${diff <= 0 ? "−" : "+"}${pct((100 * Math.abs(diff)) / before.heat.total)}), ` +
+        (moved
+          ? `and its electricity bill is about ${aed(bill(total))} a year.`
+          : `about ${aed(Math.abs(money))} ${money >= 0 ? "less" : "more"} a year on the bill.`),
     );
   }
 
@@ -85,7 +95,7 @@ export function reply({ before, after, changed, rejected, question, bill }: Repl
 
   switch (question) {
     case "biggest_source":
-      lines.push(`Most heat comes in through the ${share(gains[0])}, then the ${share(gains[1])} and the ${share(gains[2])}.`);
+      lines.push(`The largest share of heat comes in through the ${share(gains[0])}, then the ${share(gains[1])} and the ${share(gains[2])}.`);
       for (const e of gains.slice(0, 2)) lines.push(`${ELEMENT_INFO[e].label}: ${drivers(e, design)}.`);
       break;
     case "best_free":
@@ -105,9 +115,11 @@ export function reply({ before, after, changed, rejected, question, bill }: Repl
     default:
       if (!changed.length && !rejected.length) {
         lines.push(
-          `Your villa takes in about ${kwh(total)} of heat a year (${kwh(total / Number(design.floor_area_m2))} per m²); most comes in through the ${share(gains[0])}.`,
-          "Tell me about the villa (for example: “a two-floor L-shaped villa in Dubai, 600 m², front facing south, single glazing”) or ask what to change.",
+          `Your villa takes in about ${kwh(total)} of heat a year (${kwh(total / Number(design.floor_area_m2))} per m²); the largest share comes in through the ${share(gains[0])}.`,
         );
+        if (!kept.length) {
+          lines.push("Tell me about the villa (for example: “a two-floor L-shaped villa in Dubai, 600 m², front facing south, single glazing”) or ask what to change.");
+        }
       }
   }
   return lines;

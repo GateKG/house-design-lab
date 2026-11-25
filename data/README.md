@@ -1,7 +1,9 @@
 # Data
 
 Every file the project uses, where it comes from, its version and licence. SHA-256 fingerprints and
-row counts for all of them are in [`manifest.json`](manifest.json), written by `uv run hdl data`.
+row counts of the source extracts and model tables are in [`manifest.json`](manifest.json), written by
+`uv run hdl data`; each UAE simulation set's own `manifest.json` fingerprints its results, weather files
+and design days.
 
 | Folder | What | Committed |
 |---|---|---|
@@ -85,19 +87,20 @@ differently on purpose (`src/hdl/sim/population.py`):
 
 | Set | Villas | Runs | Share of runs |
 |---|---:|---:|---:|
-| `uae_trainset/` | 20,000 sampled; 18,952 simulated | 56,841 (each villa + every change of the first 2,840) | 80% |
-| `uae_testset/` | 925 sampled; 878 simulated | 14,198 (each villa plus every single change that fits it) | 20% |
+| `uae_trainset/` | 20,000 | 59,982 (each villa + every change of the first 2,840) | 80% |
+| `uae_testset/` | 925 | 14,952 (each villa plus every single change that fits it) | 20% |
 
-The villas of the Al Dhafra zone (2.3% of the stock) are sampled but not yet simulated: its weather
-file is still to be added (see `weather/README.md`).
+All seven zones are simulated. Al Dhafra (2.3% of the stock) uses the Al Hamra station's hourly
+weather and Abu Dhabi's published design day, because Al Hamra has none (see `weather/README.md`).
 
 No test villa, nor any of its changes, appears in the training set. Within the training set, 20% of the
 villas (with their pairs) are held out as a validation set for tuning, so the test set is used once, for
 the final scores. Files in each folder: `designs.json` (the villas), `runs.jsonl.gz` (one line per run: the
 design, heat by element, totals, peaks, quality checks; `uv run hdl pack-runs` writes it from the
 working file `runs.jsonl`), `manifest.json` (seed, villas per zone, versions,
-weather and usage checksums, counts). Each run passes quality checks: no EnergyPlus errors, heat breakdown
-adding up to the heat removed within 3%, and a plausible heat per m2. Released under CC BY 4.0.
+weather and usage checksums, counts). Every run is quality-checked: no EnergyPlus errors, heat breakdown
+adding up to the heat removed within 3%, a plausible heat per m2 and a design-day peak (the AC-size
+target). All 14,952 test runs pass; 21 of the 59,982 training runs miss the 3% check and are left out. Released under CC BY 4.0.
 
 **Plan shapes of real villas** (`reference/abu_dhabi_villa_footprints.csv`, made by
 `scripts/extract/classify_villa_outlines.py`): each villa-sized outline is straightened, snapped to right

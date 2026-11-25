@@ -1,8 +1,8 @@
 """Climate descriptors from an hourly weather file.
 
 The US heat models see climate as numbers (cooling degree-days, summer temperature and humidity,
-sunshine), never as US place names. The same formulas are applied to the Abu Dhabi weather file,
-so a UAE villa is described to the models exactly as a US home was. The formulas match
+sunshine), never as US place names. The same formulas are applied to each UAE station's weather
+file, so a UAE villa is described to the models exactly as a US home was. The formulas match
 `scripts/extract/build_resstock_subset.py::climate_stats`, which produced the training inputs.
 """
 

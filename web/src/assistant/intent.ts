@@ -53,6 +53,7 @@ export interface Rejected {
 export interface Applied {
   design: Design;
   changed: string[]; // fields whose value changed
+  kept: string[]; // fields the message stated that already had that value
   rejected: Rejected[];
 }
 
@@ -83,5 +84,9 @@ export function applyIntent(design: Design, intent: Intent, available: (location
     next = candidate;
   }
   const changed = Object.keys(schema.properties).filter((f) => next[f] !== design[f]);
-  return { design: next, changed, rejected };
+  const refused = new Set(rejected.map((r) => r.field));
+  const kept = Object.keys(intent.set).filter(
+    (f) => schema.properties[f] && !changed.includes(f) && !refused.has(f) && next[f] === intent.set[f],
+  );
+  return { design: next, changed, kept, rejected };
 }

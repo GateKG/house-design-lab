@@ -26,10 +26,10 @@ interface Props {
   model: Predictor;
   design: Design;
   onDesign: (d: Design) => void;
-  bill: (heatKwh: number) => number;
+  billFor: (d: Design) => (heatKwh: number) => number; // yearly bill in AED for a villa's yearly heat
 }
 
-export function Assistant({ model, design, onDesign, bill }: Props) {
+export function Assistant({ model, design, onDesign, billFor }: Props) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -70,7 +70,15 @@ export function Assistant({ model, design, onDesign, bill }: Props) {
       const before = await analyse(model, design);
       const after = applied.changed.length ? await analyse(model, applied.design) : before;
       if (applied.changed.length) onDesign(applied.design);
-      const lines = reply({ before, after, changed: applied.changed, rejected: applied.rejected, question: intent.question, bill });
+      const lines = reply({
+        before,
+        after,
+        changed: applied.changed,
+        kept: applied.kept,
+        rejected: applied.rejected,
+        question: intent.question,
+        bill: billFor(applied.design), // the tariff and size of the villa as it is now
+      });
       setMessages((m) => [...m, { from: "app", lines, via }]);
     } catch (e) {
       setMessages((m) => [...m, { from: "app", lines: [`Something went wrong: ${(e as Error).message}`] }]);

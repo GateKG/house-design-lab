@@ -3,12 +3,13 @@ import cases from "../assistant/cases.json";
 import { type Case, score } from "../assistant/evaluate";
 import { applyIntent, intentSchema, readIntent } from "../assistant/intent";
 import { generateCases } from "../assistant/generate";
-import { drivers, reply, valueText } from "../assistant/reply";
+import { reply, valueText } from "../assistant/reply";
 import { parseRules } from "../assistant/rules";
 import { extractJson, systemPrompt } from "../assistant/llm";
-import { catalogue, defaults, isValid, schema } from "../domain/design";
-import { ELEMENTS, type Predictor, analyse } from "../domain/rank";
-import { aed, kwh, pct } from "../ui/format";
+import { defaults, isValid, schema } from "../domain/design";
+import { type Predictor, analyse } from "../domain/rank";
+import { aed, kwh } from "../ui/format";
+import { knownNumbers, numbersIn } from "./replyNumbers";
 
 const sets = cases as unknown as { dev: Case[]; heldout: Case[] };
 const everywhere = () => true;
@@ -101,7 +102,7 @@ describe("replies are written by the app from the model's numbers", () => {
     const after = await analyse(fake, applied.design);
     const lines = reply({ before, after, changed: applied.changed, rejected: [], question: intent.question, bill: (h) => h / 10 });
     expect(lines[0]).toContain("Solar-control low-e");
-    expect(lines.join(" ")).toContain(`${kwh(before.heat.total)} → ${kwh(after.heat.total)}`);
+    expect(lines.join(" ")).toContain(`${kwh(before.heat.total)} on the villa as it was → ${kwh(after.heat.total)} now`);
   });
 
   test("every question type gets an answer", async () => {
@@ -111,6 +112,19 @@ describe("replies are written by the app from the model's numbers", () => {
       expect(lines.length, question).toBeGreaterThan(0);
     }
   });
+});
+
+test("settings a message states that the villa already had are confirmed, not passed over", async () => {
+  const design = defaults(); // two floors, single clear glass
+  const applied = applyIntent(design, parseRules("Two floors, single glazing, in Dubai"), everywhere);
+  expect(applied.changed).toEqual(["location"]);
+  expect(applied.kept.sort()).toEqual(["floors", "glass_type"]);
+  const a = await analyse(fake, design);
+  const b = await analyse(fake, applied.design);
+  const text = reply({ before: a, after: b, changed: applied.changed, kept: applied.kept, rejected: [], question: "summary", bill: (h) => h / 10 }).join(" ");
+  expect(text).toContain("Already set as you said:");
+  expect(text).toContain(valueText("floors", 2));
+  expect(text).toContain(valueText("glass_type", "single_clear"));
 });
 
 test("replies use the short name of a setting", async () => {
@@ -125,32 +139,42 @@ describe("no number in a reply differs from the model's", () => {
   // change catalogue. A number made up anywhere (for example by a language model) would fail this check.
   const bill = (h: number) => 2000 + h / 25;
 
-  function facts(before: Awaited<ReturnType<typeof analyse>>, after: Awaited<ReturnType<typeof analyse>>): string {
-    const out = [kwh(before.heat.total), kwh(after.heat.total), kwh(after.heat.total / Number(after.design.floor_area_m2))];
-    const diff = Math.abs(after.heat.total - before.heat.total);
-    out.push(pct((100 * diff) / before.heat.total), aed(Math.abs(bill(before.heat.total) - bill(after.heat.total))));
-    const gross = ELEMENTS.reduce((s, e) => s + Math.max(0, after.heat[e]), 0);
-    for (const e of ELEMENTS) out.push(pct((100 * after.heat[e]) / gross));
-    for (const o of after.options) out.push(kwh(o.saving, 2), pct(o.savingPct), aed(bill(after.heat.total) - bill(o.heat.total)));
-    for (const [k, v] of Object.entries(after.design)) out.push(valueText(k, v));
-    for (const c of catalogue) out.push(c.label);
-    for (const e of ELEMENTS) out.push(drivers(e, after.design)); // design facts from the schema, not model output
-    out.push("“a two-floor L-shaped villa in Dubai, 600 m², front facing south, single glazing”", "250 to 1200 here", "250 to 700 here");
-    return out.join(" | ");
-  }
-
   test.each(generateCases(40, 7).map((c, i) => [i, c] as const))("generated message %i", async (_, c) => {
     const design = defaults();
     const intent = parseRules(c.text);
     const applied = applyIntent(design, intent, everywhere);
     const before = await analyse(fake, design);
     const after = await analyse(fake, applied.design);
-    const known = facts(before, after);
+    const known = knownNumbers(before, after, bill, applied.rejected);
     for (const question of ["summary", "biggest_source", "best_free", "best_paid", "best_overall"] as const) {
       const text = reply({ before, after, changed: applied.changed, rejected: applied.rejected, question, bill }).join(" ");
-      for (const n of text.match(/\d[\d,]*(?:\.\d+)?/g) ?? []) expect(known, `${n} in: ${text}`).toContain(n);
+      for (const n of numbersIn(text)) expect(known, `${n} in: ${text}`).toContain(n);
     }
   });
+});
+
+test("a new region or size gives the villa's new bill, not a difference across two tariffs", async () => {
+  const design = defaults();
+  const bill = (h: number) => 1000 + h / 10; // the new villa's tariff and size
+  for (const message of ["Our villa is in Dubai", "It is 650 square metres"]) {
+    const applied = applyIntent(design, parseRules(message), everywhere);
+    const before = await analyse(fake, design);
+    const after = await analyse(fake, applied.design);
+    const text = reply({ before, after, changed: applied.changed, rejected: [], question: "summary", bill }).join(" ");
+    expect(text, message).toContain(`its electricity bill is about ${aed(bill(after.heat.total))} a year`);
+    expect(text, message).not.toContain("a year on the bill");
+  }
+  // the same villa with a better glass still gets its saving
+  const applied = applyIntent(design, parseRules("we have low-e glass"), everywhere);
+  const text = reply({
+    before: await analyse(fake, design),
+    after: await analyse(fake, applied.design),
+    changed: applied.changed,
+    rejected: [],
+    question: "summary",
+    bill,
+  }).join(" ");
+  expect(text).toMatch(/less a year on the bill/);
 });
 
 test("a 'why' question is answered with the design facts behind the biggest sources", async () => {

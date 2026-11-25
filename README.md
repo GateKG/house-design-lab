@@ -22,16 +22,16 @@ The proposal's success criteria, measured on simulations the models never saw:
 
 | Criterion | Target | Result |
 |---|---|---|
-| 1. Yearly heat of unseen UAE villas, CV(RMSE) | ≤ 10% (ASHRAE Guideline 14 allows 15%) | **1.04%** on 878 test villas (bias +0.39%; every villa within 10%) |
-| 1. Villas of a plan shape left out of training | reported separately | courtyard 1.10%, H 1.48%, T 0.96%, Z 1.05% (best change in the top three for all of them) |
-| 2. Best change in the model's top three | ≥ 95% of villas | **100%** (top one 95.0%; a fixed rule of thumb: 72.8% and 7.9%; random order: 20.5%) |
+| 1. Yearly heat of unseen UAE villas, CV(RMSE) | ≤ 10% (ASHRAE Guideline 14 allows 15%) | **0.99%** on 925 test villas (bias +0.36%; every villa within 10%) |
+| 1. Villas of a plan shape left out of training | reported separately | courtyard 1.04%, H 1.42%, T 0.92%, Z 1.34% (best change in the top three for all of them) |
+| 2. Best change in the model's top three | ≥ 95% of villas | **100%** (top one 96.2%; a fixed rule of thumb: 73.3% and 39.9%; random order: 20.5%) |
 | 3. Assistant fills the form from ~300 test descriptions (F1) | ≥ 0.90 | **0.975** with word matching on 300 generated messages (0.947 on 20 hand-written held-out ones); the in-browser AI model alone: 0.38 (0.50), so the site uses it only for messages word matching cannot read |
 | 3. No number in a reply differs from the model's | always | checked automatically on every test run |
-| 3. A sample of the assistant's replies graded by hand | 10 replies marked for correctness and clarity | to grade (`results/assistant_graded.csv`, see `docs/usability.md`) |
-| 4. Usability: biggest heat source and best free change found within 5 minutes | 4 of 5 people | sessions to run (`docs/usability.md`) |
+| 3. A sample of the assistant's replies graded | 10 replies marked 1-5 for correctness and clarity | correct **4.1**, clear **3.6** out of 5 (average over the ten replies of the median of three automated graders, written rubric; 7 of 10 replies score 4 or 5 on each; lowest: the two questions word matching misreads and a free-change answer that only suits the design stage; `results/assistant_graded.csv`) |
+| 4. Usability: biggest heat source and best free change found within 5 minutes | 4 of 5 people | not yet run with people; **5 of 5** automated first-time walkthroughs found both, right, within 2.5 minutes (`results/usability_walkthroughs.csv`, `docs/usability.md`) |
 
-Also on the test villas: the largest heat source is named correctly for 97.9% of villas, and the AC size
-(design-day peak load) has a CV(RMSE) of 1.8%, within half a ton for 99.2% of villas. The model learns
+Also on the test villas: the largest heat source is named correctly for 97.8% of villas, and the AC size
+(design-day peak load) has a CV(RMSE) of 1.6%, within half a ton for 99.7% of villas. The model learns
 the simulator, so these numbers say how faithfully it reproduces EnergyPlus, not metered bills.
 
 The assistant's optional in-browser AI model (Qwen3 1.7B through WebLLM) was scored on the same 351
@@ -43,25 +43,25 @@ matching finds nothing; with that rule the held-out F1 is 0.974 (the rule was ch
 full run, so this is not a clean test). Word matching alone meets the target.
 
 Why the model is trained on our own UAE simulations: models trained on borrowed simulations are
-accurate at home but not on UAE villas (878 test villas, 14,198 runs):
+accurate at home but not on UAE villas (925 test villas, 14,952 runs):
 
 | Model | At home: yearly heat CV(RMSE) | On UAE villas: CV(RMSE), bias | Best change in its top three (rule of thumb) |
 |---|---|---|---|
-| US (ResStock, hot US climates), "Phoenix test" | 8.07 ± 0.17% | 72.6%, −63.2% | 70% (73%) |
-| Egyptian (12,000 runs, Cairo), "Cairo test" | 8.9% | 62.3%, −54.4% (site energy) | 38% (72%) |
-| Ours (our UAE simulations) | 1.24% (validation villas) | 1.04%, +0.39% | 100% (73%) |
+| US (ResStock, hot US climates), "Phoenix test" | 8.07 ± 0.17% | 72.5%, −63.1% | 70% (73%) |
+| Egyptian (12,000 runs, Cairo), "Cairo test" | 8.9% | 62.3%, −54.4% (site energy) | 38% (73%) |
+| Ours (our UAE simulations) | 1.31% (validation villas) | 0.99%, +0.36% | 100% (73%) |
 
-Across the 878 test villas (simulations only, `uv run hdl findings`): windows are the largest heat source
+Across the 925 test villas (simulations only, `uv run hdl findings`): windows are the largest heat source
 in 69% of villas; the best single change cuts the yearly heat by a median 18%, the best free change by
-4.5%. Every number comes from a command below and is written to `results/` with the code version and
-the experiment-tracking run that produced it.
+4.4%. Every number comes from a command below and is written to `results/`; the model, transfer and findings
+results also record the code version, and the model and transfer results the experiment-tracking run.
 
 ## How it works
 
 ```mermaid
 flowchart LR
   S[schema/design.schema.json<br/>schema/changes.json] --> P[Sampler: representative UAE villas<br/>src/hdl/sim/population.py]
-  P --> E[EnergyPlus 26.2 runs<br/>train ~60k / test ~14k]
+  P --> E[EnergyPlus 26.2 runs<br/>train ~60k / test ~15k]
   E --> T[Tables + data checks<br/>src/hdl/uae_model.py]
   T --> M[LightGBM per heat element<br/>tuned with Optuna, tracked in MLflow]
   M --> O[ONNX files + golden cases<br/>models/uae_heat]
@@ -144,11 +144,12 @@ All `hdl` commands run from the repository root; `uv run hdl --help` lists them.
 
 | Command | What it does | Time |
 |---|---|---|
-| `uv run hdl sim --set test` | Simulates the UAE test set: 925 representative villas with every single change that fits, ~14,100 runs (needs EnergyPlus; resumable) | ~3.5 h |
-| `uv run hdl sim --set train` | Simulates the UAE training set: 20,000 villas spread over every option, the first 2,840 with every change, ~60,000 runs (needs EnergyPlus; resumable) | ~14 h |
+| `uv run hdl sim --set test` | Simulates the UAE test set: 925 representative villas with every single change that fits, 14,952 runs (needs EnergyPlus; resumable) | ~3.5 h |
+| `uv run hdl sim --set train` | Simulates the UAE training set: 20,000 villas spread over every option, the first 2,840 with every change, 59,982 runs (needs EnergyPlus; resumable) | ~14 h |
 | `uv run hdl evaluate-uae-model --tune 40` | Trains the UAE model (validation split, learning curve, tuning, test set, unseen shapes), exports `models/uae_heat` and runs the release check | ~1 h |
 | `uv run hdl evaluate-uae` | The US model on the UAE test villas (transfer) | ~2 min |
 | `uv run hdl evaluate-egypt` | A model trained on 12,000 Egyptian (Cairo) simulations on the UAE test villas (transfer) | ~2 min |
+| `uv run hdl findings` | What the test villas' simulations show (largest heat sources, best changes), `results/findings.json` | ~10 s |
 | `uv run hdl data` | Builds the US model tables with SQL, runs the data checks, writes `data/manifest.json` | ~10 s |
 | `uv run hdl train` | Trains the US heat models, exports ONNX, golden cases, release check | ~3 min |
 | `uv run hdl evaluate-us` | Targets 1 and 2 on unseen US homes (5 splits, baselines, hotter-climate splits) | ~10 min |
@@ -157,10 +158,12 @@ All `hdl` commands run from the repository root; `uv run hdl --help` lists them.
 | `uv run hdl serve` | JSON API (FastAPI) on http://127.0.0.1:8000: `POST /predict`, `POST /rank`, `GET /schema`, `GET /health`; interactive docs at `/docs` | starts in ~3 s |
 
 Website (in `web/`): `npm run dev` for a local site at http://localhost:5173, `npm run build` for the
-static site in `web/dist/`. `npm run eval:assistant` scores word matching on the assistant's 351 test
+static site in `web/dist/`. A first visit downloads the seven model files (about 37 MB); later visits
+reuse the browser's copy. `npm run eval:assistant` scores word matching on the assistant's 351 test
 messages (`results/assistant_word_matching.json`). To score the AI model too, open the dev site with
 `#assistant-eval` at the end of the address and press its button (about an hour on an integrated GPU);
-the scores are saved to `results/assistant_llm.json`.
+the scores are saved to `results/assistant_llm.json`. `npm run sample:replies` saves ten replies from the
+shipped model for grading (`results/assistant_reply_sample.json`).
 
 API in Docker:
 

@@ -23,6 +23,18 @@
   "tmy3_ghi_annual_kwh_m2": 2237.629,
   "tmy3_wind_mean": 3.9815639269406393
  },
+ "al_dhafra": {
+  "tmy3_cdd18": 3475.520833333333,
+  "tmy3_hdd18": 39.112500000000026,
+  "tmy3_cdh26": 33178.4,
+  "tmy3_t_mean": 27.71481735159817,
+  "tmy3_t_mean_jja": 34.407699275362326,
+  "tmy3_t_cool_design_0p4": 43.0,
+  "tmy3_w_mean_jja_gkg": 18.555524229843417,
+  "tmy3_rh_mean_jja": 55.81929347826087,
+  "tmy3_ghi_annual_kwh_m2": 2215.613,
+  "tmy3_wind_mean": 4.257294520547945
+ },
  "dubai": {
   "tmy3_cdd18": 4178.375,
   "tmy3_hdd18": 1.1875000000000036,

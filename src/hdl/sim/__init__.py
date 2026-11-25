@@ -1,1 +1,1 @@
-"""EnergyPlus simulation of parametric UAE villas (Abu Dhabi weather), used to build the UAE test set."""
+"""EnergyPlus simulation of parametric UAE villas (each with its region's weather): the UAE test and training sets."""

@@ -13,6 +13,8 @@ nothing a visitor enters leaves the page. The main README covers the whole proje
 | `npm test` | Unit, contract and integration tests (Vitest) |
 | `npm run typecheck` / `npm run lint` | TypeScript and oxlint checks |
 | `npm run build` | Production build in `dist/` |
+| `npm run eval:assistant` | Score word matching on the 351 test messages (`../results/assistant_word_matching.json`) |
+| `npm run sample:replies` | Ten replies from the shipped model, for grading (`../results/assistant_reply_sample.json`) |
 
 Set `HDL_MODEL_DIR` (a path relative to the repository root) to use another model folder.
 

@@ -51,6 +51,10 @@ export default function App() {
   const tariff = useMemo(() => schedule(String(design.location), payer), [design.location, payer]);
   const area = Number(design.floor_area_m2);
   const bill = (heat: number) => yearlyBill(tariff, electricityKwh(heat, area, cop));
+  const billFor = (d: Design) => {
+    const t = schedule(String(d.location), payer);
+    return (heat: number) => yearlyBill(t, electricityKwh(heat, Number(d.floor_area_m2), cop));
+  };
   const aedSaving = (o: Option) => (analysis ? bill(analysis.heat.total) - bill(o.heat.total) : 0);
   const edit = (d: Design) => setHistory((h) => [...h, d]);
   const back = () => setHistory((h) => (h.length > 1 ? h.slice(0, -1) : h));
@@ -130,7 +134,7 @@ export default function App() {
                 </p>
               )}
 
-              {model && <Assistant model={model} design={design} onDesign={edit} bill={bill} />}
+              {model && <Assistant model={model} design={design} onDesign={edit} billFor={billFor} />}
 
               <div className={current ? "" : "stale"}>
                 <HeatBreakdown heat={analysis.heat} />

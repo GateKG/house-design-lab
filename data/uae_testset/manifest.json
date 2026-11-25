@@ -25,18 +25,35 @@
  "weather_sha256": {
   "abu_dhabi": "3a6cf5e9958594ded80aaeb680116863cb859255874480bf3b9b5c57223d9a70",
   "al_ain": "7a627cc81272cfbe27e84e75e100be43c338d753ac8a6f174348be32d8a3481d",
+  "al_dhafra": "49a4fa8a8dfd2aa35f8b02242ea31293a66c85e49bf5f5e72c647d11e2f781d7",
   "dubai": "3fcf76c41969177cf01b03d2c617688bae08fbfadca72b2592ca8792ec825960",
   "fujairah": "86c3460ea245b800e461d00c0e218f1509815346560f5d9ff913a0701d575ddb",
   "ras_al_khaimah": "a4570c1e767bea4de2b75f4c41a711037a8b16890dfec65e0593158c4b11a37e",
   "sharjah": "1249b9a7eb49740666eeb905ed5d3fc697500e323b63dc190ad3da983f4dc0aa"
  },
- "zones_not_yet_simulated": [
-  "al_dhafra"
- ],
- "started": "2026-11-22T13:06:43",
- "finished": "2026-11-22T16:13:06",
- "n_runs_recorded": 14198,
- "n_runs_ok": 14198,
- "n_runs_qa_passed": 14198,
- "results_sha256": "029e86518e6b3867460d3c78c70f25544a000985fea3c852b4f6952c17fd52f7"
+ "design_day_sha256": {
+  "abu_dhabi": "5053314e00eaa04e5214ff644db5fbd5295c7b0d7df6134abb6cb07f89615280",
+  "al_ain": "53528d031e25a98a77ca6f9f4724a74ba9b4169b3ed39d5135c5eedc9aee359a",
+  "al_dhafra": "5053314e00eaa04e5214ff644db5fbd5295c7b0d7df6134abb6cb07f89615280",
+  "dubai": "10f83cb3b3a4260853eb02da120d8c3552dba178d8a7aafba92c7e852e1cb197",
+  "fujairah": "a4bf883b1c0ace854187c07c61c3ca7265671a3d7fff4ac55c419519cfcce88a",
+  "ras_al_khaimah": "70f89bac45ea3227b642abf95ef5083d9a02bbe3026da57db6ddbed53c3ab884",
+  "sharjah": "045aec88d12e0197397943009344cb5581c8d9494c75ccaa0ac6f734eaacf095"
+ },
+ "design_day_source": {
+  "abu_dhabi": "abu_dhabi",
+  "al_ain": "al_ain",
+  "al_dhafra": "abu_dhabi",
+  "dubai": "dubai",
+  "fujairah": "fujairah",
+  "ras_al_khaimah": "ras_al_khaimah",
+  "sharjah": "sharjah"
+ },
+ "zones_not_yet_simulated": [],
+ "started": "2026-11-23T17:47:05",
+ "finished": "2026-11-23T17:54:19",
+ "n_runs_recorded": 14952,
+ "n_runs_ok": 14952,
+ "n_runs_qa_passed": 14952,
+ "results_sha256": "0eabeadaa79736cf57c484e8d508a42a43d72701da40d63be6596eaba98ef259"
 }

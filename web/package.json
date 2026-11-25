@@ -13,7 +13,8 @@
     "sync-model": "node scripts/sync-model.mjs",
     "predev": "npm run sync-model",
     "prebuild": "npm run sync-model",
-    "eval:assistant": "node scripts/eval-assistant.mjs"
+    "eval:assistant": "node scripts/eval-assistant.mjs",
+    "sample:replies": "node scripts/sample-replies.mjs"
   },
   "dependencies": {
     "@mlc-ai/web-llm": "0.2.87",

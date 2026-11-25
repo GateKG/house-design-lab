@@ -1,7 +1,8 @@
 """Weather stations: one typical-year file per climate zone (Climate.OneBuilding.org TMYx 2011-2025).
 
 For a villa's `location` this gives the EnergyPlus weather file, the station's site details, its
-0.4% cooling design day and the climate descriptors the models use.
+0.4% cooling design day (for a station without a published one, the nearest station's: design_day.py)
+and the climate descriptors the models use.
 """
 
 from __future__ import annotations
@@ -32,7 +33,12 @@ def ddy_path(location: str) -> Path:
 
 
 def available(location: str) -> bool:
-    return epw_path(location).exists() and ddy_path(location).exists()
+    """True when the zone can be simulated: its .epw and .ddy files, and its design-day lender's .ddy."""
+    from .design_day import LENDERS
+
+    lender = LENDERS.get(location)
+    own = epw_path(location).exists() and ddy_path(location).exists()
+    return own and (lender is None or ddy_path(lender).exists())
 
 
 @cache
@@ -45,9 +51,11 @@ def site(location: str) -> tuple:
 
 @cache
 def cooling_design_day(location: str) -> str:
-    from .sim.idf import ddy_cooling_design_day
+    """The published ASHRAE 0.4% cooling design day the villa is sized on: its station's, or for a
+    station not in the ASHRAE tables (Al Hamra, for Al Dhafra) the nearest station's (design_day.py)."""
+    from . import design_day
 
-    return ddy_cooling_design_day(ddy_path(location).read_text(encoding="latin-1"))
+    return design_day.cooling_design_day(location)
 
 
 @cache

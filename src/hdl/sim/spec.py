@@ -11,7 +11,8 @@ Fixed assumptions, the same for every villa (stated on the model card):
   each following the study's hourly profile, and the air conditioner held at 22 C;
 - ideal air conditioning that also dehumidifies to 60% relative humidity, so the result is the
   heat (sensible and moisture) the air conditioner must remove;
-- the weather, site and 0.4% cooling design day of the villa's own station (`location`); Kiva ground.
+- the weather and site of the villa's own station (`location`) and its 0.4% cooling design day (Al Dhafra
+  borrows Abu Dhabi's, see design_day.py); Kiva ground.
 """
 
 from __future__ import annotations
