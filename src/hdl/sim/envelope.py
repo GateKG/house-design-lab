@@ -1,7 +1,7 @@
-"""Envelope constructions for UAE villas (House Design Lab, V2 spike).
+"""Envelope constructions for UAE villas (House Design Lab).
 
 Layer sequences follow the GCC residential archetypes (Akin et al. 2023,
-Zenodo 10.5281/zenodo.7907754; `02_data/reference/uae_residential_archetypes.csv`).
+Zenodo DOI 10.5281/zenodo.7907754, CC BY 4.0).
 The archetypes give layer names and assembly U-values, not layer properties,
 so layer conductivities/densities below are ASSUMED typical values, and one
 "structural" layer per assembly is tuned so the assembly U (with ISO 6946
@@ -17,7 +17,6 @@ from dataclasses import dataclass
 # ISO 6946 surface resistances (m2K/W)
 RSI_WALL, RSE = 0.13, 0.04
 RSI_ROOF_UP = 0.10  # heat flow upward (convention used for roof U)
-RSI_FLOOR_DOWN = 0.17
 
 
 @dataclass
@@ -49,10 +48,6 @@ def _ins_thickness(layers, target_u, rsi, rse, k_ins=0.034):
     r_now = rsi + rse + sum(m.r for m in layers)
     extra = 1.0 / target_u - r_now
     return max(extra, 0.0) * k_ins
-
-
-def u_value(layers, rsi, rse):
-    return 1.0 / (rsi + rse + sum(m.r for m in layers))
 
 
 # ------------------------------------------------------------------ walls
@@ -126,12 +121,12 @@ def partition_layers():
 # ------------------------------------------------------------------ glazing
 GLAZING = {
     # name: (U W/m2K, SHGC, VT)
-    "single_clear": (5.6, 0.80, 0.85),  # task base; archetype CSV lists U 5.6 / SHGC 0.37 / VT 0.4
-    "double_clear": (2.72, 0.76, 0.80),  # UVic BS2021 dataset double clear (note 04 [18])
+    "single_clear": (5.6, 0.80, 0.85),  # idf.BASE_SPEC default; the archetypes list U 5.6 / SHGC 0.37 / VT 0.4
+    "double_clear": (2.72, 0.76, 0.80),  # UVic BS2021 dataset double clear
     "safat_silver": (2.1, 0.35, 0.50),  # Al Sa'fat Silver WWR<40%: U 2.1, SC 0.4 -> SHGC ~0.35
     "pvrs_min": (2.2, 0.40, 0.50),  # Estidama PVRS RE-R1: U 2.2, SHGC 0.4
     "double_lowe_solar": (1.8, 0.30, 0.45),  # archetype 2020-22 (AL) U 1.8 / SHGC 0.3; PVRS enhanced 1.9/0.3
-    "single_archetype": (5.6, 0.37, 0.40),  # archetype CSV value (likely includes tint/curtains)
+    "single_archetype": (5.6, 0.37, 0.40),  # the archetypes' value (likely includes tint/curtains)
 }
 
 

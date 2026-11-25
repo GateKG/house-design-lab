@@ -5,7 +5,7 @@ Realistic (the test set) follows real data wherever it exists:
   Abu Dhabi emirate split by the census count of buildings per region), with a minimum per zone;
 - age: drawn from the zone's villa stock by building period, which sets the typical walls, roof, glass
   and air-tightness of that period (kept 70% of the time, otherwise a random option);
-- plan shape and footprint: drawn together from 64,513 real Abu Dhabi villa outlines, each classified
+- plan shape and footprint: drawn together from 64,530 real Abu Dhabi villa outlines, each classified
   as box, long box, L, T, U, H, Z or complex (simulated as a courtyard);
 - floors, upper-floor size and roof rooms: no public counts exist, so a stated assumption
   (`ASSUMED_REALISTIC`); everything else (glass amounts, facing, colours, overhangs, roof shade) is random.
@@ -27,7 +27,6 @@ import pandas as pd
 
 from .. import config
 from .. import design as dz
-from .spec import massing_params
 
 REFERENCE = config.DATA_DIR / "reference"
 RANDOM_SHARE = 0.3
@@ -208,9 +207,3 @@ def sample(n: int, seed: int, minimum_per_zone: int = 0, mode: str = "realistic"
             raise ValueError(f"unknown mode {mode!r}")
     rng.shuffle(out)
     return out
-
-
-def check_buildable(designs: list[dz.Design]) -> None:
-    """Fail early if any design cannot be turned into a valid plan."""
-    for d in designs:
-        massing_params(d)

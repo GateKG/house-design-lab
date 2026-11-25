@@ -1,4 +1,4 @@
-"""Villa footprints as unions of axis-aligned rectangles (House Design Lab, V2 spike).
+"""Villa footprints as unions of axis-aligned rectangles (House Design Lab).
 
 Every shape family is a list of rectangles (x0, y0, x1, y1) in metres, in the
 building's own frame (+y = building north, +x = building east). The whole
@@ -14,6 +14,7 @@ import math
 from dataclasses import dataclass
 
 TOL = 1e-6
+MIN_WINDOW_WALL_M = 0.6  # walls this long or shorter get no window (idf.build)
 
 
 @dataclass(frozen=True)
@@ -283,7 +284,7 @@ def massing_features(levels: list[dict], floor_h: float, wwr_by_side: dict, nort
             area = e["length"] * floor_h
             ext_wall += area
             wall_o[o] += area
-            if e["length"] > 0.6:  # the simulator puts no window on very short walls
+            if e["length"] > MIN_WINDOW_WALL_M:  # as in idf.build: no window on very short walls
                 win[o] += area * wwr_by_side[e["side"]]
             if fl == 0:
                 perim0 += e["length"]
@@ -313,48 +314,6 @@ def massing_features(levels: list[dict], floor_h: float, wwr_by_side: dict, nort
         **{f"window_area_{k}_m2": v for k, v in win.items()},
         **{f"wall_area_{k}_m2": v for k, v in wall_o.items()},
         glazing_to_floor=sum(win.values()) / floor_area,
-    )
-
-
-def shape_features(rects: list[Rect], n_floors: int, floor_h: float, wwr_by_side: dict, north_axis: float) -> dict:
-    """wwr_by_side is keyed by building-relative side (N/E/S/W); windows rotate with the house."""
-    """UVic-style geometry features (building level)."""
-    eds = edges(rects)
-    fp = sum(r.area for r in rects)
-    perim = sum(e["length"] for e in eds if e["exterior"])
-    h = n_floors * floor_h
-    wall = perim * h
-    vol = fp * h
-    env = wall + 2 * fp
-    xs = [r.x0 for r in rects] + [r.x1 for r in rects]
-    ys = [r.y0 for r in rects] + [r.y1 for r in rects]
-    bbox = (max(xs) - min(xs)) * (max(ys) - min(ys))
-    win = {k: 0.0 for k in "NESW"}
-    wall_o = {k: 0.0 for k in "NESW"}
-    for e in eds:
-        if not e["exterior"]:
-            continue
-        o = true_orientation(SIDE_AZ[e["side"]], north_axis)
-        wall_o[o] += e["length"] * h
-        win[o] += e["length"] * h * wwr_by_side[e["side"]]
-    # relative compactness as in UCI / UVic: (V^(2/3)*6^(... )) -> use S/V and RC = 6*V^(2/3)/A_env
-    rc = 6.0 * vol ** (2.0 / 3.0) / env
-    return dict(
-        footprint_m2=fp,
-        floor_area_m2=fp * n_floors,
-        volume_m3=vol,
-        ext_perimeter_m=perim,
-        ext_wall_area_m2=wall,
-        envelope_area_m2=env,
-        roof_area_m2=fp,
-        relative_compactness=rc,
-        surface_to_volume=env / vol,
-        n_rects=len(rects),
-        footprint_bbox_fill=fp / bbox,
-        window_area_m2=sum(win.values()),
-        **{f"window_area_{k}_m2": v for k, v in win.items()},
-        **{f"wall_area_{k}_m2": v for k, v in wall_o.items()},
-        glazing_to_floor=sum(win.values()) / (fp * n_floors),
     )
 
 
