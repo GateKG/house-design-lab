@@ -1,0 +1,42 @@
+{
+ "lightgbm": {
+  "best_val_cv_rmse_pct": 1.309336300834646,
+  "best_params": {
+   "n_estimators": 900,
+   "learning_rate": 0.04442598185476979,
+   "num_leaves": 80,
+   "min_child_samples": 20,
+   "colsample_bytree": 0.6977359365339932,
+   "reg_lambda": 0.038339469213926294
+  },
+  "trials": 40
+ },
+ "hist_gradient_boosting": {
+  "best_val_cv_rmse_pct": 1.284884112293908,
+  "best_params": {
+   "max_iter": 900,
+   "learning_rate": 0.08328901581101306,
+   "max_leaf_nodes": 41,
+   "min_samples_leaf": 52,
+   "l2_regularization": 0.002325370877587558
+  },
+  "trials": 40
+ },
+ "chosen_params": {
+  "n_estimators": 900,
+  "learning_rate": 0.04442598185476979,
+  "num_leaves": 80,
+  "min_child_samples": 20,
+  "subsample": 0.8,
+  "subsample_freq": 1,
+  "colsample_bytree": 0.6977359365339932,
+  "reg_lambda": 0.038339469213926294,
+  "verbose": -1,
+  "deterministic": true,
+  "force_row_wise": true,
+  "n_jobs": 8
+ },
+ "mlflow_run_id": "ccaf0967725a477f94815c3396cf8fd1",
+ "train_runs_sha256": "17e1e72a9c795e916556493902219b5b57c118d16782b3dc3ff2c497863144e6",
+ "git_commit": "5831ead3e50f3e8494935f771c80b49a9909efb2"
+}

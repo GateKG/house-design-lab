@@ -26,7 +26,7 @@ because the model only knows the options it was trained on.
 2. Weather: put the station's `.epw` and `.ddy` files (Climate.OneBuilding.org TMYx) in `data/weather/`
    and add its row to `data/weather/README.md`; `src/hdl/weather.py` finds them from the stem. If the
    `.ddy` has no published 0.4% cooling design day, name the nearest station that has one in `LENDERS`
-   (`src/hdl/design_day.py`) and update `tests/test_design_day.py`, which names the regions without one.
+   (`src/hdl/weather.py`; `src/hdl/design_day.py` then picks its day) and update `tests/test_design_day.py`, which names the regions without one.
 3. Villa stock: add it to `zones` in `data/reference/uae_villa_population.json` (its emirates, or its Abu
    Dhabi region) so the sampler places villas there; in Abu Dhabi emirate, also to `ABU_DHABI_ZONES`
    (`src/hdl/sim/population.py`).

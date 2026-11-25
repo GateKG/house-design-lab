@@ -2,16 +2,20 @@
 
 The proposal's fourth success criterion: **in five sessions, at least four people find their villa's
 biggest heat source and its best free change within five minutes.** It also promises a sample of the
-assistant's replies graded by hand (part of criterion 3). This page says what was run and how.
+assistant's replies graded by hand (part of criterion 3). This page says what was run and how. **Neither
+was done by people:** both were stood in for by language-model agents (Claude Opus 5.5 through Claude Code;
+prompts and settings in [`agent_evaluations/`](agent_evaluations/)), a change from the proposal. Criterion 4
+is therefore not met yet.
 
-## Automated first-time walkthroughs (run)
+## AI-agent findability checks (run)
 
-Sessions with people have not been run. In their place, five automated first-time walkthroughs were run
-on the live site (the local build, `npm run dev`), one at a time:
+Sessions with people have not been run. In their place, five AI-agent first-time walkthroughs were run on
+the live site (the local build, `npm run dev`), one at a time:
 
-- Each "visitor" was a separate agent with no knowledge of the site or its code, given a persona and a
-  villa to describe in its own way (regions: Al Ain, Dubai, Abu Dhabi, Al Dhafra, Sharjah; two at phone
-  size), and the script below. It could only use the page: read it, click, type and scroll.
+- Each "visitor" was a separate language-model agent with no knowledge of the site or its code, given a
+  persona and a villa to describe in its own way (regions: Al Ain, Dubai, Abu Dhabi, Al Dhafra, Sharjah; two
+  at phone size), and the script in `agent_evaluations/walkthroughs.workflow.js`. It could only use the
+  page: read it, click, type and scroll.
 - Times come from the clock (`date +%s`) at page load and when each answer was known.
 - A separate checker then read the page each visitor left, without touching it, and compared the answers
   with the "Where the heat comes in" card and the top of "Free at the design stage".
@@ -25,8 +29,9 @@ on the live site (the local build, `npm run dev`), one at a time:
 | P5 | laptop | assistant | 126 | yes | 146 | yes |
 
 All five found both answers, right, within 2.5 minutes (median 78 seconds for both), and in every case
-the form held the villa they meant to describe. Full records: `results/usability_walkthroughs.csv`.
-These are a proxy: they show the answers are findable, not that people understand them.
+the form held the villa they meant to describe (5 of 5; with five trials the 95% Wilson interval is 57-100%).
+Full records: `results/usability_walkthroughs.csv`. These are a proxy: agents read pages more patiently and
+literally than people, so they show the answers are findable, not that people understand them.
 
 What the visitors reported, and what was done:
 
@@ -59,10 +64,11 @@ more successes out of five.
 
 ## Graded replies (run)
 
-Ten replies from the shipped model, chosen in advance: the four held-out questions, the on-page "why"
-question and the first five held-out descriptions, each sent to a fresh page
-(`npm run sample:replies` writes `results/assistant_reply_sample.json`). Three automated graders marked
-each reply on its own, from 1 to 5:
+Ten replies from the model shipped at the time (release v1.0), chosen in advance: the four held-out
+questions, the on-page "why" question and the first five held-out descriptions, each sent to a fresh page
+(`npm run sample:replies` writes `results/assistant_reply_sample.json`). Three AI graders (separate Claude
+Opus 5.5 agents with the written rubric in `agent_evaluations/grade_replies.workflow.js`) marked each reply on
+its own, from 1 to 5, instead of me as the proposal planned:
 
 - **correct**: took every setting the message states and nothing else, and answers the question asked;
 - **clear**: an owner understands it at once.
