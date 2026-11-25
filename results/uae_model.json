@@ -553,26 +553,26 @@
   "passed": true,
   "release": {
    "onnx_sha256": {
-    "heat_air_m2.onnx": "623f55e84e37b1082c4161a76715aa89bfe155dbf7da381a653f0d6d15fb497d",
-    "heat_floor_m2.onnx": "e4d0bc402840d7c916fcfd70d3e52f349548aa520dd0f38967be7ac8c4cd2829",
-    "heat_indoor_m2.onnx": "3564a8334235d3d5829479d1d49333d081b7fe646daaa1ba5f02f01dbdfe1ee0",
-    "heat_roof_m2.onnx": "ae460aa767682e7bdb2192915d82ac5c703a4f58064c3f64a7ae6d2595c41332",
-    "heat_walls_m2.onnx": "b0c44b3e2f97f98934d5b32d13373309a1c7241d19525238ff4f885646b32d6b",
-    "heat_windows_m2.onnx": "50dc345e78ef9074a9a307815e83da8e6bd134031aa760f1f4374f4e3d34403c",
-    "peak_kw_m2.onnx": "cad51a494f8e93d50b3cbc5ee87689fa8f76238185dc721c0b224519bc65661d"
+    "heat_air_m2.onnx": "5ac35308b036077b3dba632f9b15502311f937e45c35e03c0272fd35d60f811a",
+    "heat_floor_m2.onnx": "398c62a9f9dd0cf44afcf153a5a806b00831063f01930197ac9509661611bd05",
+    "heat_indoor_m2.onnx": "e435823b7b6c83d3ca73c9dccaaf5c87aac2653e23411a1dfeee7e74491e7289",
+    "heat_roof_m2.onnx": "146434439ccda1c83312c341d764106376680cae9f5351671e143e63a81f0ade",
+    "heat_walls_m2.onnx": "c41fbdda0f5090a07a4ad12320980301a08cd2b72789d9466c79fd769b14eacc",
+    "heat_windows_m2.onnx": "daa4c9c640990e4ffc006e90acb66ffb7f7ad1bfb6cfd3914eadbc9a5bd963f8",
+    "peak_kw_m2.onnx": "ac59891c297b71d19dcc37c256b9b1d119ea28461432a6d553811b1d7a91e820"
    },
    "versions": {
     "lightgbm": "4.7.0",
     "onnxmltools": "1.16.0",
     "onnxruntime": "1.32.0"
    },
-   "git_commit": "7a79eb2851f4c0e8b4ab6ff5092f0a5ce949e13d",
+   "git_commit": "d95436e5d4e7611fcbf1c5b4e7c2f573d5ad1e9c",
    "schema_version": "2.0.0",
    "config_sha256": "2ff26f4dfac8b44e9cf5848e895b67466714eba02097016a80cb899033557ee8",
    "train_runs_sha256": "17e1e72a9c795e916556493902219b5b57c118d16782b3dc3ff2c497863144e6",
-   "mlflow_run_id": "bb76f97ce832481a97ab57e1e12e34f0"
+   "mlflow_run_id": "6c1ae6bd4cf747688d1a469f3ae6c365"
   }
  },
- "mlflow_run_id": "bb76f97ce832481a97ab57e1e12e34f0",
- "git_commit": "7a79eb2851f4c0e8b4ab6ff5092f0a5ce949e13d"
+ "mlflow_run_id": "6c1ae6bd4cf747688d1a469f3ae6c365",
+ "git_commit": "d95436e5d4e7611fcbf1c5b4e7c2f573d5ad1e9c"
 }
