@@ -18,11 +18,17 @@ os.environ.setdefault("MLFLOW_DISABLE_AGENT_HINT", "1")
 
 
 def git_commit() -> str:
-    """The current commit hash, plus "+uncommitted" if tracked files have changes; "unknown" if git cannot run."""
+    """The current commit hash, plus "+uncommitted" if tracked files have changes; "unknown" if git cannot run.
+
+    Files under results/ are outputs, so rewriting one (as each evaluation command does) does not mark the
+    code as changed."""
     try:
         out = subprocess.run(["git", "rev-parse", "HEAD"], cwd=config.ROOT, capture_output=True, text=True, timeout=10)
         dirty = subprocess.run(
-            ["git", "status", "--porcelain", "--untracked-files=no"], cwd=config.ROOT, capture_output=True, text=True
+            ["git", "status", "--porcelain", "--untracked-files=no", "--", ".", ":(exclude)results"],
+            cwd=config.ROOT,
+            capture_output=True,
+            text=True,
         )
         return out.stdout.strip() + ("+uncommitted" if dirty.stdout.strip() else "")
     except Exception:  # noqa: BLE001
