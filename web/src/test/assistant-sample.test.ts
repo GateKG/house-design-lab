@@ -1,6 +1,6 @@
 // Ten replies from the real heat model, for grading by hand (proposal criterion 3) and as an end-to-end
-// check that a real reply holds no number the app did not compute. With WRITE_RESULTS=1 they are saved
-// to results/assistant_reply_sample.json (npm run sample:replies).
+// check that every whole number in a real reply is one the app computed (replyNumbers.ts). With
+// WRITE_RESULTS=1 they are saved to results/assistant_reply_sample.json (npm run sample:replies).
 // The sample, fixed in advance: the four held-out questions, the on-page "why" question and the first
 // five held-out descriptions, each sent to a fresh page (the default villa).
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -17,7 +17,7 @@ import { type Design, defaults } from "../domain/design";
 import { HeatModel } from "../domain/model";
 import { DEFAULT_COP, electricityKwh, schedule, yearlyBill } from "../domain/money";
 import { analyse } from "../domain/rank";
-import { knownNumbers, numbersIn } from "./replyNumbers";
+import { knownNumbers, unknownNumbers } from "./replyNumbers";
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));
 const dir = resolve(root, process.env.HDL_MODEL_DIR ?? join("models", "uae_heat"));
@@ -67,7 +67,7 @@ describe.runIf(present)("ten replies from the real model", () => {
       });
       const known = knownNumbers(before, after, bill, applied.rejected);
       const text = lines.join(" ");
-      for (const n of numbersIn(text)) expect(known, `${n} in: ${text}`).toContain(n);
+      expect(unknownNumbers(text, known), text).toEqual([]);
       out.push({ message, understood: intent, reply: lines });
     }
     if (process.env.WRITE_RESULTS) {

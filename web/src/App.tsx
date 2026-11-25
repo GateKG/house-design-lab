@@ -108,6 +108,7 @@ export default function App() {
                     Electricity bill about <strong>{aed(bill(analysis.heat.total))}</strong> a year
                     <span className="muted"> (AC, lights and appliances; {tariff.utility})</span>
                   </p>
+                  <p className="note">Estimates for comparing designs, not a bill or an engineering calculation.</p>
                   <div className="bill-settings">
                     {tariff.differsByPayer && (
                       <label>
