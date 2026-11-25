@@ -35,7 +35,7 @@ jobs:
       - name: Data build and data checks
         run: uv run hdl data
       - name: Tests (EnergyPlus tests skip without EnergyPlus)
-        run: uv run pytest --cov=hdl --cov-report=term
+        run: uv run pytest --cov=hdl --cov-report=term --cov-fail-under=70
 
   web:
     name: website
