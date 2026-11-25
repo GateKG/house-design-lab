@@ -83,3 +83,9 @@ def test_interzone_floors_and_ceilings_come_in_matching_pairs():
     design = dz.defaults() | {"shape": "l", "floors": 3, "upper_floor_pct": 60, "roof_room": "yes"}
     text, _ = idf.build(to_spec(design))
     assert text.count("IntCeiling") == text.count("IntFloor")
+
+
+@pytest.mark.parametrize("change", [{"design_day": "clm"}, {"ddy_object": None}, {"outputs": "full"}])
+def test_a_spec_the_builder_cannot_write_is_refused(change):
+    with pytest.raises(ValueError):
+        idf.build(to_spec(dz.defaults()) | change)
