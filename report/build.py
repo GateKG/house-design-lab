@@ -17,6 +17,7 @@ BROWSERS = [
 
 
 def browser() -> str:
+    """The first Edge or Chrome found on this machine."""
     for b in BROWSERS:
         if Path(b).exists() or shutil.which(b):
             return b
@@ -24,6 +25,7 @@ def browser() -> str:
 
 
 def main() -> None:
+    """Print report.html to House_Design_Lab_Report.pdf next to it."""
     out = HERE / "House_Design_Lab_Report.pdf"
     cmd = [browser(), "--headless", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={out}"]
     subprocess.run(cmd + [(HERE / "report.html").as_uri()], check=True, capture_output=True, timeout=120)
