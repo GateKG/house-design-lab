@@ -18,6 +18,7 @@ from .uae_scores import score
 
 
 def run(results_path, model: OnnxHeatModel | None = None) -> dict:
+    """Score the US model on the UAE test villas, and how often their inputs fall outside its training ranges."""
     model = model or OnnxHeatModel()
     df = load_table(results_path)
     feats = transfer.us_feature_frame(list(df["design"]))

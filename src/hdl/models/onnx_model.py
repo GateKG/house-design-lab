@@ -38,6 +38,7 @@ class OnnxModel:
 
     @cached_property
     def sessions(self) -> dict[str, ort.InferenceSession]:
+        """One ONNX Runtime session per target (the elements, and the peak if there is one), opened on first use."""
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = 1
         targets = self.elements + ([self.peak] if self.peak else [])
@@ -47,6 +48,7 @@ class OnnxModel:
         }
 
     def encode(self, rows: pd.DataFrame | list[dict]) -> np.ndarray:
+        """Model matrix of `rows` in this folder's input order and category codes (`hdl.models.encoding.encode`)."""
         return encode(rows, self.inputs, self.categories)
 
     def predict(self, rows: pd.DataFrame, targets: list[str] | None = None) -> pd.DataFrame:
@@ -66,4 +68,5 @@ class OnnxHeatModel(OnnxModel):
         super().__init__(folder)
 
     def predict_elements(self, rows: pd.DataFrame) -> pd.DataFrame:
+        """Heat of each element, kWh a year, one column per element."""
         return self.predict(rows)

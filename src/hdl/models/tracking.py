@@ -18,6 +18,7 @@ os.environ.setdefault("MLFLOW_DISABLE_AGENT_HINT", "1")
 
 
 def git_commit() -> str:
+    """The current commit hash, plus "+uncommitted" if tracked files have changes; "unknown" if git cannot run."""
     try:
         out = subprocess.run(["git", "rev-parse", "HEAD"], cwd=config.ROOT, capture_output=True, text=True, timeout=10)
         dirty = subprocess.run(

@@ -21,18 +21,22 @@ LENDERS = {"al_dhafra": "abu_dhabi"}
 
 
 def locations() -> list[str]:
+    """The villa locations (climate zones) the design schema offers, in schema order."""
     return list(schema()["properties"]["location"]["enum"])
 
 
 def stem(location: str) -> str:
+    """Name, without extension, of the location's weather files (.epw and .ddy)."""
     return option_values("location", location)["weather"]
 
 
 def epw_path(location: str) -> Path:
+    """The location's typical-year weather file (.epw)."""
     return WEATHER_DIR / f"{stem(location)}.epw"
 
 
 def ddy_path(location: str) -> Path:
+    """The location's design-day file (.ddy)."""
     return WEATHER_DIR / f"{stem(location)}.ddy"
 
 

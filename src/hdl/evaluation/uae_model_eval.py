@@ -46,6 +46,7 @@ def load_config(path: Path = CONFIG_FILE) -> dict:
 
 
 def fit(df: pd.DataFrame, params: dict, seed: int = 0, targets: list[str] | None = None) -> HeatModel:
+    """The UAE heat model (heat per m2) fitted to `df`: every element and the direct total, or only `targets`."""
     model = HeatModel.for_data(
         df, seed, params, numeric=numeric_inputs(), categorical=CATEGORICAL, elements=TARGETS, total=TOTAL
     )
@@ -63,6 +64,7 @@ def predict(model: HeatModel, df: pd.DataFrame) -> pd.DataFrame:
 
 
 def scored(model: HeatModel, df: pd.DataFrame) -> dict:
+    """All scores (`uae_scores.score`) of the model's predictions for the runs in `df`."""
     return score(predict(model, df), ELEMENTS)
 
 
@@ -92,12 +94,14 @@ def peak_scores(true_kw, pred_kw) -> dict:
 
 
 def model_peak_scores(model: HeatModel, df: pd.DataFrame) -> dict:
+    """Peak-load scores (kW) of a peak model on the base villas in `df` that have a design-day peak."""
     base = df[(df["change_id"] == "base") & df[PEAK].notna()]
     pred = model.predict_elements(base)[PEAK].to_numpy() * base["floor_area_m2"].to_numpy()
     return peak_scores(base["peak_kw"], pred)
 
 
 def headline(s: dict) -> dict:
+    """Headline numbers of a score: CV(RMSE) %, share within 10%, largest-source accuracy, top-3 and top-1 hits."""
     t3 = s.get("target3", {})
     return {
         "villas": s["villas"],
@@ -114,6 +118,7 @@ def _villas(df: pd.DataFrame, villas: set) -> pd.DataFrame:
 
 
 def learning_curve(train: pd.DataFrame, val: pd.DataFrame, params: dict, seed: int = 0, sizes=LEARNING_SIZES):
+    """Validation headline scores of models trained on growing random sets of training villas, up to all."""
     villas = np.array(sorted(train["villa_id"].unique()))
     order = np.random.default_rng(seed).permutation(villas)
     out = []

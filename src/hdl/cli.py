@@ -474,6 +474,7 @@ def _cmd_web_fixtures(args: argparse.Namespace) -> None:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """The `hdl` argument parser: one subcommand per task, each with its own options."""
     parser = argparse.ArgumentParser(prog="hdl", description="House Design Lab command line.")
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -545,6 +546,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> None:
+    """Run the `hdl` command named in `argv` (default: the command line)."""
     args = build_parser().parse_args(argv)
     args.func(args)
 

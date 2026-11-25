@@ -28,6 +28,7 @@ def read_epw(path: Path) -> pd.DataFrame:
 
 
 def climate_stats(w: pd.DataFrame) -> dict[str, float]:
+    """Climate descriptors of hourly weather (`read_epw`): degree-days, summer heat and humidity, yearly sun, wind."""
     t, rh, ghi = w["t"], w["rh"], w["ghi"]
     psat = 6.112 * np.exp(17.62 * t / (243.12 + t))  # hPa, Magnus formula
     pv = rh / 100 * psat

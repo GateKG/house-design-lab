@@ -82,6 +82,7 @@ def apply_upgrade(base: pd.DataFrame, rows: pd.DataFrame) -> pd.DataFrame:
 
 
 def run(base_all: pd.DataFrame, upgrades: pd.DataFrame, log=print) -> dict:
+    """Target 3 over five folds of Arizona homes: top-3 and top-1 hits of the model and of the fixed order."""
     import lightgbm as lgb
 
     base_all = base_all[base_all["cool_load_kwh"] > 0].reset_index(drop=True)

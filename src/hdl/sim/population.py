@@ -65,11 +65,13 @@ TYPICAL_ABU_DHABI = {  # Abu Dhabi's Estidama rules from 2014
 
 @lru_cache(maxsize=1)
 def population() -> dict:
+    """The UAE villa stock reference (`data/reference/uae_villa_population.json`), read once."""
     return json.loads((REFERENCE / "uae_villa_population.json").read_text(encoding="utf-8"))
 
 
 @lru_cache(maxsize=1)
 def footprints() -> pd.DataFrame:
+    """The real Abu Dhabi villa footprints (area and plan shape of each), read once."""
     return pd.read_csv(REFERENCE / "abu_dhabi_villa_footprints.csv")
 
 
@@ -88,12 +90,14 @@ def zone_villas() -> dict[str, float]:
 
 
 def zone_shares() -> dict[str, float]:
+    """Each climate zone's share of the UAE's villas."""
     v = zone_villas()
     total = sum(v.values())
     return {z: n / total for z, n in v.items()}
 
 
 def age_shares(zone: str) -> dict[str, float]:
+    """Share of a zone's villas built in each building period."""
     pop = population()
     counts: dict[str, float] = {}
     for emirate in pop["zones"][zone]["emirates"]:
@@ -104,6 +108,7 @@ def age_shares(zone: str) -> dict[str, float]:
 
 
 def plan_shares() -> dict[str, float]:
+    """Share of each plan shape among the real Abu Dhabi villa footprints."""
     return {str(k): float(v) for k, v in footprints()["plan"].value_counts(normalize=True).items()}
 
 

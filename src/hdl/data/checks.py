@@ -30,6 +30,7 @@ def _check(name: str, passed: bool, detail: str) -> dict:
 
 
 def check_us_homes(df: pd.DataFrame) -> list[dict]:
+    """Run the checklist on the US homes table; one result (check, passed, detail) per check."""
     out = [_check("shape: enough homes", len(df) >= 50_000, f"{len(df):,} homes x {df.shape[1]} columns")]
     missing_cols = sorted(set(FEATURES + TARGETS + [TARGET_TOTAL]) - set(df.columns))
     out.append(_check("shape: every model column present", not missing_cols, f"missing: {missing_cols}"))
@@ -78,6 +79,8 @@ def check_us_homes(df: pd.DataFrame) -> list[dict]:
 
 
 def check_az_upgrades(df: pd.DataFrame, ac_median_change: float) -> list[dict]:
+    """Run the checks on the Arizona upgrades table, given the AC upgrade's median heat change; one
+    result per check."""
     out = [
         _check("shape: upgrade rows present", len(df) >= 10_000, f"{len(df):,} rows, {df.bldg_id.nunique():,} homes")
     ]

@@ -60,6 +60,7 @@ HEATING_SP = 10.0  # middle of its 8-12 C range; heating hardly runs in either c
 
 
 def load() -> pd.DataFrame:
+    """The Egyptian runs, from the first sheet of the source workbook (column names trimmed)."""
     df = pd.read_excel(SOURCE, sheet_name=0)
     df.columns = [str(c).strip() for c in df.columns]
     return df
@@ -115,6 +116,7 @@ def egypt_inputs(design: dict) -> dict:
 
 
 def fit(df: pd.DataFrame, seed: int = 0) -> lgb.LGBMRegressor:
+    """LightGBM with the US model's settings, fitted to predict pEUI (kWh a year) from the Egyptian inputs."""
     return lgb.LGBMRegressor(**(PARAMS | {"random_state": seed, "verbose": -1})).fit(df[INPUTS], df[LABEL])
 
 
@@ -167,6 +169,7 @@ def compare(df: pd.DataFrame, predict, source: pd.DataFrame) -> dict:
 
 
 def run(results_path, seed: int = 0) -> dict:
+    """The Cairo test: the model's score on held-out Egyptian runs, then its scores on the UAE test villas."""
     source = load()
     res = {"source_runs": int(len(source)), "home_check": home_check(source, seed)}
     model = fit(source, seed)

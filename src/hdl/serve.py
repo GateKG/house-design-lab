@@ -41,6 +41,7 @@ MAX_BODY_BYTES = 64 * 1024
 
 
 def model_dir() -> Path:
+    """The model folder the API serves: `HDL_MODEL_DIR` if set, else models/uae_heat (from the repository root)."""
     return config.ROOT / os.environ.get("HDL_MODEL_DIR", "models/uae_heat")
 
 
@@ -85,6 +86,7 @@ class Model:
         return per_m2 * float(row["floor_area_m2"].to_numpy(dtype=float)[0])
 
     def outside_training(self, design: dict) -> list[dict]:
+        """The design's inputs that lie outside the ranges the model learned, each with its value and range."""
         row = design_features(design)
         return [
             {"input": k, "value": float(row[k]), "min": lo, "max": hi}
@@ -97,6 +99,8 @@ class Model:
 
 
 class DesignRequest(BaseModel):
+    """The body of POST /predict and POST /rank: one villa design."""
+
     design: dict[str, Any] = Field(
         description="A villa design that follows the design schema (GET /schema; components/schemas/Design).",
         examples=[defaults()],
@@ -104,6 +108,8 @@ class DesignRequest(BaseModel):
 
 
 class Heat(BaseModel):
+    """Heat the air conditioner removes in a typical year, by element and in total (kWh, or kWh per m2)."""
+
     windows: float
     walls: float
     roof: float
@@ -114,6 +120,8 @@ class Heat(BaseModel):
 
 
 class OutsideTraining(BaseModel):
+    """An input outside the range the model learned: its value and that range."""
+
     input: str
     value: float
     min: float
@@ -121,6 +129,8 @@ class OutsideTraining(BaseModel):
 
 
 class Prediction(BaseModel):
+    """The answer to POST /predict: heat by element and in total, peak load, AC size, and inputs out of range."""
+
     heat_kwh: Heat = Field(description="Heat the air conditioner removes in a typical year, kWh.")
     heat_kwh_per_m2: Heat
     peak_kw: float | None = Field(description="Cooling load at the hottest design hour (0.4% design day), kW.")
@@ -129,6 +139,8 @@ class Prediction(BaseModel):
 
 
 class RankedChange(BaseModel):
+    """One single change: its id, label and cost, the heat with it (kWh a year) and the saving (kWh and %)."""
+
     change: str
     label: str
     cost: Literal["free", "paid"]
@@ -138,12 +150,16 @@ class RankedChange(BaseModel):
 
 
 class Ranking(BaseModel):
+    """The answer to POST /rank: the heat now and every single change that fits, biggest saving first."""
+
     heat_kwh: Heat
     options: list[RankedChange] = Field(description="Every single change that fits the design, biggest cut first.")
     outside_training: list[OutsideTraining]
 
 
 class Health(BaseModel):
+    """The answer to GET /health: the model folder served, its elements, release check and file fingerprints."""
+
     status: Literal["ok"]
     model: str
     elements: list[str]
@@ -152,12 +168,16 @@ class Health(BaseModel):
 
 
 class ErrorDetail(BaseModel):
+    """What went wrong, the field at fault (when there is one), and any further detail."""
+
     error: str
     field: str | None = None
     detail: str | None = None
 
 
 class ErrorBody(BaseModel):
+    """The body of a 413 or 422 error."""
+
     detail: ErrorDetail
 
 
@@ -180,6 +200,7 @@ class BodySizeLimit:
         self.max_bytes = max_bytes
 
     async def __call__(self, scope, receive, send):
+        """Answer 413 when a request declares or sends more than `max_bytes`; pass everything else on."""
         if scope["type"] != "http":
             return await self.app(scope, receive, send)
         declared = dict(scope.get("headers") or []).get(b"content-length")

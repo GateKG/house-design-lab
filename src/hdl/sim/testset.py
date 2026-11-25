@@ -85,6 +85,8 @@ def plan_runs(designs: list[dz.Design], with_changes=True, prefix: str = "v", pe
 
 
 def plan_set(kind: str) -> list[dict]:
+    """The planned runs of the test or training set (SETS); no training villa matches a test villa or a
+    changed copy of one."""
     cfg = SETS[kind]
     drawn = population.sample(cfg["n"], cfg["seed"], cfg["minimum_per_zone"], cfg["mode"])
     if kind == "train":  # never train on a villa that is also in the test set, nor on one of its changes
@@ -180,6 +182,7 @@ def pack_results(folder: Path) -> Path:
 
 
 def energyplus_version() -> str:
+    """What `energyplus --version` prints, or "unknown (...)" with the reason if it cannot run."""
     try:
         p = subprocess.run([str(config.energyplus_exe()), "--version"], capture_output=True, text=True, timeout=60)
         return p.stdout.strip() or p.stderr.strip()
@@ -188,6 +191,7 @@ def energyplus_version() -> str:
 
 
 def sha256(path: Path) -> str:
+    """SHA-256 fingerprint of a file, as a hex string."""
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 

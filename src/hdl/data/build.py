@@ -47,6 +47,8 @@ def _q(path: Path) -> str:
 
 
 def us_homes_sql(source: Path) -> str:
+    """SQL for us_homes.parquet: one row per hot-climate home, with its model inputs and its heat by
+    element and in total (kWh a year)."""
     elements = ",\n  ".join(
         "(" + " + ".join(f"COALESCE(cl_{c}_kwh, 0)" for c in comps) + f") AS heat_{e}"
         for e, comps in ELEMENT_COMPONENTS.items()
@@ -72,6 +74,8 @@ ORDER BY bldg_id
 
 
 def az_upgrades_sql(source: Path) -> str:
+    """SQL for az_upgrades.parquet: one row per Arizona home and heat upgrade that applies, with its
+    heat before and after (kWh a year)."""
     ids = ", ".join(str(i) for i in sorted(HEAT_UPGRADES))
     return f"""
 SELECT

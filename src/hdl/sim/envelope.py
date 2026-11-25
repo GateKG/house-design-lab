@@ -21,6 +21,8 @@ RSI_ROOF_UP = 0.10  # heat flow upward (convention used for roof U)
 
 @dataclass
 class Mat:
+    """One layer of a construction: thickness (m), conductivity, density, specific heat and surface properties."""
+
     name: str
     thick: float  # m
     k: float  # W/mK
@@ -32,6 +34,7 @@ class Mat:
 
     @property
     def r(self) -> float:
+        """Thermal resistance of the layer, m2K/W."""
         return self.thick / self.k
 
 
@@ -131,6 +134,7 @@ GLAZING = {
 
 
 def idf_material(m: Mat) -> str:
+    """The layer as an EnergyPlus `Material` object, in IDF text."""
     return (
         f"Material,{m.name},{m.rough},{m.thick:.4f},{m.k:.5f},{m.rho:.1f},{m.cp:.1f},"
         f"{m.therm_abs},{m.sol_abs},{m.sol_abs};"

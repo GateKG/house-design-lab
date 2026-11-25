@@ -86,5 +86,6 @@ def wilson_interval(successes: int, n: int, z: float = 1.96) -> tuple[float, flo
 
 
 def mean_std(values: list[float]) -> dict[str, float]:
+    """Mean and standard deviation (sample; 0 for a single value) of a list of scores, and their count."""
     a = np.asarray(values, float)
     return {"mean": float(a.mean()), "std": float(a.std(ddof=1)) if len(a) > 1 else 0.0, "runs": int(len(a))}

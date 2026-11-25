@@ -85,6 +85,7 @@ def golden_expected(model: HeatModel, rows: pd.DataFrame, targets: list[str]) ->
 
 
 def sha256(path: Path) -> str:
+    """SHA-256 fingerprint of a file, as a hex string."""
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
@@ -101,4 +102,5 @@ def record_release(folder: Path, files: list[Path], extra: dict | None = None) -
 
 
 def write_json(path: Path, data) -> None:
+    """Write `data` as indented JSON with a final newline and LF line endings."""
     path.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8", newline="\n")

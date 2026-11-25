@@ -19,6 +19,8 @@ MIN_WINDOW_WALL_M = 0.6  # walls this long or shorter get no window (idf.build)
 
 @dataclass(frozen=True)
 class Rect:
+    """An axis-aligned rectangle from (x0, y0) to (x1, y1), in metres in the building's own frame."""
+
     x0: float
     y0: float
     x1: float
@@ -26,6 +28,7 @@ class Rect:
 
     @property
     def area(self) -> float:
+        """Area of the rectangle, m2."""
         return (self.x1 - self.x0) * (self.y1 - self.y0)
 
 
@@ -105,6 +108,7 @@ def z_shape(footprint_m2: float, depth: float = 8.0) -> list[Rect]:
 
 
 def make_shape(family: str, footprint_m2: float, **kw) -> list[Rect]:
+    """The rectangles of a plan shape family for a footprint (m2); `kw` sets its proportions, such as depth."""
     fam = family.lower()
     if fam == "box":
         return box(footprint_m2, kw.get("aspect", 1.5), kw.get("long_axis", "x"))
@@ -318,9 +322,11 @@ def massing_features(levels: list[dict], floor_h: float, wwr_by_side: dict, nort
 
 
 def true_azimuth(rel_az: float, north_axis: float) -> float:
+    """True azimuth (degrees clockwise from north) of a building-relative azimuth, given the north axis."""
     return (rel_az + north_axis) % 360.0
 
 
 def true_orientation(rel_az: float, north_axis: float) -> str:
+    """The compass side (N, E, S or W) nearest to a building-relative azimuth once the house is turned."""
     az = true_azimuth(rel_az, north_axis)
     return "NESW"[int(((az + 45.0) % 360.0) // 90.0)]

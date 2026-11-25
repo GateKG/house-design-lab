@@ -25,11 +25,13 @@ FRONT_AZIMUTH = {o: 45.0 * i for i, o in enumerate(ORIENTATIONS)}
 
 @lru_cache(maxsize=1)
 def schema() -> dict:
+    """The design schema (`schema/design.schema.json`), read once."""
     return json.loads((SCHEMA_DIR / "design.schema.json").read_text(encoding="utf-8"))
 
 
 @lru_cache(maxsize=1)
 def change_catalog() -> tuple[dict, ...]:
+    """The single changes an owner can make (`schema/changes.json`), in catalogue order, read once."""
     data = json.loads((SCHEMA_DIR / "changes.json").read_text(encoding="utf-8"))
     return tuple(data["changes"])
 
@@ -40,6 +42,7 @@ def defaults() -> Design:
 
 
 def is_valid(design: Design) -> bool:
+    """True if the design fits the schema."""
     return jsonschema.Draft202012Validator(schema()).is_valid(design)
 
 
@@ -50,6 +53,7 @@ def validate(design: Design) -> Design:
 
 
 def option_values(field: str, option: str) -> dict:
+    """What the schema stores for one option of a field (its `x-values`), such as a glass type's U and SHGC."""
     return schema()["properties"][field]["x-values"][option]
 
 
@@ -92,6 +96,7 @@ def _condition_holds(value: Any, test: dict) -> bool:
 
 
 def is_applicable(design: Design, change: dict) -> bool:
+    """True if the design meets every condition in the change's `when` (a change with none always applies)."""
     return all(_condition_holds(design[field], test) for field, test in change.get("when", {}).items())
 
 

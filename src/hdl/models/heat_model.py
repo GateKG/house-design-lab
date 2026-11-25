@@ -55,11 +55,15 @@ def float32_safe(booster: lgb.Booster) -> lgb.Booster:
 
 
 def drop_constant(columns: list[str], df: pd.DataFrame) -> list[str]:
+    """The columns that take more than one value in `df` (one that never changes teaches the model nothing)."""
     return [c for c in columns if df[c].nunique(dropna=False) > 1]
 
 
 @dataclass
 class HeatModel:
+    """One LightGBM regressor per heat element plus a direct total, with the inputs, category codes and
+    ranges they were trained on."""
+
     numeric: list[str]
     categorical: list[str]
     categories: dict[str, list[str]]
@@ -95,6 +99,7 @@ class HeatModel:
 
     @classmethod
     def load(cls, folder: Path) -> HeatModel:
+        """Read a model that `save` wrote to `folder`."""
         meta = json.loads((folder / "model.json").read_text(encoding="utf-8"))
         model = cls(meta["numeric"], meta["categorical"], meta["categories"], meta["params"], meta["seed"])
         model.ranges = meta["ranges"]
@@ -105,6 +110,7 @@ class HeatModel:
 
     @property
     def inputs(self) -> list[str]:
+        """The input columns in model order: the numeric ones, then the categorical ones."""
         return self.numeric + self.categorical
 
     def encode(self, df: pd.DataFrame) -> pd.DataFrame:
@@ -123,6 +129,7 @@ class HeatModel:
         return self
 
     def predict_elements(self, df: pd.DataFrame) -> pd.DataFrame:
+        """Predicted heat of each element, one column per element, in the unit of its training target."""
         x = self.encode(df)
         return pd.DataFrame({t: self.models[t].predict(x) for t in self.elements}, index=df.index)
 
@@ -131,9 +138,11 @@ class HeatModel:
         return self.predict_elements(df).sum(axis=1).to_numpy()
 
     def predict_direct_total(self, df: pd.DataFrame) -> np.ndarray:
+        """Total heat from the direct total model (the cross-check on the summed elements)."""
         return np.asarray(self.models[self.total].predict(self.encode(df)), dtype=float)
 
     def save(self, folder: Path) -> None:
+        """Write the model to `folder`: one LightGBM text file per target, and model.json with the rest."""
         folder.mkdir(parents=True, exist_ok=True)
         for target, booster in self.models.items():
             booster.save_model(str(folder / f"{target}.txt"))

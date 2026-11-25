@@ -12,6 +12,7 @@ from .. import config
 
 
 def sha256(path: Path) -> str:
+    """SHA-256 fingerprint of a file, as a hex string."""
     h = hashlib.sha256()
     with path.open("rb") as fh:
         for block in iter(lambda: fh.read(1 << 20), b""):
@@ -30,6 +31,7 @@ def _rows(path: Path) -> int | None:
 
 
 def entry(path: Path) -> dict:
+    """One file's manifest entry: path from the repository root, size in bytes, rows (None if not a table), SHA-256."""
     return {
         "path": path.relative_to(config.ROOT).as_posix(),
         "bytes": path.stat().st_size,
@@ -39,6 +41,7 @@ def entry(path: Path) -> dict:
 
 
 def write_manifest(paths: list[Path], out: Path | None = None) -> dict:
+    """Write the manifest of these files (sorted by path) to `out`, by default data/manifest.json, and return it."""
     out = out or config.DATA_DIR / "manifest.json"
     data = {"files": [entry(p) for p in sorted(paths)]}
     out.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8", newline="\n")

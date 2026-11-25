@@ -89,6 +89,7 @@ def design_features(design: Design) -> dict:
 
 
 def numeric_inputs() -> list[str]:
+    """Names of the numeric model inputs: every `design_features` key except the plan shape and location."""
     sample = design_features(_example())
     return [k for k in sample if k not in CATEGORICAL]
 

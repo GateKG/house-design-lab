@@ -61,7 +61,11 @@ target-version = "py312"
 src = ["src", "tests"]
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP", "C90"]
+select = ["E", "F", "W", "I", "B", "UP", "C90", "D101", "D102", "D103"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D101", "D102", "D103"]
+"scripts/**" = ["D101", "D102", "D103"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 12

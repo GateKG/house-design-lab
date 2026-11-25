@@ -33,6 +33,7 @@ MIN_TOTAL_FOR_SHARES = 2_000.0  # kWh a year; the 0.8% of homes below it barely 
 
 
 def random_split(n: int, seed: int, test_frac: float = 0.2) -> tuple[np.ndarray, np.ndarray]:
+    """Train and test row positions for `n` rows, a random `test_frac` of them held out (both sorted)."""
     rng = np.random.default_rng(seed)
     order = rng.permutation(n)
     cut = int(round(n * test_frac))
@@ -40,6 +41,7 @@ def random_split(n: int, seed: int, test_frac: float = 0.2) -> tuple[np.ndarray,
 
 
 def score(test: pd.DataFrame, pred_parts: pd.DataFrame, pred_total: np.ndarray) -> dict:
+    """Targets 1 and 2 on the test homes, the error in the shares, and each element's RMSE as a % of the mean total."""
     out = {
         "target1_total": M.regression(test[TARGET_TOTAL], pred_total),
         "target2_largest_source": M.largest_source(test[PARTS], pred_parts),
@@ -63,6 +65,8 @@ def _linear_all(model: HeatModel):
 
 
 def baselines(train: pd.DataFrame, test: pd.DataFrame, model: HeatModel, model_total: np.ndarray) -> dict:
+    """Baselines on the same split: the training mean, linear fits on floor area and on all inputs, climate-zone
+    average shares scaled to the model's total, and always naming the most common largest source."""
     y = train[TARGET_TOTAL]
     out: dict[str, Any] = {"mean": M.regression(test[TARGET_TOTAL], np.full(len(test), y.mean()))}
     lin_area = LinearRegression().fit(train[["floor_area_m2"]], y)
@@ -85,6 +89,7 @@ def baselines(train: pd.DataFrame, test: pd.DataFrame, model: HeatModel, model_t
 
 
 def evaluate_split(df: pd.DataFrame, train_idx, test_idx, seed: int, with_baselines: bool = True) -> dict:
+    """Train the model on one split and score it on the held-out homes (with the baselines unless turned off)."""
     train, test = df.iloc[train_idx], df.iloc[test_idx]
     model = HeatModel.for_data(train, seed=seed).fit(train)
     parts = model.predict_elements(test)
@@ -99,6 +104,8 @@ def evaluate_split(df: pd.DataFrame, train_idx, test_idx, seed: int, with_baseli
 
 
 def summarise(runs: list[dict]) -> dict:
+    """Mean and standard deviation over the seeds of every headline score and baseline."""
+
     def pick(path):
         vals = []
         for r in runs:
@@ -129,6 +136,7 @@ def summarise(runs: list[dict]) -> dict:
 
 
 def run(df: pd.DataFrame, log=print) -> dict:
+    """Targets 1 and 2 on five random splits (seeds 0-4), summarised, and on the two harder splits."""
     runs = []
     for seed in SEEDS:
         tr, te = random_split(len(df), seed)

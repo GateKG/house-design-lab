@@ -51,6 +51,7 @@ def predict_test(model: OnnxModel, df: pd.DataFrame) -> pd.DataFrame:
 
 
 def peak_test_scores(pred: pd.DataFrame) -> dict:
+    """Peak-load scores (kW) on the base test villas with a design-day peak, from `predict_test` output."""
     base = pred[(pred["change_id"] == "base") & pred[PEAK].notna()]
     return peak_scores(base["peak_kw"], base["pred_peak_kw"])
 

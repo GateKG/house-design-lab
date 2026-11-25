@@ -15,6 +15,8 @@ from ..uae_model import ELEMENTS
 
 
 def findings(df: pd.DataFrame) -> dict:
+    """Each change's cut in yearly heat (median and spread) and each element's share of the heat, overall
+    and by region, from the test runs in `df`."""
     base = df[df["change_id"] == "base"].set_index("villa_id")
     changes = df[(df["change_id"] != "base") & df["villa_id"].isin(base.index)].copy()
     before = changes["villa_id"].map(base["heat_total"])

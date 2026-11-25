@@ -46,6 +46,7 @@ def exclusive_groups() -> dict[str, str]:
 
 
 def free_changes() -> set[str]:
+    """Ids of the changes that cost nothing."""
     return {c["id"] for c in change_catalog() if c["cost"] == "free"}
 
 
@@ -102,6 +103,8 @@ def villa_rankings(df: pd.DataFrame, min_changes: int = 4) -> pd.DataFrame:
 
 
 def ranking(df: pd.DataFrame, min_changes: int = 4) -> dict:
+    """Target 3 on villas with at least `min_changes` change runs: top-3 and top-1 hits against the rule of
+    thumb and a random order, the same among free changes only, and each change's true and predicted cut."""
     villas = villa_rankings(df, min_changes)
     k = len(villas)
     if k == 0:

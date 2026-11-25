@@ -34,6 +34,8 @@ USAGE_FILE = config.DATA_DIR / "reference" / "uae_usage.json"
 
 @lru_cache(maxsize=1)
 def uae_usage() -> dict:
+    """How every villa is used (`data/reference/uae_usage.json`): people, lights, appliances, hourly
+    profiles and the cooling set point."""
     return json.loads(USAGE_FILE.read_text(encoding="utf-8"))
 
 

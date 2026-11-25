@@ -50,6 +50,7 @@ def energyplus_exe() -> Path:
 
 
 def energyplus_available() -> bool:
+    """True when EnergyPlus is configured and its executable is found."""
     try:
         energyplus_exe()
     except RuntimeError:
