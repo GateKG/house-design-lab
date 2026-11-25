@@ -81,3 +81,25 @@ def test_the_release_record_holds_each_files_fingerprint(data, tmp_path):
     record = record_release(tmp_path, files, {"git_commit": "abc"})
     assert record["onnx_sha256"] == {p.name: sha256(p) for p in files}
     assert record["git_commit"] == "abc" and set(record["versions"]) == {"lightgbm", "onnxmltools", "onnxruntime"}
+
+
+def test_exported_files_do_not_depend_on_the_process(data, tmp_path):
+    """Exports in two processes with different string-hash seeds give byte-identical files."""
+    import os
+    import subprocess
+    import sys
+
+    _, model = data
+    model.save(tmp_path / "model")
+    script = (
+        "import sys; from pathlib import Path; from hdl.models.heat_model import HeatModel; "
+        "from hdl.models.export import export_onnx; m = HeatModel.load(Path(sys.argv[1])); "
+        "export_onnx(m, Path(sys.argv[2]), list(m.models))"
+    )
+    digests = []
+    for seed in ("1", "2"):
+        out = tmp_path / f"seed{seed}"
+        env = os.environ | {"PYTHONHASHSEED": seed}
+        subprocess.run([sys.executable, "-c", script, str(tmp_path / "model"), str(out)], env=env, check=True)
+        digests.append({p.name: sha256(p) for p in sorted(out.glob("*.onnx"))})
+    assert digests[0] == digests[1] and len(digests[0]) == len(model.models)

@@ -39,7 +39,12 @@ def export_onnx(model: HeatModel, folder: Path, targets: list[str]) -> dict[str,
         onx = convert_lightgbm(
             model.models[target], initial_types=[("input", FloatTensorType([None, n]))], target_opset=OPSET
         )
-        onx.graph.name = target  # the converter names the graph with a random id; a fixed name makes files repeatable
+        # Two things in the converter's output vary from run to run: a random graph name, and the order of the
+        # opset imports (it follows Python's per-process string hashing). Fixing both makes files repeatable.
+        onx.graph.name = target
+        imports = sorted(onx.opset_import, key=lambda o: (o.domain, o.version))
+        del onx.opset_import[:]
+        onx.opset_import.extend(imports)
         path = folder / f"{target}.onnx"
         path.write_bytes(onx.SerializeToString())
         paths[target] = path
