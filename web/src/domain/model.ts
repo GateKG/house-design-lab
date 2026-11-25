@@ -1,5 +1,5 @@
 // The UAE heat model in the browser: one ONNX file per heat element, run with onnxruntime-web.
-// The files come from models/uae_heat (copied by scripts/sync-model.mjs); Python checks that ONNX
+// The files come from models/uae_heat (gzip-compressed by scripts/sync-model.mjs); Python checks that ONNX
 // matches LightGBM and src/test/model.test.ts checks this code reproduces Python's golden cases.
 import * as ort from "onnxruntime-web/wasm";
 
@@ -95,7 +95,19 @@ export class HeatModel {
   }
 }
 
-/** Load the model files that the site serves next to the page (public/model/). */
+/**
+ * A shipped model file's bytes, decompressed with the browser's own DecompressionStream. Only bytes that
+ * start with the gzip magic number (1f 8b) are decompressed: a server that sends .gz files with
+ * Content-Encoding: gzip (Vite's dev and preview servers do) has the browser decompress them on the way in.
+ */
+export async function unpack(file: ArrayBuffer): Promise<Uint8Array> {
+  const bytes = new Uint8Array(file);
+  if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) return bytes;
+  const stream = new Blob([file]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+/** Load the model files that the site serves next to the page (public/model/, ONNX files as .onnx.gz). */
 export async function loadFromSite(base = `${import.meta.env.BASE_URL}model/`): Promise<HeatModel> {
   const get = async (name: string) => {
     const res = await fetch(`${base}${name}`);
@@ -103,5 +115,5 @@ export async function loadFromSite(base = `${import.meta.env.BASE_URL}model/`): 
     return res;
   };
   const info = (await (await get("inputs.json")).json()) as ModelInfo;
-  return HeatModel.load(info, async (e) => new Uint8Array(await (await get(`${e}.onnx`)).arrayBuffer()));
+  return HeatModel.load(info, async (e) => unpack(await (await get(`${e}.onnx.gz`)).arrayBuffer()));
 }

@@ -1,11 +1,29 @@
 // The in-browser LLM (Qwen3 through WebLLM, on the device's GPU). It reads the owner's words and returns
 // an Intent, which the app checks against the design schema (readIntent) before using it; the app writes
 // every reply itself. WebLLM is loaded only when the owner turns the assistant's AI on.
-import type { MLCEngineInterface } from "@mlc-ai/web-llm";
+import type { AppConfig, MLCEngineInterface } from "@mlc-ai/web-llm";
 import { schema } from "../domain/design";
 import { type Intent, intentSchema, readIntent } from "./intent";
 
 export const LLM_MODEL = "Qwen3-1.7B-q4f16_1-MLC";
+// The model's files are read from this commit of huggingface.co/mlc-ai/Qwen3-1.7B-q4f16_1-MLC (its latest,
+// last modified 2026-04-18), the files the assistant was scored with on 2026-11-23. Without it WebLLM reads
+// the repository's main branch, which can change.
+export const LLM_REVISION = "80b3abcec6c3b3f5355dc0cc99cc4fb578f192bc";
+
+/**
+ * WebLLM's prebuilt model list with LLM_MODEL's files fixed to LLM_REVISION. WebLLM 0.2.87 keeps a model
+ * URL that already ends in /resolve/<revision>/ (cleanModelUrl) and reads every file relative to it; the
+ * compiled model library (model_lib) stays the prebuilt one.
+ */
+export function pinned(config: AppConfig): AppConfig {
+  return {
+    ...config,
+    model_list: config.model_list.map((m) =>
+      m.model_id === LLM_MODEL ? { ...m, model: `${m.model.replace(/\/+$/, "")}/resolve/${LLM_REVISION}/` } : m,
+    ),
+  };
+}
 
 // Integrated GPUs are reset by Windows when one GPU step runs for more than about 2 seconds, so the prompt
 // is kept short and fed to the model in small chunks, with a short context window to save GPU memory.
@@ -76,7 +94,7 @@ export class LlmParser {
     const webllm = await import("@mlc-ai/web-llm");
     const engine = await webllm.CreateMLCEngine(
       model,
-      { initProgressCallback: (r) => onProgress(r.text, r.progress) },
+      { appConfig: pinned(webllm.prebuiltAppConfig), initProgressCallback: (r) => onProgress(r.text, r.progress) },
       { context_window_size: CONTEXT_TOKENS },
     );
     shortenPrefill(engine);

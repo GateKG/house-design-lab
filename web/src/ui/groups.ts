@@ -1,4 +1,4 @@
-// How the villa form groups the schema's fields (every field appears exactly once; see form.test.ts).
+// How the villa form groups the schema's fields (every field appears exactly once; src/test/form.test.ts checks it).
 export const GROUPS: { title: string; fields: string[]; open: boolean }[] = [
   { title: "The basics", fields: ["location", "floor_area_m2", "floors", "shape", "front_faces"], open: true },
   {

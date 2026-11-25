@@ -1,22 +1,27 @@
-// Copy the trained UAE heat model (and its test scores, when present) into public/model/,
-// where the site serves it. Source: models/uae_heat, or HDL_MODEL_DIR (relative to the repo root).
-import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
+// Copy the trained UAE heat model (and its test scores, when present) into public/model/, where the site
+// serves it. Source: models/uae_heat, or HDL_MODEL_DIR (relative to the repo root). Each ONNX file is
+// written gzip-compressed as <name>.onnx.gz (about a sixth of its size) and the page decompresses it
+// (src/domain/model.ts). An optional argument names another, empty folder to write to (budget.test.ts).
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
 
 const web = fileURLToPath(new URL("..", import.meta.url));
 const root = resolve(web, "..");
 const from = resolve(root, process.env.HDL_MODEL_DIR ?? join("models", "uae_heat"));
-const to = join(web, "public", "model");
+const to = process.argv[2] ? resolve(process.argv[2]) : join(web, "public", "model");
 
 if (!existsSync(join(from, "inputs.json"))) {
   console.error(`No model in ${from}. Train it first: uv run hdl evaluate-uae-model`);
   process.exit(1);
 }
-rmSync(to, { recursive: true, force: true });
+if (!process.argv[2]) rmSync(to, { recursive: true, force: true }); // public/model holds only these files
 mkdirSync(to, { recursive: true });
-const keep = (f) => f.endsWith(".onnx") || f === "inputs.json" || f === "parity.json";
-for (const f of readdirSync(from).filter(keep)) copyFileSync(join(from, f), join(to, f));
+for (const f of readdirSync(from)) {
+  if (f.endsWith(".onnx")) writeFileSync(join(to, `${f}.gz`), gzipSync(readFileSync(join(from, f))));
+  else if (f === "inputs.json" || f === "parity.json") copyFileSync(join(from, f), join(to, f));
+}
 const scores = join(root, "results", "uae_model.json");
 if (existsSync(scores)) copyFileSync(scores, join(to, "scores.json"));
 console.log(`Model copied from ${from} to ${to}`);

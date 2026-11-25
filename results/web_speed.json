@@ -1,0 +1,13 @@
+{
+ "description": "Speed of ranking the default villa (the design and its 22 single changes) with the website's code in Node, median and 90th percentile of 20 runs after 3 warm-up runs; the model's loading time from the shipped files (decompressing them and starting the sessions, no download); the first visit's download (web/src/test/budget.test.ts, npm run measure:speed)",
+ "rank_ms_median": 9.1,
+ "rank_ms_p90": 9.8,
+ "load_ms": 1836,
+ "model_bytes": 38381859,
+ "model_bytes_shipped": 6310858,
+ "wasm_bytes": 14848852,
+ "node": "v26.13.0",
+ "cpu": "12th Gen Intel(R) Core(TM) i9-12900H",
+ "runtime": "onnxruntime-web 1.31.1 (wasm, Node)",
+ "date": "2026-11-26"
+}

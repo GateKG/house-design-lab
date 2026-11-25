@@ -1,3 +1,4 @@
+import type { AppConfig } from "@mlc-ai/web-llm";
 import { describe, expect, test } from "vitest";
 import cases from "../assistant/cases.json";
 import { type Case, score } from "../assistant/evaluate";
@@ -5,11 +6,11 @@ import { applyIntent, intentSchema, readIntent } from "../assistant/intent";
 import { generateCases } from "../assistant/generate";
 import { reply, valueText } from "../assistant/reply";
 import { parseRules } from "../assistant/rules";
-import { extractJson, systemPrompt } from "../assistant/llm";
+import { LLM_MODEL, LLM_REVISION, extractJson, pinned, systemPrompt } from "../assistant/llm";
 import { defaults, isValid, schema } from "../domain/design";
 import { type Predictor, analyse } from "../domain/rank";
 import { aed, kwh } from "../ui/format";
-import { knownNumbers, numbersIn } from "./replyNumbers";
+import { knownNumbers, unknownNumbers } from "./replyNumbers";
 
 const sets = cases as unknown as { dev: Case[]; heldout: Case[] };
 const everywhere = () => true;
@@ -91,6 +92,13 @@ describe("the app checks what a parser asks for", () => {
     expect(extractJson(answer)).toBe('{"set": {}, "question": "summary"}');
     expect(readIntent(extractJson(answer))).toEqual({ set: {}, question: "summary" });
   });
+
+  test("the LLM's files are read from the commit it was scored with, with WebLLM's own compiled library", async () => {
+    const { prebuiltAppConfig } = await import("@mlc-ai/web-llm");
+    const record = (c: AppConfig) => c.model_list.find((m) => m.model_id === LLM_MODEL);
+    expect(record(pinned(prebuiltAppConfig))?.model).toBe(`https://huggingface.co/mlc-ai/${LLM_MODEL}/resolve/${LLM_REVISION}/`);
+    expect(record(pinned(prebuiltAppConfig))?.model_lib).toBe(record(prebuiltAppConfig)?.model_lib);
+  });
 });
 
 describe("replies are written by the app from the model's numbers", () => {
@@ -134,9 +142,10 @@ test("replies use the short name of a setting", async () => {
   expect(fieldTitle("shape")).toBe("Plan shape");
 });
 
-describe("no number in a reply differs from the model's", () => {
-  // Every number the assistant shows must be one the app formatted from the analysis, the design or the
-  // change catalogue. A number made up anywhere (for example by a language model) would fail this check.
+describe("every number in a reply is one the app computed", () => {
+  // The app's templates (reply.ts) write every reply from the analysis, the design, the change catalogue and
+  // the schema, so this holds by construction; these tests check it on every build. The check compares whole
+  // numbers, so a changed or added number fails it, even one that appears inside a known number.
   const bill = (h: number) => 2000 + h / 25;
 
   test.each(generateCases(40, 7).map((c, i) => [i, c] as const))("generated message %i", async (_, c) => {
@@ -148,8 +157,78 @@ describe("no number in a reply differs from the model's", () => {
     const known = knownNumbers(before, after, bill, applied.rejected);
     for (const question of ["summary", "biggest_source", "best_free", "best_paid", "best_overall"] as const) {
       const text = reply({ before, after, changed: applied.changed, rejected: applied.rejected, question, bill }).join(" ");
-      for (const n of numbersIn(text)) expect(known, `${n} in: ${text}`).toContain(n);
+      expect(unknownNumbers(text, known), text).toEqual([]);
     }
+  });
+
+  describe("the check catches a number the app did not compute", () => {
+    // "Heat a year: 149,000 kWh on the villa as it was → 117,000 kWh now (−22%), ... Changes that would cut
+    // the heat most: Insulate the walls to Estidama level (U 0.32): about 19,000 kWh less heat a year ..."
+    async function lowEGlass() {
+      const design = defaults();
+      const applied = applyIntent(design, parseRules("we have low-e glass"), everywhere);
+      const before = await analyse(fake, design);
+      const after = await analyse(fake, applied.design);
+      const text = reply({ before, after, changed: applied.changed, rejected: [], question: "best_overall", bill }).join(" ");
+      return { text, known: knownNumbers(before, after, bill) };
+    }
+
+    test("the reply as the app wrote it passes", async () => {
+      const { text, known } = await lowEGlass();
+      expect(unknownNumbers(text, known)).toEqual([]);
+    });
+
+    test("the heat figure 1 kWh higher", async () => {
+      const { text, known } = await lowEGlass();
+      expect(text).toContain("→ 117,000 kWh now");
+      expect(unknownNumbers(text.replace("117,000 kWh now", "117,001 kWh now"), known)).toEqual(["117,001"]);
+    });
+
+    test("a different percentage, even one that appears inside a known number", async () => {
+      const { text, known } = await lowEGlass();
+      expect(text).toContain("(−22%)");
+      // 17 is part of 117,000 and 17,000, so a search of the known text would have let it through
+      expect(unknownNumbers(text.replace("(−22%)", "(−17%)"), known)).toEqual(["17"]);
+    });
+
+    test("an invented number added", async () => {
+      const { text, known } = await lowEGlass();
+      expect(unknownNumbers(`${text} Deep overhangs would save another 9,000 kWh.`, known)).toEqual(["9,000"]);
+    });
+  });
+
+  // The language model only returns an Intent (llm.ts). The app reads it with readIntent, applies it with
+  // applyIntent and writes the reply, the same path as for word matching (ui/Assistant.tsx).
+  test.each([
+    {
+      answer: '<think>\n\n</think>\n\n{"set": {"floor_area_m2": 650, "glass_front_pct": 25}, "question": "summary"}',
+      updated: "Updated: Built-up floor area → 650 m²; Glass on the front → 25%.",
+      left: [],
+    },
+    {
+      answer: '{"set": {"floors": 1, "floor_area_m2": 900, "glass_front_pct": 25}, "question": "best_overall"}',
+      updated: "Updated: Floors → Ground floor only; Glass on the front → 25%.",
+      left: ["Left as it was: Built-up floor area 900 m², not possible for this villa (the tool covers 250 to 700 here)."],
+    },
+  ])("settings a language model picks are listed in the reply ($updated)", async ({ answer, updated, left }) => {
+    const intent = readIntent(extractJson(answer));
+    if (!intent) throw new Error(`the answer does not fit the schema: ${answer}`);
+    const design = defaults();
+    const applied = applyIntent(design, intent, everywhere);
+    const before = await analyse(fake, design);
+    const after = await analyse(fake, applied.design);
+    const lines = reply({
+      before,
+      after,
+      changed: applied.changed,
+      kept: applied.kept,
+      rejected: applied.rejected,
+      question: intent.question,
+      bill,
+    });
+    expect(lines[0]).toBe(updated);
+    expect(lines.filter((l) => l.startsWith("Left as it was:"))).toEqual(left);
+    expect(unknownNumbers(lines.join(" "), knownNumbers(before, after, bill, applied.rejected))).toEqual([]);
   });
 });
 

@@ -8,13 +8,14 @@ nothing a visitor enters leaves the page. The main README covers the whole proje
 | Command | What it does |
 | --- | --- |
 | `npm ci` | Install the exact versions in `package-lock.json` (Node 22 or newer) |
-| `npm run sync-model` | Copy the trained model from `../models/uae_heat` into `public/model/` (also runs before `dev` and `build`) |
+| `npm run sync-model` | Copy the trained model from `../models/uae_heat` into `public/model/`, each ONNX file gzip-compressed as `.onnx.gz` (also runs before `dev` and `build`) |
 | `npm run dev` | Local site at http://localhost:5173 |
 | `npm test` | Unit, contract and integration tests (Vitest) |
 | `npm run typecheck` / `npm run lint` | TypeScript and oxlint checks |
 | `npm run build` | Production build in `dist/` |
 | `npm run eval:assistant` | Score word matching on the 351 test messages (`../results/assistant_word_matching.json`) |
 | `npm run sample:replies` | Ten replies from the shipped model, for grading (`../results/assistant_reply_sample.json`) |
+| `npm run measure:speed` | Time the ranking of the default villa with the real model and measure the first visit's download (`../results/web_speed.json`) |
 
 Set `HDL_MODEL_DIR` (a path relative to the repository root) to use another model folder.
 
@@ -29,6 +30,8 @@ Set `HDL_MODEL_DIR` (a path relative to the repository root) to use another mode
 - `src/ui/`: the page's components.
 - `src/test/`: tests. `parity.test.ts` and `model.test.ts` check that the browser computes exactly what
   Python computes, using fixtures from `uv run hdl web-fixtures` and the model's `golden_cases.json`.
+  `budget.test.ts` keeps the first visit's download (6.3 MB of model, 14.8 MB of onnxruntime WebAssembly)
+  and the ranking's speed within budget.
 
 `npm run eval:assistant` scores word matching on the 300 generated messages (`src/assistant/generate.ts`)
 and the labelled ones in `src/assistant/cases.json`. To score the in-browser LLM as well, run
