@@ -5,7 +5,15 @@
   "fieldRecall": 0.9773519163763066,
   "fieldPrecision": 0.9722703639514731,
   "fieldF1": 0.9748045178105994,
+  "fieldF1Ci95": [
+   0.9691438504997827,
+   0.9803220035778175
+  ],
   "questionAccuracy": 1,
+  "questionAccuracyCi95": [
+   1,
+   1
+  ],
   "exactMatch": 0.8066666666666666,
   "failures": [
    {
@@ -653,7 +661,15 @@
   "fieldRecall": 1,
   "fieldPrecision": 1,
   "fieldF1": 1,
+  "fieldF1Ci95": [
+   1,
+   1
+  ],
   "questionAccuracy": 1,
+  "questionAccuracyCi95": [
+   1,
+   1
+  ],
   "exactMatch": 1,
   "failures": []
  },
@@ -662,7 +678,15 @@
   "fieldRecall": 0.9473684210526315,
   "fieldPrecision": 0.9473684210526315,
   "fieldF1": 0.9473684210526315,
+  "fieldF1Ci95": [
+   0.8524590163934426,
+   1
+  ],
   "questionAccuracy": 0.95,
+  "questionAccuracyCi95": [
+   0.85,
+   1
+  ],
   "exactMatch": 0.8,
   "failures": [
    {

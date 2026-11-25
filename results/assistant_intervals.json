@@ -1,0 +1,167 @@
+{
+ "note": "95% bootstrap intervals over messages (1,000 resamples, seed 7), from the stored AI answers",
+ "word_matching": {
+  "generated": {
+   "cases": 300,
+   "fieldF1": 0.9748045178105994,
+   "fieldF1Ci95": [
+    0.9691438504997827,
+    0.9803220035778175
+   ],
+   "questionAccuracy": 1,
+   "questionAccuracyCi95": [
+    1,
+    1
+   ]
+  },
+  "dev": {
+   "cases": 31,
+   "fieldF1": 1,
+   "fieldF1Ci95": [
+    1,
+    1
+   ],
+   "questionAccuracy": 1,
+   "questionAccuracyCi95": [
+    1,
+    1
+   ]
+  },
+  "heldout": {
+   "cases": 20,
+   "fieldF1": 0.9473684210526315,
+   "fieldF1Ci95": [
+    0.8524590163934426,
+    1
+   ],
+   "questionAccuracy": 0.95,
+   "questionAccuracyCi95": [
+    0.85,
+    1
+   ]
+  }
+ },
+ "ai_model": {
+  "generated": {
+   "cases": 300,
+   "fieldF1": 0.3781634128705712,
+   "fieldF1Ci95": [
+    0.35566823614632376,
+    0.40130387540746104
+   ],
+   "questionAccuracy": 0.5766666666666667,
+   "questionAccuracyCi95": [
+    0.52,
+    0.63
+   ]
+  },
+  "dev": {
+   "cases": 31,
+   "fieldF1": 0.5263157894736842,
+   "fieldF1Ci95": [
+    0.42051282051282046,
+    0.6249999999999999
+   ],
+   "questionAccuracy": 0.5161290322580645,
+   "questionAccuracyCi95": [
+    0.3548387096774194,
+    0.6774193548387096
+   ]
+  },
+  "heldout": {
+   "cases": 20,
+   "fieldF1": 0.4952380952380952,
+   "fieldF1Ci95": [
+    0.36363636363636365,
+    0.6363636363636364
+   ],
+   "questionAccuracy": 0.5,
+   "questionAccuracyCi95": [
+    0.3,
+    0.75
+   ]
+  }
+ },
+ "site_policy_ai_only_where_word_matching_finds_nothing": {
+  "generated": {
+   "cases": 300,
+   "fieldF1": 0.9748045178105994,
+   "fieldF1Ci95": [
+    0.9691438504997827,
+    0.9803220035778175
+   ],
+   "questionAccuracy": 1,
+   "questionAccuracyCi95": [
+    1,
+    1
+   ]
+  },
+  "dev": {
+   "cases": 31,
+   "fieldF1": 1,
+   "fieldF1Ci95": [
+    1,
+    1
+   ],
+   "questionAccuracy": 1,
+   "questionAccuracyCi95": [
+    1,
+    1
+   ]
+  },
+  "heldout": {
+   "cases": 20,
+   "fieldF1": 0.9743589743589743,
+   "fieldF1Ci95": [
+    0.90625,
+    1
+   ],
+   "questionAccuracy": 0.9,
+   "questionAccuracyCi95": [
+    0.75,
+    1
+   ]
+  }
+ },
+ "word_matching_plus_ai": {
+  "generated": {
+   "cases": 300,
+   "fieldF1": 0.6965052115266707,
+   "fieldF1Ci95": [
+    0.6802125664270084,
+    0.7120418848167539
+   ],
+   "questionAccuracy": 0.5833333333333334,
+   "questionAccuracyCi95": [
+    0.5233333333333333,
+    0.6366666666666667
+   ]
+  },
+  "dev": {
+   "cases": 31,
+   "fieldF1": 0.771186440677966,
+   "fieldF1Ci95": [
+    0.7083333333333333,
+    0.8345864661654135
+   ],
+   "questionAccuracy": 0.5483870967741935,
+   "questionAccuracyCi95": [
+    0.3548387096774194,
+    0.7096774193548387
+   ]
+  },
+  "heldout": {
+   "cases": 20,
+   "fieldF1": 0.6551724137931034,
+   "fieldF1Ci95": [
+    0.5671641791044776,
+    0.7441860465116279
+   ],
+   "questionAccuracy": 0.6,
+   "questionAccuracyCi95": [
+    0.4,
+    0.8
+   ]
+  }
+ }
+}
