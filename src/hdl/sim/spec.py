@@ -1,11 +1,12 @@
 """Turn a villa design (the shared schema) into an EnergyPlus model specification for `idf.build()`.
 
 Fixed assumptions, the same for every villa (stated on the model card):
-- storey height 3.6 m; the main front is the building's west side before rotation, so the back is
-  east and, seen from the street, the left side is north and the right side south;
+- storey height 3.6 m and each plan shape's sizes, from the schema's x-geometry; the main front is the
+  building's west side before rotation, so the back is east and, seen from the street, the left side is
+  north and the right side south;
 - floors above the ground share one plan, which may be smaller than the ground floor (each wing loses
   depth from its free outer side); an optional room on the roof covers 15% of the ground floor
-  (20-60 m2) at a corner of the largest block;
+  (20-60 m2, the roof room's x-values) at a corner of the largest block;
 - how the villa is used comes from the UAE villa archetype of Akin et al. (2023)
   (`data/reference/uae_usage.json`): 9 people per 365 m2, lighting 6.8 W/m2, appliances 5.4 W/m2,
   each following the study's hourly profile, and the air conditioner held at 22 C;
@@ -22,11 +23,12 @@ import math
 from functools import lru_cache
 
 from .. import config
-from ..design import FRONT_AZIMUTH, Design, option_values, physical
+from ..design import FRONT_AZIMUTH, Design, option_values, physical, schema
 from . import geometry as geo
 from . import idf
 
-FLOOR_HEIGHT_M = 3.6
+GEOMETRY = schema()["x-geometry"]  # storey height and plan shapes, shared with the website
+FLOOR_HEIGHT_M = GEOMETRY["storey_height_m"]
 USAGE_FILE = config.DATA_DIR / "reference" / "uae_usage.json"
 
 
@@ -40,26 +42,20 @@ def _clamp(x: float, lo: float, hi: float) -> float:
 
 
 def shape_params(shape: str, footprint: float) -> tuple[str, dict]:
-    """Geometry family and its parameters, scaled to the footprint so every size gives a valid plan."""
+    """Geometry family and its parameters (the schema's x-geometry), scaled to the footprint so every size
+    gives a valid plan."""
+    rule = GEOMETRY["shapes"].get(shape)
+    if rule is None:
+        raise ValueError(f"unknown shape {shape!r}")
     root = math.sqrt(footprint)
-    if shape == "box":
-        return "box", {"aspect": 1.2, "long_axis": "y"}
-    if shape == "long_box":
-        return "box", {"aspect": 2.0, "long_axis": "y"}  # long side is the (west) front
-    if shape == "l":
-        return "l", {"depth": _clamp(0.55 * root, 6.5, 12.0)}
-    if shape == "t":
-        return "t", {"depth": _clamp(0.5 * root, 6.0, 11.0)}
-    if shape == "u":
-        depth = _clamp(0.5 * root, 4.0, 12.0)
-        return "u", {"depth": depth, "length": max(1.3 * root, 2.0 * depth + 2.0)}
-    if shape == "h":
-        return "h", {"depth": _clamp(0.35 * root, 4.0, 10.0)}
-    if shape == "z":
-        return "z", {"depth": _clamp(0.45 * root, 5.5, 11.0)}
-    if shape == "courtyard":
-        return "courtyard", {"depth": _clamp(0.3 * root, 4.0, 8.0)}
-    raise ValueError(f"unknown shape {shape!r}")
+    kw = {key: rule[key] for key in ("aspect", "long_axis") if key in rule}  # a box
+    if "depth" in rule:  # the depth of the wings
+        depth = rule["depth"]
+        kw["depth"] = _clamp(depth["sqrt_area_factor"] * root, depth["min_m"], depth["max_m"])
+    if "length" in rule:  # a U's bar, leaving an opening between its arms
+        length = rule["length"]
+        kw["length"] = max(length["sqrt_area_factor"] * root, 2.0 * kw["depth"] + length["min_opening_m"])
+    return rule["family"], kw
 
 
 def north_axis(front_faces: str) -> float:
@@ -89,7 +85,8 @@ def massing_params(design: Design) -> dict:
     floors plus the roof room add up to the design's floor area."""
     area, floors = float(design["floor_area_m2"]), int(design["floors"])
     share = design["upper_floor_pct"] / 100.0
-    footprint = area / (1.0 + share * (floors - 1) + (0.15 if design["roof_room"] == "yes" else 0.0))
+    room = option_values("roof_room", design["roof_room"])["area_fraction"]  # roof room per m2 of ground floor
+    footprint = area / (1.0 + share * (floors - 1) + room)
     for _ in range(8):  # the actual upper-floor share and roof room depend on the plan; converge on the area
         family, kw = shape_params(design["shape"], footprint)
         params = dict(

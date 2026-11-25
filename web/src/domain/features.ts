@@ -1,10 +1,11 @@
 // Design -> plan -> physics inputs of the UAE heat model (a port of src/hdl/sim/spec.py and
 // src/hdl/uae_model.py). Climate descriptors per location come from Python (climate.json).
 import climateFile from "../data/climate.json";
-import { type Design, FRONT_AZIMUTH, optionValues, physical } from "./design";
+import { type Design, FRONT_AZIMUTH, optionValues, physical, schema } from "./design";
 import { type MassingParams, type Side, massingFeatures, massingLevels } from "./geometry";
 
-export const FLOOR_HEIGHT_M = 3.6;
+const GEOMETRY = schema["x-geometry"]; // storey height and plan shapes, shared with the simulator
+export const FLOOR_HEIGHT_M = GEOMETRY.storey_height_m;
 const ORIENT_DECIMALS = 9;
 const climate = climateFile as Record<string, Record<string, number>>;
 export const CLIMATE_KEYS = [
@@ -20,30 +21,18 @@ export const CLIMATE_KEYS = [
 
 const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x));
 
+/** Plan family and its parameters (the schema's x-geometry), scaled to the footprint so every size gives a valid plan. */
 export function shapeParams(shape: string, footprint: number): [string, Record<string, number | string>] {
+  if (!Object.hasOwn(GEOMETRY.shapes, shape)) throw new Error(`unknown shape ${shape}`);
+  const { family, aspect, long_axis, depth, length } = GEOMETRY.shapes[shape];
   const root = Math.sqrt(footprint);
-  switch (shape) {
-    case "box":
-      return ["box", { aspect: 1.2, long_axis: "y" }];
-    case "long_box":
-      return ["box", { aspect: 2.0, long_axis: "y" }];
-    case "l":
-      return ["l", { depth: clamp(0.55 * root, 6.5, 12) }];
-    case "t":
-      return ["t", { depth: clamp(0.5 * root, 6, 11) }];
-    case "u": {
-      const depth = clamp(0.5 * root, 4, 12);
-      return ["u", { depth, length: Math.max(1.3 * root, 2 * depth + 2) }];
-    }
-    case "h":
-      return ["h", { depth: clamp(0.35 * root, 4, 10) }];
-    case "z":
-      return ["z", { depth: clamp(0.45 * root, 5.5, 11) }];
-    case "courtyard":
-      return ["courtyard", { depth: clamp(0.3 * root, 4, 8) }];
-    default:
-      throw new Error(`unknown shape ${shape}`);
-  }
+  const kw: Record<string, number | string> = {};
+  if (aspect !== undefined) kw.aspect = aspect; // a box
+  if (long_axis !== undefined) kw.long_axis = long_axis;
+  if (depth) kw.depth = clamp(depth.sqrt_area_factor * root, depth.min_m, depth.max_m); // the depth of the wings
+  // a U's bar, leaving an opening between its arms
+  if (length) kw.length = Math.max(length.sqrt_area_factor * root, 2 * Number(kw.depth) + length.min_opening_m);
+  return [family, kw];
 }
 
 export const northAxis = (front: string) => (((FRONT_AZIMUTH[front] - 270) % 360) + 360) % 360;
@@ -68,7 +57,8 @@ export function massingParams(d: Design): MassingParams {
   const area = Number(d.floor_area_m2);
   const floors = Number(d.floors);
   const share = Number(d.upper_floor_pct) / 100;
-  let footprint = area / (1 + share * (floors - 1) + (d.roof_room === "yes" ? 0.15 : 0));
+  const room = Number(optionValues("roof_room", d.roof_room).area_fraction ?? 0); // roof room per m2 of ground floor
+  let footprint = area / (1 + share * (floors - 1) + room);
   let params!: MassingParams;
   for (let it = 0; it < 8; it++) {
     const [family, kw] = shapeParams(String(d.shape), footprint);
