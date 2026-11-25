@@ -1,5 +1,6 @@
-// The assistant's answers are written here, by the app, from the model's numbers. The LLM never
-// writes a sentence or a number the owner sees; it only chooses settings and a question type.
+// The assistant's answers are written here, by the app, from the model's numbers. The language model only
+// chooses settings and a question type, so by construction it writes no sentence or number the owner sees;
+// the website's tests check every number of a reply against the numbers the app computed.
 import { type Design, label, optionValues, schema } from "../domain/design";
 import { ELEMENTS, type Analysis, type Element, type Option } from "../domain/rank";
 import { ELEMENT_INFO, ORIENTATION_LABEL, aed, kwh, pct } from "../ui/format";

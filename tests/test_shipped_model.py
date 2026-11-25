@@ -1,4 +1,5 @@
-"""Regression tests on the shipped model files (models/us_heat): what the website and API run.
+"""Regression tests on the US model files (models/us_heat), which the US-to-UAE transfer test runs.
+(The website and the API run models/uae_heat; tests/test_serve.py and the website's tests check those.)
 
 The golden cases were predicted by the Python models at training time. The ONNX files must
 reproduce them, from the same villa designs, through the same feature mapping.
