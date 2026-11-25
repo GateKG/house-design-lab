@@ -1,5 +1,13 @@
 {
- "model_files_sha256": null,
+ "model_files_sha256": {
+  "heat_air_m2.onnx": "5ac35308b036077b3dba632f9b15502311f937e45c35e03c0272fd35d60f811a",
+  "heat_floor_m2.onnx": "398c62a9f9dd0cf44afcf153a5a806b00831063f01930197ac9509661611bd05",
+  "heat_indoor_m2.onnx": "e435823b7b6c83d3ca73c9dccaaf5c87aac2653e23411a1dfeee7e74491e7289",
+  "heat_roof_m2.onnx": "146434439ccda1c83312c341d764106376680cae9f5351671e143e63a81f0ade",
+  "heat_walls_m2.onnx": "c41fbdda0f5090a07a4ad12320980301a08cd2b72789d9466c79fd769b14eacc",
+  "heat_windows_m2.onnx": "daa4c9c640990e4ffc006e90acb66ffb7f7ad1bfb6cfd3914eadbc9a5bd963f8",
+  "peak_kw_m2.onnx": "ac59891c297b71d19dcc37c256b9b1d119ea28461432a6d553811b1d7a91e820"
+ },
  "cases": [
   {
    "design": {

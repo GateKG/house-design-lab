@@ -1,0 +1,470 @@
+{
+ "model_files_sha256": {
+  "heat_air_m2.onnx": "5ac35308b036077b3dba632f9b15502311f937e45c35e03c0272fd35d60f811a",
+  "heat_floor_m2.onnx": "398c62a9f9dd0cf44afcf153a5a806b00831063f01930197ac9509661611bd05",
+  "heat_indoor_m2.onnx": "e435823b7b6c83d3ca73c9dccaaf5c87aac2653e23411a1dfeee7e74491e7289",
+  "heat_roof_m2.onnx": "146434439ccda1c83312c341d764106376680cae9f5351671e143e63a81f0ade",
+  "heat_walls_m2.onnx": "c41fbdda0f5090a07a4ad12320980301a08cd2b72789d9466c79fd769b14eacc",
+  "heat_windows_m2.onnx": "daa4c9c640990e4ffc006e90acb66ffb7f7ad1bfb6cfd3914eadbc9a5bd963f8",
+  "peak_kw_m2.onnx": "ac59891c297b71d19dcc37c256b9b1d119ea28461432a6d553811b1d7a91e820"
+ },
+ "test": {
+  "villas": 925,
+  "runs_scored": 14952,
+  "target1_total": {
+   "n": 925,
+   "mean": 174234.76095135135,
+   "rmse": 1716.9735447934129,
+   "cv_rmse_pct": 0.9854368527947273,
+   "nmbe_pct": 0.36488014644894606,
+   "r2": 0.9994223690526648,
+   "median_abs_pct_error": 0.5432204074396535,
+   "within_10pct": 1.0
+  },
+  "target1_all_runs": {
+   "n": 14952,
+   "mean": 168094.31225789193,
+   "rmse": 1640.0090043710356,
+   "cv_rmse_pct": 0.975648124164319,
+   "nmbe_pct": 0.36531933761091967,
+   "r2": 0.9994243736431915,
+   "median_abs_pct_error": 0.5427094373067664,
+   "within_10pct": 1.0
+  },
+  "villa_order_spearman": 0.9997466581051896,
+  "target2_largest_source": {
+   "accuracy": 0.9783783783783784,
+   "macro_f1": 0.9604935379546328,
+   "true_class_shares": {
+    "heat_windows": 0.6854,
+    "heat_walls": 0.1892,
+    "heat_air": 0.1049,
+    "heat_indoor": 0.0119,
+    "heat_roof": 0.0086
+   }
+  },
+  "share_error": {
+   "mean_pp": 0.19345097209784395,
+   "median_pp": 0.16668490391480137,
+   "p90_pp": 0.3384975871795611,
+   "homes_scored": 925,
+   "homes_left_out": 0
+  },
+  "true_shares_mean": {
+   "heat_windows": 0.3226,
+   "heat_walls": 0.1813,
+   "heat_roof": 0.0679,
+   "heat_floor": 0.0711,
+   "heat_air": 0.1986,
+   "heat_indoor": 0.1586
+  },
+  "pred_shares_mean": {
+   "heat_windows": 0.3222,
+   "heat_walls": 0.1815,
+   "heat_roof": 0.0681,
+   "heat_floor": 0.0711,
+   "heat_air": 0.1985,
+   "heat_indoor": 0.1586
+  },
+  "target3": {
+   "villas": 925,
+   "changes_per_villa_mean": 15.164324324324324,
+   "target3_top3_hit": 1.0,
+   "target3_top3_hit_ci95": [
+    0.9958640956649659,
+    1.0
+   ],
+   "top1_hit": 0.9621621621621622,
+   "rule_of_thumb_top3_hit": 0.7329729729729729,
+   "rule_of_thumb_top1_hit": 0.3989189189189189,
+   "random_order_top3_expected": 0.20463776694117253,
+   "grouped_options_top3_hit": 0.9989189189189189,
+   "kendall_tau_mean": 0.9281138807567274,
+   "cut_error_median_pp": 0.3060422228907268,
+   "free_changes": {
+    "villas": 925,
+    "changes_per_villa_mean": 5.668108108108108,
+    "top1_hit": 0.867027027027027,
+    "top3_hit": 0.9902702702702703,
+    "loss_if_wrong_pick_median_pp": 0.0,
+    "loss_if_wrong_pick_p95_pp": 0.5308794975356708,
+    "loss_if_wrong_pick_max_pp": 2.3222181395185113
+   },
+   "per_change": [
+    {
+     "change_id": "walls_safat",
+     "label": "Insulate the walls to Al Sa'fat level (U 0.57)",
+     "villas": 613,
+     "true_cut_median_pct": 15.427171555903405,
+     "pred_cut_median_pct": 15.562530708233236,
+     "cut_error_median_pp": 0.30696232353773223,
+     "sign_agreement": 1.0
+    },
+    {
+     "change_id": "walls_estidama",
+     "label": "Insulate the walls to Estidama level (U 0.32)",
+     "villas": 822,
+     "true_cut_median_pct": 15.385694108087804,
+     "pred_cut_median_pct": 15.59666770564348,
+     "cut_error_median_pp": 0.24382413551336768,
+     "sign_agreement": 1.0
+    },
+    {
+     "change_id": "air_tight",
+     "label": "Tight construction (0.20 air changes an hour)",
+     "villas": 733,
+     "true_cut_median_pct": 9.767805463964246,
+     "pred_cut_median_pct": 9.759389452418754,
+     "cut_error_median_pp": 0.03662926217662121,
+     "sign_agreement": 1.0
+    },
+    {
+     "change_id": "glass_estidama_double",
+     "label": "Estidama double glass",
+     "villas": 406,
+     "true_cut_median_pct": 8.096114978357214,
+     "pred_cut_median_pct": 8.353421624613418,
+     "cut_error_median_pp": 0.5678565328712603,
+     "sign_agreement": 1.0
+    },
+    {
+     "change_id": "glass_lowe_solar",
+     "label": "Solar-control low-e glass",
+     "villas": 869,
+     "true_cut_median_pct": 7.2189202440633,
+     "pred_cut_median_pct": 7.302713353522231,
+     "cut_error_median_pp": 0.3979304128678335,
+     "sign_agreement": 1.0
+    },
+    {
+     "change_id": "air_typical",
+     "label": "Seal the worst air leaks (0.35 air changes an hour)",
+     "villas": 294,
+     "true_cut_median_pct": 6.906527923673527,
+     "pred_cut_median_pct": 6.925730435418053,
+     "cut_error_median_pp": 0.03310764094516111,
+     "sign_agreement": 1.0
+    },
+    {
+     "change_id": "glass_safat_silver",
+     "label": "Al Sa'fat Silver glass",
+     "villas": 719,
+     "true_cut_median_pct": 6.526282330189052,
+     "pred_cut_median_pct": 6.520470804513867,
+     "cut_error_median_pp": 0.40238992087943404,
+     "sign_agreement": 1.0
+    },
+    {
+     "change_id": "walls_light",
+     "label": "Light-coloured walls",
+     "villas": 471,
+     "true_cut_median_pct": 6.389418019668615,
+     "pred_cut_median_pct": 6.304907971648727,
+     "cut_error_median_pp": 0.2423668835244419,
+     "sign_agreement": 1.0
+    },
+    {
+     "change_id": "roof_safat",
+     "label": "Insulate the roof to Al Sa'fat level (U 0.30)",
+     "villas": 609,
+     "true_cut_median_pct": 5.383569539208512,
+     "pred_cut_median_pct": 5.499934786897579,
+     "cut_error_median_pp": 0.18745303079228948,
+     "sign_agreement": 1.0
+    },
+    {
+     "change_id": "shape_box",
+     "label": "Compact box plan (same floor area)",
+     "villas": 583,
+     "true_cut_median_pct": 5.2469584356849595,
+     "pred_cut_median_pct": 5.129426934471366,
+     "cut_error_median_pp": 0.5206756273321858,
+     "sign_agreement": 0.9948542024013722
+    },
+    {
+     "change_id": "roof_estidama",
+     "label": "Insulate the roof to Estidama level (U 0.14)",
+     "villas": 810,
+     "true_cut_median_pct": 4.996302710286726,
+     "pred_cut_median_pct": 5.116583309492011,
+     "cut_error_median_pp": 0.1482826721180156,
+     "sign_agreement": 1.0
+    },
+    {
+     "change_id": "glass_double_clear",
+     "label": "Double clear glass",
+     "villas": 129,
+     "true_cut_median_pct": 4.775090819362707,
+     "pred_cut_median_pct": 5.09931531818917,
+     "cut_error_median_pp": 0.42703739254435424,
+     "sign_agreement": 1.0
+    },
+    {
+     "change_id": "shading_deep",
+     "label": "Deep overhangs over every window",
+     "villas": 620,
+     "true_cut_median_pct": 4.249768144068214,
+     "pred_cut_median_pct": 4.194146825192554,
+     "cut_error_median_pp": 0.32798832360379193,
+     "sign_agreement": 1.0
+    },
+    {
+     "change_id": "shading_small",
+     "label": "Small overhangs over every window",
+     "villas": 276,
+     "true_cut_median_pct": 3.4363409516165495,
+     "pred_cut_median_pct": 3.3806978105704775,
+     "cut_error_median_pp": 0.3396176329179922,
+     "sign_agreement": 1.0
+    },
+    {
+     "change_id": "side_glass_less",
+     "label": "10 points less glass on both sides",
+     "villas": 459,
+     "true_cut_median_pct": 2.9102681597947333,
+     "pred_cut_median_pct": 3.067806213324743,
+     "cut_error_median_pp": 0.4560734139974987,
+     "sign_agreement": 1.0
+    },
+    {
+     "change_id": "roof_light",
+     "label": "Light-coloured (cool) roof",
+     "villas": 458,
+     "true_cut_median_pct": 2.3227685918234835,
+     "pred_cut_median_pct": 2.4094596926932117,
+     "cut_error_median_pp": 0.16226264429138718,
+     "sign_agreement": 1.0
+    },
+    {
+     "change_id": "front_glass_less",
+     "label": "10 points less glass on the front",
+     "villas": 702,
+     "true_cut_median_pct": 2.0914227540537174,
+     "pred_cut_median_pct": 2.1038762129942934,
+     "cut_error_median_pp": 0.40967185490336444,
+     "sign_agreement": 0.9857549857549858
+    },
+    {
+     "change_id": "back_glass_less",
+     "label": "10 points less glass on the back",
+     "villas": 724,
+     "true_cut_median_pct": 1.9715124177677408,
+     "pred_cut_median_pct": 2.1323849722533024,
+     "cut_error_median_pp": 0.38273678403674394,
+     "sign_agreement": 0.9875690607734806
+    },
+    {
+     "change_id": "roof_shade_full",
+     "label": "Shade the whole roof (canopy or pergola)",
+     "villas": 626,
+     "true_cut_median_pct": 1.2267774324192886,
+     "pred_cut_median_pct": 1.1989078813245044,
+     "cut_error_median_pp": 0.28473139832803296,
+     "sign_agreement": 0.9249201277955271
+    },
+    {
+     "change_id": "roof_shade_half",
+     "label": "Shade half the roof (canopy or pergola)",
+     "villas": 329,
+     "true_cut_median_pct": 0.6601678635256554,
+     "pred_cut_median_pct": 0.5934912647445626,
+     "cut_error_median_pp": 0.185459307274069,
+     "sign_agreement": 0.9361702127659575
+    },
+    {
+     "change_id": "turn_270",
+     "label": "Turn the house a quarter turn anticlockwise",
+     "villas": 925,
+     "true_cut_median_pct": 0.10694391804243453,
+     "pred_cut_median_pct": 0.17528431826932706,
+     "cut_error_median_pp": 0.507615064564845,
+     "sign_agreement": 0.8713513513513513
+    },
+    {
+     "change_id": "turn_90",
+     "label": "Turn the house a quarter turn clockwise",
+     "villas": 925,
+     "true_cut_median_pct": 0.05260593459752872,
+     "pred_cut_median_pct": 0.07350170829025834,
+     "cut_error_median_pp": 0.4875599397563723,
+     "sign_agreement": 0.8767567567567568
+    },
+    {
+     "change_id": "turn_180",
+     "label": "Turn the house to face the opposite way",
+     "villas": 925,
+     "true_cut_median_pct": 0.04439828654348986,
+     "pred_cut_median_pct": 0.011689484664826482,
+     "cut_error_median_pp": 0.46027383458980875,
+     "sign_agreement": 0.8713513513513513
+    }
+   ]
+  },
+  "by_zone": {
+   "abu_dhabi": {
+    "n": 139,
+    "cv_rmse_pct": 1.080363314034887,
+    "nmbe_pct": 0.374043492056223,
+    "within_10pct": 1.0
+   },
+   "al_ain": {
+    "n": 112,
+    "cv_rmse_pct": 1.0598689622237187,
+    "nmbe_pct": 0.3512893101516483,
+    "within_10pct": 1.0
+   },
+   "al_dhafra": {
+    "n": 47,
+    "cv_rmse_pct": 1.186461255611709,
+    "nmbe_pct": 0.7487326452973189,
+    "within_10pct": 1.0
+   },
+   "dubai": {
+    "n": 279,
+    "cv_rmse_pct": 0.8277983458229644,
+    "nmbe_pct": 0.19162680079162214,
+    "within_10pct": 1.0
+   },
+   "fujairah": {
+    "n": 58,
+    "cv_rmse_pct": 1.5141987650452233,
+    "nmbe_pct": 0.674642577770843,
+    "within_10pct": 1.0
+   },
+   "ras_al_khaimah": {
+    "n": 85,
+    "cv_rmse_pct": 0.9504593399061143,
+    "nmbe_pct": 0.394504182190114,
+    "within_10pct": 1.0
+   },
+   "sharjah": {
+    "n": 205,
+    "cv_rmse_pct": 0.8389056855504748,
+    "nmbe_pct": 0.41481259338469545,
+    "within_10pct": 1.0
+   }
+  },
+  "by_shape": {
+   "box": {
+    "n": 342,
+    "cv_rmse_pct": 0.9026201491028965,
+    "nmbe_pct": 0.4011494551141043,
+    "within_10pct": 1.0
+   },
+   "courtyard": {
+    "n": 45,
+    "cv_rmse_pct": 0.9075615647186,
+    "nmbe_pct": 0.3417506469360617,
+    "within_10pct": 1.0
+   },
+   "h": {
+    "n": 15,
+    "cv_rmse_pct": 1.3577193793299436,
+    "nmbe_pct": 0.5964792945450924,
+    "within_10pct": 1.0
+   },
+   "l": {
+    "n": 130,
+    "cv_rmse_pct": 0.932833367041846,
+    "nmbe_pct": 0.27292115909473486,
+    "within_10pct": 1.0
+   },
+   "long_box": {
+    "n": 315,
+    "cv_rmse_pct": 1.0358478180718405,
+    "nmbe_pct": 0.3979279242790324,
+    "within_10pct": 1.0
+   },
+   "t": {
+    "n": 34,
+    "cv_rmse_pct": 0.8012518464089612,
+    "nmbe_pct": 0.02844990853359125,
+    "within_10pct": 1.0
+   },
+   "u": {
+    "n": 10,
+    "cv_rmse_pct": 1.0654340855581992,
+    "nmbe_pct": 0.8741914312858672,
+    "within_10pct": 1.0
+   },
+   "z": {
+    "n": 34,
+    "cv_rmse_pct": 1.0511182308985754,
+    "nmbe_pct": 0.2581541078257005,
+    "within_10pct": 1.0
+   }
+  },
+  "bootstrap": {
+   "resamples": 1000,
+   "seed": 0,
+   "ci95": {
+    "cv_rmse_pct": [
+     0.9136916311145166,
+     1.0615033700659968
+    ],
+    "nmbe_pct": [
+     0.3043809197595586,
+     0.4243141931770201
+    ],
+    "within_10pct": [
+     1.0,
+     1.0
+    ],
+    "largest_source_accuracy": [
+     0.9686486486486486,
+     0.987027027027027
+    ],
+    "top3_hit": [
+     1.0,
+     1.0
+    ],
+    "top1_hit": [
+     0.9491891891891892,
+     0.9740540540540541
+    ],
+    "free_top1_hit": [
+     0.8443243243243244,
+     0.8875675675675676
+    ]
+   }
+  }
+ },
+ "peak": {
+  "villas": 925,
+  "n": 925,
+  "mean": 35.936827351351354,
+  "rmse": 0.5915279896267616,
+  "cv_rmse_pct": 1.6460217365418541,
+  "nmbe_pct": -0.16314726747437153,
+  "r2": 0.9985469834243865,
+  "median_abs_pct_error": 0.9804022701380689,
+  "within_10pct": 1.0,
+  "same_ac_size_half_ton": 0.7708108108108108,
+  "ac_size_within_half_ton": 0.9967567567567568
+ },
+ "element_sum_offset_pct": 0.34976328171901094,
+ "baselines": {
+  "region_average": {
+   "villas": 925,
+   "cv_rmse_pct": 25.208643518163587,
+   "within_10pct": 0.3232432432432432,
+   "largest_source_accuracy": 0.6854054054054054,
+   "top3_hit": 0.20324324324324325,
+   "top1_hit": 0.15027027027027026,
+   "nmbe_pct": 5.087891799246443
+  },
+  "linear": {
+   "villas": 925,
+   "cv_rmse_pct": 4.034184812597995,
+   "within_10pct": 0.9816216216216216,
+   "largest_source_accuracy": 0.9210810810810811,
+   "top3_hit": 0.9513513513513514,
+   "top1_hit": 0.7956756756756757,
+   "nmbe_pct": 0.5717673066260296
+  }
+ },
+ "mlflow_run_id": "cec630e208064b36a0c78bdf217eaa81",
+ "test_runs_sha256": "c0d8d96f774d4c34b09848d3911003d08d7ad88c62571bc41c179e0734258720",
+ "test_manifest_sha256": "1ca8b3622d29a4b7ee22947ab643732d228eb4f11a5bf5bed2c6ef59e84b0586",
+ "git_commit": "b5374365881cf1d3cc4a019d0bddee9d77738c22"
+}
