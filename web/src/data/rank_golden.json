@@ -1,0 +1,1165 @@
+{
+ "model_files_sha256": null,
+ "cases": [
+  {
+   "design": {
+    "location": "abu_dhabi",
+    "floor_area_m2": 500,
+    "floors": 2,
+    "upper_floor_pct": 100,
+    "roof_room": "none",
+    "shape": "box",
+    "front_faces": "W",
+    "glass_front_pct": 40,
+    "glass_back_pct": 20,
+    "glass_left_pct": 20,
+    "glass_right_pct": 20,
+    "glass_type": "single_clear",
+    "walls": "none",
+    "roof": "none",
+    "wall_colour": "dark",
+    "roof_colour": "dark",
+    "shading": "none",
+    "roof_shade": "none",
+    "air_tightness": "leaky"
+   },
+   "heat_kwh": {
+    "windows": 97535.51483154297,
+    "walls": 37458.95767211914,
+    "roof": 18334.442138671875,
+    "floor": 6435.176372528076,
+    "air": 41360.56137084961,
+    "indoor": 24151.62467956543,
+    "total": 225276.2770652771
+   },
+   "options": [
+    {
+     "change": "glass_lowe_solar",
+     "heat_kwh": 178750.87642669678
+    },
+    {
+     "change": "glass_safat_silver",
+     "heat_kwh": 183694.07272338867
+    },
+    {
+     "change": "glass_estidama_double",
+     "heat_kwh": 186478.33061218262
+    },
+    {
+     "change": "walls_estidama",
+     "heat_kwh": 195145.12395858765
+    },
+    {
+     "change": "walls_safat",
+     "heat_kwh": 199501.07288360596
+    },
+    {
+     "change": "air_tight",
+     "heat_kwh": 200555.06324768066
+    },
+    {
+     "change": "shading_deep",
+     "heat_kwh": 204388.26990127563
+    },
+    {
+     "change": "roof_estidama",
+     "heat_kwh": 211006.10971450806
+    },
+    {
+     "change": "walls_light",
+     "heat_kwh": 211916.30792617798
+    },
+    {
+     "change": "roof_safat",
+     "heat_kwh": 212942.94261932373
+    },
+    {
+     "change": "air_typical",
+     "heat_kwh": 212977.17571258545
+    },
+    {
+     "change": "roof_light",
+     "heat_kwh": 213370.42665481567
+    },
+    {
+     "change": "shading_small",
+     "heat_kwh": 214373.95763397217
+    },
+    {
+     "change": "glass_double_clear",
+     "heat_kwh": 214756.48164749146
+    },
+    {
+     "change": "turn_90",
+     "heat_kwh": 215695.22094726562
+    },
+    {
+     "change": "roof_shade_full",
+     "heat_kwh": 216475.37469863892
+    },
+    {
+     "change": "back_glass_less",
+     "heat_kwh": 218253.73029708862
+    },
+    {
+     "change": "side_glass_less",
+     "heat_kwh": 218265.6388282776
+    },
+    {
+     "change": "front_glass_less",
+     "heat_kwh": 218880.31768798828
+    },
+    {
+     "change": "roof_shade_half",
+     "heat_kwh": 221182.4197769165
+    },
+    {
+     "change": "turn_270",
+     "heat_kwh": 225110.51845550537
+    },
+    {
+     "change": "turn_180",
+     "heat_kwh": 226509.83238220215
+    }
+   ]
+  },
+  {
+   "design": {
+    "location": "dubai",
+    "floor_area_m2": 490.0,
+    "floors": 1,
+    "upper_floor_pct": 100,
+    "roof_room": "yes",
+    "shape": "courtyard",
+    "front_faces": "NE",
+    "glass_front_pct": 20.0,
+    "glass_back_pct": 25.0,
+    "glass_left_pct": 20.0,
+    "glass_right_pct": 25.0,
+    "glass_type": "double_clear",
+    "walls": "none",
+    "roof": "safat",
+    "wall_colour": "dark",
+    "roof_colour": "light",
+    "shading": "deep",
+    "roof_shade": "none",
+    "air_tightness": "leaky"
+   },
+   "heat_kwh": {
+    "windows": 68520.83856141871,
+    "walls": 59159.084304348224,
+    "roof": 2658.3285197116325,
+    "floor": 19292.679474835182,
+    "air": 48455.199561007925,
+    "indoor": 23666.675615512224,
+    "total": 221752.8060368339
+   },
+   "options": [
+    {
+     "change": "walls_estidama",
+     "heat_kwh": 175876.58365251668
+    },
+    {
+     "change": "walls_safat",
+     "heat_kwh": 182647.5195155857
+    },
+    {
+     "change": "shape_box",
+     "heat_kwh": 183612.3843323168
+    },
+    {
+     "change": "air_tight",
+     "heat_kwh": 192836.9225258067
+    },
+    {
+     "change": "glass_lowe_solar",
+     "heat_kwh": 195990.79430763642
+    },
+    {
+     "change": "glass_safat_silver",
+     "heat_kwh": 200421.09067023243
+    },
+    {
+     "change": "glass_estidama_double",
+     "heat_kwh": 202513.761341789
+    },
+    {
+     "change": "walls_light",
+     "heat_kwh": 206408.38841664512
+    },
+    {
+     "change": "air_typical",
+     "heat_kwh": 207256.16723922393
+    },
+    {
+     "change": "side_glass_less",
+     "heat_kwh": 216811.53264237472
+    },
+    {
+     "change": "roof_shade_full",
+     "heat_kwh": 218104.8564253047
+    },
+    {
+     "change": "back_glass_less",
+     "heat_kwh": 219592.09953437874
+    },
+    {
+     "change": "front_glass_less",
+     "heat_kwh": 220457.68107110503
+    },
+    {
+     "change": "roof_estidama",
+     "heat_kwh": 220496.7060364156
+    },
+    {
+     "change": "roof_shade_half",
+     "heat_kwh": 220773.4920377639
+    },
+    {
+     "change": "turn_180",
+     "heat_kwh": 221720.36558742
+    },
+    {
+     "change": "turn_270",
+     "heat_kwh": 221739.33303061826
+    },
+    {
+     "change": "turn_90",
+     "heat_kwh": 222184.39434219606
+    }
+   ]
+  },
+  {
+   "design": {
+    "location": "dubai",
+    "floor_area_m2": 370.0,
+    "floors": 2,
+    "upper_floor_pct": 60,
+    "roof_room": "yes",
+    "shape": "z",
+    "front_faces": "N",
+    "glass_front_pct": 15.0,
+    "glass_back_pct": 30.0,
+    "glass_left_pct": 35.0,
+    "glass_right_pct": 10.0,
+    "glass_type": "double_clear",
+    "walls": "safat",
+    "roof": "estidama",
+    "wall_colour": "dark",
+    "roof_colour": "dark",
+    "shading": "small",
+    "roof_shade": "none",
+    "air_tightness": "tight"
+   },
+   "heat_kwh": {
+    "windows": 81320.81832885741,
+    "walls": 15193.247795104979,
+    "roof": 1887.6012372970579,
+    "floor": 9617.643604278563,
+    "air": 14711.583290100096,
+    "indoor": 17873.615112304684,
+    "total": 140604.50936794278
+   },
+   "options": [
+    {
+     "change": "glass_lowe_solar",
+     "heat_kwh": 101856.28639698027
+    },
+    {
+     "change": "glass_safat_silver",
+     "heat_kwh": 107692.54860401152
+    },
+    {
+     "change": "glass_estidama_double",
+     "heat_kwh": 113200.57420253752
+    },
+    {
+     "change": "shape_box",
+     "heat_kwh": 120089.56325531006
+    },
+    {
+     "change": "turn_270",
+     "heat_kwh": 126648.96759986875
+    },
+    {
+     "change": "roof_shade_full",
+     "heat_kwh": 130665.64576625821
+    },
+    {
+     "change": "shading_deep",
+     "heat_kwh": 131064.9024057388
+    },
+    {
+     "change": "walls_estidama",
+     "heat_kwh": 133818.0231761932
+    },
+    {
+     "change": "back_glass_less",
+     "heat_kwh": 134751.24850749967
+    },
+    {
+     "change": "roof_shade_half",
+     "heat_kwh": 135628.02249431607
+    },
+    {
+     "change": "walls_light",
+     "heat_kwh": 136334.5834112167
+    },
+    {
+     "change": "roof_light",
+     "heat_kwh": 139167.01998353002
+    },
+    {
+     "change": "turn_180",
+     "heat_kwh": 141222.8702306747
+    },
+    {
+     "change": "turn_90",
+     "heat_kwh": 141875.39406776425
+    }
+   ]
+  },
+  {
+   "design": {
+    "location": "abu_dhabi",
+    "floor_area_m2": 400.0,
+    "floors": 1,
+    "upper_floor_pct": 100,
+    "roof_room": "none",
+    "shape": "box",
+    "front_faces": "S",
+    "glass_front_pct": 45.0,
+    "glass_back_pct": 5.0,
+    "glass_left_pct": 10.0,
+    "glass_right_pct": 30.0,
+    "glass_type": "double_clear",
+    "walls": "none",
+    "roof": "safat",
+    "wall_colour": "dark",
+    "roof_colour": "dark",
+    "shading": "small",
+    "roof_shade": "half",
+    "air_tightness": "tight"
+   },
+   "heat_kwh": {
+    "windows": 46378.887939453125,
+    "walls": 27167.9931640625,
+    "roof": 6382.53288269043,
+    "floor": 10685.082244873047,
+    "air": 13203.681945800781,
+    "indoor": 19323.719787597656,
+    "total": 123141.89796447754
+   },
+   "options": [
+    {
+     "change": "walls_estidama",
+     "heat_kwh": 100794.79293823242
+    },
+    {
+     "change": "glass_lowe_solar",
+     "heat_kwh": 101797.36328125
+    },
+    {
+     "change": "walls_safat",
+     "heat_kwh": 103661.2060546875
+    },
+    {
+     "change": "glass_safat_silver",
+     "heat_kwh": 104484.04541015625
+    },
+    {
+     "change": "glass_estidama_double",
+     "heat_kwh": 106697.9118347168
+    },
+    {
+     "change": "walls_light",
+     "heat_kwh": 114298.20098876953
+    },
+    {
+     "change": "turn_180",
+     "heat_kwh": 114423.20137023926
+    },
+    {
+     "change": "shading_deep",
+     "heat_kwh": 116737.79907226562
+    },
+    {
+     "change": "front_glass_less",
+     "heat_kwh": 118576.63078308105
+    },
+    {
+     "change": "turn_270",
+     "heat_kwh": 118699.93858337402
+    },
+    {
+     "change": "roof_light",
+     "heat_kwh": 119591.41807556152
+    },
+    {
+     "change": "roof_estidama",
+     "heat_kwh": 120204.8963546753
+    },
+    {
+     "change": "roof_shade_full",
+     "heat_kwh": 120801.40419006348
+    },
+    {
+     "change": "turn_90",
+     "heat_kwh": 120824.55749511719
+    }
+   ]
+  },
+  {
+   "design": {
+    "location": "abu_dhabi",
+    "floor_area_m2": 960.0,
+    "floors": 2,
+    "upper_floor_pct": 80,
+    "roof_room": "yes",
+    "shape": "u",
+    "front_faces": "N",
+    "glass_front_pct": 40.0,
+    "glass_back_pct": 45.0,
+    "glass_left_pct": 15.0,
+    "glass_right_pct": 15.0,
+    "glass_type": "single_tinted",
+    "walls": "estidama",
+    "roof": "safat",
+    "wall_colour": "light",
+    "roof_colour": "dark",
+    "shading": "none",
+    "roof_shade": "full",
+    "air_tightness": "tight"
+   },
+   "heat_kwh": {
+    "windows": 105703.32418894021,
+    "walls": 9137.854510136485,
+    "roof": 7202.028694082988,
+    "floor": 17095.714894313078,
+    "air": 31440.65090955887,
+    "indoor": 46388.37958130126,
+    "total": 216967.9527783329
+   },
+   "options": [
+    {
+     "change": "glass_lowe_solar",
+     "heat_kwh": 177049.33040685544
+    },
+    {
+     "change": "glass_safat_silver",
+     "heat_kwh": 185475.88742180503
+    },
+    {
+     "change": "glass_estidama_double",
+     "heat_kwh": 194336.89406474703
+    },
+    {
+     "change": "side_glass_less",
+     "heat_kwh": 197768.09284181107
+    },
+    {
+     "change": "shading_deep",
+     "heat_kwh": 201980.73417871367
+    },
+    {
+     "change": "shape_box",
+     "heat_kwh": 202650.44027325293
+    },
+    {
+     "change": "shading_small",
+     "heat_kwh": 209296.33211896598
+    },
+    {
+     "change": "back_glass_less",
+     "heat_kwh": 209672.42662657975
+    },
+    {
+     "change": "front_glass_less",
+     "heat_kwh": 212405.50571276937
+    },
+    {
+     "change": "roof_estidama",
+     "heat_kwh": 213537.33921863706
+    },
+    {
+     "change": "roof_light",
+     "heat_kwh": 214999.36394440904
+    },
+    {
+     "change": "turn_180",
+     "heat_kwh": 216848.26312431815
+    },
+    {
+     "change": "turn_90",
+     "heat_kwh": 224819.81214783492
+    },
+    {
+     "change": "turn_270",
+     "heat_kwh": 225062.27477552986
+    }
+   ]
+  },
+  {
+   "design": {
+    "location": "abu_dhabi",
+    "floor_area_m2": 1160.0,
+    "floors": 2,
+    "upper_floor_pct": 80,
+    "roof_room": "yes",
+    "shape": "h",
+    "front_faces": "NE",
+    "glass_front_pct": 35.0,
+    "glass_back_pct": 25.0,
+    "glass_left_pct": 10.0,
+    "glass_right_pct": 5.0,
+    "glass_type": "estidama_double",
+    "walls": "estidama",
+    "roof": "estidama",
+    "wall_colour": "dark",
+    "roof_colour": "dark",
+    "shading": "small",
+    "roof_shade": "none",
+    "air_tightness": "leaky"
+   },
+   "heat_kwh": {
+    "windows": 95911.63625236934,
+    "walls": 19860.250438068968,
+    "roof": 6340.721100585489,
+    "floor": 22903.240907201474,
+    "air": 95204.57126896191,
+    "indoor": 56058.247088226075,
+    "total": 296278.66705541324
+   },
+   "options": [
+    {
+     "change": "air_tight",
+     "heat_kwh": 239095.26715997834
+    },
+    {
+     "change": "shape_box",
+     "heat_kwh": 248650.7284238708
+    },
+    {
+     "change": "air_typical",
+     "heat_kwh": 267676.93040923786
+    },
+    {
+     "change": "glass_lowe_solar",
+     "heat_kwh": 276862.2470392404
+    },
+    {
+     "change": "back_glass_less",
+     "heat_kwh": 281206.9729346247
+    },
+    {
+     "change": "roof_shade_full",
+     "heat_kwh": 283352.6804045591
+    },
+    {
+     "change": "front_glass_less",
+     "heat_kwh": 285488.25300206395
+    },
+    {
+     "change": "shading_deep",
+     "heat_kwh": 286606.5004456905
+    },
+    {
+     "change": "glass_safat_silver",
+     "heat_kwh": 286961.4073729971
+    },
+    {
+     "change": "roof_shade_half",
+     "heat_kwh": 289833.5734722061
+    },
+    {
+     "change": "walls_light",
+     "heat_kwh": 291225.06701007945
+    },
+    {
+     "change": "roof_light",
+     "heat_kwh": 292837.4987204733
+    },
+    {
+     "change": "turn_270",
+     "heat_kwh": 293732.0242755273
+    },
+    {
+     "change": "turn_180",
+     "heat_kwh": 297726.2165483583
+    },
+    {
+     "change": "turn_90",
+     "heat_kwh": 300712.7124598304
+    }
+   ]
+  },
+  {
+   "design": {
+    "location": "fujairah",
+    "floor_area_m2": 260.0,
+    "floors": 2,
+    "upper_floor_pct": 80,
+    "roof_room": "yes",
+    "shape": "box",
+    "front_faces": "N",
+    "glass_front_pct": 10.0,
+    "glass_back_pct": 10.0,
+    "glass_left_pct": 5.0,
+    "glass_right_pct": 5.0,
+    "glass_type": "single_clear",
+    "walls": "safat",
+    "roof": "safat",
+    "wall_colour": "light",
+    "roof_colour": "light",
+    "shading": "small",
+    "roof_shade": "half",
+    "air_tightness": "typical"
+   },
+   "heat_kwh": {
+    "windows": 20808.60504150391,
+    "walls": 8083.697586059572,
+    "roof": 1326.5360546112063,
+    "floor": 5510.982589721681,
+    "air": 17773.11218261719,
+    "indoor": 12567.956695556644,
+    "total": 66070.8901500702
+   },
+   "options": [
+    {
+     "change": "glass_lowe_solar",
+     "heat_kwh": 54685.70501327516
+    },
+    {
+     "change": "glass_safat_silver",
+     "heat_kwh": 55967.14035034181
+    },
+    {
+     "change": "glass_estidama_double",
+     "heat_kwh": 56412.97220230104
+    },
+    {
+     "change": "air_tight",
+     "heat_kwh": 58437.279825210586
+    },
+    {
+     "change": "glass_double_clear",
+     "heat_kwh": 63284.670619964614
+    },
+    {
+     "change": "walls_estidama",
+     "heat_kwh": 63353.563642501846
+    },
+    {
+     "change": "shading_deep",
+     "heat_kwh": 64081.77594184877
+    },
+    {
+     "change": "roof_shade_full",
+     "heat_kwh": 65211.692228317275
+    },
+    {
+     "change": "roof_estidama",
+     "heat_kwh": 65524.79384422304
+    },
+    {
+     "change": "turn_180",
+     "heat_kwh": 66705.48071861269
+    },
+    {
+     "change": "turn_270",
+     "heat_kwh": 69696.35104179384
+    },
+    {
+     "change": "turn_90",
+     "heat_kwh": 69920.84458351137
+    }
+   ]
+  },
+  {
+   "design": {
+    "location": "dubai",
+    "floor_area_m2": 640.0,
+    "floors": 1,
+    "upper_floor_pct": 100,
+    "roof_room": "yes",
+    "shape": "t",
+    "front_faces": "SW",
+    "glass_front_pct": 25.0,
+    "glass_back_pct": 5.0,
+    "glass_left_pct": 20.0,
+    "glass_right_pct": 5.0,
+    "glass_type": "single_clear",
+    "walls": "none",
+    "roof": "safat",
+    "wall_colour": "dark",
+    "roof_colour": "light",
+    "shading": "deep",
+    "roof_shade": "full",
+    "air_tightness": "leaky"
+   },
+   "heat_kwh": {
+    "windows": 51791.649686548415,
+    "walls": 65871.24032474539,
+    "roof": 5503.946485290756,
+    "floor": 25852.164109318957,
+    "air": 63143.87995419538,
+    "indoor": 30918.505972020925,
+    "total": 243081.38653211982
+   },
+   "options": [
+    {
+     "change": "walls_estidama",
+     "heat_kwh": 190789.85879412273
+    },
+    {
+     "change": "walls_safat",
+     "heat_kwh": 198201.6626577154
+    },
+    {
+     "change": "air_tight",
+     "heat_kwh": 205208.92360133555
+    },
+    {
+     "change": "glass_lowe_solar",
+     "heat_kwh": 217186.05972003142
+    },
+    {
+     "change": "shape_box",
+     "heat_kwh": 218691.61531869692
+    },
+    {
+     "change": "glass_safat_silver",
+     "heat_kwh": 219133.13461288586
+    },
+    {
+     "change": "glass_estidama_double",
+     "heat_kwh": 221645.28142627448
+    },
+    {
+     "change": "air_typical",
+     "heat_kwh": 224103.6677262193
+    },
+    {
+     "change": "walls_light",
+     "heat_kwh": 225989.67459657654
+    },
+    {
+     "change": "glass_double_clear",
+     "heat_kwh": 234556.8534399888
+    },
+    {
+     "change": "front_glass_less",
+     "heat_kwh": 236178.17565539503
+    },
+    {
+     "change": "turn_90",
+     "heat_kwh": 237404.1563211193
+    },
+    {
+     "change": "roof_estidama",
+     "heat_kwh": 240753.3220544537
+    },
+    {
+     "change": "turn_180",
+     "heat_kwh": 240769.01552979747
+    },
+    {
+     "change": "turn_270",
+     "heat_kwh": 245216.8307350216
+    }
+   ]
+  },
+  {
+   "design": {
+    "location": "ras_al_khaimah",
+    "floor_area_m2": 1120.0,
+    "floors": 3,
+    "upper_floor_pct": 100,
+    "roof_room": "yes",
+    "shape": "t",
+    "front_faces": "NE",
+    "glass_front_pct": 20.0,
+    "glass_back_pct": 10.0,
+    "glass_left_pct": 25.0,
+    "glass_right_pct": 5.0,
+    "glass_type": "estidama_double",
+    "walls": "safat",
+    "roof": "safat",
+    "wall_colour": "light",
+    "roof_colour": "dark",
+    "shading": "small",
+    "roof_shade": "none",
+    "air_tightness": "leaky"
+   },
+   "heat_kwh": {
+    "windows": 62775.95642089844,
+    "walls": 22757.429809570312,
+    "roof": 7724.758377075195,
+    "floor": 13046.277770996094,
+    "air": 91777.60498046875,
+    "indoor": 54103.446044921875,
+    "total": 252185.47340393066
+   },
+   "options": [
+    {
+     "change": "air_tight",
+     "heat_kwh": 197125.05645751953
+    },
+    {
+     "change": "air_typical",
+     "heat_kwh": 224599.62280273438
+    },
+    {
+     "change": "shape_box",
+     "heat_kwh": 235596.4833068847
+    },
+    {
+     "change": "glass_lowe_solar",
+     "heat_kwh": 238563.12103271484
+    },
+    {
+     "change": "walls_estidama",
+     "heat_kwh": 243187.32833862305
+    },
+    {
+     "change": "shading_deep",
+     "heat_kwh": 243938.81576538086
+    },
+    {
+     "change": "glass_safat_silver",
+     "heat_kwh": 244982.5993347168
+    },
+    {
+     "change": "turn_270",
+     "heat_kwh": 245694.0810394287
+    },
+    {
+     "change": "front_glass_less",
+     "heat_kwh": 246568.2511138916
+    },
+    {
+     "change": "roof_light",
+     "heat_kwh": 247935.14167785645
+    },
+    {
+     "change": "roof_shade_full",
+     "heat_kwh": 247972.37350463867
+    },
+    {
+     "change": "roof_estidama",
+     "heat_kwh": 248449.83222961426
+    },
+    {
+     "change": "turn_180",
+     "heat_kwh": 248637.5577545166
+    },
+    {
+     "change": "roof_shade_half",
+     "heat_kwh": 250508.88816833496
+    },
+    {
+     "change": "turn_90",
+     "heat_kwh": 256119.21951293945
+    }
+   ]
+  },
+  {
+   "design": {
+    "location": "abu_dhabi",
+    "floor_area_m2": 410.0,
+    "floors": 2,
+    "upper_floor_pct": 100,
+    "roof_room": "yes",
+    "shape": "box",
+    "front_faces": "NW",
+    "glass_front_pct": 15.0,
+    "glass_back_pct": 10.0,
+    "glass_left_pct": 20.0,
+    "glass_right_pct": 10.0,
+    "glass_type": "single_tinted",
+    "walls": "none",
+    "roof": "none",
+    "wall_colour": "light",
+    "roof_colour": "dark",
+    "shading": "none",
+    "roof_shade": "none",
+    "air_tightness": "tight"
+   },
+   "heat_kwh": {
+    "windows": 32443.261337280273,
+    "walls": 36341.93054199219,
+    "roof": 16443.2719039917,
+    "floor": 7771.543712615967,
+    "air": 13559.546012878418,
+    "indoor": 19812.598114013672,
+    "total": 126372.15162277222
+   },
+   "options": [
+    {
+     "change": "walls_estidama",
+     "heat_kwh": 97520.23935317993
+    },
+    {
+     "change": "walls_safat",
+     "heat_kwh": 101513.37884902954
+    },
+    {
+     "change": "roof_estidama",
+     "heat_kwh": 113649.73814487457
+    },
+    {
+     "change": "roof_safat",
+     "heat_kwh": 115548.46614837646
+    },
+    {
+     "change": "glass_lowe_solar",
+     "heat_kwh": 115955.0119972229
+    },
+    {
+     "change": "roof_light",
+     "heat_kwh": 117886.68522834778
+    },
+    {
+     "change": "glass_safat_silver",
+     "heat_kwh": 118691.29560470581
+    },
+    {
+     "change": "roof_shade_full",
+     "heat_kwh": 120469.90270614624
+    },
+    {
+     "change": "glass_estidama_double",
+     "heat_kwh": 120559.53937530518
+    },
+    {
+     "change": "shading_deep",
+     "heat_kwh": 123463.62966537476
+    },
+    {
+     "change": "roof_shade_half",
+     "heat_kwh": 123594.36893463135
+    },
+    {
+     "change": "shading_small",
+     "heat_kwh": 125078.08052062988
+    },
+    {
+     "change": "turn_270",
+     "heat_kwh": 126125.1160812378
+    },
+    {
+     "change": "turn_180",
+     "heat_kwh": 127961.31921768188
+    },
+    {
+     "change": "turn_90",
+     "heat_kwh": 128479.62879180908
+    }
+   ]
+  },
+  {
+   "design": {
+    "location": "dubai",
+    "floor_area_m2": 810.0,
+    "floors": 3,
+    "upper_floor_pct": 100,
+    "roof_room": "none",
+    "shape": "u",
+    "front_faces": "E",
+    "glass_front_pct": 40.0,
+    "glass_back_pct": 20.0,
+    "glass_left_pct": 25.0,
+    "glass_right_pct": 20.0,
+    "glass_type": "safat_silver",
+    "walls": "safat",
+    "roof": "estidama",
+    "wall_colour": "light",
+    "roof_colour": "dark",
+    "shading": "none",
+    "roof_shade": "none",
+    "air_tightness": "leaky"
+   },
+   "heat_kwh": {
+    "windows": 84473.76983642578,
+    "walls": 17975.18892288208,
+    "roof": 2858.7721824645996,
+    "floor": 13790.073566436768,
+    "air": 79745.85090637207,
+    "indoor": 39134.46601867676,
+    "total": 237978.12143325806
+   },
+   "options": [
+    {
+     "change": "air_tight",
+     "heat_kwh": 190170.8577489853
+    },
+    {
+     "change": "air_typical",
+     "heat_kwh": 213974.98809099197
+    },
+    {
+     "change": "shading_deep",
+     "heat_kwh": 221753.94138336182
+    },
+    {
+     "change": "shape_box",
+     "heat_kwh": 223968.29924583435
+    },
+    {
+     "change": "side_glass_less",
+     "heat_kwh": 226666.9232082367
+    },
+    {
+     "change": "glass_lowe_solar",
+     "heat_kwh": 227727.61780500412
+    },
+    {
+     "change": "back_glass_less",
+     "heat_kwh": 228275.0879073143
+    },
+    {
+     "change": "front_glass_less",
+     "heat_kwh": 230016.63742303848
+    },
+    {
+     "change": "shading_small",
+     "heat_kwh": 230042.12604761124
+    },
+    {
+     "change": "walls_estidama",
+     "heat_kwh": 230551.63377285004
+    },
+    {
+     "change": "turn_270",
+     "heat_kwh": 231614.94783639908
+    },
+    {
+     "change": "roof_shade_full",
+     "heat_kwh": 235117.21509218216
+    },
+    {
+     "change": "turn_180",
+     "heat_kwh": 235812.10764169693
+    },
+    {
+     "change": "roof_shade_half",
+     "heat_kwh": 236837.80462503433
+    },
+    {
+     "change": "roof_light",
+     "heat_kwh": 236855.70251226425
+    },
+    {
+     "change": "turn_90",
+     "heat_kwh": 239901.18624687195
+    }
+   ]
+  },
+  {
+   "design": {
+    "location": "al_ain",
+    "floor_area_m2": 400.0,
+    "floors": 1,
+    "upper_floor_pct": 100,
+    "roof_room": "none",
+    "shape": "z",
+    "front_faces": "N",
+    "glass_front_pct": 40.0,
+    "glass_back_pct": 20.0,
+    "glass_left_pct": 5.0,
+    "glass_right_pct": 20.0,
+    "glass_type": "safat_silver",
+    "walls": "none",
+    "roof": "none",
+    "wall_colour": "dark",
+    "roof_colour": "light",
+    "shading": "none",
+    "roof_shade": "none",
+    "air_tightness": "leaky"
+   },
+   "heat_kwh": {
+    "windows": 23156.130981445312,
+    "walls": 42233.56018066406,
+    "roof": 13132.807922363281,
+    "floor": 12013.246154785156,
+    "air": 22189.065551757812,
+    "indoor": 19326.23748779297,
+    "total": 132051.0482788086
+   },
+   "options": [
+    {
+     "change": "walls_estidama",
+     "heat_kwh": 99494.57626342773
+    },
+    {
+     "change": "walls_safat",
+     "heat_kwh": 104217.90771484375
+    },
+    {
+     "change": "shape_box",
+     "heat_kwh": 117467.19741821289
+    },
+    {
+     "change": "air_tight",
+     "heat_kwh": 118283.15505981445
+    },
+    {
+     "change": "walls_light",
+     "heat_kwh": 120670.85952758789
+    },
+    {
+     "change": "roof_estidama",
+     "heat_kwh": 121402.50244140625
+    },
+    {
+     "change": "roof_safat",
+     "heat_kwh": 122707.66735076904
+    },
+    {
+     "change": "air_typical",
+     "heat_kwh": 125108.19091796875
+    },
+    {
+     "change": "shading_deep",
+     "heat_kwh": 129013.8687133789
+    },
+    {
+     "change": "turn_90",
+     "heat_kwh": 129706.69784545898
+    },
+    {
+     "change": "glass_lowe_solar",
+     "heat_kwh": 129974.96490478516
+    },
+    {
+     "change": "back_glass_less",
+     "heat_kwh": 130526.55334472656
+    },
+    {
+     "change": "shading_small",
+     "heat_kwh": 130652.02102661133
+    },
+    {
+     "change": "front_glass_less",
+     "heat_kwh": 131983.07876586914
+    },
+    {
+     "change": "turn_270",
+     "heat_kwh": 132386.64169311523
+    },
+    {
+     "change": "turn_180",
+     "heat_kwh": 132715.2557373047
+    },
+    {
+     "change": "roof_shade_half",
+     "heat_kwh": 133414.72625732422
+    },
+    {
+     "change": "roof_shade_full",
+     "heat_kwh": 134202.96936035156
+    }
+   ]
+  }
+ ]
+}

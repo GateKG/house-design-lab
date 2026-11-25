@@ -5,6 +5,7 @@ from collections import Counter
 
 import pytest
 
+from hdl import config
 from hdl import design as dz
 from hdl.sim import population as P
 from hdl.sim import testset as ts
@@ -154,3 +155,31 @@ def test_packed_results_read_back_the_same_and_pack_identically(tmp_path):
     assert packed["v001__base"]["cooling_kwh"] == 3.0
     (tmp_path / "runs.jsonl").unlink()
     assert results_file(tmp_path).name == "runs.jsonl.gz"
+
+
+def test_the_training_plan_drops_every_villa_and_change_of_the_test_plan(monkeypatch):
+    small = {"n": 12, "seed": 3, "minimum_per_zone": 0, "mode": "realistic", "pairs": 12, "prefix": "v"}
+    monkeypatch.setitem(ts.SETS, "test", small)
+    key = lambda r: json.dumps(r["design"], sort_keys=True)  # noqa: E731
+    test = {key(r) for r in ts.plan_set("test")}  # every villa with all its changes
+    monkeypatch.setitem(ts.SETS, "train", small | {"prefix": "t", "pairs": 4})  # the very same villas
+    assert ts.plan_set("train") == []
+    monkeypatch.setitem(ts.SETS, "train", small | {"seed": 4, "prefix": "t", "pairs": 4})  # other villas
+    train = ts.plan_set("train")
+    assert train and test.isdisjoint(key(r) for r in train)
+
+
+def test_no_villa_or_change_is_in_both_committed_sets():
+    def keys(folder):
+        return {json.dumps(r["design"], sort_keys=True) for r in ts.read_results(folder / "runs.jsonl.gz").values()}
+
+    assert keys(config.DATA_DIR / "uae_trainset").isdisjoint(keys(config.DATA_DIR / "uae_testset"))
+
+
+def test_the_committed_run_files_match_their_manifests():
+    for name in ("uae_testset", "uae_trainset"):
+        folder = config.DATA_DIR / name
+        manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+        packed = folder / manifest["packed_file"]
+        assert ts.sha256(packed) == manifest["packed_sha256"], name
+        assert len(ts.read_results(packed)) == manifest["packed_runs"] == manifest["n_runs_recorded"], name

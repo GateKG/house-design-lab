@@ -16,29 +16,36 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  quality-gate:
-    # the accuracy check the proposal promised: no deploy unless the shipped model's scores clear the floors
+  tests:
+    # no deploy unless every Python test passes, including the quality gate (tests/test_quality_gate.py),
+    # which scores the shipped model files on the test villas and checks them against floors
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.10"
       - run: uv sync --locked
-      - run: uv run pytest tests/test_quality_gate.py tests/test_serve.py
+      - run: uv run hdl data
+      - run: uv run pytest
 
   build:
-    needs: quality-gate
+    needs: tests
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: web
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
       - run: npm test
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3

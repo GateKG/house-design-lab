@@ -125,3 +125,48 @@ def test_http_round_trip(model):
     finally:
         server.should_exit = True
         thread.join(timeout=10)
+
+
+def test_a_large_body_is_refused_even_without_a_declared_length(client):
+    def chunks():  # a streamed (chunked) body declares no Content-Length
+        yield b'{"design": {}, "pad": "'
+        for _ in range(10):
+            yield b"x" * 10_000
+        yield b'"}'
+
+    r = client.post("/predict", content=chunks(), headers={"Content-Type": "application/json"})
+    assert r.status_code == 413 and r.json()["detail"]["error"] == "The request is too large."
+
+
+def test_body_errors_have_the_documented_shape(client):
+    r = client.post("/predict", content=b"not json", headers={"Content-Type": "application/json"})
+    assert r.status_code == 422 and set(r.json()["detail"]) == {"error", "field", "detail"}
+    r = client.post("/predict", json={"villa": {}})
+    assert r.status_code == 422 and r.json()["detail"]["field"] == "design"
+
+
+def test_the_openapi_contract_carries_the_design_schema_and_typed_answers(client):
+    doc = client.get("/openapi.json").json()
+    parts = doc["components"]["schemas"]
+    assert parts["DesignRequest"]["properties"]["design"] == {"$ref": "#/components/schemas/Design"}
+    assert parts["Design"]["properties"].keys() == defaults().keys()
+    predict = doc["paths"]["/predict"]["post"]["responses"]
+    assert predict["200"]["content"]["application/json"]["schema"] == {"$ref": "#/components/schemas/Prediction"}
+    assert {"413", "422"} <= set(predict)
+    assert predict["422"]["content"]["application/json"]["schema"] == {"$ref": "#/components/schemas/ErrorBody"}
+
+
+def test_health_reports_the_fingerprints_of_the_files_it_serves(client, model):
+    meta = json.loads((model.folder / "model.json").read_text(encoding="utf-8"))
+    assert client.get("/health").json()["model_files_sha256"] == meta.get("release", {}).get("onnx_sha256")
+
+
+def test_serving_loads_no_training_libraries():
+    import subprocess
+    import sys
+
+    code = "import sys, hdl.serve; print(sorted(m for m in {} if m in sys.modules))".format(
+        ("duckdb", "lightgbm", "mlflow", "optuna", "sklearn", "onnxmltools", "scipy")
+    )
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
+    assert out.stdout.strip() == "[]"

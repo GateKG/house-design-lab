@@ -55,5 +55,8 @@
  "n_runs_recorded": 59982,
  "n_runs_ok": 59982,
  "n_runs_qa_passed": 59961,
- "results_sha256": "5d599c67f1bbe807259b5aab1d8a7b67d7ac274b8c255e4f8de522482e3824d9"
+ "results_sha256": "5d599c67f1bbe807259b5aab1d8a7b67d7ac274b8c255e4f8de522482e3824d9",
+ "packed_file": "runs.jsonl.gz",
+ "packed_runs": 59982,
+ "packed_sha256": "17e1e72a9c795e916556493902219b5b57c118d16782b3dc3ff2c497863144e6"
 }

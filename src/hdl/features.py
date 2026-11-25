@@ -8,15 +8,6 @@ insulation, colours, air-tightness, ducts, thermostat, occupancy and climate. Si
 from __future__ import annotations
 
 ELEMENTS = ["windows", "walls", "roof", "floor", "air", "ducts", "indoor"]
-ELEMENT_LABELS = {
-    "windows": "Windows",
-    "walls": "Walls and doors",
-    "roof": "Roof / ceiling",
-    "floor": "Floor / foundation",
-    "air": "Air leaks and ventilation",
-    "ducts": "Ducts",
-    "indoor": "Indoor heat (people, lights, appliances)",
-}
 # ResStock component loads (kWh of cooling heat) that make up each element
 ELEMENT_COMPONENTS = {
     "windows": ["windows_solar", "windows_conduction", "skylights_solar", "skylights_conduction"],

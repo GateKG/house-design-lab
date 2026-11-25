@@ -453,6 +453,21 @@ def _cmd_web_fixtures(args: argparse.Namespace) -> None:
     ]
     write_json(data / "golden.json", {"cases": cases})
     print(f"Wrote web/src/data/climate.json ({len(available)} locations) and golden.json ({len(cases)} designs)")
+    from .serve import Model, model_dir
+
+    if (model_dir() / "inputs.json").exists():  # the API's ranking, which the website's ranking must match
+        model = Model()
+        ranked = []
+        for d in designs[:12]:
+            changed = variants(d)
+            heats = model.heat([d] + [v for _, v in changed])
+            options = [
+                {"change": c["id"], "heat_kwh": h["total"]} for (c, _), h in zip(changed, heats[1:], strict=True)
+            ]
+            options.sort(key=lambda o: o["heat_kwh"])
+            ranked.append({"design": d, "heat_kwh": heats[0], "options": options})
+        write_json(data / "rank_golden.json", {"model_files_sha256": model.files_sha256, "cases": ranked})
+        print(f"Wrote web/src/data/rank_golden.json (the API's ranking of {len(ranked)} designs)")
 
 
 def build_parser() -> argparse.ArgumentParser:

@@ -35,12 +35,6 @@
    "bytes": 1885433,
    "rows": 55098,
    "sha256": "b1c5803eba629fac57fbebf9f19537d68ff83e8412cab2f535ac771b6173fd8a"
-  },
-  {
-   "path": "data/source/uci_energy_efficiency.csv",
-   "bytes": 41791,
-   "rows": 768,
-   "sha256": "614b2ce32e9d7d1545b0ee6348d6a29e9380a90946d72e3519be8ae392ea2303"
   }
  ]
 }

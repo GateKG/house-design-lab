@@ -6,23 +6,15 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = "MIT"
 authors = [{ name = "Ghaith Al Mehairbi" }]
+# What serving the model needs (the API and its Docker image). Building the data, simulating, training and
+# evaluating need the "train" group as well; `uv sync` installs it by default (see [tool.uv]).
 dependencies = [
-    "duckdb>=1.1",
     "fastapi>=0.115",
     "jsonschema>=4.23",
-    "lightgbm>=4.5",
-    "matplotlib>=3.9",
-    "mlflow>=3.0",
     "numpy>=2.0",
-    "onnx>=1.17",
-    "onnxmltools>=1.13",
     "onnxruntime>=1.20",
-    "openpyxl>=3.1",
-    "optuna>=4.0",
     "pandas>=2.2",
-    "pyarrow>=17",
-    "requests>=2.32",
-    "scikit-learn>=1.5",
+    "pydantic>=2.9",
     "uvicorn>=0.32",
 ]
 
@@ -30,12 +22,31 @@ dependencies = [
 hdl = "hdl.cli:main"
 
 [dependency-groups]
+train = [
+    "duckdb>=1.1",
+    "lightgbm>=4.5",
+    "mlflow>=3.0",
+    "onnx>=1.17",
+    "onnxmltools>=1.13",
+    "openpyxl>=3.1",
+    "optuna>=4.0",
+    "pyarrow>=17",
+    "requests>=2.32",
+    "scikit-learn>=1.5",
+    "scipy>=1.14",
+    "threadpoolctl>=3.5",
+]
 dev = [
     "httpx>=0.27",
+    "mypy>=1.13",
+    "pandas-stubs>=3.1.0.261029",
     "pytest>=8.3",
     "pytest-cov>=6.0",
     "ruff>=0.8",
 ]
+
+[tool.uv]
+default-groups = ["dev", "train"]
 
 [build-system]
 requires = ["hatchling>=1.25"]

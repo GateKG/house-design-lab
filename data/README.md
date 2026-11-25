@@ -2,8 +2,8 @@
 
 Every file the project uses, where it comes from, its version and licence. SHA-256 fingerprints and
 row counts of the source extracts and model tables are in [`manifest.json`](manifest.json), written by
-`uv run hdl data`; each UAE simulation set's own `manifest.json` fingerprints its results, weather files
-and design days.
+`uv run hdl data`. Each UAE simulation set's own `manifest.json` fingerprints its weather files, usage file
+and design days, and the committed `runs.jsonl.gz` itself (`packed_sha256`, checked by a test).
 
 | Folder | What | Committed |
 |---|---|---|
@@ -21,7 +21,7 @@ and design days.
 |---|---|---|
 | `uae_usage.json` | How a villa is used in every simulation: 9 people per 365 m2, lighting 6.8 W/m2, appliances 5.4 W/m2, hourly profiles, 22 C thermostat | Akin, Nwagwu, Heeren & Hertwich (2023), UAE residential archetypes, Zenodo DOI 10.5281/zenodo.7907754 (CC BY 4.0) |
 | `uae_villa_population.json` | Villas by emirate and building period; Abu Dhabi buildings by region; the seven climate zones | Same study (6_UAE_Stock.xlsx); Statistics Centre Abu Dhabi, Real Estate 2024 (revised Census 2023), <https://census.scad.gov.ae/home/realestate> |
-| `abu_dhabi_villa_footprints.csv` | 64,530 villa-sized building outlines (120-600 m2): area, corners, compactness, plan shape | Derived from Microsoft Global ML Building Footprints (release 2026-02-03), ODbL 1.0; this derived table is shared under ODbL |
+| `abu_dhabi_villa_footprints.csv` | 64,530 machine-traced outlines of villa-sized buildings (120-600 m2): area, corners, compactness, plan shape | Derived from Microsoft Global ML Building Footprints (release 2026-02-03), ODbL 1.0 (share-alike); this derived table is shared under ODbL 1.0 |
 | `uae_electricity_tariffs.csv` | Residential tariffs of the four UAE utilities | The utilities' own tariff pages (URLs in the file) |
 
 ## Source extracts (`source/`)
@@ -31,8 +31,10 @@ and design days.
 | `resstock_component_loads_hot.parquet` | 55,013 homes | NREL ResStock, "Annual Baseline Results with Component Loads" (OEDI submission 5959, ResStock v3.0.0, typical-year TMY3 weather): <https://data.openei.org/submissions/5959> | CC BY 4.0 |
 | `resstock_hot_sfd.parquet` | 57,742 homes | NREL ResStock 2025 Release 1, 2018 weather (`resstock_amy2018_release_1`), baseline annual results | CC BY 4.0 |
 | `resstock_upgrades_AZ.parquet` | 55,098 rows | Same release: Arizona homes re-simulated with each upgrade | CC BY 4.0 |
-| `uci_energy_efficiency.csv` | 768 buildings | Tsanas & Xifara (2012), UCI Energy Efficiency, DOI 10.24432/C51307 | CC BY 4.0 |
 | `egypt_energy_consumption_dataset.xlsx` | 12,000 runs | Elbeltagi et al., synthetic residential energy dataset for hot-arid Egypt, Zenodo DOI 10.5281/zenodo.13622940 (v1, 2024) | CC BY 4.0 |
+
+The proposal also named the UCI Energy Efficiency buildings (Tsanas & Xifara, 2012). They are 768 simulated
+non-residential shapes, not villas, so they were dropped and are no longer in the repository.
 
 All ResStock extracts keep the same homes: single-family detached, occupied, cooled, fully conditioned,
 in the hottest US climate zones (IECC 1A, 2A, 2B, 3B). `hot_core` marks the 53,038 homes used for
@@ -62,7 +64,8 @@ on both sides.
 - `az_upgrades.parquet`: one row per Arizona home and single upgrade that applies: heat before and after.
 
 The build is SQL (DuckDB, `src/hdl/data/build.py`), runs in seconds, and gives byte-identical files on
-every run. Data checks (`src/hdl/data/checks.py`) stop the build if the tables break the checklist:
+every run (`tests/test_data_build.py`). This applies to the US tables; the UAE simulation sets below are
+made by the simulator, not by SQL. Data checks (`src/hdl/data/checks.py`) stop the build if the tables break the checklist:
 shape, types, missing values, duplicates, ranges, categories, leakage, plus physics checks (results in
 `results/data_checks.json`).
 
@@ -93,12 +96,15 @@ differently on purpose (`src/hdl/sim/population.py`):
 All seven zones are simulated. Al Dhafra (2.3% of the stock) uses the Al Hamra station's hourly
 weather and Abu Dhabi's published design day, because Al Hamra has none (see `weather/README.md`).
 
-No test villa, nor any of its changes, appears in the training set. Within the training set, 20% of the
-villas (with their pairs) are held out as a validation set for tuning, so the test set is used once, for
-the final scores. Files in each folder: `designs.json` (the villas), `runs.jsonl.gz` (one line per run: the
-design, heat by element, totals, peaks, quality checks; `uv run hdl pack-runs` writes it from the
-working file `runs.jsonl`), `manifest.json` (seed, villas per zone, versions,
-weather and usage checksums, counts). Every run is quality-checked: no EnergyPlus errors, heat breakdown
+No test villa, nor any of its changes, appears in the training set (`tests/test_testset.py` checks the
+plan and the committed files). Within the training set, 20% of the villas (with their pairs) are held out
+as validation villas for tuning and model choices. The test set is never used to train, tune or choose a
+model; it is scored once per model release: 878 villas for the first release, all 925 after Al Dhafra was
+added, and again for the release that follows the audit fixes (`hdl score-uae-model`). Files in each
+folder: `designs.json` (the villas), `runs.jsonl.gz` (one line per run: the design, heat by element,
+totals, peaks, quality checks; `uv run hdl pack-runs` writes it from the working file `runs.jsonl` and
+records its SHA-256 in the manifest), `manifest.json` (seed, villas per zone, versions, weather, usage
+and design-day checksums, counts). Every run is quality-checked: no EnergyPlus errors, heat breakdown
 adding up to the heat removed within 3%, a plausible heat per m2 and a design-day peak (the AC-size
 target). All 14,952 test runs pass; 21 of the 59,982 training runs miss the 3% check and are left out. Released under CC BY 4.0.
 
