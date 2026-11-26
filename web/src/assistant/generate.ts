@@ -2,8 +2,9 @@
 // third success criterion: F1 >= 0.90). A seeded random villa is described with 2-5 of its settings in
 // varied everyday wording, sometimes followed by a question. The wording lists below were written by the
 // same author shortly after the word-matching rules and reuse some of their place names and phrasings, so a
-// high score here mainly shows the rules cover their own vocabulary; the hand-written held-out messages in
-// cases.json are the fairer test. The rules were not adjusted to this set afterwards.
+// high score here mainly shows the rules cover their own vocabulary. The 20 hand-written messages in cases.json
+// are harder, but they were written with the first rules, so neither set is a clean test. The rules were not
+// adjusted to this set afterwards.
 import type { Case } from "./evaluate";
 
 /** Small seeded random generator (mulberry32), so the set is the same on every machine. */

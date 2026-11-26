@@ -1,8 +1,9 @@
 """EnergyPlus batches of UAE villas: the test set and the training set.
 
 Both sets come from the UAE villa population in `population.py`, with different random seeds (see SETS).
-- Test set (925 villas sampled like the real villa stock, at least 30 per region): each villa plus every
-  single change that fits it, so the true best change is known. Used only to test models.
+- Test set (925 villas whose region, age, plan shape and size follow the real villa stock, at least 30 per
+  region; floors, glass, facing and colours are assumed or random): each villa plus every single change
+  that fits it, so the true best change is known. Used only to test models.
 - Training set (20,000 villas spread evenly over the options and regions): one run per villa, plus every
   single change for the first 2,840 villas. No test villa or changed version of one is in it.
 
@@ -219,6 +220,21 @@ def design_day_sha256(location: str) -> str:
     return hashlib.sha256(design_day.cooling_design_day(location).encode("utf-8")).hexdigest()
 
 
+def require_energyplus() -> None:
+    """Stop with a clear message before any run when EnergyPlus is not configured or not found (otherwise every
+    run would be recorded as failed)."""
+    try:
+        config.energyplus_exe()
+    except RuntimeError as ex:
+        raise SystemExit(f"{ex} No run was started.") from None
+
+
+def _log_failure(rec: dict, failed: int, log) -> None:
+    """Say why a run failed, for the first three failures of a batch (each record keeps its own `error`)."""
+    if not rec["ok"] and failed <= 3:
+        log(f"  {rec['run_id']} failed: {rec['error'][-300:]}", flush=True)
+
+
 def run_set(
     kind: str,
     out_dir: Path,
@@ -270,6 +286,8 @@ def run_set(
     todo = [r for r in runs if r["run_id"] not in skip and r["design"]["location"] not in missing]
     if missing:
         log(f"Deferred until their weather files are added: {', '.join(missing)} ({len(deferred)} runs)")
+    if todo:
+        require_energyplus()
     log(
         f"{kind} set: {len(runs)} runs for {len(designs)} villas; {already} already done; "
         f"{len(todo)} to run now with {workers} workers"
@@ -303,6 +321,7 @@ def run_set(
             fh.write(json.dumps(rec) + "\n")
             fh.flush()
             failed += not rec["ok"]
+            _log_failure(rec, failed, log)
             if k % 50 == 0 or k == len(todo):
                 rate = k / max(time.time() - t0, 1e-9) * 3600.0
                 eta_h = (len(todo) - k) / max(rate, 1e-9)

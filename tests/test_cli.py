@@ -59,3 +59,11 @@ def test_an_unknown_command_is_refused():
 def test_the_command_starts_as_a_program():
     out = subprocess.run([sys.executable, "-m", "hdl.cli", "--help"], capture_output=True, text=True, check=True)
     assert "score-uae-model" in out.stdout and "train-uae-model" in out.stdout
+
+
+def test_sim_ends_with_an_error_when_runs_failed(monkeypatch, tmp_path):
+    from hdl.sim import testset
+
+    monkeypatch.setattr(testset, "run_set", lambda *a, **k: {"n_runs_recorded": 3, "n_runs_ok": 2})
+    with pytest.raises(SystemExit, match="1 runs failed"):
+        cli.main(["sim", "--set", "test", "--out", str(tmp_path)])

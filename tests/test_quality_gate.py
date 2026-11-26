@@ -30,7 +30,7 @@ FLOORS = {
     "top3": 0.98,  # best change in the model's top three; measured 1.0 (proposal: 0.95)
     "ac_within_half_ton": 0.98,  # measured about 0.997
     "assistant_generated_f1": 0.95,  # measured 0.975 (proposal: 0.90)
-    "assistant_held_out_f1": 0.90,  # measured 0.947
+    "assistant_hand_written_f1": 0.90,  # measured 0.947 on 20 messages written with the rules (not a clean test)
 }
 
 
@@ -95,4 +95,4 @@ def test_the_ac_size_is_within_half_a_ton(rescored):
 def test_the_assistant_reads_descriptions_well_enough():
     scores = json.loads(ASSISTANT.read_text(encoding="utf-8"))
     assert scores["generated"]["fieldF1"] >= FLOORS["assistant_generated_f1"]
-    assert scores["heldout"]["fieldF1"] >= FLOORS["assistant_held_out_f1"]
+    assert scores["heldout"]["fieldF1"] >= FLOORS["assistant_hand_written_f1"]

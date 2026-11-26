@@ -1,8 +1,9 @@
 """Which design changes matter most for heat in UAE villas: straight from the simulations, not the model.
 
-Uses the test set: villas sampled like the real UAE villa stock, each simulated as built and with every
-single change that fits it. For each change: the median cut in yearly heat, its spread, and how often it
-is the best change for a villa. For each heat element: its median share of the heat, overall and by region.
+Uses the test set: villas whose region, age, plan shape and size follow the real UAE villa stock (other
+choices assumed or random), each simulated as built and with every single change that fits it. For each
+change: the median cut in yearly heat, its spread, and how often it is the best change for a villa. For each
+heat element: its median share of the heat, overall and by region.
 """
 
 from __future__ import annotations

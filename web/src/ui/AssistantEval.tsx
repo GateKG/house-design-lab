@@ -17,7 +17,7 @@ const sets: Record<SetName, Case[]> = { generated: generateCases(), dev: labelle
 const SET_NAMES: [SetName, string][] = [
   ["generated", "generated"],
   ["dev", "dev"],
-  ["heldout", "held-out"],
+  ["heldout", "hand-written"],
 ];
 
 function Table({ results }: { results: Results }) {
@@ -151,8 +151,9 @@ export function AssistantEval() {
       <h1>Assistant scores</h1>
       <p className="muted">
         300 generated owner messages (src/assistant/generate.ts, fingerprint {fingerprint(sets.generated)}) and hand-written ones
-        (src/assistant/cases.json). The dev set guided the word-matching rules and the AI prompt; the generated and held-out sets did
-        not.
+        (src/assistant/cases.json). The dev set guided the word-matching rules and the AI prompt. The 20 hand-written messages
+        were written with the first rules, and some rule words appear only in them, so they are development data too; the
+        generated set reuses some rule wording. None of the three is a clean test.
       </p>
       <Table results={results} />
       <p>

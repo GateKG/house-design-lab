@@ -35,6 +35,12 @@ def _cmd_sim(args: argparse.Namespace) -> None:
     with _KeepAwake():
         manifest = run_set(args.set, out, args.workers, args.max_villas, args.retry_failed, args.only_available)
     print(json.dumps(manifest, indent=1))
+    failed = manifest["n_runs_recorded"] - manifest["n_runs_ok"]
+    if failed:
+        raise SystemExit(
+            f"{failed} runs failed (each record's 'error' field says why, in {out / 'runs.jsonl'}); "
+            "fix the cause and run again with --retry-failed"
+        )
 
 
 def _cmd_data(args: argparse.Namespace) -> None:
@@ -77,6 +83,15 @@ def _write_result(name: str, payload: dict) -> Path:
     return path
 
 
+def _us_threads() -> int:
+    """CPU threads the US models train with (HDL_THREADS, else all), recorded with their results: LightGBM's
+    sums, and so its last digits, can depend on the thread count."""
+    from .models.heat_model import PARAMS
+
+    n = int(PARAMS["n_jobs"])
+    return n if n > 0 else (os.cpu_count() or 1)
+
+
 def _cmd_evaluate_us(args: argparse.Namespace) -> None:
     import pandas as pd
 
@@ -89,7 +104,7 @@ def _cmd_evaluate_us(args: argparse.Namespace) -> None:
         for key, val in res["summary"].items():
             t.metrics({f"{key}_mean": val["mean"], f"{key}_std": val["std"]})
         res["mlflow_run_id"] = t.run_id
-    res["git_commit"] = t.git_commit
+    res["git_commit"], res["threads"] = t.git_commit, _us_threads()
     path = _write_result("us_breakdown", res)
     s = res["summary"]
     print(
@@ -115,7 +130,7 @@ def _cmd_evaluate_us_ranking(args: argparse.Namespace) -> None:
         res = us_ranking.run(base, ups)
         t.metrics(res)
         res["mlflow_run_id"] = t.run_id
-    res["git_commit"] = t.git_commit
+    res["git_commit"], res["threads"] = t.git_commit, _us_threads()
     path = _write_result("us_ranking", res)
     print(
         f"Target 3: best upgrade in the model's top 3 for {res['target3_top3_hit']:.1%} of {res['homes']:,} homes "
@@ -520,7 +535,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--set",
         choices=["test", "train"],
         required=True,
-        help="test: 925 villas sampled like the UAE stock, with every change; train: 20,000 villas, pairs for 2,840",
+        help="test: 925 villas following the UAE stock by region, age, shape and size; train: 20,000 villas",
     )
     sim.add_argument(
         "--workers",

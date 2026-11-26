@@ -183,3 +183,37 @@ def test_the_committed_run_files_match_their_manifests():
         packed = folder / manifest["packed_file"]
         assert ts.sha256(packed) == manifest["packed_sha256"], name
         assert len(ts.read_results(packed)) == manifest["packed_runs"] == manifest["n_runs_recorded"], name
+
+
+def test_a_batch_stops_before_any_run_when_energyplus_is_missing(monkeypatch, tmp_path):
+    from hdl import weather
+
+    run = {"run_id": "v000__base", "villa_id": "v000", "change_id": None, "design": dz.defaults(), "period": None}
+    monkeypatch.setattr(ts, "plan_set", lambda kind: [dict(run)])
+    monkeypatch.setattr(weather, "available", lambda zone: True)
+    monkeypatch.setattr(ts, "design_day_sha256", lambda zone: "x")
+
+    def missing():
+        raise RuntimeError("EnergyPlus is not configured: set HDL_ENERGYPLUS_DIR (see .env.example).")
+
+    monkeypatch.setattr(config, "energyplus_exe", missing)
+    with pytest.raises(SystemExit, match="EnergyPlus is not configured.*No run was started"):
+        ts.run_set("test", tmp_path, workers=1)
+    assert not (tmp_path / "runs.jsonl").exists()
+
+
+def test_a_run_that_hangs_is_stopped_and_recorded_as_failed(monkeypatch, tmp_path):
+    import subprocess
+
+    from hdl.sim import runner
+
+    monkeypatch.setattr(config, "energyplus_exe", lambda: tmp_path / "energyplus")
+    monkeypatch.setattr(config, "runs_dir", lambda: tmp_path)
+
+    def hangs(cmd, **kwargs):
+        raise subprocess.TimeoutExpired(cmd, kwargs["timeout"])
+
+    monkeypatch.setattr(runner.subprocess, "run", hangs)
+    rec = ts.simulate({"run_id": "hangs", "villa_id": "v", "change_id": None, "design": dz.defaults()})
+    assert not rec["ok"] and not rec["qa_passed"]
+    assert f"did not finish within {runner.RUN_TIMEOUT_S} s" in rec["error"]

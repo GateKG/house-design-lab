@@ -182,3 +182,40 @@ def test_scoring_refuses_files_that_differ_from_the_release_record(tmp_path):
         f.write(b"\0")
     with pytest.raises(ValueError, match="heat_roof_m2.onnx"):
         S.verify_files(tmp_path)
+
+
+def test_an_unseen_shape_keeps_each_villa_with_all_its_change_runs():
+    """The change that rebuilds the plan as a compact box has another shape, but it is one of the villa's options
+    (and often its best one), so it must stay in that villa's ranking."""
+    h, box = dz.defaults() | {"shape": "h"}, dz.defaults() | {"shape": "box"}
+    runs = pd.DataFrame(
+        [
+            {"villa_id": "v1", "change_id": "base", "design": h},
+            {"villa_id": "v1", "change_id": "shape_box", "design": box},
+            {"villa_id": "v1", "change_id": "turn_90", "design": h},
+            {"villa_id": "v2", "change_id": "base", "design": box},
+            {"villa_id": "v2", "change_id": "turn_90", "design": box},
+        ]
+    )
+    part = E.villas_of_shape(runs, "h")
+    assert list(part.change_id) == ["base", "shape_box", "turn_90"]
+    assert set(part.villa_id) == {"v1"}
+
+
+def test_the_free_change_loss_is_given_over_all_villas_and_over_wrong_picks_only():
+    from hdl.evaluation.uae_scores import ranking
+
+    true = {"turn_90": 4.0, "turn_180": 3.0, "turn_270": 2.0, "front_glass_less": 1.0}  # kWh cut by each change
+    rows = []
+    for v in range(10):
+        pred = true | {"turn_180": 5.0} if v < 2 else true  # two villas: the second-best change is picked first
+        rows.append({"villa_id": f"v{v}", "change_id": "base", "heat_total": 100.0, "pred_total": 100.0})
+        rows += [
+            {"villa_id": f"v{v}", "change_id": c, "heat_total": 100.0 - true[c], "pred_total": 100.0 - pred[c]}
+            for c in true
+        ]
+    free = ranking(pd.DataFrame(rows))["free_changes"]
+    assert free["villas"] == 10 and free["wrong_first_picks"] == 2
+    assert free["loss_all_villas_median_pp"] == 0.0
+    assert free["loss_wrong_picks_median_pp"] == pytest.approx(1.0)  # a 3% cut instead of 4%
+    assert free["loss_max_pp"] == pytest.approx(1.0)

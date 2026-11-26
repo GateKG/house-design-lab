@@ -47,8 +47,9 @@ describe("labelled owner messages", () => {
     expect(s.failures.map((f) => f.text)).toEqual([]);
   });
 
-  test("word matching on held-out messages stays at or above its first measured score", async () => {
-    // Measured once when the held-out set was written; a regression gate, not a tuning target.
+  test("word matching on the 20 hand-written messages stays at or above its first measured score", async () => {
+    // Measured once when these messages were written; a regression gate. They were written with the first rules,
+    // so this is not a clean test of new wording.
     const s = await score(sets.heldout, parseRules);
     expect(s.fieldRecall).toBeGreaterThanOrEqual(0.75);
     expect(s.fieldPrecision).toBeGreaterThanOrEqual(0.75);

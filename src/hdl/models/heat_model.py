@@ -7,7 +7,6 @@ the browser's ONNX files) encodes inputs with the same function (`hdl.models.enc
 from __future__ import annotations
 
 import json
-import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -16,6 +15,7 @@ import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
+from .. import config
 from ..features import CATEGORICAL, ELEMENTS, NUMERIC, TARGET_TOTAL
 from .encoding import encode
 
@@ -29,7 +29,7 @@ PARAMS: dict[str, Any] = {
     "colsample_bytree": 0.8,
     "reg_lambda": 1.0,
     "verbose": -1,
-    "n_jobs": int(os.environ.get("HDL_THREADS", "-1")),  # set HDL_THREADS to leave cores free
+    "n_jobs": int(config.setting("HDL_THREADS") or "-1"),  # set HDL_THREADS (environment or .env) to leave cores free
 }
 
 

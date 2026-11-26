@@ -6,9 +6,10 @@ The test villas are never used here: `hdl score-uae-model` scores the shipped ON
 Training data: `data/uae_trainset/` (20,000 balanced villas; 2,840 of them also with every single change).
 1. 20% of the training villas, each with all its change runs, are held out as validation villas.
 2. `hdl tune-uae-model`: LightGBM and a challenger (scikit-learn HistGradientBoosting) get the same budget of
-   tuning trials, judged on the validation villas' yearly heat. Both get the same inputs (plan shape and
-   location as categories) and the same targets (heat per m2 of each element, summed into the total), with no
-   early stopping. The chosen LightGBM settings are written to configs/uae_model.json.
+   tuning trials, judged on the validation villas' yearly heat. Both get the same inputs and the same targets
+   (heat per m2 of each element, summed into the total), with no early stopping. Plan shape and location are
+   number codes (models/encoding.py); HistGradientBoosting is told they are categories, LightGBM splits them
+   as numbers, as the shipped model does. The chosen LightGBM settings are written to configs/uae_model.json.
 3. `hdl train-uae-model` reads that file: validation scores; a learning curve from 500 villas to all of them;
    the effect of the before/after pairs (the same villas with and without their change runs); the sum of the
    element models against one model of the total; then the final model on every training villa, its ONNX
@@ -297,12 +298,22 @@ def release(model: HeatModel, peak: HeatModel, train_df: pd.DataFrame, folder: P
     return parity
 
 
+def villas_of_shape(runs: pd.DataFrame, shape: str) -> pd.DataFrame:
+    """Every run of the villas whose own plan (their base run) has `shape`, change runs included, also the
+    change that rebuilds the plan as a compact box (its run has another shape, but it is one of that villa's
+    options and can be its best change)."""
+    base = runs[runs.change_id == "base"]
+    villas = set(base.villa_id[base["design"].map(lambda d: d["shape"] == shape)])
+    return runs[runs.villa_id.isin(villas)]
+
+
 def unseen_shapes(train: pd.DataFrame, test: pd.DataFrame, params: dict, seed: int = 0, shapes=UNSEEN_SHAPES) -> dict:
-    """Retrain without one plan shape and score the test villas of that shape (with bootstrap intervals)."""
+    """Retrain without one plan shape and score the test villas of that shape, each with all its change runs
+    (with bootstrap intervals)."""
     out = {}
     for shape in shapes:
         keep = train["shape"] != shape
-        part = test[test["design"].map(lambda d, s=shape: d["shape"] == s)]
+        part = villas_of_shape(test, shape)
         if part.empty or keep.all():
             continue
         s = score(predict(fit(train[keep], params, seed, TARGETS), part), ELEMENTS, intervals=True)

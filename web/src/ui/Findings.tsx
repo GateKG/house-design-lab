@@ -39,7 +39,7 @@ export function Findings() {
     <details className="card about findings">
       <summary>What matters most across UAE villas</summary>
       <p className="muted">
-        From our EnergyPlus simulations of {f.villas.toLocaleString("en-US")} villas sampled like the UAE villa stock, each also
+        From our EnergyPlus simulations of {f.villas.toLocaleString("en-US")} villas whose region, age, plan and size follow the UAE villa stock, each also
         simulated with every single change that fits it ({f.runs.toLocaleString("en-US")} runs). No model is involved here.
       </p>
       <p>

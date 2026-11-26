@@ -22,6 +22,7 @@ from . import idf as vi
 J_TO_KWH = 1.0 / 3.6e6
 COP = 3.4  # Estidama PVRS minimum seasonal COP
 WEATHER_FILE_RUN = 3  # EnvironmentPeriods.EnvironmentType of the weather-file year (a design day is 1)
+RUN_TIMEOUT_S = 3600  # a run takes about 10 s and 99% finish within 35 s; one still going after an hour is stuck
 
 
 def run_case(spec: dict, name: str | None = None, keep: bool = False, high_priority: bool = False) -> dict:
@@ -41,7 +42,10 @@ def run_case(spec: dict, name: str | None = None, keep: bool = False, high_prior
     if os.name == "nt":
         flags = 0x00000080 if high_priority else 0x00004000  # HIGH / BELOW_NORMAL_PRIORITY_CLASS
     t0 = time.perf_counter()
-    p = subprocess.run(cmd, capture_output=True, text=True, creationflags=flags)
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, creationflags=flags, timeout=RUN_TIMEOUT_S)
+    except subprocess.TimeoutExpired as ex:  # subprocess.run has already stopped EnergyPlus
+        raise RuntimeError(f"EnergyPlus did not finish within {RUN_TIMEOUT_S} s (run folder kept: {d})") from ex
     wall = time.perf_counter() - t0
     res = dict(name=name, wall_s=wall, returncode=p.returncode, run_dir=str(d))
     err = d / "eplusout.err"

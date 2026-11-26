@@ -17,7 +17,6 @@ needs only the packages in the project's main dependencies (no training librarie
 from __future__ import annotations
 
 import json
-import os
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import Any, Literal
@@ -41,8 +40,9 @@ MAX_BODY_BYTES = 64 * 1024
 
 
 def model_dir() -> Path:
-    """The model folder the API serves: `HDL_MODEL_DIR` if set, else models/uae_heat (from the repository root)."""
-    return config.ROOT / os.environ.get("HDL_MODEL_DIR", "models/uae_heat")
+    """The model folder the API serves: `HDL_MODEL_DIR` (environment or .env) if set, else models/uae_heat, from the
+    repository root."""
+    return config.ROOT / (config.setting("HDL_MODEL_DIR") or "models/uae_heat")
 
 
 class Model:

@@ -1,8 +1,8 @@
 // Ten replies from the real heat model, for grading by hand (proposal criterion 3) and as an end-to-end
 // check that every whole number in a real reply is one the app computed (replyNumbers.ts). With
 // WRITE_RESULTS=1 they are saved to results/assistant_reply_sample.json (npm run sample:replies).
-// The sample, fixed in advance: the four held-out questions, the on-page "why" question and the first
-// five held-out descriptions, each sent to a fresh page (the default villa).
+// The sample, fixed in advance: the four hand-written questions ('heldout' in cases.json), the on-page "why"
+// question and the first five hand-written descriptions, each sent to a fresh page (the default villa).
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";

@@ -1,5 +1,5 @@
 {
-  "description": "Owner messages with the settings and question they state. 'dev' guided the rule-based parser while it was written; 'heldout' was written before either parser was run on it and is used only for scoring.",
+  "description": "Owner messages with the settings and question they state. 'dev' guided the rule-based parser while it was written. 'heldout' (20 messages, the name is kept for the scripts and results) was written by the same author and committed with the first rules, some of whose words appear only in these messages, so it is development data too, not a clean test. A clean test needs messages from people who have not seen the rules.",
   "dev": [
     { "text": "We have a two-storey L-shaped villa in Al Ain, about 650 m2, the front faces south.", "set": { "floors": 2, "shape": "l", "location": "al_ain", "floor_area_m2": 650, "front_faces": "S" }, "question": "summary" },
     { "text": "Single storey box house in Dubai, 400 square meters, single glazing, no insulation.", "set": { "floors": 1, "shape": "box", "location": "dubai", "floor_area_m2": 400, "glass_type": "single_clear", "walls": "none", "roof": "none" }, "question": "summary" },

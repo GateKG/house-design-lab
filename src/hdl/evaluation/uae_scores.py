@@ -146,14 +146,20 @@ def ranking(df: pd.DataFrame, min_changes: int = 4) -> dict:
     }
     if "free_top1" in villas:
         fv = villas.dropna(subset=["free_top1"])
+        wrong = fv.free_loss_pp[~fv.free_top1.astype(bool)]
+        # heat lost by taking the model's first free change instead of the best one, in points of the villa's
+        # yearly heat: over all villas (0 where the first pick is right), then over the wrong first picks only
         out["free_changes"] = {
             "villas": int(len(fv)),
             "changes_per_villa_mean": float(fv.free_changes.mean()),
             "top1_hit": float(fv.free_top1.astype(bool).mean()),
             "top3_hit": float(fv.free_top3.astype(bool).mean()),
-            "loss_if_wrong_pick_median_pp": float(fv.free_loss_pp.median()),
-            "loss_if_wrong_pick_p95_pp": float(fv.free_loss_pp.quantile(0.95)),
-            "loss_if_wrong_pick_max_pp": float(fv.free_loss_pp.max()),
+            "loss_all_villas_median_pp": float(fv.free_loss_pp.median()),
+            "loss_all_villas_p95_pp": float(fv.free_loss_pp.quantile(0.95)),
+            "loss_max_pp": float(fv.free_loss_pp.max()),
+            "wrong_first_picks": int(len(wrong)),
+            "loss_wrong_picks_median_pp": float(wrong.median()) if len(wrong) else 0.0,
+            "loss_wrong_picks_p95_pp": float(wrong.quantile(0.95)) if len(wrong) else 0.0,
         }
     return out | {"per_change": per_change}
 

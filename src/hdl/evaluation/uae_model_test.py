@@ -2,8 +2,8 @@
 
 The ONNX files in models/uae_heat are the ones the website and the API run. Before scoring, their SHA-256 must
 match the release record in models/uae_heat/model.json, so the scores belong to exactly those files. The test
-villas (data/uae_testset/, 925 villas sampled like the UAE stock, each with every single change) are never used
-to train, tune or choose a model; they are scored once per model release.
+villas (data/uae_testset/: 925 villas whose region, age, plan shape and size follow the UAE stock, each with every
+single change) are never used to train, tune or choose a model; they are scored once per model release.
 
 Two simple baselines show what the model adds, both fitted on the training villas only:
 - region average: each region's mean heat per m2 of floor (per element), times the villa's floor area;
