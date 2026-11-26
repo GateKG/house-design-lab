@@ -86,9 +86,12 @@
     "changes_per_villa_mean": 5.668108108108108,
     "top1_hit": 0.867027027027027,
     "top3_hit": 0.9902702702702703,
-    "loss_if_wrong_pick_median_pp": 0.0,
-    "loss_if_wrong_pick_p95_pp": 0.5308794975356708,
-    "loss_if_wrong_pick_max_pp": 2.3222181395185113
+    "loss_all_villas_median_pp": 0.0,
+    "loss_all_villas_p95_pp": 0.5308794975356708,
+    "loss_max_pp": 2.3222181395185113,
+    "wrong_first_picks": 123,
+    "loss_wrong_picks_median_pp": 0.3929646712801804,
+    "loss_wrong_picks_p95_pp": 1.3461721457108393
    },
    "per_change": [
     {
@@ -463,8 +466,8 @@
    "nmbe_pct": 0.5717673066260296
   }
  },
- "mlflow_run_id": "cec630e208064b36a0c78bdf217eaa81",
+ "mlflow_run_id": "bd8afa53decf403e8c4c0af965c45d81",
  "test_runs_sha256": "c0d8d96f774d4c34b09848d3911003d08d7ad88c62571bc41c179e0734258720",
  "test_manifest_sha256": "1ca8b3622d29a4b7ee22947ab643732d228eb4f11a5bf5bed2c6ef59e84b0586",
- "git_commit": "b5374365881cf1d3cc4a019d0bddee9d77738c22"
+ "git_commit": "af6d65dae9ec83037f4a80312b575b486e562a87"
 }

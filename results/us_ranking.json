@@ -18,6 +18,7 @@
  "fixed_order_top3_hit": 0.9689680499449137,
  "fixed_order_top1_hit": 0.5510466397355858,
  "kendall_tau_mean": 0.7875099131691173,
- "mlflow_run_id": "73f93bf2cb0047728c53eefb4ac17c51",
- "git_commit": "2113684675949ab3428fe9a1a7571ae01634d2fe+uncommitted"
+ "mlflow_run_id": "cde1ad6aa2a54a258978d1719c31f30b",
+ "git_commit": "af6d65dae9ec83037f4a80312b575b486e562a87",
+ "threads": 20
 }

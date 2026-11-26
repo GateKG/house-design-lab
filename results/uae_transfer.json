@@ -78,9 +78,12 @@
    "changes_per_villa_mean": 5.668108108108108,
    "top1_hit": 0.41945945945945945,
    "top3_hit": 0.7362162162162162,
-   "loss_if_wrong_pick_median_pp": 0.7014778625303667,
-   "loss_if_wrong_pick_p95_pp": 10.411626446742652,
-   "loss_if_wrong_pick_max_pp": 28.14047452991046
+   "loss_all_villas_median_pp": 0.7014778625303667,
+   "loss_all_villas_p95_pp": 10.411626446742652,
+   "loss_max_pp": 28.14047452991046,
+   "wrong_first_picks": 537,
+   "loss_wrong_picks_median_pp": 2.430518779225375,
+   "loss_wrong_picks_p95_pp": 14.643169623628989
   },
   "per_change": [
    {
@@ -397,6 +400,6 @@
   "occupants": 607,
   "wall_area_ext_m2": 524
  },
- "mlflow_run_id": "60397d32f8e34da8b7cda85f8492d038",
- "git_commit": "b5374365881cf1d3cc4a019d0bddee9d77738c22"
+ "mlflow_run_id": "82afbe4c0b134e0594f2c5e379df98da",
+ "git_commit": "af6d65dae9ec83037f4a80312b575b486e562a87"
 }

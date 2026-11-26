@@ -82,9 +82,12 @@
    "changes_per_villa_mean": 5.668108108108108,
    "top1_hit": 0.2627027027027027,
    "top3_hit": 0.6194594594594595,
-   "loss_if_wrong_pick_median_pp": 1.1385220471846196,
-   "loss_if_wrong_pick_p95_pp": 8.880883275378237,
-   "loss_if_wrong_pick_max_pp": 17.46335827110609
+   "loss_all_villas_median_pp": 1.1385220471846196,
+   "loss_all_villas_p95_pp": 8.880883275378237,
+   "loss_max_pp": 17.46335827110609,
+   "wrong_first_picks": 682,
+   "loss_wrong_picks_median_pp": 1.9156303506129793,
+   "loss_wrong_picks_p95_pp": 12.101020602009987
   },
   "per_change": [
    {
@@ -329,6 +332,6 @@
   "walls_light": 1.0,
   "walls_safat": 0.0
  },
- "mlflow_run_id": "ab99d0205eb34cbba873b09e6d505fbd",
- "git_commit": "b5374365881cf1d3cc4a019d0bddee9d77738c22"
+ "mlflow_run_id": "2137548ae79649b6bac032af334bc5bd",
+ "git_commit": "af6d65dae9ec83037f4a80312b575b486e562a87"
 }
