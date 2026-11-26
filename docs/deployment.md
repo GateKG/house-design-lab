@@ -15,8 +15,8 @@ a server and nothing a visitor enters leaves the browser.
 3. Its first job runs the whole Python test suite. That includes the quality gate
    (`tests/test_quality_gate.py`), which scores the shipped ONNX files on the committed test villas,
    checks that this reproduces the recorded scores and that the files match the release record, and
-   fails below floors set just under the measured scores. Only if every test passes does it run the
-   website's checks, build `web/dist` and deploy it.
+   fails below fixed floors that sit between the proposal's targets and the measured scores. Only if every
+   test passes does it run the website's checks, build `web/dist` and deploy it.
 4. The site loads the model from `model/` next to the page; `npm run sync-model` copies it there from
    `models/uae_heat/` before every build.
 

@@ -27,17 +27,17 @@ bias (NMBE) is the summed error over the summed truth; brackets give 95% bootstr
 | Criterion | Target | Result |
 |---|---|---|
 | 1. Yearly heat of unseen UAE villas, CV(RMSE) | ≤ 10% | **0.99%** (0.91–1.06%) on 925 test villas; bias +0.36%; every villa within 10%, the worst 4.1% off |
-| 1. Villas of a plan shape left out of training | reported separately | courtyard 1.04%, H 1.42% (15 villas, 0.72–1.99%), T 0.92%, Z 1.34%; best change in the top three for every shape |
+| 1. Villas of a plan shape left out of training | reported separately | courtyard 1.04%, H 1.42% (15 villas, 0.72–1.99%), T 0.92%, Z 1.34%; scored with all of each villa's changes (the compact-box rebuild included), the best change is in the top three for every shape and first for 87–94% |
 | 2. Best change in the model's top three | ≥ 95% of villas | **100%** (top one 96.2%); a fixed rule of thumb 73.3% and 39.9%; a random order 20.5% |
-| 3. Assistant fills the form from ~300 test descriptions (F1) | ≥ 0.90 | **0.975** (0.969–0.980) with word matching on 300 messages generated from templates that reuse some of the rules' wording; **0.947** (0.85–1.00) on 20 hand-written held-out messages; the in-browser AI model alone 0.38 (0.50 held-out) |
+| 3. Assistant fills the form from ~300 test descriptions (F1) | ≥ 0.90 | **0.975** (0.969–0.980) with word matching on 300 messages generated from templates that reuse some of the rules' wording; 0.947 (0.85–1.00) on 20 hand-written messages, but these were written with the first rules (some rule words appear only in them), so they are development data. **Not yet tested on messages written by other people.** The in-browser AI model alone: 0.38 (0.50 on the 20) |
 | 3. No number in a reply differs from the model's | never | holds by construction (the app writes every reply from the model's numbers); tests check every number of sampled replies against the numbers the app computed, and fail on a changed or invented one |
 | 3. A sample of the assistant's replies graded | 10 replies marked 1-5 | correct **4.1**, clear **3.6** out of 5, marked by three AI graders (Claude Opus agents) instead of by me, a change from the proposal; 7 of 10 replies score 4 or 5 on each (`results/assistant_graded.csv`, `docs/agent_evaluations/`) |
 | 4. Usability: biggest heat source and best free change found within 5 minutes | 4 of 5 people | **not met yet: no sessions with people.** As a proxy, 5 of 5 AI-agent first-time walkthroughs found both, right, within 2.5 minutes (`results/usability_walkthroughs.csv`, `docs/usability.md`) |
 
 Also on the test villas: the largest heat source is named correctly for 97.8% of villas; among
 the free changes alone the best one is ranked first for 86.7% and in the top three for
-99.0% (a wrong first pick loses at most 2.3 points of the villa's heat, 0.53
-at the 95th percentile); and the AC size (design-day peak load, CV(RMSE) 1.6%) is within half a ton
+99.0% (the first pick is wrong for 123 villas, 13.3%; those lose a median 0.39 and at most 2.3 points of
+the villa's heat, 1.35 at the 95th percentile); and the AC size (design-day peak load, CV(RMSE) 1.6%) is within half a ton
 for 99.7% of villas. Two simple baselines fitted on the same training villas show what the model
 adds: each region's average heat per m² reaches 25.2% and a linear model on the same inputs
 4.0% (best change in its top three: 95%): the physics inputs carry most of the signal, and LightGBM cuts
@@ -67,14 +67,20 @@ the simulations and experiments I asked for. I set the scope, the data, the succ
 design choices (simulating UAE villas instead of borrowing data, the 80/20 split by runs, covering every
 region, keeping the language model to settings only), and I checked its output the way I check my own:
 the tests and CI on every push, the golden cases that Python, the browser and the API must all reproduce,
-the release check, and by tracing every reported number to a script and a results file. The checks caught
-its mistakes more than once: a cooling design day it derived for Al Dhafra was 1-2 °C too mild (most of
-that weather file is reanalysis fill), so Al Dhafra villas are sized on Abu Dhabi's published day; a reply
-after a move to another region priced the bill with the old region's tariff; and the US transfer test gave
-the US model a 24 °C thermostat and 6 people per 400 m² while every UAE run used 22 °C and 9 per 365 m²
-(fixed, and the transfer results re-run). AI agents also reviewed the code and the documents' numbers,
-and stood in for two human checks (the graded replies and the usability walkthroughs; their prompts are in
-[`docs/agent_evaluations/`](docs/agent_evaluations/)). I decided what to change.
+the release check, and by tracing every reported number to a script and a results file. It made mistakes
+that these checks and reviews caught. AI review agents caught two: a cooling design day it derived for
+Al Dhafra was 1-2 °C too mild (most of that weather file is reanalysis fill), so Al Dhafra villas are sized
+on Abu Dhabi's published day; and the US transfer test gave the US model a 24 °C thermostat and 6 people
+per 400 m² while every UAE run used 22 °C and 9 per 365 m² (fixed, and the transfer results re-run). A
+third turned up while the reply sample was being built: a reply after a move to another region priced
+the bill with the old region's tariff (fixed, with a test).
+
+The limit of this: the same model family wrote the code and the tests and also acted as the reviewers,
+the graders of the sampled replies and the first-time visitors of the walkthroughs (their prompts are in
+[`docs/agent_evaluations/`](docs/agent_evaluations/)), so those reviews are not independent of the author.
+The checks that rest on no model's judgement are the deterministic ones above. What still needs people:
+the five usability sessions, my own grading of the ten replies, and owner descriptions written by others
+to test the assistant. I decided what to change.
 
 ## How it works
 
@@ -151,7 +157,9 @@ Documentation: [MODEL_CARD.md](MODEL_CARD.md), [docs/api.md](docs/api.md) (API c
 - **Hardware used:** Intel Core i9-12900H (14 cores, 20 threads), 32 GB RAM. Models, tests and the website
   need no GPU and run on any recent laptop with 8 GB RAM. The simulations used 16 parallel EnergyPlus runs;
   the assistant's AI model was scored on its Intel Iris Xe integrated GPU (about 10 s a message).
-- **No paid services or API keys.** The assistant reads messages with word matching. Its optional AI
+- **No paid services or API keys to install, test or run it.** (Re-running the AI-agent evaluations in
+  `docs/agent_evaluations/` needs Claude Code, a paid tool; their results are committed.) The assistant reads
+  messages with word matching. Its optional AI
   model (Qwen3 1.7B through WebLLM, files pinned to one Hugging Face revision), used only for messages word
   matching cannot read, is downloaded once (about 1 GB) into the visitor's browser and runs on their GPU
   (it needs WebGPU).
@@ -172,14 +180,16 @@ npm ci
 
 ## Configuration
 
-Nothing is needed for the models, evaluation, tests, website or API. Optional settings (environment
-variables, or a `.env` file copied from `.env.example`; `.env` is ignored by git and holds no secrets):
+Nothing is needed for the models, evaluation, tests, website or API. Optional settings, as environment
+variables or in a `.env` file copied from `.env.example` (`.env` is ignored by git and holds no secrets),
+except where marked:
 
-- `HDL_ENERGYPLUS_DIR`: the EnergyPlus folder, only for `hdl sim`.
+- `HDL_ENERGYPLUS_DIR`: the EnergyPlus folder, only for `hdl sim` (which stops at once without it).
 - `HDL_RUNS_DIR`: scratch folder for EnergyPlus run files (default: the system temp folder).
-- `HDL_ROOT`: the repository root, if the package is used from elsewhere.
 - `HDL_THREADS`: CPU threads for the US models (the UAE model's threads are fixed in `configs/uae_model.json`).
-- `HDL_MODEL_DIR`: another model folder for the API and the website (relative to the repository root).
+- `HDL_MODEL_DIR`: another model folder for the API, relative to the repository root; the website build
+  (`npm run sync-model`) reads it from the environment only.
+- `HDL_ROOT`: the repository root, if the package is used from elsewhere (environment only: it locates `.env`).
 
 ## Usage
 
@@ -187,7 +197,7 @@ All `hdl` commands run from the repository root; `uv run hdl --help` lists them.
 
 | Command | What it does | Time |
 |---|---|---|
-| `uv run hdl sim --set test` | Simulates the UAE test set: 925 representative villas with every single change that fits, 14,952 runs (needs EnergyPlus; resumable) | ~3.5 h |
+| `uv run hdl sim --set test` | Simulates the UAE test set: 925 villas following the UAE stock by region, age, plan shape and size, with every single change that fits, 14,952 runs (needs EnergyPlus; resumable; a run still going after an hour is stopped and recorded as failed) | ~3.5 h |
 | `uv run hdl sim --set train` | Simulates the UAE training set: 20,000 villas spread over every option, the first 2,840 with every change, 59,982 runs (needs EnergyPlus; resumable) | ~14 h |
 | `uv run hdl pack-runs --set test` (or `train`) | Stores a finished set as `runs.jsonl.gz` and records its SHA-256 in the set's manifest | ~10 s |
 | `uv run hdl tune-uae-model` | Tunes LightGBM and HistGradientBoosting with the same 40 trials each on validation villas; writes `configs/uae_model.json` and `results/uae_tuning.json` | ~60 min |
@@ -208,13 +218,14 @@ All `hdl` commands run from the repository root; `uv run hdl --help` lists them.
 and `score-uae-model` overwrite `models/uae_heat` and `results/`): `uv run hdl tune-uae-model` (optional:
 its settings are committed), `uv run hdl train-uae-model`, then `uv run hdl score-uae-model`. Training
 is deterministic, so with the same data, settings and thread count it reproduces the files byte for byte
-(checked by training the release commit twice);
+on the same platform (checked by training the release commit twice on the laptop below; another CPU or
+operating system may differ in the last digits, which the release check's 0.01 kWh/m² limit would show);
 `score-uae-model` alone re-derives every test number from the committed model files in about two minutes.
 
 Website (in `web/`): `npm run dev` for a local site at http://localhost:5173, `npm run build` for the
 static site in `web/dist/`. A first visit downloads the seven model files gzip-compressed (6.3 MB)
 and the onnxruntime WebAssembly file (14.8 MB); later visits reuse the browser's copy, and ranking a villa's
-changes takes about 5 ms (`npm run measure:speed`, `results/web_speed.json`). `npm run eval:assistant`
+changes takes about 5 ms in Node on the laptop below (`npm run measure:speed`, `results/web_speed.json`). `npm run eval:assistant`
 scores word matching on the assistant's 351 test messages (`results/assistant_word_matching.json`, with
 intervals for every policy in `results/assistant_intervals.json`). To score the AI model too, open the dev
 site with `#assistant-eval` at the end of the address and press its button (about an hour on an integrated
@@ -242,15 +253,17 @@ npm run lint
 npm test
 ```
 
-199 Python tests and 380 website tests. The Python tests cover the schema and change
+204 Python tests and 380 website tests. The Python tests cover the schema and change
 rules, villa geometry and the EnergyPlus model builder, the villa sampler and run sets (no villa in both
-sets; the committed run files match their fingerprints), every metric against hand-worked values, the SQL
+sets; the committed run files match their fingerprints), the metrics in `metrics.py` against hand-worked
+values and the ranking scores on small made-up cases, the SQL
 build (twice, byte-identical) and data checks, the transfer mappings, training, export and the release
 check end to end on small data, the shipped models against their golden cases, the command line, the API
 (contract, refusals, a streamed oversized body, a real HTTP round trip) and one real EnergyPlus run (skipped
 when EnergyPlus is not configured). The quality gate (`tests/test_quality_gate.py`) scores the shipped ONNX
 files on the committed test villas, checks they reproduce the recorded scores and the release record, and
-fails below floors set just under the measured scores. The website tests check the TypeScript geometry,
+fails below fixed floors that sit between the proposal's targets and the measured scores (for example CV(RMSE)
+at most 1.5% against 0.99% measured, best change in the top three for at least 98% against 100%). The website tests check the TypeScript geometry,
 model inputs and ONNX predictions against Python, its ranking against the API's, the tariffs, the
 download and speed budgets, and the assistant (schema checks of every request, labelled messages, every
 number of a reply against the numbers the app computed); three of them render the page with a stand-in
@@ -272,10 +285,12 @@ uv run mlflow ui --backend-store-uri sqlite:///mlruns/mlflow.db
   changed versions, is in the training set. Tuning and every model choice use validation villas held out
   from the training set; the test villas are scored once per model release, from the shipped files.
 - Intervals are 95% bootstrap intervals over villas (or messages), 1,000 resamples.
-- The assistant is scored on labelled owner messages; the held-out messages were written before either
-  parser was run on them (`web/src/assistant/cases.json`).
-- Metric definitions are in `src/hdl/models/metrics.py` and `src/hdl/evaluation/uae_scores.py`; each is
-  unit-tested against hand calculations.
+- The assistant is scored on labelled owner messages (`web/src/assistant/cases.json`), all written for
+  this project alongside the rules: 31 development messages that guided them, and 20 hand-written ones
+  (named `heldout` in the file) committed with the first rules, some of whose words appear only in them. Neither set is a clean
+  test; that needs messages from people who have not seen the rules.
+- Metric definitions are in `src/hdl/models/metrics.py` and `src/hdl/evaluation/uae_scores.py`; the first
+  are unit-tested against hand calculations, the ranking scores on small made-up cases.
 
 ## Data, models and external services
 

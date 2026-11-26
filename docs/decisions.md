@@ -32,7 +32,9 @@ ArchEGraph covers offices only).
 ## 2. Test villas like the real stock, training villas spread over every option
 
 The test set samples villas to match the UAE stock by emirate, building age, size and plan shape
-(sources in `data/README.md`), because the scores should describe the villas owners actually have. The
+(sources in `data/README.md`), because the scores should describe the villas owners actually have.
+Floors, glass amounts, facing and colours have no public counts, so they are assumed or random
+(`src/hdl/sim/population.py`). The
 training set spreads villas evenly over every option and region so that the model sees each option's
 effect often enough. No test villa, nor any changed version of it, is in the training set, and model
 choices use a validation split of whole training villas (a villa and its changed versions are never on
@@ -55,7 +57,11 @@ the model generalise to plan shapes it has not seen (checked in the evaluation).
 **Alternatives, measured on validation villas:** one model of the total on the same inputs
 (2.01% against 1.31% for the summed elements), which could not show the breakdown;
 scikit-learn HistGradientBoosting with the same inputs, targets and 40-trial budget (1.28% against
-1.31% for LightGBM). The challenger came out level, 0.02 points ahead; LightGBM was kept because its ONNX export, with categorical splits, is the path the website and the API run and the release check verifies, and a new learner would need a new export and new parity checks for that small gain.
+1.31% for LightGBM; HistGradientBoosting was told that plan shape and region are categories, while
+LightGBM splits their codes as numbers, as the shipped model does). The challenger came out level, 0.02
+points ahead; LightGBM was kept because its ONNX export is the path the website and the API run and the
+release check verifies, and a new learner would need a new export path and new parity checks for that
+small gain.
 
 **Cost:** seven model files instead of one (6.3 MB to download, gzip-compressed); the summed elements
 inherit EnergyPlus's own 0.35% gap between its element heats and the heat removed.
@@ -74,7 +80,8 @@ up); a smaller model in the browser (fewer trees cost accuracy; not measured).
 
 **Cost:** a first visit downloads 21.2 MB (the model files gzip-compressed, 6.3 MB, and the
 onnxruntime WebAssembly file, 14.8 MB), within the budget the website's tests enforce; ranking a villa's
-changes then takes about 5 ms on a laptop. The geometry is written twice, in Python and TypeScript.
+changes then takes about 5 ms on a laptop (timed in Node with the same onnxruntime-web build; not timed in
+a browser). The geometry is written twice, in Python and TypeScript.
 
 ## 5. The language model chooses settings; the app writes every answer
 
@@ -83,16 +90,19 @@ it did not compute, so here it may only return settings and a question type, in 
 while it generates and checked again against the design schema. The reply, and every number in it, is
 written by the app from the heat model. The language model (Qwen3 1.7B through WebLLM) runs in the
 browser, so the privacy argument of decision 4 still holds; on devices without WebGPU, word matching
-does the same job. Both are scored on the same labelled messages, including a held-out set.
+does the same job. Both are scored on the same labelled messages: 300 generated from templates, 31
+development messages and 20 hand-written ones. The 20 were committed with the first rules, and some rule
+words appear only in them, so they are development data too, not a clean test.
 
 Revisited after scoring: on the same messages the language model did far worse than word matching
-(F1 0.38 against 0.975 on 300 generated messages; 0.50 against 0.947 on the held-out ones). It added
+(F1 0.38 against 0.975 on 300 generated messages; 0.50 against 0.947 on the 20 hand-written ones). It added
 settings the owner never mentioned and often picked the wrong question. Word matching therefore reads
 every message, and the language model reads only the ones word matching cannot. Whatever it sets still
 passes the schema check and shows in the reply's "Updated:" line, and one Undo restores the villa.
 
 **Alternatives:** a hosted large language model (better reading, but every message would leave the
-device and need a paid key); no language model (word matching alone meets the target).
+device and need a paid key); no language model (word matching alone reaches 0.975 on the generated
+messages, which share its wording; it has not yet been tested on descriptions written by other people).
 
 **Cost:** an optional 1 GB download for visitors who turn it on; a second parser to evaluate.
 
@@ -152,7 +162,7 @@ hosted anywhere.
 
 The proposal described issues, feature branches and pull requests merged when CI passes. Working alone,
 I committed straight to `main` and relied on CI running on every push (lint, types, tests on Linux and
-Windows, the website, the API container) and on tagged releases (`v1.0`, `v1.1`).
+Windows, the website, the API container) and on tagged releases (`v1.0`, `v1.1`, `v1.2`).
 
 **Alternatives:** pull requests reviewed by nobody else (the same checks, more ceremony).
 

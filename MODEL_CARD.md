@@ -29,12 +29,14 @@ descriptors of the design plus the region's climate statistics (`src/hdl/uae_mod
 **Training settings** (`configs/uae_model.json`): 900 trees with 80 leaves, chosen by a
 40-trial Optuna search on validation villas (`results/uae_tuning.json`). LightGBM runs deterministically
 (fixed seed and thread count), so `hdl train-uae-model` from the same commit reproduces the files byte for
-byte (two runs of the release commit gave identical ONNX files, golden cases and release check).
+byte on the same platform (two runs of the release commit on one laptop gave identical ONNX files, golden
+cases and release check; another CPU or operating system may differ in the last digits).
 
 ## Evaluation
 
-On 925 test villas sampled like the UAE villa stock, each simulated with every single change that fits
-it (14,952 runs, `data/uae_testset/`), never used for training, tuning or model choices; scored from the
+On 925 test villas whose region, age, plan shape and size follow the UAE villa stock (floors, glass,
+facing and colours are assumed or random), each simulated with every single change that fits it (14,952
+runs, `data/uae_testset/`), never used for training, tuning or model choices; scored from the
 shipped ONNX files by `hdl score-uae-model` (brackets: 95% bootstrap intervals over villas):
 
 | Measure | Result |
@@ -42,8 +44,8 @@ shipped ONNX files by `hdl score-uae-model` (brackets: 95% bootstrap intervals o
 | Yearly heat, CV(RMSE) / bias (NMBE) / within 10% | 0.99% (0.91–1.06%) / +0.36% / 100% of villas (worst villa 4.1%) |
 | Largest heat source named correctly | 97.8% of villas |
 | Best change in the model's top three (rule of thumb, random) | 100% (73.3%, 20.5%); top one 96.2% (39.9%) |
-| Best free change: first / in the top three | 86.7% / 99.0%; a wrong first pick loses 0.53 points of the villa's heat at the 95th percentile |
-| Plan shapes left out of training (courtyard, H, T, Z) | CV(RMSE) 1.04%, 1.42%, 0.92%, 1.34%; best change in the top three for every shape |
+| Best free change: first / in the top three | 86.7% / 99.0%; the 123 wrong first picks lose a median 0.39 points of the villa's heat (95th percentile 1.35, at most 2.3) |
+| Plan shapes left out of training (courtyard, H, T, Z) | CV(RMSE) 1.04%, 1.42%, 0.92%, 1.34%; with all of each villa's changes (the compact-box rebuild included), best change in the top three for every shape, first for 93%, 87%, 94%, 94% |
 | Peak load (AC size), CV(RMSE) | 1.6%; same half-ton AC size for 77%, within half a ton for 99.7% |
 | Simple baselines (CV(RMSE)) | each region's average heat per m²: 25.2%; linear model on the same inputs: 4.0% |
 
@@ -52,8 +54,10 @@ The bias of +0.36% comes mostly from the simulator itself: EnergyPlus's heat by 
 inherits that offset.
 
 On validation villas (held out from the training set): with the same 40-trial budget, same inputs and
-same per-element targets, LightGBM reached 1.31% and HistGradientBoosting 1.28%; the two are close, and
-LightGBM is kept because its ONNX export, with categorical splits, is the one the website and the API run. The learning
+same per-element targets, LightGBM reached 1.31% and HistGradientBoosting 1.28% (it was told that plan
+shape and region are categories; LightGBM splits their codes as numbers, as the shipped model does). The two
+are close, and LightGBM is kept because its ONNX export is the path the website and the API run and the
+release check verifies; another learner would need a new export path and new parity checks. The learning
 curve falls from 3.46% with 500 villas to 1.31% with 15,994; the before/after pairs help
 (1.41% with single runs only). The six element models summed reach 1.31%, against
 2.01% for one model of the total on the same inputs. Full results: `results/uae_model.json`
@@ -91,7 +95,9 @@ villas. Each mapping of a UAE villa into a borrowed model's inputs is an assumpt
 - Al Dhafra villas rest on weaker weather data: ten of the twelve typical months of its station (Al
   Hamra) are reanalysis fill, which smooths daily highs, and the AC is sized on Abu Dhabi's design day
   because Al Hamra has none (`data/weather/README.md`).
-- Inputs outside the training ranges trigger a warning; results there are rough.
+- Inputs outside the training ranges trigger a warning; results there are rough. Plan shapes and regions
+  outside the schema cannot be entered; a model extended without retraining would read a new one as the
+  first in its list (a box plan, or Abu Dhabi), so a new shape or region needs new simulations.
 - Single changes only: two changes together usually save less than the sum of both.
 - Bills treat every month as the yearly average, so tiered tariffs are priced on average use.
 
@@ -99,5 +105,6 @@ villas. Each mapping of a UAE villa into a borrowed model's inputs is an assumpt
 
 The site states next to its figures that they are "estimates for comparing designs, not a bill or an
 engineering calculation". Nothing a visitor enters leaves the browser. The optional language model only
-fills in settings, and only for messages word matching cannot read; every number shown comes from this
-model.
+fills in settings, and only for messages word matching cannot read; every heat, bill and AC figure shown
+for the visitor's villa comes from this model and the published tariffs (the card on what matters across
+UAE villas shows simulation results, with no model involved).

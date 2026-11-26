@@ -28,8 +28,10 @@ the live site (the local build, `npm run dev`), one at a time:
 | P4 | phone | both | 62 | yes | 69 | yes |
 | P5 | laptop | assistant | 126 | yes | 146 | yes |
 
-All five found both answers, right, within 2.5 minutes (median 78 seconds for both), and in every case
-the form held the villa they meant to describe (5 of 5; with five trials the 95% Wilson interval is 57-100%).
+All five found both answers, right, within 2.5 minutes (median 78 seconds for both; with five trials the
+95% Wilson interval is 57-100%). The form held the villa they meant to describe in four of five cases: for
+P2, "insulated walls" also set roof insulation, which P2 never mentioned (the checker, reading the page
+alone, counted five; P2's own notes in the CSV say so).
 Full records: `results/usability_walkthroughs.csv`. These are a proxy: agents read pages more patiently and
 literally than people, so they show the answers are findable, not that people understand them.
 
@@ -64,8 +66,9 @@ more successes out of five.
 
 ## Graded replies (run)
 
-Ten replies from the model shipped at the time (release v1.0), chosen in advance: the four held-out
-questions, the on-page "why" question and the first five held-out descriptions, each sent to a fresh page
+Ten replies from the model shipped at the time (release v1.0), chosen in advance: the four hand-written
+questions, the on-page "why" question and the first five hand-written descriptions (the 20 hand-written
+messages, named `heldout` in `web/src/assistant/cases.json`), each sent to a fresh page
 (`npm run sample:replies` writes `results/assistant_reply_sample.json`). Three AI graders (separate Claude
 Opus 5.5 agents with the written rubric in `agent_evaluations/grade_replies.workflow.js`) marked each reply on
 its own, from 1 to 5, instead of me as the proposal planned:
@@ -82,5 +85,5 @@ replies as shipped (the third round): **correct 4.1, clear 3.6**, with 7 of 10 r
 The three low scores: two questions word matching misreads ("Should I invest in better insulation?" sets
 insulation instead of answering, and "What would give me the biggest reduction in heat?" gets a summary),
 and "What is the cheapest thing I can do to cool it down?", which is read as intended but answered with
-free changes that only suit the design stage. They come from the held-out set, so the rules were not
-changed for them.
+free changes that only suit the design stage. They come from the 20 hand-written messages; the rules were
+not changed for them after grading, so the measured scores stand.
