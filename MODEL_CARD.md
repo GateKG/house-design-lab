@@ -99,7 +99,9 @@ villas. Each mapping of a UAE villa into a borrowed model's inputs is an assumpt
   outside the schema cannot be entered; a model extended without retraining would read a new one as the
   first in its list (a box plan, or Abu Dhabi), so a new shape or region needs new simulations.
 - Single changes only: two changes together usually save less than the sum of both.
-- Bills treat every month as the yearly average, so tiered tariffs are priced on average use.
+- Bills treat every month as the yearly average, so tiered tariffs are priced on average use. Villas in
+  Ajman and Umm Al Quwain are billed at SEWA's tariff, because their region shares Sharjah's weather; their
+  supplier, Etihad Water and Electricity, charges less.
 
 ## Responsible use
 

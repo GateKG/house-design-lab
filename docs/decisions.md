@@ -92,7 +92,9 @@ written by the app from the heat model. The language model (Qwen3 1.7B through W
 browser, so the privacy argument of decision 4 still holds; on devices without WebGPU, word matching
 does the same job. Both are scored on the same labelled messages: 300 generated from templates, 31
 development messages and 20 hand-written ones. The 20 were committed with the first rules, and some rule
-words appear only in them, so they are development data too, not a clean test.
+words appear only in them, so they are development data too. The clean test is a blind set of 100
+messages that AI agents wrote and labelled after the rules were frozen, without seeing them, each label
+confirmed by a second agent on another model (`results/assistant_blind_set.json`).
 
 Revisited after scoring: on the same messages the language model did far worse than word matching
 (F1 0.38 against 0.975 on 300 generated messages; 0.50 against 0.947 on the 20 hand-written ones). It added
@@ -100,9 +102,21 @@ settings the owner never mentioned and often picked the wrong question. Word mat
 every message, and the language model reads only the ones word matching cannot. Whatever it sets still
 passes the schema check and shows in the reply's "Updated:" line, and one Undo restores the villa.
 
+Revisited again for v1.3, after a panel of graders marked the replies: a question that asks whether to
+make a change ("Should I invest in better insulation?", "Is it worth changing to solar-control glass?")
+no longer sets that change. The reply prices the best option for each setting named against the villa as
+it is, says where it ranks among all the changes, and names the change that cuts the most. Replies now
+lead with the villa's own heat and bill, say which tariff prices the bill, and mark free changes as
+design-stage only. With the rules frozen after these changes, word matching scores F1 0.910 (95% interval
+0.881-0.938) on the blind set, 0.95 on the question type, and reads 63 of the 100 messages completely
+right. Its misses show what to add next: neighbourhood names it does not know, glass percentages given
+"on both sides", compass abbreviations (NE, SE), "first floor much smaller" and "old" for a leaky villa.
+They are left for a later release, with a new blind set, because changing the rules now would turn this
+set into development data.
+
 **Alternatives:** a hosted large language model (better reading, but every message would leave the
-device and need a paid key); no language model (word matching alone reaches 0.975 on the generated
-messages, which share its wording; it has not yet been tested on descriptions written by other people).
+device and need a paid key); no language model (word matching alone reaches 0.910 on the blind set; it
+has not been tested on descriptions written by people).
 
 **Cost:** an optional 1 GB download for visitors who turn it on; a second parser to evaluate.
 
@@ -162,7 +176,7 @@ hosted anywhere.
 
 The proposal described issues, feature branches and pull requests merged when CI passes. Working alone,
 I committed straight to `main` and relied on CI running on every push (lint, types, tests on Linux and
-Windows, the website, the API container) and on tagged releases (`v1.0`, `v1.1`, `v1.2`).
+Windows, the website, the API container) and on tagged releases (`v1.0`, `v1.1`, `v1.2`, `v1.3`).
 
 **Alternatives:** pull requests reviewed by nobody else (the same checks, more ceremony).
 

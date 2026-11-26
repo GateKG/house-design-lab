@@ -1,29 +1,45 @@
 # Evaluations run by language-model agents
 
-Two of the proposal's human checks were stood in for by language-model agents, because no people could be
-recruited in time. They are a proxy, not a replacement: agents read pages and text more patiently and more
-literally than people do, and they share the blind spots of the model behind them. Both are listed as
-changes from the proposal in the report.
+Four checks were done by language-model agents. They are a proxy, not a replacement for people: agents
+read pages and text more patiently and more literally than people do, and they share the blind spots of
+the models behind them. All of them are Claude models, the family that also drafted most of the code, so
+they are independent of the code's rules and of each other's marks, not of the author's model family. Each
+is listed as a change from the proposal in the report.
 
 | What | Instead of | Script | Results |
 |---|---|---|---|
-| Ten assistant replies, each marked 1-5 for correctness and clarity by three graders | the replies graded by me | [`grade_replies.workflow.js`](grade_replies.workflow.js) | `results/assistant_graded.csv` |
+| Ten replies of the assistant, each marked 1-5 for correctness and clarity by a blind panel of five graders; three panels | the replies graded by me | [`grade_replies_panel_v12.workflow.js`](grade_replies_panel_v12.workflow.js), [`grade_replies_panel_v13.workflow.js`](grade_replies_panel_v13.workflow.js) | `results/assistant_grading.json` |
+| The same rubric on the v1.0 replies, three graders, three rounds | the replies graded by me | [`grade_replies.workflow.js`](grade_replies.workflow.js) | `results/assistant_graded.csv` |
+| 100 owner messages written and labelled by agents that never saw the assistant's rules (the clean test of the assistant) | descriptions written by people | [`blind_test_set.workflow.js`](blind_test_set.workflow.js) | `results/assistant_blind_set.json`; the `blind` set in `web/src/assistant/cases.json` |
 | Five first-time walkthroughs of the site, each followed by a checker that reads the page | five usability sessions with people | [`walkthroughs.workflow.js`](walkthroughs.workflow.js) | `results/usability_walkthroughs.csv` |
 
-**How they ran.** Each script is a Claude Code workflow (JavaScript that starts agents and collects their
-structured answers). Every grader, visitor and checker was a separate Claude Opus 5.5 agent
-(`claude-opus-5-5`, the model's default settings) with its own context and nothing but the prompt in the
-script: graders never saw each other's marks, visitors never saw the code. They ran on 25 November 2026.
+The proposal said I would grade the sampled replies myself. Independent graders marked them instead, so
+the marks do not come from the person who built the assistant. No people were recruited for the usability
+sessions or to write test messages; both are still to do.
 
-- **Graders.** The prompt, the rubric and the output format are in the script. The replies come from
-  `npm run sample:replies` (`results/assistant_reply_sample.json`). The recorded mark is the median of the
-  three graders. Three rounds were run, between wording changes to the replies (see `docs/usability.md`);
-  the CSV holds the third round and the first two for comparison.
-- **Visitors.** The five personas, their villas and the instructions are in the script. Each visitor used
-  only the page in its own browser tab of the local site (`npm run dev`), at laptop or phone size, and
-  timed itself with the system clock. A separate checker then read the page the visitor left, without
-  touching it, and judged the two answers.
+**How they ran.** Each script is a Claude Code workflow (JavaScript that starts agents and collects their
+structured answers). Every agent had its own context and nothing but the prompt in the script.
+
+- **Grading panels (26 November 2026).** Five graders per panel: two Claude Opus 5.5, two Claude Sonnet
+  5.5 and one Claude Fable 5.2 agent. Each read only the file of replies and the rubric (the rubric of the
+  earlier rounds), never the code, the rules, the other graders' marks or earlier rounds. A reply's mark is
+  the median of the five. Agreement is the mean quadratic-weighted kappa over the ten pairs of graders.
+  Three panels ran: on the replies of release v1.2 to the ten earlier messages, on the same messages after
+  the v1.3 fixes, and on replies to ten unseen messages from the blind set, picked by a rule fixed before
+  any reply was made (from each writer, the first message that asks a question and the first plain
+  description). The last is the fair measure: those messages were never used to change the assistant.
+- **Blind test set (26 November 2026).** After the rules were frozen at commit 83207d8, five writer agents
+  (Opus, Sonnet twice, Fable twice), each playing an owner, wrote 20 messages and labelled them with a
+  labelling guide and the form's settings, without seeing the rules or the code. A second agent on another
+  model labelled every message blind; where the two differed, a third labelled it and two of three had to
+  agree. 99 of the 100 labels matched at once, the third agent settled one, and all 100 describe a possible
+  villa. The guide, the personas and every label are in the script and the results file.
+- **The earlier graders and the visitors (25 November 2026)** were separate Claude Opus 5.5 agents
+  (`claude-opus-5-5`, default settings). The visitors used only the page in their own browser tab of the
+  local site (`npm run dev`), at laptop or phone size, and timed themselves with the system clock; a
+  separate checker then read the page each visitor left, without touching it, and judged the two answers.
 
 **Running them again** needs Claude Code with workflows and, for the walkthroughs, its built-in browser
-and the site running at http://localhost:5173. Agents do not answer the same way twice, so a new run gives
-new marks and times: these numbers are records of one run, not outputs of a deterministic command.
+and the site running at http://localhost:5173. The replies to grade come from `npm run sample:replies`.
+Agents do not answer the same way twice, so a new run gives new messages, marks and times: these are
+records of one run, not outputs of a deterministic command.

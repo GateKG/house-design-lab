@@ -31,7 +31,9 @@ FLOORS = {
     "top3": 0.98,  # best change in the model's top three; measured 1.0 (proposal: 0.95)
     "ac_within_half_ton": 0.98,  # measured about 0.997
     "assistant_generated_f1": 0.95,  # measured 0.975 (proposal: 0.90)
-    "assistant_hand_written_f1": 0.90,  # measured 0.947 on 20 messages written with the rules (not a clean test)
+    "assistant_hand_written_f1": 0.90,  # measured 0.973 on 20 messages written with the rules (not a clean test)
+    # the clean test: 100 messages written and labelled by agents that never saw the rules; measured 0.910
+    "assistant_blind_f1": 0.90,  # the proposal's target
 }
 
 
@@ -97,3 +99,5 @@ def test_the_assistant_reads_descriptions_well_enough():
     scores = json.loads(ASSISTANT.read_text(encoding="utf-8"))
     assert scores["generated"]["fieldF1"] >= FLOORS["assistant_generated_f1"]
     assert scores["heldout"]["fieldF1"] >= FLOORS["assistant_hand_written_f1"]
+    assert scores["blind"]["cases"] == 100
+    assert scores["blind"]["fieldF1"] >= FLOORS["assistant_blind_f1"]

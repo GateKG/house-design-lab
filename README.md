@@ -29,9 +29,9 @@ bias (NMBE) is the summed error over the summed truth; brackets give 95% bootstr
 | 1. Yearly heat of unseen UAE villas, CV(RMSE) | ≤ 10% | **0.99%** (0.91–1.06%) on 925 test villas; bias +0.36%; every villa within 10%, the worst 4.1% off |
 | 1. Villas of a plan shape left out of training | reported separately | courtyard 1.04%, H 1.42% (15 villas, 0.72–1.99%), T 0.92%, Z 1.34%; scored with all of each villa's changes (the compact-box rebuild included), the best change is in the top three for every shape and first for 87–94% |
 | 2. Best change in the model's top three | ≥ 95% of villas | **100%** (top one 96.2%); a fixed rule of thumb 73.3% and 39.9%; a random order 20.5% |
-| 3. Assistant fills the form from ~300 test descriptions (F1) | ≥ 0.90 | **0.975** (0.969–0.980) with word matching on 300 messages generated from templates that reuse some of the rules' wording; 0.947 (0.85–1.00) on 20 hand-written messages, but these were written with the first rules (some rule words appear only in them), so they are development data. **Not yet tested on messages written by other people.** The in-browser AI model alone: 0.38 (0.50 on the 20) |
+| 3. Assistant fills the form from ~300 test descriptions (F1) | ≥ 0.90 | **0.910** (0.881–0.938) with word matching on the clean test: 100 messages that AI agents wrote and labelled without seeing the rules, after they were frozen (each label confirmed by a second agent). 0.975 on 300 messages generated from templates that reuse some of the rules' wording, and 0.973 on 20 hand-written messages written with the rules (development data). Not yet tested on messages written by people. The in-browser AI model alone: 0.38 on the generated messages |
 | 3. No number in a reply differs from the model's | never | holds by construction (the app writes every reply from the model's numbers); tests check every number of sampled replies against the numbers the app computed, and fail on a changed or invented one |
-| 3. A sample of the assistant's replies graded | 10 replies marked 1-5 | correct **4.1**, clear **3.6** out of 5, marked by three AI graders (Claude Opus agents) instead of by me, a change from the proposal; 7 of 10 replies score 4 or 5 on each (`results/assistant_graded.csv`, `docs/agent_evaluations/`) |
+| 3. A sample of the assistant's replies graded | 10 replies marked 1-5 | on replies to ten unseen messages from the blind set: correct **4.4**, clear **3.8** out of 5, 7 of 10 at 4 or 5 on both, marked by a blind panel of five AI graders (Claude Opus, Sonnet and Fable) instead of by me, a change from the proposal. The ten earlier messages: 4.4 and 3.8 after the v1.3 fixes, 4.2 and 3.5 before (`results/assistant_grading.json`, `docs/usability.md`) |
 | 4. Usability: biggest heat source and best free change found within 5 minutes | 4 of 5 people | **not met yet: no sessions with people.** As a proxy, 5 of 5 AI-agent first-time walkthroughs found both, right, within 2.5 minutes (`results/usability_walkthroughs.csv`, `docs/usability.md`) |
 
 Also on the test villas: the largest heat source is named correctly for 97.8% of villas; among
@@ -75,12 +75,11 @@ per 400 m² while every UAE run used 22 °C and 9 per 365 m² (fixed, and the tr
 third turned up while the reply sample was being built: a reply after a move to another region priced
 the bill with the old region's tariff (fixed, with a test).
 
-The limit of this: the same model family wrote the code and the tests and also acted as the reviewers,
-the graders of the sampled replies and the first-time visitors of the walkthroughs (their prompts are in
+The limit of this: the same model family wrote the code and the tests and also acted as the reviewers, the graders of the
+sampled replies, the writers of the blind test messages and the first-time visitors of the walkthroughs (their prompts are in
 [`docs/agent_evaluations/`](docs/agent_evaluations/)), so those reviews are not independent of the author.
-The checks that rest on no model's judgement are the deterministic ones above. What still needs people:
-the five usability sessions, my own grading of the ten replies, and owner descriptions written by others
-to test the assistant. I decided what to change.
+The checks that rest on no model's judgement are the deterministic ones above. What still needs people: the five usability sessions, and owner
+descriptions written by people to test the assistant. I decided what to change.
 
 ## How it works
 
@@ -225,12 +224,14 @@ operating system may differ in the last digits, which the release check's 0.01 k
 Website (in `web/`): `npm run dev` for a local site at http://localhost:5173, `npm run build` for the
 static site in `web/dist/`. A first visit downloads the seven model files gzip-compressed (6.3 MB)
 and the onnxruntime WebAssembly file (14.8 MB); later visits reuse the browser's copy, and ranking a villa's
-changes takes about 5 ms in Node on the laptop below (`npm run measure:speed`, `results/web_speed.json`). `npm run eval:assistant`
-scores word matching on the assistant's 351 test messages (`results/assistant_word_matching.json`, with
-intervals for every policy in `results/assistant_intervals.json`). To score the AI model too, open the dev
-site with `#assistant-eval` at the end of the address and press its button (about an hour on an integrated
-GPU); the scores are saved to `results/assistant_llm.json`. `npm run sample:replies` saves ten replies from
-the shipped model for grading (`results/assistant_reply_sample.json`).
+changes takes about 5 ms in Node on the laptop below (`npm run measure:speed`, `results/web_speed.json`).
+`npm run eval:assistant` scores word matching on the assistant's 451 labelled messages, the 100 of the blind
+set included (`results/assistant_word_matching.json`), and the AI model's stored answers on the first 351
+(`results/assistant_intervals.json`). To score the AI model again, open the dev site with `#assistant-eval`
+at the end of the address and press its button (about an hour on an integrated GPU); the scores are saved to
+`results/assistant_llm.json`. `npm run sample:replies` saves ten replies to the earlier messages and ten to
+unseen messages from the blind set, for grading (`results/assistant_reply_sample.json`,
+`results/assistant_reply_sample_unseen.json`).
 
 API in Docker:
 
@@ -253,7 +254,7 @@ npm run lint
 npm test
 ```
 
-204 Python tests and 380 website tests. The Python tests cover the schema and change
+204 Python tests and 394 website tests. The Python tests cover the schema and change
 rules, villa geometry and the EnergyPlus model builder, the villa sampler and run sets (no villa in both
 sets; the committed run files match their fingerprints), the metrics in `metrics.py` against hand-worked
 values and the ranking scores on small made-up cases, the SQL
@@ -287,8 +288,10 @@ uv run mlflow ui --backend-store-uri sqlite:///mlruns/mlflow.db
 - Intervals are 95% bootstrap intervals over villas (or messages), 1,000 resamples.
 - The assistant is scored on labelled owner messages (`web/src/assistant/cases.json`), all written for
   this project alongside the rules: 31 development messages that guided them, and 20 hand-written ones
-  (named `heldout` in the file) committed with the first rules, some of whose words appear only in them. Neither set is a clean
-  test; that needs messages from people who have not seen the rules.
+  (named `heldout` in the file) committed with the first rules, some of whose words appear only in them, so
+  neither is a clean test. The clean test is the `blind` set: 100 messages AI agents wrote and labelled without
+  seeing the rules, after the rules were frozen, each label confirmed by a second agent on another model
+  (`results/assistant_blind_set.json`). Messages written by people are still to come.
 - Metric definitions are in `src/hdl/models/metrics.py` and `src/hdl/evaluation/uae_scores.py`; the first
   are unit-tested against hand calculations, the ranking scores on small made-up cases.
 

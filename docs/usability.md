@@ -3,9 +3,10 @@
 The proposal's fourth success criterion: **in five sessions, at least four people find their villa's
 biggest heat source and its best free change within five minutes.** It also promises a sample of the
 assistant's replies graded by hand (part of criterion 3). This page says what was run and how. **Neither
-was done by people:** both were stood in for by language-model agents (Claude Opus 5.5 through Claude Code;
-prompts and settings in [`agent_evaluations/`](agent_evaluations/)), a change from the proposal. Criterion 4
-is therefore not met yet.
+was done by people.** The replies were graded by blind panels of AI graders (Claude Opus, Sonnet and Fable
+models) instead of by me, so the marks do not come from the person who built the assistant, and AI-agent
+walkthroughs stood in for the sessions (prompts and settings in [`agent_evaluations/`](agent_evaluations/));
+both are changes from the proposal. Criterion 4 is therefore not met yet.
 
 ## AI-agent findability checks (run)
 
@@ -66,24 +67,53 @@ more successes out of five.
 
 ## Graded replies (run)
 
-Ten replies from the model shipped at the time (release v1.0), chosen in advance: the four hand-written
-questions, the on-page "why" question and the first five hand-written descriptions (the 20 hand-written
-messages, named `heldout` in `web/src/assistant/cases.json`), each sent to a fresh page
-(`npm run sample:replies` writes `results/assistant_reply_sample.json`). Three AI graders (separate Claude
-Opus 5.5 agents with the written rubric in `agent_evaluations/grade_replies.workflow.js`) marked each reply on
-its own, from 1 to 5, instead of me as the proposal planned:
+The proposal said I would grade a sample of replies by hand. Blind panels of independent AI graders marked
+them instead, with the written rubric in [`agent_evaluations/`](agent_evaluations/), so the marks do not
+come from the person who built the assistant. Each reply gets two marks from 1 to 5:
 
 - **correct**: took every setting the message states and nothing else, and answers the question asked;
 - **clear**: an owner understands it at once.
 
-The recorded mark is the median of the three (`results/assistant_graded.csv`, with each grader's marks).
-Three rounds were run: on the replies as they first were, after clearer wording (the villa a change is
-measured from is named, plain words for the glass and the air), and after the replies began confirming
-settings the form already had. The averages of the recorded marks held at 4.1 for correctness and 3.6-3.7 for clarity. On the
-replies as shipped (the third round): **correct 4.1, clear 3.6**, with 7 of 10 replies at 4 or 5 on each.
+A reply's mark is the median of its graders; the table gives the mean over the ten replies.
 
-The three low scores: two questions word matching misreads ("Should I invest in better insulation?" sets
-insulation instead of answering, and "What would give me the biggest reduction in heat?" gets a summary),
-and "What is the cheapest thing I can do to cool it down?", which is read as intended but answered with
-free changes that only suit the design stage. They come from the 20 hand-written messages; the rules were
-not changed for them after grading, so the measured scores stand.
+| Round | Replies | Graders | Correct | Clear | 4 or 5 on both |
+|---|---|---|---|---|---|
+| 1-3 (25 Nov) | ten replies of release v1.0: the four hand-written questions, the on-page "why" question and the first five hand-written descriptions | three Claude Opus | 4.1 | 3.6 | 7 of 10 |
+| 4 (26 Nov) | the same ten messages, release v1.2 | five, blind: two Opus, two Sonnet, one Fable | 4.2 | 3.5 | 6 of 10 |
+| 5 (26 Nov) | the same ten messages after the v1.3 fixes | five, blind | 4.4 | 3.8 | 7 of 10 |
+| 6 (26 Nov) | ten unseen messages from the blind set, release v1.3 | five, blind | **4.4** | **3.8** | 7 of 10 |
+
+Round 6 is the fair measure: its messages come from the blind set (written by agents that never saw the
+rules), picked by a rule fixed before any reply was made, and were never used to change the assistant.
+Rounds 4 and 5 use the ten messages the fixes were made for, so their rise shows that the fixes worked, not
+how the assistant does on new wording. The five graders agreed closely on correctness and less on clarity:
+mean quadratic-weighted kappa 0.78 and 0.45 in round 6 (0.91 and 0.48 in round 4), and within one point of
+each other for 100% of marks. Every grader's marks and notes are in `results/assistant_grading.json`; rounds
+1-3 are in `results/assistant_graded.csv`.
+
+What round 4 found, and what changed in v1.3:
+
+- "Should I invest in better insulation?" set insulation on the villa and ranked glass upgrades on the
+  changed villa. A question that asks whether to make a change is now answered without changing the villa:
+  the best option for each setting named, priced against the villa as it is, where it ranks, and the change
+  that cuts the most.
+- "What would give me the biggest reduction in heat?" was read as a summary; "reduction" and "cut the most
+  heat" now ask what to change.
+- "What is the cheapest thing I can do to cool it down?" got design-stage changes that a built villa cannot
+  make. Free changes are now marked as design-stage, followed by the best upgrades for a built villa; a turn
+  says where the front ends up, and a cut in glass what it leaves.
+- Descriptions compared the villa with the page's starting villa, which the owner never described. Replies
+  now give the villa's own heat and bill (with the tariff), and a difference only for the same villa.
+- "kWh" was read as electricity; replies now say the heat is for the air conditioner to remove.
+
+What rounds 5 and 6 found, left for a later release (changing the replies now would make round 6's messages
+development data too):
+
+- Villas in Ajman and Umm Al Quwain are billed at SEWA's tariff, because the weather region groups them with
+  Sharjah; their supplier is Etihad Water and Electricity, whose tariff is lower. Naming the tariff in the
+  reply made this visible.
+- When the owner gives only a region or asks a question, the reply describes the form's starting villa (front
+  facing west, single glass, no insulation, leaky) without saying which settings are still assumptions.
+- The tool does not price upgrades, so "the cheapest thing" cannot be answered for a built villa, and the top
+  three changes can all be glass types, alternatives whose savings do not add up, which the reply does not say.
+- A neighbourhood the rules do not know (The Springs) left a Dubai villa in Abu Dhabi, with the wrong tariff.

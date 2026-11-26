@@ -12,7 +12,7 @@ import { type Predictor, analyse } from "../domain/rank";
 import { aed, kwh } from "../ui/format";
 import { knownNumbers, unknownNumbers } from "./replyNumbers";
 
-const sets = cases as unknown as { dev: Case[]; heldout: Case[] };
+const sets = cases as unknown as { dev: Case[]; heldout: Case[]; blind?: Case[] };
 const everywhere = () => true;
 
 // Stand-in model: heat follows a few inputs (as in rank.test.ts)
@@ -35,7 +35,7 @@ const fake: Predictor = {
 
 describe("labelled owner messages", () => {
   test("every labelled setting is a real setting with an allowed value", () => {
-    for (const c of [...sets.dev, ...sets.heldout]) {
+    for (const c of [...sets.dev, ...sets.heldout, ...(sets.blind ?? [])]) {
       const d = { ...defaults(), ...c.set };
       for (const k of Object.keys(c.set)) expect(schema.properties[k], k).toBeDefined();
       expect(isValid(d), c.text).toBe(true);

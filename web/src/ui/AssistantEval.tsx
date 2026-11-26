@@ -10,14 +10,20 @@ import { LLM_MODEL, LlmParser, webgpuAvailable } from "../assistant/llm";
 import { parseRules } from "../assistant/rules";
 import { pct } from "./format";
 
-type SetName = "generated" | "dev" | "heldout";
+type SetName = "generated" | "dev" | "heldout" | "blind";
 type Results = Record<string, Record<SetName, Score>>;
-const labelled = cases as unknown as { dev: Case[]; heldout: Case[] };
-const sets: Record<SetName, Case[]> = { generated: generateCases(), dev: labelled.dev, heldout: labelled.heldout };
+const labelled = cases as unknown as { dev: Case[]; heldout: Case[]; blind?: Case[] };
+const sets: Record<SetName, Case[]> = {
+  generated: generateCases(),
+  dev: labelled.dev,
+  heldout: labelled.heldout,
+  blind: labelled.blind ?? [],
+};
 const SET_NAMES: [SetName, string][] = [
   ["generated", "generated"],
   ["dev", "dev"],
   ["heldout", "hand-written"],
+  ["blind", "blind"],
 ];
 
 function Table({ results }: { results: Results }) {
@@ -75,6 +81,7 @@ async function scoreAll(parse: (text: string) => Intent | null): Promise<Record<
     generated: await score(sets.generated, parse),
     dev: await score(sets.dev, parse),
     heldout: await score(sets.heldout, parse),
+    blind: await score(sets.blind, parse),
   };
 }
 
@@ -153,7 +160,8 @@ export function AssistantEval() {
         300 generated owner messages (src/assistant/generate.ts, fingerprint {fingerprint(sets.generated)}) and hand-written ones
         (src/assistant/cases.json). The dev set guided the word-matching rules and the AI prompt. The 20 hand-written messages
         were written with the first rules, and some rule words appear only in them, so they are development data too; the
-        generated set reuses some rule wording. None of the three is a clean test.
+        generated set reuses some rule wording. The blind set is the clean test: written and labelled by agents that never saw
+        the rules, after the rules were frozen, each label confirmed by a second agent.
       </p>
       <Table results={results} />
       <p>

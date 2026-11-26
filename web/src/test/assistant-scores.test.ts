@@ -12,7 +12,7 @@ import type { Intent } from "../assistant/intent";
 import { parseRules } from "../assistant/rules";
 import { defaults, isValid } from "../domain/design";
 
-const sets = cases as unknown as { dev: Case[]; heldout: Case[] };
+const sets = cases as unknown as { dev: Case[]; heldout: Case[]; blind?: Case[] };
 
 describe("generated owner messages", () => {
   test("are the same 300 on every machine and describe possible villas", () => {
@@ -33,6 +33,8 @@ describe("generated owner messages", () => {
         generated: s,
         dev: await score(sets.dev, parseRules),
         heldout: await score(sets.heldout, parseRules),
+        // written and labelled by agents that never saw the rules, after the rules were frozen (cases.json)
+        ...(sets.blind?.length ? { blind: await score(sets.blind, parseRules) } : {}),
       };
       writeFileSync(new URL("../../../results/assistant_word_matching.json", import.meta.url), `${JSON.stringify(all, null, 1)}\n`);
     }
