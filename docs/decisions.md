@@ -1,26 +1,31 @@
 # Design decisions
 
-Each entry records a decision, why it was taken, and what it costs. The first one is the main change
-from the proposal.
+Each entry records a decision, why it was taken, the alternatives considered and what it costs. The first
+one is the main change from the proposal.
 
-## 1. Train on our own EnergyPlus runs of UAE villas, not on borrowed simulations
+## 1. Train on EnergyPlus runs of UAE villas made for this project, not on borrowed simulations
 
 **Proposal:** train on public simulated datasets (NREL ResStock for the US, an Egyptian hot-arid
 dataset) and apply the models to UAE villas.
 
-**What we found:** the US model is accurate at home (CV(RMSE) 8.1% on unseen US homes; best upgrade in
-its top three for 99% of Arizona homes), but on our 925 simulated UAE test villas it under-predicts the
-yearly heat by 63% on average (CV(RMSE) 72.5%), names the largest heat source correctly for only 64% of
-them, and its top three holds the best change for 70% of villas, below a fixed rule of thumb (73%). UAE
-villas sit outside the US data in climate, size and construction (`hdl evaluate-uae`). A model trained
-on the Egyptian dataset is as good at home (8.9%), but it has one weather file (Cairo), uninsulated walls
-only and glazing U-values of at most 1.2 W/m2K, below every glass type in our catalogue: every UAE villa
-falls outside its inputs, 30% of the changes are invisible to it, and its top three holds the best
-change for 38% of villas (`hdl evaluate-egypt`).
+**What I found:** the US model is accurate at home (CV(RMSE) 8.1% on unseen US homes; best upgrade in
+its top three for 99% of Arizona homes), but on the 925 simulated UAE test villas it under-predicts the
+yearly heat by 59% on average (CV(RMSE) 68.5%), names the largest heat source correctly for only
+65% of them, and its top three holds the best change for 70% of villas, against 73% for a
+fixed rule of thumb. UAE villas sit outside the US data in climate, size and construction
+(`hdl evaluate-uae`). A model trained on the Egyptian dataset (Elbeltagi et al., 2024) is as good at home
+(8.9%), but it has one weather file (Cairo), uninsulated walls only and glazing U-values of at most
+1.2 W/m2K, below every glass type in the catalogue: every UAE villa falls outside its inputs, 30% of the
+changes are invisible to it, and its top three holds the best change for 38% of villas
+(`hdl evaluate-egypt`).
 
-**Decision:** simulate UAE villas ourselves (EnergyPlus 26.2, the weather of each region, a typical UAE
-household's usage) and train the shipped model on them. The US and Egyptian models stay in the project
-as transfer tests ("Phoenix test", "Cairo test").
+**Decision:** simulate UAE villas (EnergyPlus 26.2, the weather of each region, a typical UAE household's
+usage) and train the shipped model on them. The US and Egyptian models stay in the project as transfer
+tests ("Phoenix test", "Cairo test").
+
+**Alternatives:** recalibrate the US model with a few UAE runs (it would still lack UAE climates,
+humidity and construction in its training range); a UAE dataset (none with villa heat by element exists:
+ArchEGraph covers offices only).
 
 **Cost:** 74,934 EnergyPlus runs (about 19 hours on one laptop), and a simulator in the code base.
 
@@ -33,6 +38,11 @@ effect often enough. No test villa, nor any changed version of it, is in the tra
 choices use a validation split of whole training villas (a villa and its changed versions are never on
 both sides of a split).
 
+**Alternatives:** one random split of a single sample (the test scores would then over-represent options
+that are rare in real villas, and the training set would see too few of the rare upgrades).
+
+**Cost:** two samplers to maintain; test scores describe today's stock, not every possible villa.
+
 ## 3. One model per heat element, per m2 of floor, with physics inputs
 
 The heat breakdown is the product, so each element (windows, walls, roof, ground, outside air, people
@@ -42,13 +52,29 @@ descriptors (glass area by direction times its solar gain coefficient, wall area
 area in the sun, air changes times volume, climate statistics) rather than raw form fields, which lets
 the model generalise to plan shapes it has not seen (checked in the evaluation).
 
+**Alternatives, measured on validation villas:** one model of the total on the same inputs
+(2.01% against 1.31% for the summed elements), which could not show the breakdown;
+scikit-learn HistGradientBoosting with the same inputs, targets and 40-trial budget (1.28% against
+1.31% for LightGBM). The challenger came out level, 0.02 points ahead; LightGBM was kept because its ONNX export, with categorical splits, is the path the website and the API run and the release check verifies, and a new learner would need a new export and new parity checks for that small gain.
+
+**Cost:** seven model files instead of one (6.3 MB to download, gzip-compressed); the summed elements
+inherit EnergyPlus's own 0.35% gap between its element heats and the heat removed.
+
 ## 4. Run the model in the visitor's browser; serve the same files from an API
 
 The model is exported to ONNX and runs in the browser with onnxruntime-web: nothing the owner enters
 leaves the page, hosting is a free static site, and there is no server to keep running. The same ONNX
 files run in a small JSON API (`hdl serve`, Docker) for other programs. Training/serving skew is guarded
-three ways: inputs and tree thresholds are single precision everywhere, the TypeScript geometry and
-inputs are tested against Python, and Python, TypeScript and the API all reproduce the same golden cases.
+three ways: inputs and tree thresholds are single precision everywhere, every runtime uses one input
+encoding, and Python, TypeScript and the API all reproduce the same golden cases (the website also ranks
+changes exactly as the API does).
+
+**Alternatives:** only an API (every visitor's villa would be sent to a server, and the server must stay
+up); a smaller model in the browser (fewer trees cost accuracy; not measured).
+
+**Cost:** a first visit downloads 21.2 MB (the model files gzip-compressed, 6.3 MB, and the
+onnxruntime WebAssembly file, 14.8 MB), within the budget the website's tests enforce; ranking a villa's
+changes then takes about 5 ms on a laptop. The geometry is written twice, in Python and TypeScript.
 
 ## 5. The language model chooses settings; the app writes every answer
 
@@ -60,21 +86,37 @@ browser, so the privacy argument of decision 4 still holds; on devices without W
 does the same job. Both are scored on the same labelled messages, including a held-out set.
 
 Revisited after scoring: on the same messages the language model did far worse than word matching
-(F1 0.38 against 0.975 on 300 generated messages). It added settings the owner never mentioned and
-often picked the wrong question. Word matching therefore reads every message, and the language model
-reads only the ones word matching cannot. Whatever it sets still passes the schema check and shows in
-the form and in the reply's "Updated:" line, so the owner can see and correct it.
+(F1 0.38 against 0.975 on 300 generated messages; 0.50 against 0.947 on the held-out ones). It added
+settings the owner never mentioned and often picked the wrong question. Word matching therefore reads
+every message, and the language model reads only the ones word matching cannot. Whatever it sets still
+passes the schema check and shows in the reply's "Updated:" line, and one Undo restores the villa.
+
+**Alternatives:** a hosted large language model (better reading, but every message would leave the
+device and need a paid key); no language model (word matching alone meets the target).
+
+**Cost:** an optional 1 GB download for visitors who turn it on; a second parser to evaluate.
 
 ## 6. One schema for every part
 
-`schema/design.schema.json` (fields, options, physical values, rules) and `schema/changes.json` drive the
-simulator, the models' inputs, the website form, the API's request checks and the language model's
-output shape. Adding an option is one edit plus new simulations.
+`schema/design.schema.json` (fields, options, physical values, rules, and the plan geometry in
+`x-geometry`) and `schema/changes.json` drive the simulator, the models' inputs, the website form, the
+API's request checks and contract (`/docs`) and the language model's output shape. `docs/extending.md`
+lists what else must change to add a plan shape, a region or a glass type.
+
+**Alternatives:** separate definitions per part (they drift apart; the contract tests would have to catch
+every difference).
+
+**Cost:** the website's TypeScript must read the same schema, and every change to it is a cross-language
+change covered by contract tests.
 
 ## 7. Single changes only
 
 The proposal ranks single changes. Two changes together usually save less than the sum of both, so
 combinations would need their own simulations; they are left for later work, and the website says so.
+
+**Alternatives:** sum single changes (overstates the saving); simulate pairs (about 250 runs per villa).
+
+**Cost:** owners who plan several changes get no combined figure.
 
 ## 8. Al Dhafra: its own weather, Abu Dhabi's design day
 
@@ -89,9 +131,29 @@ has one, Abu Dhabi (`src/hdl/design_day.py`). Their yearly heat is less certain 
 model card says so. Each set's manifest records which design day every region used, and a resumed
 batch refuses to mix runs made on different days.
 
+**Alternatives:** leave Al Dhafra out (the site could not serve 2% of villas); the derived day (too mild).
+
+**Cost:** Al Dhafra's AC sizes rest on another station's design day.
+
 ## 9. FastAPI for the served route
 
-The API uses FastAPI with Uvicorn: requests are typed and validated, the interactive documentation at
-`/docs` doubles as the API contract, and both libraries were already installed as dependencies of
-MLflow, so the project gains no new code to trust. Requests are size-limited and checked against the
-design schema before the model sees them; errors name the field and the reason.
+The API uses FastAPI with Uvicorn: requests are typed and validated, and the OpenAPI document at `/docs`
+is the contract, carrying the design schema itself and typed answers and errors. Requests are limited to
+64 KB as they are received and checked against the design schema before the model sees them; errors name
+the field and the reason. The Docker image installs only the serving dependencies.
+
+**Alternatives:** Flask (no typed contract out of the box); serving from Node with onnxruntime-node
+(would split the model code across two server languages).
+
+**Cost:** one more process to run where an API is wanted; it is built and smoke-tested in CI but not
+hosted anywhere.
+
+## 10. Working alone: straight to main, with CI on every push
+
+The proposal described issues, feature branches and pull requests merged when CI passes. Working alone,
+I committed straight to `main` and relied on CI running on every push (lint, types, tests on Linux and
+Windows, the website, the API container) and on tagged releases (`v1.0`, `v1.1`).
+
+**Alternatives:** pull requests reviewed by nobody else (the same checks, more ceremony).
+
+**Cost:** no review record in pull requests; a failing push is fixed by the next commit, not blocked.

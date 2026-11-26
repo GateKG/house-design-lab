@@ -100,7 +100,7 @@ No test villa, nor any of its changes, appears in the training set (`tests/test_
 plan and the committed files). Within the training set, 20% of the villas (with their pairs) are held out
 as validation villas for tuning and model choices. The test set is never used to train, tune or choose a
 model; it is scored once per model release: 878 villas for the first release, all 925 after Al Dhafra was
-added, and again for the release that follows the audit fixes (`hdl score-uae-model`). Files in each
+added, and all 925 again for release v1.1, from the shipped files (`hdl score-uae-model`). Files in each
 folder: `designs.json` (the villas), `runs.jsonl.gz` (one line per run: the design, heat by element,
 totals, peaks, quality checks; `uv run hdl pack-runs` writes it from the working file `runs.jsonl` and
 records its SHA-256 in the manifest), `manifest.json` (seed, villas per zone, versions, weather, usage
