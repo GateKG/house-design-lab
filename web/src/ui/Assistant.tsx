@@ -77,6 +77,7 @@ export function Assistant({ model, design, onDesign, billFor }: Props) {
         kept: applied.kept,
         rejected: applied.rejected,
         question: intent.question,
+        about: intent.about,
         bill: billFor(applied.design), // the tariff and size of the villa as it is now
       });
       setMessages((m) => [...m, { from: "app", lines, via }]);

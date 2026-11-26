@@ -1,5 +1,5 @@
 {
-  "description": "Owner messages with the settings and question they state. 'dev' guided the rule-based parser while it was written. 'heldout' (20 messages, the name is kept for the scripts and results) was written by the same author and committed with the first rules, some of whose words appear only in these messages, so it is development data too, not a clean test. A clean test needs messages from people who have not seen the rules.",
+  "description": "Owner messages with the settings and question they state. 'dev' guided the rule-based parser while it was written. 'heldout' (20 messages, the name is kept for the scripts and results) was written by the same author and committed with the first rules, some of whose words appear only in these messages, so it is development data too, not a clean test. A clean test needs messages from people who have not seen the rules. Since release v1.3 a question that asks whether to make a change ('Is it worth changing to solar control glass?') prices that change without setting it, so its dev label no longer sets the glass.",
   "dev": [
     { "text": "We have a two-storey L-shaped villa in Al Ain, about 650 m2, the front faces south.", "set": { "floors": 2, "shape": "l", "location": "al_ain", "floor_area_m2": 650, "front_faces": "S" }, "question": "summary" },
     { "text": "Single storey box house in Dubai, 400 square meters, single glazing, no insulation.", "set": { "floors": 1, "shape": "box", "location": "dubai", "floor_area_m2": 400, "glass_type": "single_clear", "walls": "none", "roof": "none" }, "question": "summary" },
@@ -22,7 +22,7 @@
     { "text": "T-shaped villa facing southwest with small windows", "set": { "shape": "t", "front_faces": "SW", "glass_front_pct": 20, "glass_back_pct": 10, "glass_left_pct": 10, "glass_right_pct": 10 }, "question": "summary" },
     { "text": "No roof insulation but the walls are insulated to Estidama", "set": { "roof": "none", "walls": "estidama" }, "question": "summary" },
     { "text": "The roof is painted white and fully shaded by a canopy", "set": { "roof_colour": "light", "roof_shade": "full" }, "question": "summary" },
-    { "text": "Is it worth changing to solar control glass?", "set": { "glass_type": "lowe_solar" }, "question": "best_paid" },
+    { "text": "Is it worth changing to solar control glass?", "set": {}, "question": "best_paid" },
     { "text": "two floor villa with a room on the roof in Abu Dhabi, front faces north", "set": { "floors": 2, "roof_room": "yes", "location": "abu_dhabi", "front_faces": "N" }, "question": "summary" },
     { "text": "Compact square villa of 350 m2 in Sharjah with clear single glass", "set": { "shape": "box", "floor_area_m2": 350, "location": "sharjah", "glass_type": "single_clear" }, "question": "summary" },
     { "text": "Our house has no shading over the windows and the air leaks a lot", "set": { "shading": "none", "air_tightness": "leaky" }, "question": "summary" },

@@ -39,9 +39,11 @@ describe("generated owner messages", () => {
   });
 });
 
-// The in-browser AI model was scored once in the browser (#assistant-eval); its answer to every message is in
-// results/assistant_llm.json. Scoring those stored answers again must give the recorded scores, and gives the
-// 95% intervals of every policy (saved to results/assistant_intervals.json with WRITE_RESULTS=1).
+// The in-browser AI model was scored once in the browser (#assistant-eval, 23 November 2026); its answer to every
+// message is in results/assistant_llm.json. Scoring those stored answers again must give the AI model's recorded
+// scores. The policies that also use word matching are scored with today's rules (the record holds their scores
+// with the rules of that day), and every policy gets its 95% interval (results/assistant_intervals.json with
+// WRITE_RESULTS=1).
 const llmFile = fileURLToPath(new URL("../../../results/assistant_llm.json", import.meta.url));
 
 describe.runIf(existsSync(llmFile))("the stored AI answers", () => {
@@ -55,14 +57,18 @@ describe.runIf(existsSync(llmFile))("the stored AI answers", () => {
   };
   const all = { generated: generateCases(), dev: sets.dev, heldout: sets.heldout };
 
-  test("score as recorded, and every policy gets its interval", async () => {
+  test("the AI model scores as recorded, and every policy gets its interval", async () => {
     const out: Record<string, Record<string, unknown>> = {};
     for (const [name, parse] of Object.entries(policies)) {
       out[name] = {};
       for (const [set, cs] of Object.entries(all)) {
         const s = await score(cs, parse);
-        expect(s.fieldF1, `${name} ${set}`).toBeCloseTo(llm[name][set].fieldF1, 12);
-        expect(s.questionAccuracy, `${name} ${set}`).toBeCloseTo(llm[name][set].questionAccuracy, 12);
+        // one dev label changed in v1.3 (an advice question no longer sets the setting it names), so the AI
+        // model's recorded dev score was made against the old label
+        if (name === "ai_model" && set !== "dev") {
+          expect(s.fieldF1, `${name} ${set}`).toBeCloseTo(llm[name][set].fieldF1, 12);
+          expect(s.questionAccuracy, `${name} ${set}`).toBeCloseTo(llm[name][set].questionAccuracy, 12);
+        }
         out[name][set] = {
           cases: s.cases,
           fieldF1: s.fieldF1,

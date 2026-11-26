@@ -23,11 +23,15 @@ export function knownNumbers(
 ): Set<string> {
   const out = [kwh(before.heat.total), kwh(after.heat.total), kwh(after.heat.total / Number(after.design.floor_area_m2))];
   const diff = Math.abs(after.heat.total - before.heat.total);
-  out.push(pct((100 * diff) / before.heat.total), aed(Math.abs(bill(before.heat.total) - bill(after.heat.total))));
-  out.push(aed(bill(after.heat.total))); // the new bill, given when the region or size changes
+  out.push(kwh(diff, 2), pct((100 * diff) / before.heat.total), aed(Math.abs(bill(before.heat.total) - bill(after.heat.total))));
+  out.push(aed(bill(after.heat.total))); // the villa's own bill
   const gross = ELEMENTS.reduce((s, e) => s + Math.max(0, after.heat[e]), 0);
   for (const e of ELEMENTS) out.push(pct((100 * after.heat[e]) / gross));
-  for (const o of after.options) out.push(kwh(o.saving, 2), pct(o.savingPct), aed(bill(after.heat.total) - bill(o.heat.total)));
+  for (const o of after.options) {
+    out.push(kwh(o.saving, 2), pct(o.savingPct), aed(bill(after.heat.total) - bill(o.heat.total)));
+    // what a change leaves the villa with ("from 20% to 10% of that wall")
+    for (const [k, v] of Object.entries(o.design)) if (v !== after.design[k]) out.push(valueText(k, v));
+  }
   for (const [k, v] of Object.entries(after.design)) out.push(valueText(k, v));
   for (const r of rejected) {
     out.push(valueText(r.field, r.value));

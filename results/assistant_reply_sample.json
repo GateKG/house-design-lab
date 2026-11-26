@@ -8,9 +8,10 @@
     "question": "biggest_source"
    },
    "reply": [
-    "The largest share of heat comes in through the windows (43%), then the outside air (18%) and the walls (17%).",
-    "Windows: 40% of the west-facing front is glass, and its single clear glass lets in 80% of the sun's heat that reaches it, with no overhangs.",
-    "Outside air: the villa is leaky, so the air inside is replaced about 0.5 times an hour by hot, humid outside air that has to be cooled and dried."
+    "In the villa on the form, most heat comes from the windows (43%), then the outside air leaking in (18%) and the walls (17%).",
+    "Windows: glass covers 40% of the west-facing front, and its single clear glass lets 80% of the sun's heat through, with no overhangs to shade it.",
+    "Outside air leaking in: the villa is leaky, so outside air replaces all the air inside about every 2 hours (0.5 air changes an hour), and that hot, humid air has to be cooled and dried.",
+    "Walls: the walls have no insulation and are dark, so the sun-heated walls pass their heat inside."
    ]
   },
   {
@@ -20,37 +21,44 @@
     "question": "best_free"
    },
    "reply": [
-    "Best free changes:",
-    "Turn the house a quarter turn clockwise: about 9,600 kWh less heat a year (4.3%), roughly AED 220 a year off the bill.",
-    "10 points less glass on the back: about 7,000 kWh less heat a year (3.1%), roughly AED 160 a year off the bill."
+    "Free changes, made on the drawings before the villa is built:",
+    "Turn the house a quarter turn clockwise (front faces north): about 9,600 kWh less heat a year (4.3%), roughly AED 220 a year off the bill.",
+    "10 points less glass on the back (from 20% to 10% of that wall): about 7,000 kWh less heat a year (3.1%), roughly AED 160 a year off the bill.",
+    "For a villa that is already built, these upgrades cut the most:",
+    "Solar-control low-e glass: about 47,000 kWh less heat a year (21%), roughly AED 1,100 a year off the bill.",
+    "Al Sa'fat Silver glass: about 42,000 kWh less heat a year (18%), roughly AED 980 a year off the bill.",
+    "The tool does not price upgrades: weigh these yearly savings against what each one costs."
    ]
   },
   {
    "message": "Should I invest in better insulation?",
    "understood": {
-    "set": {
-     "walls": "safat",
-     "roof": "safat"
-    },
-    "question": "best_paid"
+    "set": {},
+    "question": "best_paid",
+    "about": [
+     "walls",
+     "roof"
+    ]
    },
    "reply": [
-    "Updated: Wall insulation → Al Sa'fat Silver level; Roof insulation → Al Sa'fat level.",
-    "Heat a year: 225,000 kWh on the villa as it was → 186,000 kWh now (−17%), about AED 910 less a year on the bill.",
-    "Best upgrades:",
-    "Solar-control low-e glass: about 55,000 kWh less heat a year (29%), roughly AED 1,300 a year off the bill.",
-    "Al Sa'fat Silver glass: about 49,000 kWh less heat a year (26%), roughly AED 1,200 a year off the bill."
+    "What wall insulation and roof insulation would do for the villa on the form (the form is not changed):",
+    "Insulate the walls to Estidama level (U 0.32): about 30,000 kWh less heat a year (13%), roughly AED 710 a year off the bill. It is the fourth best of all the changes for this villa.",
+    "Insulate the roof to Estidama level (U 0.14): about 14,000 kWh less heat a year (6.3%), roughly AED 330 a year off the bill. It is the eighth best of all the changes for this villa.",
+    "For comparison, the change that cuts the most: Solar-control low-e glass: about 47,000 kWh less heat a year (21%), roughly AED 1,100 a year off the bill.",
+    "The tool does not price upgrades: weigh these yearly savings against what each one costs."
    ]
   },
   {
    "message": "What would give me the biggest reduction in heat?",
    "understood": {
     "set": {},
-    "question": "summary"
+    "question": "best_overall"
    },
    "reply": [
-    "Your villa takes in about 225,000 kWh of heat a year (451 kWh per m²); the largest share comes in through the windows (43%).",
-    "Tell me about the villa (for example: “a two-floor L-shaped villa in Dubai, 600 m², front facing south, single glazing”) or ask what to change."
+    "Changes that would cut the heat most for the villa on the form:",
+    "Solar-control low-e glass: about 47,000 kWh less heat a year (21%), roughly AED 1,100 a year off the bill.",
+    "Al Sa'fat Silver glass: about 42,000 kWh less heat a year (18%), roughly AED 980 a year off the bill.",
+    "Estidama double glass: about 39,000 kWh less heat a year (17%), roughly AED 910 a year off the bill."
    ]
   },
   {
@@ -60,9 +68,10 @@
     "question": "biggest_source"
    },
    "reply": [
-    "The largest share of heat comes in through the windows (43%), then the outside air (18%) and the walls (17%).",
-    "Windows: 40% of the west-facing front is glass, and its single clear glass lets in 80% of the sun's heat that reaches it, with no overhangs.",
-    "Outside air: the villa is leaky, so the air inside is replaced about 0.5 times an hour by hot, humid outside air that has to be cooled and dried."
+    "In the villa on the form, most heat comes from the windows (43%), then the outside air leaking in (18%) and the walls (17%).",
+    "Windows: glass covers 40% of the west-facing front, and its single clear glass lets 80% of the sun's heat through, with no overhangs to shade it.",
+    "Outside air leaking in: the villa is leaky, so outside air replaces all the air inside about every 2 hours (0.5 air changes an hour), and that hot, humid air has to be cooled and dried.",
+    "Walls: the walls have no insulation and are dark, so the sun-heated walls pass their heat inside."
    ]
   },
   {
@@ -79,7 +88,8 @@
    "reply": [
     "Updated: Where the villa is → Dubai (Gulf coast); Built-up floor area → 550 m²; Main front faces → East.",
     "Already set as you said: Floors → Ground + 1.",
-    "Heat a year: 225,000 kWh on the villa as it was → 257,000 kWh now (+14%), and its electricity bill is about AED 42,000 a year."
+    "Your villa now takes in about 257,000 kWh of heat a year for its air conditioner to remove (467 kWh for each m² of floor), and its electricity bill is about AED 42,000 a year at the DEWA tariff.",
+    "The largest share of its heat comes from the windows (40%)."
    ]
   },
   {
@@ -95,7 +105,8 @@
    "reply": [
     "Updated: Where the villa is → Al Ain (inland desert); Plan shape → L-shape.",
     "Already set as you said: Roof colour → Dark.",
-    "Heat a year: 225,000 kWh on the villa as it was → 231,000 kWh now (+2.5%), and its electricity bill is about AED 6,900 a year."
+    "Your villa now takes in about 231,000 kWh of heat a year for its air conditioner to remove (462 kWh for each m² of floor), and its electricity bill is about AED 6,900 a year at the TAQA tariff.",
+    "The largest share of its heat comes from the windows (48%)."
    ]
   },
   {
@@ -110,7 +121,8 @@
    },
    "reply": [
     "Updated: Where the villa is → Sharjah, Ajman, Umm Al Quwain (Gulf coast); Built-up floor area → 320 m²; Floors → Ground floor only.",
-    "Heat a year: 225,000 kWh on the villa as it was → 151,000 kWh now (−33%), and its electricity bill is about AED 22,000 a year."
+    "Your villa now takes in about 151,000 kWh of heat a year for its air conditioner to remove (471 kWh for each m² of floor), and its electricity bill is about AED 22,000 a year at the SEWA tariff.",
+    "The largest share of its heat comes from the windows (35%)."
    ]
   },
   {
@@ -126,7 +138,9 @@
    "reply": [
     "Updated: Floors → Ground + 2; Room on the roof → Yes.",
     "Already set as you said: Where the villa is → Abu Dhabi city (Gulf coast).",
-    "Heat a year: 225,000 kWh on the villa as it was → 258,000 kWh now (+15%), about AED 770 more a year on the bill."
+    "Your villa now takes in about 258,000 kWh of heat a year for its air conditioner to remove (517 kWh for each m² of floor), and its electricity bill is about AED 7,500 a year at the TAQA tariff.",
+    "That is 33,000 kWh more heat (15%) than before this update, and about AED 770 more a year on the bill.",
+    "The largest share of its heat comes from the windows (50%)."
    ]
   },
   {
@@ -140,7 +154,9 @@
    },
    "reply": [
     "Updated: Glass type → Double clear; Wall colour → Light.",
-    "Heat a year: 225,000 kWh on the villa as it was → 201,000 kWh now (−11%), about AED 560 less a year on the bill."
+    "Your villa now takes in about 201,000 kWh of heat a year for its air conditioner to remove (402 kWh for each m² of floor), and its electricity bill is about AED 6,200 a year at the TAQA tariff.",
+    "That is 24,000 kWh less heat (11%) than before this update, and about AED 560 less a year on the bill.",
+    "The largest share of its heat comes from the windows (42%)."
    ]
   }
  ]

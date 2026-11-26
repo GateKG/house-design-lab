@@ -676,31 +676,19 @@
  "heldout": {
   "cases": 20,
   "fieldRecall": 0.9473684210526315,
-  "fieldPrecision": 0.9473684210526315,
-  "fieldF1": 0.9473684210526315,
+  "fieldPrecision": 1,
+  "fieldF1": 0.972972972972973,
   "fieldF1Ci95": [
-   0.8524590163934426,
+   0.9180327868852458,
    1
   ],
-  "questionAccuracy": 0.95,
+  "questionAccuracy": 1,
   "questionAccuracyCi95": [
-   0.85,
+   1,
    1
   ],
-  "exactMatch": 0.8,
+  "exactMatch": 0.9,
   "failures": [
-   {
-    "text": "Should I invest in better insulation?",
-    "correct": 0,
-    "missing": [],
-    "wrong": [],
-    "extra": [
-     "walls",
-     "roof"
-    ],
-    "questionOk": true,
-    "exact": false
-   },
    {
     "text": "Glass covers 45% of the front wall",
     "correct": 0,
@@ -721,15 +709,6 @@
     "wrong": [],
     "extra": [],
     "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "What would give me the biggest reduction in heat?",
-    "correct": 0,
-    "missing": [],
-    "wrong": [],
-    "extra": [],
-    "questionOk": false,
     "exact": false
    }
   ]

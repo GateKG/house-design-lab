@@ -63,6 +63,7 @@ describe.runIf(present)("ten replies from the real model", () => {
         kept: applied.kept,
         rejected: applied.rejected,
         question: intent.question,
+        about: intent.about,
         bill,
       });
       const known = knownNumbers(before, after, bill, applied.rejected);

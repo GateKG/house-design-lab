@@ -39,11 +39,36 @@ const SHAPES: [RegExp, string][] = [
 ];
 
 const QUESTION_RULES: [RegExp, Question][] = [
-  [/biggest (heat )?source|main source|most heat|where (does|do|is) .{0,20}heat|which part|\bwhy\b/, "biggest_source"],
+  // "most heat" only where heat comes in ("lets in the most heat"), not "cuts the most heat"
+  [/biggest (heat )?source|main source|(?:lets?|letting|comes?|gets?|brings?) in (?:the )?most heat|most (?:of the )?heat (?:comes|gets|enters)|where (does|do|is) .{0,20}heat|which part|\bwhy\b/, "biggest_source"],
   [/\bfree\b|no cost|without (spending|paying)|cost nothing|design stage|cheap/, "best_free"],
   [/upgrade|\bpaid\b|pay for|spend|invest|retrofit|worth/, "best_paid"],
-  [/what (should|can|could) i (do|change)|best (change|thing|option|way)|reduce|\bcut\b|lower|save|improve|recommend/, "best_overall"],
+  [/what (should|can|could) i (do|change)|best (change|thing|option|way)|reduc(?:e|es|ed|ing|tion)|\bcut\b|lower|save|improve|recommend|biggest (?:difference|impact|effect|saving)|most (?:effective|difference)|cool(?:er\b| (?:it|the (?:house|villa|home)) down)|keep (?:the )?heat out/, "best_overall"],
 ];
+
+// A clause that asks whether to make a change ("Should I invest in better insulation?", "Is it worth changing
+// to solar control glass?") names an upgrade, not what the villa has: those settings are answered (priced
+// against the villa as it is) and not set. A plain "What if I add double glazing?" still sets them.
+const ADVICE =
+  /\b(?:should (?:i|we)|is it worth|would it be worth|worth (?:it|adding|installing|getting|doing|changing|switching|the money)|invest(?:ing)? in|thinking (?:of|about)|planning (?:to|on)|consider(?:ing)?|would .{0,40}\bhelp|how much (?:would|will|could|can|do) .{0,50}\bsave)/;
+// settings an owner can change on a built villa or a drawing (the location, size and plan stay as stated)
+const UPGRADABLE = new Set([
+  "walls",
+  "roof",
+  "glass_type",
+  "glass_front_pct",
+  "glass_back_pct",
+  "glass_left_pct",
+  "glass_right_pct",
+  "shading",
+  "roof_shade",
+  "wall_colour",
+  "roof_colour",
+  "air_tightness",
+]);
+// clauses: sentences, and a question that follows a comma ("Our villa has no insulation, should I add some?")
+const clauses = (t: string) =>
+  t.split(/[.?!;]+|,\s*(?=(?:so |and |but )?(?:should|is it|would|how much|do you think|what if))/).filter((c) => c.trim());
 
 function first<T>(text: string, rules: [RegExp, T][]): T | undefined {
   return rules.find(([re]) => re.test(text))?.[1];
@@ -53,6 +78,22 @@ const toNumber = (s: string) => Number(s.replace(/,/g, ""));
 
 export function parseRules(message: string): Intent {
   const t = ` ${message.toLowerCase().replace(/[’`]/g, "'")} `;
+  const set = readSettings(t);
+  const question = first(t, QUESTION_RULES) ?? "summary";
+  const advised = new Set<string>();
+  const stated = new Set<string>();
+  for (const c of clauses(t)) {
+    const advice = ADVICE.test(c);
+    for (const f of Object.keys(readSettings(` ${c} `))) (advice && UPGRADABLE.has(f) ? advised : stated).add(f);
+  }
+  const about = [...advised].filter((f) => !stated.has(f) && f in set);
+  if (!about.length) return { set, question };
+  for (const f of about) delete set[f];
+  return { set, question: question === "summary" ? "best_paid" : question, about };
+}
+
+/** The settings a text states, as design fields and values. */
+function readSettings(t: string): Record<string, Value> {
   const set: Record<string, Value> = {};
   const put = (field: string, value: Value | undefined) => {
     if (value !== undefined) set[field] = value;
@@ -158,5 +199,5 @@ export function parseRules(message: string): Intent {
   if (/air ?tight|well sealed|tightly sealed|tight construction/.test(t)) put("air_tightness", "tight");
   else if (/leak|draught|drafty|poorly sealed|old (?:leaky )?(?:house|villa|building)/.test(t)) put("air_tightness", "leaky");
 
-  return { set, question: first(t, QUESTION_RULES) ?? "summary" };
+  return set;
 }

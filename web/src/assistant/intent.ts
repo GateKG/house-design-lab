@@ -11,6 +11,10 @@ export type Question = (typeof QUESTIONS)[number];
 export interface Intent {
   set: Partial<Record<string, string | number>>;
   question: Question;
+  // settings an advice question is about ("Should I invest in better insulation?"): the reply prices their
+  // upgrades against the villa as it is, and they are not set. Only word matching gives it; the LLM's output
+  // schema (intentSchema) has no such field.
+  about?: string[];
 }
 
 /** JSON schema of an Intent; the LLM's output is constrained to it while it is generated. */

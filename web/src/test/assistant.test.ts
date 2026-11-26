@@ -4,7 +4,7 @@ import cases from "../assistant/cases.json";
 import { type Case, score } from "../assistant/evaluate";
 import { applyIntent, intentSchema, readIntent } from "../assistant/intent";
 import { generateCases } from "../assistant/generate";
-import { reply, valueText } from "../assistant/reply";
+import { drivers, optionName, reply, valueText } from "../assistant/reply";
 import { parseRules } from "../assistant/rules";
 import { LLM_MODEL, LLM_REVISION, extractJson, pinned, systemPrompt } from "../assistant/llm";
 import { defaults, isValid, schema } from "../domain/design";
@@ -111,7 +111,12 @@ describe("replies are written by the app from the model's numbers", () => {
     const after = await analyse(fake, applied.design);
     const lines = reply({ before, after, changed: applied.changed, rejected: [], question: intent.question, bill: (h) => h / 10 });
     expect(lines[0]).toContain("Solar-control low-e");
-    expect(lines.join(" ")).toContain(`${kwh(before.heat.total)} on the villa as it was → ${kwh(after.heat.total)} now`);
+    // the villa's own heat and bill first, then the difference the change made to the same villa
+    expect(lines[1]).toBe(
+      `Your villa now takes in about ${kwh(after.heat.total)} of heat a year for its air conditioner to remove (${kwh(after.heat.total / 500)} for each m² of floor), and its electricity bill is about ${aed(after.heat.total / 10)} a year at the TAQA tariff.`,
+    );
+    expect(lines[2]).toContain(`${kwh(before.heat.total - after.heat.total, 2)} less heat`);
+    expect(lines[2]).toContain("than before this update");
   });
 
   test("every question type gets an answer", async () => {
@@ -163,8 +168,8 @@ describe("every number in a reply is one the app computed", () => {
   });
 
   describe("the check catches a number the app did not compute", () => {
-    // "Heat a year: 149,000 kWh on the villa as it was → 117,000 kWh now (−22%), ... Changes that would cut
-    // the heat most: Insulate the walls to Estidama level (U 0.32): about 19,000 kWh less heat a year ..."
+    // "Your villa now takes in about 117,000 kWh of heat a year ... That is 32,000 kWh less heat (22%) than
+    // before this update ... Changes that would cut the heat most: Insulate the walls to Estidama level ..."
     async function lowEGlass() {
       const design = defaults();
       const applied = applyIntent(design, parseRules("we have low-e glass"), everywhere);
@@ -181,15 +186,15 @@ describe("every number in a reply is one the app computed", () => {
 
     test("the heat figure 1 kWh higher", async () => {
       const { text, known } = await lowEGlass();
-      expect(text).toContain("→ 117,000 kWh now");
-      expect(unknownNumbers(text.replace("117,000 kWh now", "117,001 kWh now"), known)).toEqual(["117,001"]);
+      expect(text).toContain("about 117,000 kWh of heat a year");
+      expect(unknownNumbers(text.replace("117,000 kWh of heat", "117,001 kWh of heat"), known)).toEqual(["117,001"]);
     });
 
     test("a different percentage, even one that appears inside a known number", async () => {
       const { text, known } = await lowEGlass();
-      expect(text).toContain("(−22%)");
+      expect(text).toContain("less heat (22%) than before this update");
       // 17 is part of 117,000 and 17,000, so a search of the known text would have let it through
-      expect(unknownNumbers(text.replace("(−22%)", "(−17%)"), known)).toEqual(["17"]);
+      expect(unknownNumbers(text.replace("(22%) than before", "(17%) than before"), known)).toEqual(["17"]);
     });
 
     test("an invented number added", async () => {
@@ -261,6 +266,68 @@ test("a 'why' question is answered with the design facts behind the biggest sour
   expect(parseRules("Why is my villa so hot?").question).toBe("biggest_source");
   const a = await analyse(fake, defaults());
   const lines = reply({ before: a, after: a, changed: [], rejected: [], question: "biggest_source", bill: (h) => h / 10 });
-  expect(lines).toHaveLength(3);
+  expect(lines).toHaveLength(4); // the three largest sources, each with the design facts behind it
+  expect(lines[0]).toMatch(/^In the villa on the form, most heat comes from the /);
   expect(lines.slice(1).join(" ")).toMatch(/glass|insulation|air|heat inside/);
+});
+
+describe("an advice question is answered without changing the villa", () => {
+  const bill = (h: number) => 2000 + h / 25;
+  test.each([
+    ["Should I invest in better insulation?", ["roof", "walls"]],
+    ["Is it worth changing to solar control glass?", ["glass_type"]],
+    ["Would deep overhangs help?", ["shading"]],
+    ["How much would I save with a white roof?", ["roof_colour"]],
+  ])("%s", async (message, fields) => {
+    const intent = parseRules(message);
+    expect(intent.set).toEqual({});
+    expect([...(intent.about ?? [])].sort()).toEqual(fields);
+    const design = defaults();
+    expect(applyIntent(design, intent, everywhere).changed).toEqual([]);
+    const a = await analyse(fake, design);
+    const lines = reply({ before: a, after: a, changed: [], rejected: [], question: intent.question, about: intent.about, bill });
+    expect(lines[0]).toMatch(/would do for the villa on the form \(the form is not changed\):$|would not lower the heat/);
+    expect(unknownNumbers(lines.join(" "), knownNumbers(a, a, bill))).toEqual([]);
+  });
+
+  test("a statement next to the question is still read as what the villa has", () => {
+    const intent = parseRules("Our villa has no insulation, should I add some?");
+    expect(intent.set).toEqual({ walls: "none", roof: "none" });
+    expect(intent.about).toBeUndefined();
+  });
+
+  test("a what-if still sets the change", () => {
+    expect(parseRules("What if I add double glazing?").set).toEqual({ glass_type: "double_clear" });
+  });
+});
+
+test.each([
+  ["What would give me the biggest reduction in heat?", "best_overall"],
+  ["Which change would cut the most heat?", "best_overall"],
+  ["What lets in the most heat?", "biggest_source"],
+  ["Where does most of the heat come in?", "biggest_source"],
+])("the question in %s is %s", (message, question) => {
+  expect(parseRules(message).question).toBe(question);
+});
+
+test("free changes are said to be for the drawings, with the best upgrade for a built villa", async () => {
+  const a = await analyse(fake, defaults());
+  const bill = (h: number) => 2000 + h / 25;
+  const lines = reply({ before: a, after: a, changed: [], rejected: [], question: "best_free", bill });
+  expect(lines[0]).toBe("Free changes, made on the drawings before the villa is built:");
+  expect(lines).toContain("For a villa that is already built, these upgrades cut the most:");
+  expect(lines.at(-1)).toBe("The tool does not price upgrades: weigh these yearly savings against what each one costs.");
+  expect(unknownNumbers(lines.join(" "), knownNumbers(a, a, bill))).toEqual([]);
+});
+
+test("a turn says where the front ends up, and a glass cut what it leaves", async () => {
+  const a = await analyse(fake, defaults());
+  const names = a.options.map((o) => optionName(o, a.design));
+  expect(names).toContain("Turn the house a quarter turn clockwise (front faces north)");
+  expect(names).toContain("10 points less glass on the back (from 20% to 10% of that wall)");
+  expect(names).toContain("10 points less glass on both sides (from 20% to 10% of each wall)");
+});
+
+test("air leaks are described as how often the air inside is replaced", () => {
+  expect(drivers("air", defaults())).toContain("replaces all the air inside about every 2 hours (0.5 air changes an hour)");
 });

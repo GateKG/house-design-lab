@@ -2,9 +2,23 @@
 // chooses settings and a question type, so by construction it writes no sentence or number the owner sees;
 // the website's tests check every number of a reply against the numbers the app computed.
 import { type Design, label, optionValues, schema } from "../domain/design";
+import { UTILITY } from "../domain/money";
 import { ELEMENTS, type Analysis, type Element, type Option } from "../domain/rank";
-import { ELEMENT_INFO, ORIENTATION_LABEL, aed, kwh, pct } from "../ui/format";
+import { ORIENTATION_LABEL, aed, kwh, pct } from "../ui/format";
 import type { Question, Rejected } from "./intent";
+
+// where heat comes in, as a reply names it (the page's labels are short headings)
+const SOURCE: Record<Element, string> = {
+  windows: "windows",
+  walls: "walls",
+  roof: "roof",
+  floor: "ground",
+  air: "outside air leaking in",
+  indoor: "people and appliances inside",
+};
+
+// the utility whose tariff prices the bill, by its short name
+const utilityName = (d: Design) => (UTILITY[String(d.location)] ?? "").replace(/ Distribution.*$/, "");
 
 export function valueText(field: string, value: string | number): string {
   const p = schema.properties[field];
@@ -28,23 +42,28 @@ export function drivers(e: Element, d: Design): string {
       const g = label("glass_type", d.glass_type);
       const glass = /^(Al |Estidama)/.test(g) ? g : g.charAt(0).toLowerCase() + g.slice(1); // names keep capitals
       return (
-        `${d.glass_front_pct}% of the ${facing}-facing front is glass, and its ${glass} glass ` +
-        `lets in ${Math.round(100 * Number(v("glass_type").shgc))}% of the sun's heat that reaches it` +
-        (d.shading === "none" ? ", with no overhangs" : "")
+        `glass covers ${d.glass_front_pct}% of the ${facing}-facing front, and its ${glass} glass ` +
+        `lets ${Math.round(100 * Number(v("glass_type").shgc))}% of the sun's heat through` +
+        (d.shading === "none" ? ", with no overhangs to shade it" : "")
       );
     }
     case "walls":
       return d.walls === "none"
-        ? `the walls have no insulation (U ${v("walls").u} W/m²K) and are ${d.wall_colour}`
-        : `the walls are insulated to ${label("walls", d.walls)} (U ${v("walls").u} W/m²K) and are ${d.wall_colour}`;
+        ? `the walls have no insulation and are ${d.wall_colour}, so the sun-heated walls pass their heat inside`
+        : `the walls are insulated to ${label("walls", d.walls)} and are ${d.wall_colour}`;
     case "roof":
       return (
-        (d.roof === "none" ? "the roof has no insulation" : `the roof is insulated (U ${v("roof").u} W/m²K)`) +
+        (d.roof === "none" ? "the roof has no insulation" : `the roof is insulated to ${label("roof", d.roof)}`) +
         `, is ${d.roof_colour}` +
         (d.roof_shade === "none" ? " and has no shade" : "")
       );
-    case "air":
-      return `the villa is ${SEALING[String(d.air_tightness)] ?? d.air_tightness}, so the air inside is replaced about ${v("air_tightness").ach} times an hour by hot, humid outside air that has to be cooled and dried`;
+    case "air": {
+      const ach = Number(v("air_tightness").ach);
+      return (
+        `the villa is ${SEALING[String(d.air_tightness)] ?? d.air_tightness}, so outside air replaces all the air inside ` +
+        `about every ${Math.round(1 / ach)} hours (${ach} air changes an hour), and that hot, humid air has to be cooled and dried`
+      );
+    }
     case "floor":
       return "the ground under the villa stays warmer than the cooled rooms for most of the year";
     case "indoor":
@@ -59,14 +78,48 @@ interface ReplyInput {
   kept?: string[]; // settings the message stated that the villa already had
   rejected: Rejected[];
   question: Question;
+  about?: string[]; // settings an advice question asks about: their upgrades are priced, not applied
   bill: (heatKwh: number) => number; // yearly bill in AED for a yearly heat of the villa as it is now
 }
 
-function optionLine(o: Option, bill: (heat: number) => number, base: number): string {
-  return `${o.change.label}: about ${kwh(o.saving, 2)} less heat a year (${pct(o.savingPct)}), roughly ${aed(bill(base) - bill(o.heat.total))} a year off the bill.`;
+const GLASS_SIDES = ["glass_front_pct", "glass_back_pct", "glass_left_pct", "glass_right_pct"];
+
+/** A change's name with what it leaves the villa with: the direction a turn faces, the glass a cut leaves. */
+export function optionName(o: Option, d: Design): string {
+  const c = o.change;
+  if (c.op.rotate !== undefined) {
+    return `${c.label} (front faces ${(ORIENTATION_LABEL[String(o.design.front_faces)] ?? String(o.design.front_faces)).toLowerCase()})`;
+  }
+  const sides = GLASS_SIDES.filter((f) => o.design[f] !== d[f]);
+  if (sides.length) return `${c.label} (from ${d[sides[0]]}% to ${o.design[sides[0]]}% of ${sides.length > 1 ? "each" : "that"} wall)`;
+  return c.label;
 }
 
-export function reply({ before, after, changed, kept = [], rejected, question, bill }: ReplyInput): string[] {
+function optionLine(o: Option, d: Design, bill: (heat: number) => number, base: number, markFree = false): string {
+  return (
+    `${optionName(o, d)}: about ${kwh(o.saving, 2)} less heat a year (${pct(o.savingPct)}), roughly ` +
+    `${aed(bill(base) - bill(o.heat.total))} a year off the bill${markFree && o.change.cost === "free" ? " (free, but only at the design stage)" : ""}.`
+  );
+}
+
+// what an advice question is about, in an owner's words
+const TOPIC: Record<string, string> = {
+  walls: "wall insulation",
+  roof: "roof insulation",
+  glass_type: "better glass",
+  glass_front_pct: "less glass on the front",
+  glass_back_pct: "less glass on the back",
+  glass_left_pct: "less glass on the sides",
+  glass_right_pct: "less glass on the sides",
+  shading: "overhangs over the windows",
+  roof_shade: "shade over the roof",
+  wall_colour: "lighter walls",
+  roof_colour: "a light (cool) roof",
+  air_tightness: "sealing air leaks",
+};
+const RANK = ["best", "second best", "third best", "fourth best", "fifth best", "sixth best", "seventh best", "eighth best"];
+
+export function reply({ before, after, changed, kept = [], rejected, question, about = [], bill }: ReplyInput): string[] {
   const lines: string[] = [];
   const design: Design = after.design;
   if (changed.length) lines.push(`Updated: ${changed.map((f) => `${fieldTitle(f)} → ${valueText(f, design[f])}`).join("; ")}.`);
@@ -74,50 +127,90 @@ export function reply({ before, after, changed, kept = [], rejected, question, b
   for (const r of rejected) lines.push(`Left as it was: ${fieldTitle(r.field)} ${valueText(r.field, r.value)}, ${r.reason}.`);
 
   const total = after.heat.total;
-  if (changed.length) {
-    const diff = total - before.heat.total;
-    // A new region or size changes the tariff and the base use, so a bill difference would mostly be the
-    // tariff; give the villa's new bill then, and the saving only when the same villa changes.
-    const moved = changed.includes("location") || changed.includes("floor_area_m2");
-    const money = bill(before.heat.total) - bill(total);
-    lines.push(
-      `Heat a year: ${kwh(before.heat.total)} on the villa as it was → ${kwh(total)} now (${diff <= 0 ? "−" : "+"}${pct((100 * Math.abs(diff)) / before.heat.total)}), ` +
-        (moved
-          ? `and its electricity bill is about ${aed(bill(total))} a year.`
-          : `about ${aed(Math.abs(money))} ${money >= 0 ? "less" : "more"} a year on the bill.`),
-    );
-  }
-
   const gains = ELEMENTS.filter((e) => after.heat[e] > 0).sort((a, b) => after.heat[b] - after.heat[a]);
   const gross = gains.reduce((s, e) => s + after.heat[e], 0);
-  const share = (e: (typeof ELEMENTS)[number]) => `${ELEMENT_INFO[e].label.toLowerCase()} (${pct((100 * after.heat[e]) / gross)})`;
+  const share = (e: (typeof ELEMENTS)[number]) => `${SOURCE[e]} (${pct((100 * after.heat[e]) / gross)})`;
+  // "kWh of heat" is the heat the AC removes, not the electricity on the bill, so the reply says so
+  const ownNumbers =
+    `about ${kwh(total)} of heat a year for its air conditioner to remove (${kwh(total / Number(design.floor_area_m2))} for each m² of floor), ` +
+    `and its electricity bill is about ${aed(bill(total))} a year at the ${utilityName(design)} tariff`;
+  // when the message described nothing, the answer is about the villa on the form, and says so
+  const subject = changed.length || kept.length ? "your villa" : "the villa on the form";
+
+  if (changed.length) {
+    lines.push(`Your villa now takes in ${ownNumbers}.`);
+    // A new region or size changes the tariff and the floor area, so a difference would mostly be those; the
+    // villa's own numbers say it. For the same villa with a changed setting, the difference is the change.
+    const moved = changed.includes("location") || changed.includes("floor_area_m2");
+    if (!moved) {
+      const diff = total - before.heat.total;
+      const money = bill(before.heat.total) - bill(total);
+      lines.push(
+        `That is ${kwh(Math.abs(diff), 2)} ${diff <= 0 ? "less" : "more"} heat (${pct((100 * Math.abs(diff)) / before.heat.total)}) than before this update, ` +
+          `and about ${aed(Math.abs(money))} ${money >= 0 ? "less" : "more"} a year on the bill.`,
+      );
+    }
+  }
+
   const helpful = after.options.filter((o) => o.saving > 0);
   const top = (cost?: "free" | "paid") => helpful.filter((o) => !cost || o.change.cost === cost);
 
+  const NO_PRICES = "The tool does not price upgrades: weigh these yearly savings against what each one costs.";
+
+  if (about.length) {
+    // an advice question: price the upgrades it names against the villa as it is, without changing it
+    const topic = [...new Set(about.map((f) => TOPIC[f] ?? fieldTitle(f).toLowerCase()))].join(" and ");
+    // the best option for each setting asked about ("insulation": the walls and the roof), best first
+    const asked = [...new Set(about.map((f) => helpful.find((o) => o.design[f] !== design[f])).filter((o) => o !== undefined))].sort(
+      (a, b) => helpful.indexOf(a) - helpful.indexOf(b),
+    );
+    if (!asked.length) {
+      lines.push(`For ${subject}, ${topic} would not lower the heat: it already has the best option the tool offers, or the change does not fit it.`);
+    } else {
+      lines.push(`What ${topic} would do for ${subject} (the form is not changed):`);
+      for (const o of asked.slice(0, 2)) {
+        const rank = helpful.indexOf(o);
+        const place = rank < RANK.length ? ` It is the ${RANK[rank]} of all the changes for this villa.` : "";
+        lines.push(`${optionLine(o, design, bill, total, true)}${place}`);
+      }
+      if (!asked.includes(helpful[0])) lines.push(`For comparison, the change that cuts the most: ${optionLine(helpful[0], design, bill, total, true)}`);
+      if (asked.some((o) => o.change.cost === "paid")) lines.push(NO_PRICES);
+    }
+    return lines;
+  }
+
+  const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
   switch (question) {
     case "biggest_source":
-      lines.push(`The largest share of heat comes in through the ${share(gains[0])}, then the ${share(gains[1])} and the ${share(gains[2])}.`);
-      for (const e of gains.slice(0, 2)) lines.push(`${ELEMENT_INFO[e].label}: ${drivers(e, design)}.`);
+      lines.push(`In ${subject}, most heat comes from the ${share(gains[0])}, then the ${share(gains[1])} and the ${share(gains[2])}.`);
+      for (const e of gains.slice(0, 3)) lines.push(`${cap(SOURCE[e])}: ${drivers(e, design)}.`);
       break;
-    case "best_free":
+    case "best_free": {
+      const best = top("free").slice(0, 2);
+      if (!best.length) lines.push(`No free single change lowers the heat for ${subject}.`);
+      else lines.push("Free changes, made on the drawings before the villa is built:", ...best.map((o) => optionLine(o, design, bill, total)));
+      const paid = top("paid").slice(0, 2);
+      if (paid.length) {
+        lines.push("For a villa that is already built, these upgrades cut the most:", ...paid.map((o) => optionLine(o, design, bill, total)), NO_PRICES);
+      }
+      break;
+    }
     case "best_paid": {
-      const cost = question === "best_free" ? "free" : "paid";
-      const best = top(cost).slice(0, 2);
-      if (!best.length) lines.push(`No ${cost === "free" ? "free" : "paid"} single change lowers the heat for this villa.`);
-      else lines.push(`Best ${cost === "free" ? "free changes" : "upgrades"}:`, ...best.map((o) => optionLine(o, bill, total)));
+      const best = top("paid").slice(0, 2);
+      if (!best.length) lines.push(`No paid single change lowers the heat for ${subject}.`);
+      else lines.push(`Best upgrades for ${subject}:`, ...best.map((o) => optionLine(o, design, bill, total)), NO_PRICES);
       break;
     }
     case "best_overall": {
       const best = top().slice(0, 3);
-      if (!best.length) lines.push("No single change lowers the heat for this villa.");
-      else lines.push("Changes that would cut the heat most:", ...best.map((o) => optionLine(o, bill, total)));
+      if (!best.length) lines.push(`No single change lowers the heat for ${subject}.`);
+      else lines.push(`Changes that would cut the heat most for ${subject}:`, ...best.map((o) => optionLine(o, design, bill, total, true)));
       break;
     }
     default:
-      if (!changed.length && !rejected.length) {
-        lines.push(
-          `Your villa takes in about ${kwh(total)} of heat a year (${kwh(total / Number(design.floor_area_m2))} per m²); the largest share comes in through the ${share(gains[0])}.`,
-        );
+      if (changed.length) lines.push(`The largest share of its heat comes from the ${share(gains[0])}.`);
+      else if (!rejected.length) {
+        lines.push(`${cap(subject)} takes in ${ownNumbers}; the largest share comes from the ${share(gains[0])}.`);
         if (!kept.length) {
           lines.push("Tell me about the villa (for example: “a two-floor L-shaped villa in Dubai, 600 m², front facing south, single glazing”) or ask what to change.");
         }
