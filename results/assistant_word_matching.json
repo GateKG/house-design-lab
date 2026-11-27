@@ -1153,5 +1153,41 @@
     "exact": false
    }
   ]
+ },
+ "blind_without_guide_wording": {
+  "cases": 75,
+  "fieldF1": 0.9050505050505051,
+  "questionAccuracy": 0.9466666666666667,
+  "fieldF1Ci95": [
+   0.8693790149892934,
+   0.9385245901639344
+  ]
+ },
+ "blind_by_writer": {
+  "W1": {
+   "cases": 20,
+   "fieldF1": 0.8333333333333333,
+   "questionAccuracy": 0.9
+  },
+  "W2": {
+   "cases": 20,
+   "fieldF1": 0.8955223880597014,
+   "questionAccuracy": 0.95
+  },
+  "W3": {
+   "cases": 20,
+   "fieldF1": 0.8783783783783783,
+   "questionAccuracy": 0.95
+  },
+  "W4": {
+   "cases": 20,
+   "fieldF1": 0.9855072463768116,
+   "questionAccuracy": 0.95
+  },
+  "W5": {
+   "cases": 20,
+   "fieldF1": 0.95,
+   "questionAccuracy": 1
+  }
  }
 }

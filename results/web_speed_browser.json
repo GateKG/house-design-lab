@@ -1,0 +1,10 @@
+{
+ "description": "Speed of ranking the default villa (the design and its 22 single changes) in headless Chrome with the website's code, median and 90th percentile of 20 runs after 3 warm-up runs, single-threaded; the model's loading time from the local dev server (fetching, decompressing and starting the sessions) (web/scripts/measure-browser-speed.mjs)",
+ "rank_ms_median": 7,
+ "rank_ms_p90": 8,
+ "load_ms": 3753,
+ "cross_origin_isolated": false,
+ "browser": "Chrome/157.0.8103.79",
+ "cpu": "12th Gen Intel(R) Core(TM) i9-12900H",
+ "date": "2026-11-27"
+}

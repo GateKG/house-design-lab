@@ -7,13 +7,48 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
 import cases from "../assistant/cases.json";
 import { choose, combine } from "../assistant/combine";
-import { type Case, score } from "../assistant/evaluate";
+import { type Case, type Score, score } from "../assistant/evaluate";
 import { fingerprint, generateCases } from "../assistant/generate";
 import type { Intent } from "../assistant/intent";
 import { parseRules } from "../assistant/rules";
 import { defaults, isValid } from "../domain/design";
 
-const sets = cases as unknown as { dev: Case[]; heldout: Case[]; blind?: Case[] };
+const sets = cases as unknown as { dev: Case[]; heldout: Case[]; blind?: (Case & { writer: string })[] };
+
+// Phrases from the blind set's labelling guide (docs/agent_evaluations/blind_test_set.workflow.js) that the rules
+// also match. A message that reuses one may be easier for the rules than an owner's own words, so the blind set
+// is also scored without those messages.
+const GUIDE_WORDING =
+  /should (?:i|we)\b|is it worth|would overhangs help|how much would|which part|lets in the most heat|design stage|cheapest|no cost/i;
+
+/** The blind set's scores overall, without the messages that reuse the guide's wording, and by writer. */
+async function blindScores(blind: (Case & { writer: string })[]) {
+  const brief = (s: Score) => ({ cases: s.cases, fieldF1: s.fieldF1, questionAccuracy: s.questionAccuracy });
+  const own = await score(
+    blind.filter((c) => !GUIDE_WORDING.test(c.text)),
+    parseRules,
+  );
+  const writers = [...new Set(blind.map((c) => c.writer))];
+  const byWriter = await Promise.all(
+    writers.map(
+      async (w) =>
+        [
+          w,
+          brief(
+            await score(
+              blind.filter((c) => c.writer === w),
+              parseRules,
+            ),
+          ),
+        ] as const,
+    ),
+  );
+  return {
+    blind: await score(blind, parseRules),
+    blind_without_guide_wording: { ...brief(own), fieldF1Ci95: own.fieldF1Ci95 },
+    blind_by_writer: Object.fromEntries(byWriter),
+  };
+}
 
 describe("generated owner messages", () => {
   test("are the same 300 on every machine and describe possible villas", () => {
@@ -32,7 +67,7 @@ describe("generated owner messages", () => {
       dev: await score(sets.dev, parseRules),
       heldout: await score(sets.heldout, parseRules),
       // written and labelled after the rules were frozen by agents that never saw the rules (cases.json)
-      ...(sets.blind?.length ? { blind: await score(sets.blind, parseRules) } : {}),
+      ...(sets.blind?.length ? await blindScores(sets.blind) : {}),
     };
     expect(all.generated.fieldF1).toBeGreaterThanOrEqual(0.95);
     expect(all.heldout.fieldF1).toBeGreaterThanOrEqual(0.9);

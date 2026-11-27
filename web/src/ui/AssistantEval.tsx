@@ -40,7 +40,7 @@ function Table({ results }: { results: Results }) {
         <tr>
           <th />
           {Object.keys(results).map((p) => (
-            <th key={p} colSpan={3}>
+            <th key={p} colSpan={SET_NAMES.length}>
               {p}
             </th>
           ))}
