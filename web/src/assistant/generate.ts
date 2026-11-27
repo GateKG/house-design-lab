@@ -20,10 +20,11 @@ export function rng(seed: number) {
 }
 
 type Rand = () => number;
-const pick = <T,>(r: Rand, xs: readonly T[]): T => xs[Math.floor(r() * xs.length)];
+const pick = <T>(r: Rand, xs: readonly T[]): T => xs[Math.floor(r() * xs.length)];
 
 /** 1080 -> "1,080" without the engine's locale data. */
-const thousands = (n: number) => (n >= 1000 ? `${Math.floor(n / 1000)},${String(n % 1000).padStart(3, "0")}` : String(n));
+const thousands = (n: number) =>
+  n >= 1000 ? `${Math.floor(n / 1000)},${String(n % 1000).padStart(3, "0")}` : String(n);
 
 /** Fisher-Yates with the seeded generator: the same order in every JavaScript engine (sorting with a
  *  random comparator is not, because engines call the comparator a different number of times). */
@@ -89,7 +90,10 @@ const clauseMakers: ((r: Rand, floors: number) => Clause | null)[] = [
   (r) => {
     const dir = pick(r, Object.keys(DIRECTIONS));
     const word = pick(r, DIRECTIONS[dir]);
-    return { set: { front_faces: dir }, text: pick(r, [`facing ${word}`, `the front faces ${word}`, `${word}-facing`]) };
+    return {
+      set: { front_faces: dir },
+      text: pick(r, [`facing ${word}`, `the front faces ${word}`, `${word}-facing`]),
+    };
   },
   (r) => {
     const [value, words] = pick(r, [
@@ -176,8 +180,12 @@ export function generateCases(n = 300, seed = 2026): Case[] {
     }
     if (Object.keys(set).length < 2) continue;
     const opener = pick(r, ["We have a", "Our house is a", "I own a", "It's a"]);
-    const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : (parts[0] ?? "");
-    const joiner = list.startsWith("in ") || list.startsWith("with ") || list.startsWith("located") || list.startsWith("based") ? " " : ", ";
+    const list =
+      parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : (parts[0] ?? "");
+    const joiner =
+      list.startsWith("in ") || list.startsWith("with ") || list.startsWith("located") || list.startsWith("based")
+        ? " "
+        : ", ";
     let text = `${opener} ${head}${list ? joiner + list : ""}.`;
     let question: Case["question"] = "summary";
     if (r() < 0.3) {

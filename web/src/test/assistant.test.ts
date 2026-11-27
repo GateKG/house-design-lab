@@ -77,7 +77,11 @@ describe("the app checks what a parser asks for", () => {
   });
 
   test("a location without weather data is not used", () => {
-    const a = applyIntent(defaults(), { set: { location: "al_dhafra" }, question: "summary" }, (l) => l !== "al_dhafra");
+    const a = applyIntent(
+      defaults(),
+      { set: { location: "al_dhafra" }, question: "summary" },
+      (l) => l !== "al_dhafra",
+    );
     expect(a.changed).toEqual([]);
     expect(a.rejected[0].reason).toMatch(/weather/);
   });
@@ -97,7 +101,9 @@ describe("the app checks what a parser asks for", () => {
   test("the LLM's files are read from the commit it was scored with, with WebLLM's own compiled library", async () => {
     const { prebuiltAppConfig } = await import("@mlc-ai/web-llm");
     const record = (c: AppConfig) => c.model_list.find((m) => m.model_id === LLM_MODEL);
-    expect(record(pinned(prebuiltAppConfig))?.model).toBe(`https://huggingface.co/mlc-ai/${LLM_MODEL}/resolve/${LLM_REVISION}/`);
+    expect(record(pinned(prebuiltAppConfig))?.model).toBe(
+      `https://huggingface.co/mlc-ai/${LLM_MODEL}/resolve/${LLM_REVISION}/`,
+    );
     expect(record(pinned(prebuiltAppConfig))?.model_lib).toBe(record(prebuiltAppConfig)?.model_lib);
   });
 });
@@ -109,7 +115,14 @@ describe("replies are written by the app from the model's numbers", () => {
     const applied = applyIntent(design, intent, everywhere);
     const before = await analyse(fake, design);
     const after = await analyse(fake, applied.design);
-    const lines = reply({ before, after, changed: applied.changed, rejected: [], question: intent.question, bill: (h) => h / 10 });
+    const lines = reply({
+      before,
+      after,
+      changed: applied.changed,
+      rejected: [],
+      question: intent.question,
+      bill: (h) => h / 10,
+    });
     expect(lines[0]).toContain("Solar-control low-e");
     // the villa's own heat and bill first, then the difference the change made to the same villa
     expect(lines[1]).toBe(
@@ -135,7 +148,15 @@ test("settings a message states that the villa already had are confirmed, not pa
   expect(applied.kept.sort()).toEqual(["floors", "glass_type"]);
   const a = await analyse(fake, design);
   const b = await analyse(fake, applied.design);
-  const text = reply({ before: a, after: b, changed: applied.changed, kept: applied.kept, rejected: [], question: "summary", bill: (h) => h / 10 }).join(" ");
+  const text = reply({
+    before: a,
+    after: b,
+    changed: applied.changed,
+    kept: applied.kept,
+    rejected: [],
+    question: "summary",
+    bill: (h) => h / 10,
+  }).join(" ");
   expect(text).toContain("Already set as you said:");
   expect(text).toContain(valueText("floors", 2));
   expect(text).toContain(valueText("glass_type", "single_clear"));
@@ -162,7 +183,9 @@ describe("every number in a reply is one the app computed", () => {
     const after = await analyse(fake, applied.design);
     const known = knownNumbers(before, after, bill, applied.rejected);
     for (const question of ["summary", "biggest_source", "best_free", "best_paid", "best_overall"] as const) {
-      const text = reply({ before, after, changed: applied.changed, rejected: applied.rejected, question, bill }).join(" ");
+      const text = reply({ before, after, changed: applied.changed, rejected: applied.rejected, question, bill }).join(
+        " ",
+      );
       expect(unknownNumbers(text, known), text).toEqual([]);
     }
   });
@@ -175,7 +198,14 @@ describe("every number in a reply is one the app computed", () => {
       const applied = applyIntent(design, parseRules("we have low-e glass"), everywhere);
       const before = await analyse(fake, design);
       const after = await analyse(fake, applied.design);
-      const text = reply({ before, after, changed: applied.changed, rejected: [], question: "best_overall", bill }).join(" ");
+      const text = reply({
+        before,
+        after,
+        changed: applied.changed,
+        rejected: [],
+        question: "best_overall",
+        bill,
+      }).join(" ");
       return { text, known: knownNumbers(before, after, bill) };
     }
 
@@ -214,7 +244,9 @@ describe("every number in a reply is one the app computed", () => {
     {
       answer: '{"set": {"floors": 1, "floor_area_m2": 900, "glass_front_pct": 25}, "question": "best_overall"}',
       updated: "Updated: Floors → Ground floor only; Glass on the front → 25%.",
-      left: ["Left as it was: Built-up floor area 900 m², not possible for this villa (the tool covers 250 to 700 here)."],
+      left: [
+        "Left as it was: Built-up floor area 900 m², not possible for this villa (the tool covers 250 to 700 here).",
+      ],
     },
   ])("settings a language model picks are listed in the reply ($updated)", async ({ answer, updated, left }) => {
     const intent = readIntent(extractJson(answer));
@@ -265,7 +297,14 @@ test("a new region or size gives the villa's new bill, not a difference across t
 test("a 'why' question is answered with the design facts behind the biggest sources", async () => {
   expect(parseRules("Why is my villa so hot?").question).toBe("biggest_source");
   const a = await analyse(fake, defaults());
-  const lines = reply({ before: a, after: a, changed: [], rejected: [], question: "biggest_source", bill: (h) => h / 10 });
+  const lines = reply({
+    before: a,
+    after: a,
+    changed: [],
+    rejected: [],
+    question: "biggest_source",
+    bill: (h) => h / 10,
+  });
   expect(lines).toHaveLength(4); // the three largest sources, each with the design facts behind it
   expect(lines[0]).toMatch(/^In the villa on the form, most heat comes from the /);
   expect(lines.slice(1).join(" ")).toMatch(/glass|insulation|air|heat inside/);
@@ -285,8 +324,18 @@ describe("an advice question is answered without changing the villa", () => {
     const design = defaults();
     expect(applyIntent(design, intent, everywhere).changed).toEqual([]);
     const a = await analyse(fake, design);
-    const lines = reply({ before: a, after: a, changed: [], rejected: [], question: intent.question, about: intent.about, bill });
-    expect(lines[0]).toMatch(/would do for the villa on the form \(the form is not changed\):$|would not lower the heat/);
+    const lines = reply({
+      before: a,
+      after: a,
+      changed: [],
+      rejected: [],
+      question: intent.question,
+      about: intent.about,
+      bill,
+    });
+    expect(lines[0]).toMatch(
+      /would do for the villa on the form \(the form is not changed\):$|would not lower the heat/,
+    );
     expect(unknownNumbers(lines.join(" "), knownNumbers(a, a, bill))).toEqual([]);
   });
 
@@ -316,7 +365,9 @@ test("free changes are said to be for the drawings, with the best upgrade for a 
   const lines = reply({ before: a, after: a, changed: [], rejected: [], question: "best_free", bill });
   expect(lines[0]).toBe("Free changes, made on the drawings before the villa is built:");
   expect(lines).toContain("For a villa that is already built, these upgrades cut the most:");
-  expect(lines.at(-1)).toBe("The tool does not price upgrades: weigh these yearly savings against what each one costs.");
+  expect(lines.at(-1)).toBe(
+    "The tool does not price upgrades: weigh these yearly savings against what each one costs.",
+  );
   expect(unknownNumbers(lines.join(" "), knownNumbers(a, a, bill))).toEqual([]);
 });
 
@@ -329,5 +380,7 @@ test("a turn says where the front ends up, and a glass cut what it leaves", asyn
 });
 
 test("air leaks are described as how often the air inside is replaced", () => {
-  expect(drivers("air", defaults())).toContain("replaces all the air inside about every 2 hours (0.5 air changes an hour)");
+  expect(drivers("air", defaults())).toContain(
+    "replaces all the air inside about every 2 hours (0.5 air changes an hour)",
+  );
 });

@@ -40,7 +40,11 @@ export function tShape(fp: number, depth = 7): Rect[] {
 export function uShape(fp: number, depth = 7, length = 17): Rect[] {
   const la = (fp - length * depth) / (2 * depth);
   if (la <= 0) throw new Error("U arms would have negative length");
-  return [rect(0, 0, length, depth), rect(0, depth, depth, depth + la), rect(length - depth, depth, length, depth + la)];
+  return [
+    rect(0, 0, length, depth),
+    rect(0, depth, depth, depth + la),
+    rect(length - depth, depth, length, depth + la),
+  ];
 }
 
 export function hShape(fp: number, depth = 6): Rect[] {
@@ -61,7 +65,12 @@ export function courtyard(fp: number, depth = 5): Rect[] {
   const s = (sPlusH + 2 * depth) / 2;
   const h = s - 2 * depth;
   if (h <= 0) throw new Error("courtyard hole would be negative");
-  return [rect(0, 0, s, depth), rect(0, s - depth, s, s), rect(0, depth, depth, s - depth), rect(s - depth, depth, s, s - depth)];
+  return [
+    rect(0, 0, s, depth),
+    rect(0, s - depth, s, s),
+    rect(0, depth, depth, s - depth),
+    rect(s - depth, depth, s, s - depth),
+  ];
 }
 
 export function makeShape(family: string, fp: number, kw: Record<string, number | string>): Rect[] {
@@ -130,7 +139,8 @@ export function edges(rects: Rect[]): Edge[] {
         else if (side === "W" && Math.abs(q.x1 - r.x0) < TOL) cuts.push([Math.max(r.y0, q.y0), Math.min(r.y1, q.y1)]);
       });
       cuts = cuts.filter(([a, b]) => b - a > 1e-3);
-      for (const [t0, t1] of subtract(interval, cuts)) out.push({ rect: i, side, length: Math.abs(t1 - t0), exterior: true });
+      for (const [t0, t1] of subtract(interval, cuts))
+        out.push({ rect: i, side, length: Math.abs(t1 - t0), exterior: true });
       for (const [t0, t1] of cuts) out.push({ rect: i, side, length: Math.abs(t1 - t0), exterior: false });
     }
   });
@@ -141,7 +151,11 @@ function freeLongEdge(i: number, rects: Rect[]): Side | null {
   const r = rects[i];
   const longX = r.x1 - r.x0 >= r.y1 - r.y0;
   const candidates: Side[] = longX ? ["S", "N"] : ["W", "E"];
-  const touching = new Set(edges(rects).filter((e) => e.rect === i && !e.exterior).map((e) => e.side));
+  const touching = new Set(
+    edges(rects)
+      .filter((e) => e.rect === i && !e.exterior)
+      .map((e) => e.side),
+  );
   const free = candidates.filter((s) => !touching.has(s));
   if (free.length === 0) return null;
   const x0 = Math.min(...rects.map((q) => q.x0));
@@ -196,7 +210,7 @@ export function roofRoom(rects: Rect[], areaM2: number): [number, Rect] {
 
 export function trueOrientation(relAz: number, northAxis: number): Side {
   const az = (((relAz + northAxis) % 360) + 360) % 360;
-  return (["N", "E", "S", "W"] as Side[])[Math.floor((((az + 45) % 360) + 360) % 360 / 90)];
+  return (["N", "E", "S", "W"] as Side[])[Math.floor(((((az + 45) % 360) + 360) % 360) / 90)];
 }
 
 export interface MassingParams {
@@ -219,14 +233,22 @@ export function massingLevels(p: MassingParams): Level[] {
   if (p.roof_room_m2 > 0) {
     const top = levels[levels.length - 1];
     const keys = [...top.keys()].sort((a, b) => a - b);
-    const [k, room] = roofRoom(keys.map((i) => top.get(i) as Rect), p.roof_room_m2);
+    const [k, room] = roofRoom(
+      keys.map((i) => top.get(i) as Rect),
+      p.roof_room_m2,
+    );
     levels.push(new Map([[keys[k], room]]));
   }
   return levels;
 }
 
 /** Whole-villa geometry over every level (a port of geometry.massing_features). */
-export function massingFeatures(levels: Level[], floorH: number, wwr: Record<Side, number>, northAxis: number): Record<string, number> {
+export function massingFeatures(
+  levels: Level[],
+  floorH: number,
+  wwr: Record<Side, number>,
+  northAxis: number,
+): Record<string, number> {
   const win: Record<Side, number> = { N: 0, E: 0, S: 0, W: 0 };
   const wallO: Record<Side, number> = { N: 0, E: 0, S: 0, W: 0 };
   let extWall = 0;

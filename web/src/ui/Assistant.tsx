@@ -92,7 +92,8 @@ export function Assistant({ model, design, onDesign, billFor }: Props) {
     <section className="card assistant" aria-labelledby="assistant-title">
       <h2 id="assistant-title">Ask in your own words</h2>
       <p className="muted">
-        Describe the villa or ask what to change. The form updates, and every number in the answer comes from the heat model.
+        Describe the villa or ask what to change. The form updates, and every number in the answer comes from the heat
+        model.
       </p>
       {messages.length > 0 && (
         <ol className="messages" aria-live="polite">
@@ -134,8 +135,8 @@ export function Assistant({ model, design, onDesign, billFor }: Props) {
       <p className="ai-status">
         {llm ? (
           <>
-            Word matching first; the AI model ({LLM_MODEL.split("-q")[0]}, running on this device) reads only messages word matching
-            cannot.
+            Word matching first; the AI model ({LLM_MODEL.split("-q")[0]}, running on this device) reads only messages
+            word matching cannot.
           </>
         ) : progress ? (
           <>Loading the AI model: {progress}</>
@@ -145,8 +146,8 @@ export function Assistant({ model, design, onDesign, billFor }: Props) {
             <button type="button" className="link" onClick={() => void turnOnAi()}>
               Also use the AI model
             </button>{" "}
-            for messages word matching cannot read (experimental; downloads about 1 GB once and runs on this device; nothing is
-            sent anywhere).
+            for messages word matching cannot read (experimental; downloads about 1 GB once and runs on this device;
+            nothing is sent anywhere).
           </>
         ) : (
           <>Using word matching: this browser cannot run the AI model (it needs WebGPU).</>

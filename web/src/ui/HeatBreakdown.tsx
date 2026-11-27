@@ -10,9 +10,18 @@ export function HeatBreakdown({ heat }: { heat: Heat }) {
   return (
     <section className="card" aria-labelledby="where-title">
       <h2 id="where-title">Where the heat comes in</h2>
-      <div className="stack" role="img" aria-label={order.map((e) => `${ELEMENT_INFO[e].label} ${pct((100 * heat[e]) / gross)}`).join(", ")}>
+      <div
+        className="stack"
+        role="img"
+        aria-label={order.map((e) => `${ELEMENT_INFO[e].label} ${pct((100 * heat[e]) / gross)}`).join(", ")}
+      >
         {order.map((e) => (
-          <span key={e} className={`seg el-${e}`} style={{ flexGrow: heat[e] }} title={`${ELEMENT_INFO[e].label}: ${kwh(heat[e])}`} />
+          <span
+            key={e}
+            className={`seg el-${e}`}
+            style={{ flexGrow: heat[e] }}
+            title={`${ELEMENT_INFO[e].label}: ${kwh(heat[e])}`}
+          />
         ))}
       </div>
       <ul className="legend">

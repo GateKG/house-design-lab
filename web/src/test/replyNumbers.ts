@@ -21,9 +21,17 @@ export function knownNumbers(
   bill: (heatKwh: number) => number,
   rejected: Rejected[] = [],
 ): Set<string> {
-  const out = [kwh(before.heat.total), kwh(after.heat.total), kwh(after.heat.total / Number(after.design.floor_area_m2))];
+  const out = [
+    kwh(before.heat.total),
+    kwh(after.heat.total),
+    kwh(after.heat.total / Number(after.design.floor_area_m2)),
+  ];
   const diff = Math.abs(after.heat.total - before.heat.total);
-  out.push(kwh(diff, 2), pct((100 * diff) / before.heat.total), aed(Math.abs(bill(before.heat.total) - bill(after.heat.total))));
+  out.push(
+    kwh(diff, 2),
+    pct((100 * diff) / before.heat.total),
+    aed(Math.abs(bill(before.heat.total) - bill(after.heat.total))),
+  );
   out.push(aed(bill(after.heat.total))); // the villa's own bill
   const gross = ELEMENTS.reduce((s, e) => s + Math.max(0, after.heat[e]), 0);
   for (const e of ELEMENTS) out.push(pct((100 * after.heat[e]) / gross));
@@ -48,4 +56,5 @@ export function knownNumbers(
 }
 
 /** The numbers in a reply that are not known ones (empty when the reply passes the check). */
-export const unknownNumbers = (text: string, known: Set<string>): string[] => numbersIn(text).filter((n) => !known.has(n));
+export const unknownNumbers = (text: string, known: Set<string>): string[] =>
+  numbersIn(text).filter((n) => !known.has(n));

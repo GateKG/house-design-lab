@@ -55,7 +55,9 @@ describe("the page", () => {
   test("the assistant fills the form from the owner's words", async () => {
     render(<App />);
     await screen.findByText("Heat your AC removes in a year");
-    fireEvent.change(screen.getByLabelText("Your message"), { target: { value: "We live in Dubai, 600 m2, facing south" } });
+    fireEvent.change(screen.getByLabelText("Your message"), {
+      target: { value: "We live in Dubai, 600 m2, facing south" },
+    });
     fireEvent.click(screen.getByRole("button", { name: "Send" }));
     expect(await screen.findByText(/^Updated:/)).toBeTruthy();
     const place = screen.getByLabelText("Where the villa is") as HTMLSelectElement;
@@ -69,7 +71,9 @@ describe("the page", () => {
     const before = total();
     const area = screen.getByRole("slider", { name: /^Built-up floor area/ }) as HTMLInputElement;
     const place = screen.getByLabelText("Where the villa is") as HTMLSelectElement;
-    fireEvent.change(screen.getByLabelText("Your message"), { target: { value: "We live in Dubai, 600 m2, facing south" } });
+    fireEvent.change(screen.getByLabelText("Your message"), {
+      target: { value: "We live in Dubai, 600 m2, facing south" },
+    });
     fireEvent.click(screen.getByRole("button", { name: "Send" }));
     await waitFor(() => expect([place.value, area.value]).toEqual(["dubai", "600"]));
     fireEvent.click(screen.getByRole("button", { name: "Undo" }));
@@ -80,7 +84,9 @@ describe("the page", () => {
   test("the summary says its figures are estimates", async () => {
     render(<App />);
     const summary = await screen.findByRole("region", { name: "Heat your AC removes in a year" });
-    expect(within(summary).getByText("Estimates for comparing designs, not a bill or an engineering calculation.")).toBeTruthy();
+    expect(
+      within(summary).getByText("Estimates for comparing designs, not a bill or an engineering calculation."),
+    ).toBeTruthy();
   });
 
   test("changes made on the drawings are marked design stage only", async () => {

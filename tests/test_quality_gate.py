@@ -1,13 +1,18 @@
 """Quality gates on the shipped UAE model: CI fails, and the website does not deploy, unless they pass
 (`.github/workflows/pages.yml` runs the whole test suite before it builds the site).
 
-The gate does not trust recorded numbers. It scores the shipped ONNX files (models/uae_heat, the files the
-website and the API run) on the committed test villas (data/uae_testset/runs.jsonl.gz), checks that this
-reproduces the scores recorded in results/uae_model_test.json, and that those files are the ones the release
-check passed. The floors sit between the proposal's targets and the measured scores (CV(RMSE) at most 1.5%
-against 0.99% measured; best change in the top three for at least 98% against 100%), so a clearly worse model
-fails the build; the proposal's own targets (CV(RMSE) at most 10%, the best change in the top three for at
+For the heat model the gate does not trust recorded numbers. It scores the shipped ONNX files (models/uae_heat,
+the files the website and the API run) on the committed test villas (data/uae_testset/runs.jsonl.gz), checks
+that this reproduces the scores recorded in results/uae_model_test.json, and that those files are the ones the
+release check passed. The floors sit between the proposal's targets and the measured scores (CV(RMSE) at most
+1.5% against 0.99% measured; best change in the top three for at least 98% against 100%), so a clearly worse
+model fails the build; the proposal's own targets (CV(RMSE) at most 10%, the best change in the top three for at
 least 95% of villas, assistant F1 at least 0.90) are all looser than these floors.
+
+The assistant runs in TypeScript, so its scores are re-made by the website's tests instead: on every run they
+score word matching on every labelled message and fail unless the result equals the record this gate reads
+(results/assistant_word_matching.json; web/src/test/assistant-scores.test.ts). This gate holds that record to
+the floors.
 """
 
 import json
@@ -32,7 +37,7 @@ FLOORS = {
     "ac_within_half_ton": 0.98,  # measured about 0.997
     "assistant_generated_f1": 0.95,  # measured 0.975 (proposal: 0.90)
     "assistant_hand_written_f1": 0.90,  # measured 0.973 on 20 messages written with the rules (not a clean test)
-    # the clean test: 100 messages written and labelled by agents that never saw the rules; measured 0.910
+    # the test: 100 messages written and labelled by agents that never saw the rules or the code; measured 0.910
     "assistant_blind_f1": 0.90,  # the proposal's target
 }
 

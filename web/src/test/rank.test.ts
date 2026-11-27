@@ -35,7 +35,14 @@ describe("ranking single changes", () => {
   });
 
   test("the total is the sum of the elements", () => {
-    const h = toHeat({ heat_windows_m2: 1, heat_walls_m2: 2, heat_roof_m2: 3, heat_floor_m2: 4, heat_air_m2: 5, heat_indoor_m2: 6 });
+    const h = toHeat({
+      heat_windows_m2: 1,
+      heat_walls_m2: 2,
+      heat_roof_m2: 3,
+      heat_floor_m2: 4,
+      heat_air_m2: 5,
+      heat_indoor_m2: 6,
+    });
     expect(h.total).toBe(21);
   });
 

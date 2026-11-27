@@ -76,7 +76,8 @@ function shortenPrefill(engine: MLCEngineInterface) {
   const pipes = (engine as unknown as { loadedModelIdToPipeline?: Map<string, { prefillChunkSize?: number }> })
     .loadedModelIdToPipeline;
   for (const pipe of pipes?.values() ?? []) {
-    if (typeof pipe.prefillChunkSize === "number") pipe.prefillChunkSize = Math.min(pipe.prefillChunkSize, PREFILL_CHUNK_TOKENS);
+    if (typeof pipe.prefillChunkSize === "number")
+      pipe.prefillChunkSize = Math.min(pipe.prefillChunkSize, PREFILL_CHUNK_TOKENS);
   }
 }
 

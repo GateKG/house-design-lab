@@ -38,7 +38,15 @@ export function scoreCase(c: Case, got: Intent | null): CaseResult {
   const extra = Object.keys(set).filter((k) => !(k in c.set));
   const correct = Object.keys(c.set).length - missing.length - wrong.length;
   const questionOk = got?.question === c.question;
-  return { text: c.text, correct, missing, wrong, extra, questionOk, exact: !missing.length && !wrong.length && !extra.length && questionOk };
+  return {
+    text: c.text,
+    correct,
+    missing,
+    wrong,
+    extra,
+    questionOk,
+    exact: !missing.length && !wrong.length && !extra.length && questionOk,
+  };
 }
 
 /** 95% bootstrap interval: the 2.5th and 97.5th percentiles of `stat` over the messages resampled with
@@ -57,7 +65,10 @@ function f1(stated: number, correct: number, returned: number): number {
   return recall + precision ? (2 * recall * precision) / (recall + precision) : 0;
 }
 
-export async function score(cases: Case[], parse: (text: string) => Promise<Intent | null> | Intent | null): Promise<Score> {
+export async function score(
+  cases: Case[],
+  parse: (text: string) => Promise<Intent | null> | Intent | null,
+): Promise<Score> {
   const results: CaseResult[] = [];
   for (const c of cases) results.push(scoreCase(c, await parse(c.text)));
   const statedOf = cases.map((c) => Object.keys(c.set).length);

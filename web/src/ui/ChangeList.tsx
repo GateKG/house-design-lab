@@ -11,14 +11,25 @@ interface Props {
   onTry: (o: Option) => void;
 }
 
-function Row({ o, top, aedSaving, onTry }: { o: Option; top: number; aedSaving: (o: Option) => number; onTry: (o: Option) => void }) {
+function Row({
+  o,
+  top,
+  aedSaving,
+  onTry,
+}: {
+  o: Option;
+  top: number;
+  aedSaving: (o: Option) => number;
+  onTry: (o: Option) => void;
+}) {
   const money = aedSaving(o);
   return (
     <li className="change">
       <div className="change-text">
         <span className="change-label">
           {o.change.label}
-          {o.change.op.rotate !== undefined && ` (front faces ${ORIENTATION_LABEL[String(o.design.front_faces)].toLowerCase()})`}
+          {o.change.op.rotate !== undefined &&
+            ` (front faces ${ORIENTATION_LABEL[String(o.design.front_faces)].toLowerCase()})`}
           {/* the catalogue's free changes are choices made on the drawings (schema/changes.json) */}
           {o.change.cost === "free" && (
             <span className="stage" title="A choice made on the drawings, before the villa is built">

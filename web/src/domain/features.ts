@@ -62,7 +62,14 @@ export function massingParams(d: Design): MassingParams {
   let params!: MassingParams;
   for (let it = 0; it < 8; it++) {
     const [family, kw] = shapeParams(String(d.shape), footprint);
-    params = { family, shape_kw: kw, footprint_m2: footprint, n_floors: floors, upper_share: share, roof_room_m2: roofRoomM2(d, footprint) };
+    params = {
+      family,
+      shape_kw: kw,
+      footprint_m2: footprint,
+      n_floors: floors,
+      upper_share: share,
+      roof_room_m2: roofRoomM2(d, footprint),
+    };
     let built = 0;
     for (const level of massingLevels(params)) for (const r of level.values()) built += (r.x1 - r.x0) * (r.y1 - r.y0);
     if (Math.abs(built - area) / area < 1e-4) break;
@@ -72,7 +79,12 @@ export function massingParams(d: Design): MassingParams {
 }
 
 export function geometry(d: Design): Record<string, number> {
-  return massingFeatures(massingLevels(massingParams(d)), FLOOR_HEIGHT_M, wwrBySide(d), northAxis(String(d.front_faces)));
+  return massingFeatures(
+    massingLevels(massingParams(d)),
+    FLOOR_HEIGHT_M,
+    wwrBySide(d),
+    northAxis(String(d.front_faces)),
+  );
 }
 
 const roundTo = (x: number, n: number) => Number(x.toFixed(n)) + 0;

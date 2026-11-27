@@ -91,7 +91,8 @@ export function optionName(o: Option, d: Design): string {
     return `${c.label} (front faces ${(ORIENTATION_LABEL[String(o.design.front_faces)] ?? String(o.design.front_faces)).toLowerCase()})`;
   }
   const sides = GLASS_SIDES.filter((f) => o.design[f] !== d[f]);
-  if (sides.length) return `${c.label} (from ${d[sides[0]]}% to ${o.design[sides[0]]}% of ${sides.length > 1 ? "each" : "that"} wall)`;
+  if (sides.length)
+    return `${c.label} (from ${d[sides[0]]}% to ${o.design[sides[0]]}% of ${sides.length > 1 ? "each" : "that"} wall)`;
   return c.label;
 }
 
@@ -117,14 +118,37 @@ const TOPIC: Record<string, string> = {
   roof_colour: "a light (cool) roof",
   air_tightness: "sealing air leaks",
 };
-const RANK = ["best", "second best", "third best", "fourth best", "fifth best", "sixth best", "seventh best", "eighth best"];
+const RANK = [
+  "best",
+  "second best",
+  "third best",
+  "fourth best",
+  "fifth best",
+  "sixth best",
+  "seventh best",
+  "eighth best",
+];
 
-export function reply({ before, after, changed, kept = [], rejected, question, about = [], bill }: ReplyInput): string[] {
+export function reply({
+  before,
+  after,
+  changed,
+  kept = [],
+  rejected,
+  question,
+  about = [],
+  bill,
+}: ReplyInput): string[] {
   const lines: string[] = [];
   const design: Design = after.design;
-  if (changed.length) lines.push(`Updated: ${changed.map((f) => `${fieldTitle(f)} → ${valueText(f, design[f])}`).join("; ")}.`);
-  if (kept.length) lines.push(`Already set as you said: ${kept.map((f) => `${fieldTitle(f)} → ${valueText(f, design[f])}`).join("; ")}.`);
-  for (const r of rejected) lines.push(`Left as it was: ${fieldTitle(r.field)} ${valueText(r.field, r.value)}, ${r.reason}.`);
+  if (changed.length)
+    lines.push(`Updated: ${changed.map((f) => `${fieldTitle(f)} → ${valueText(f, design[f])}`).join("; ")}.`);
+  if (kept.length)
+    lines.push(
+      `Already set as you said: ${kept.map((f) => `${fieldTitle(f)} → ${valueText(f, design[f])}`).join("; ")}.`,
+    );
+  for (const r of rejected)
+    lines.push(`Left as it was: ${fieldTitle(r.field)} ${valueText(r.field, r.value)}, ${r.reason}.`);
 
   const total = after.heat.total;
   const gains = ELEMENTS.filter((e) => after.heat[e] > 0).sort((a, b) => after.heat[b] - after.heat[a]);
@@ -161,11 +185,13 @@ export function reply({ before, after, changed, kept = [], rejected, question, a
     // an advice question: price the upgrades it names against the villa as it is, without changing it
     const topic = [...new Set(about.map((f) => TOPIC[f] ?? fieldTitle(f).toLowerCase()))].join(" and ");
     // the best option for each setting asked about ("insulation": the walls and the roof), best first
-    const asked = [...new Set(about.map((f) => helpful.find((o) => o.design[f] !== design[f])).filter((o) => o !== undefined))].sort(
-      (a, b) => helpful.indexOf(a) - helpful.indexOf(b),
-    );
+    const asked = [
+      ...new Set(about.map((f) => helpful.find((o) => o.design[f] !== design[f])).filter((o) => o !== undefined)),
+    ].sort((a, b) => helpful.indexOf(a) - helpful.indexOf(b));
     if (!asked.length) {
-      lines.push(`For ${subject}, ${topic} would not lower the heat: it already has the best option the tool offers, or the change does not fit it.`);
+      lines.push(
+        `For ${subject}, ${topic} would not lower the heat: it already has the best option the tool offers, or the change does not fit it.`,
+      );
     } else {
       lines.push(`What ${topic} would do for ${subject} (the form is not changed):`);
       for (const o of asked.slice(0, 2)) {
@@ -173,7 +199,10 @@ export function reply({ before, after, changed, kept = [], rejected, question, a
         const place = rank < RANK.length ? ` It is the ${RANK[rank]} of all the changes for this villa.` : "";
         lines.push(`${optionLine(o, design, bill, total, true)}${place}`);
       }
-      if (!asked.includes(helpful[0])) lines.push(`For comparison, the change that cuts the most: ${optionLine(helpful[0], design, bill, total, true)}`);
+      if (!asked.includes(helpful[0]))
+        lines.push(
+          `For comparison, the change that cuts the most: ${optionLine(helpful[0], design, bill, total, true)}`,
+        );
       if (asked.some((o) => o.change.cost === "paid")) lines.push(NO_PRICES);
     }
     return lines;
@@ -182,29 +211,44 @@ export function reply({ before, after, changed, kept = [], rejected, question, a
   const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
   switch (question) {
     case "biggest_source":
-      lines.push(`In ${subject}, most heat comes from the ${share(gains[0])}, then the ${share(gains[1])} and the ${share(gains[2])}.`);
+      lines.push(
+        `In ${subject}, most heat comes from the ${share(gains[0])}, then the ${share(gains[1])} and the ${share(gains[2])}.`,
+      );
       for (const e of gains.slice(0, 3)) lines.push(`${cap(SOURCE[e])}: ${drivers(e, design)}.`);
       break;
     case "best_free": {
       const best = top("free").slice(0, 2);
       if (!best.length) lines.push(`No free single change lowers the heat for ${subject}.`);
-      else lines.push("Free changes, made on the drawings before the villa is built:", ...best.map((o) => optionLine(o, design, bill, total)));
+      else
+        lines.push(
+          "Free changes, made on the drawings before the villa is built:",
+          ...best.map((o) => optionLine(o, design, bill, total)),
+        );
       const paid = top("paid").slice(0, 2);
       if (paid.length) {
-        lines.push("For a villa that is already built, these upgrades cut the most:", ...paid.map((o) => optionLine(o, design, bill, total)), NO_PRICES);
+        lines.push(
+          "For a villa that is already built, these upgrades cut the most:",
+          ...paid.map((o) => optionLine(o, design, bill, total)),
+          NO_PRICES,
+        );
       }
       break;
     }
     case "best_paid": {
       const best = top("paid").slice(0, 2);
       if (!best.length) lines.push(`No paid single change lowers the heat for ${subject}.`);
-      else lines.push(`Best upgrades for ${subject}:`, ...best.map((o) => optionLine(o, design, bill, total)), NO_PRICES);
+      else
+        lines.push(`Best upgrades for ${subject}:`, ...best.map((o) => optionLine(o, design, bill, total)), NO_PRICES);
       break;
     }
     case "best_overall": {
       const best = top().slice(0, 3);
       if (!best.length) lines.push(`No single change lowers the heat for ${subject}.`);
-      else lines.push(`Changes that would cut the heat most for ${subject}:`, ...best.map((o) => optionLine(o, design, bill, total, true)));
+      else
+        lines.push(
+          `Changes that would cut the heat most for ${subject}:`,
+          ...best.map((o) => optionLine(o, design, bill, total, true)),
+        );
       break;
     }
     default:
@@ -212,7 +256,9 @@ export function reply({ before, after, changed, kept = [], rejected, question, a
       else if (!rejected.length) {
         lines.push(`${cap(subject)} takes in ${ownNumbers}; the largest share comes from the ${share(gains[0])}.`);
         if (!kept.length) {
-          lines.push("Tell me about the villa (for example: “a two-floor L-shaped villa in Dubai, 600 m², front facing south, single glazing”) or ask what to change.");
+          lines.push(
+            "Tell me about the villa (for example: “a two-floor L-shaped villa in Dubai, 600 m², front facing south, single glazing”) or ask what to change.",
+          );
         }
       }
   }

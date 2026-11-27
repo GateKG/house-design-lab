@@ -9,8 +9,7 @@ interface Rule {
 
 const RULES = (schema as unknown as { allOf?: Rule[] }).allOf ?? [];
 
-const active = (d: Design) =>
-  RULES.filter((r) => Object.entries(r.if.properties).every(([k, t]) => d[k] === t.const));
+const active = (d: Design) => RULES.filter((r) => Object.entries(r.if.properties).every(([k, t]) => d[k] === t.const));
 
 export interface Bounds {
   min?: number;

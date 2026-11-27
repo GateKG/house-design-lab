@@ -100,8 +100,12 @@ export default function App() {
                     {kwh(analysis.heat.total / area)} per m² · {label("location", String(design.location))}
                   </p>
                   {analysis.peakKw !== undefined && (
-                    <p className="ac-size" title="Cooling load at the hottest design hour of a typical year; AC sizes come in half-ton steps">
-                      AC size about <strong>{acTons(analysis.peakKw)} tons</strong> ({Math.round(analysis.peakKw)} kW of cooling at the hottest hour)
+                    <p
+                      className="ac-size"
+                      title="Cooling load at the hottest design hour of a typical year; AC sizes come in half-ton steps"
+                    >
+                      AC size about <strong>{acTons(analysis.peakKw)} tons</strong> ({Math.round(analysis.peakKw)} kW of
+                      cooling at the hottest hour)
                     </p>
                   )}
                   <p className="bill">
@@ -121,7 +125,14 @@ export default function App() {
                     )}
                     <label title="Units of heat the AC removes for each unit of electricity">
                       AC efficiency (COP)
-                      <input type="number" min={2} max={5} step={0.1} value={cop} onChange={(e) => setCop(Math.min(5, Math.max(2, Number(e.target.value) || DEFAULT_COP)))} />
+                      <input
+                        type="number"
+                        min={2}
+                        max={5}
+                        step={0.1}
+                        value={cop}
+                        onChange={(e) => setCop(Math.min(5, Math.max(2, Number(e.target.value) || DEFAULT_COP)))}
+                      />
                     </label>
                   </div>
                 </div>
@@ -130,8 +141,8 @@ export default function App() {
               {analysis.outOfRange.length > 0 && (
                 <p className="warning" role="status">
                   This villa is outside what the model learned from (
-                  {analysis.outOfRange.map((o) => INPUT_WORDS[o.input] ?? o.input.replaceAll("_", " ")).join(", ")}), so treat
-                  the numbers as rough.
+                  {analysis.outOfRange.map((o) => INPUT_WORDS[o.input] ?? o.input.replaceAll("_", " ")).join(", ")}), so
+                  treat the numbers as rough.
                 </p>
               )}
 

@@ -29,7 +29,10 @@ const heldout = labelled.heldout;
 export const SAMPLE: string[] = [
   ...heldout.filter((c) => c.question !== "summary").map((c) => c.text),
   "Why is my villa so hot?",
-  ...heldout.filter((c) => c.question === "summary").slice(0, 5).map((c) => c.text),
+  ...heldout
+    .filter((c) => c.question === "summary")
+    .slice(0, 5)
+    .map((c) => c.text),
 ];
 
 // Ten unseen messages, picked by a rule fixed before any reply to them was made: from each writer of the
@@ -38,7 +41,9 @@ export const SAMPLE: string[] = [
 const blind = labelled.blind ?? [];
 export const UNSEEN: string[] = [...new Set(blind.map((c) => c.writer))].flatMap((w) => {
   const mine = blind.filter((c) => c.writer === w);
-  return [mine.find((c) => c.question !== "summary"), mine.find((c) => c.question === "summary")].flatMap((c) => (c ? [c.text] : []));
+  return [mine.find((c) => c.question !== "summary"), mine.find((c) => c.question === "summary")].flatMap((c) =>
+    c ? [c.text] : [],
+  );
 });
 
 // the website's bill: the villa's own tariff (national household) and size, AC efficiency 3
@@ -67,7 +72,11 @@ describe.runIf(present)("ten replies from the real model", () => {
   test("hold only numbers the app computed", async () => {
     const out = await replies(SAMPLE);
     if (process.env.WRITE_RESULTS) {
-      save("assistant_reply_sample.json", "Ten replies from the shipped model for grading (web/src/test/assistant-sample.test.ts)", out);
+      save(
+        "assistant_reply_sample.json",
+        "Ten replies from the shipped model for grading (web/src/test/assistant-sample.test.ts)",
+        out,
+      );
     }
   });
 

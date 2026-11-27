@@ -1,6 +1,7 @@
-// The assistant's word matching on every labelled set; with WRITE_RESULTS=1 the scores are saved to
-// results/assistant_word_matching.json (npm run eval:assistant). The AI model is scored in the browser
-// (#assistant-eval) because it needs WebGPU.
+// The assistant's word matching, scored on every labelled set on every run: the scores must equal the record in
+// results/assistant_word_matching.json and stay above the quality gate's floors (tests/test_quality_gate.py), so
+// a change to the rules cannot leave a stale record. With WRITE_RESULTS=1 the record is written instead
+// (npm run eval:assistant). The AI model is scored in the browser (#assistant-eval) because it needs WebGPU.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
@@ -24,22 +25,28 @@ describe("generated owner messages", () => {
     for (const c of a) expect(isValid({ ...defaults(), ...c.set }), c.text).toBe(true);
   });
 
-  test("word matching meets the proposal's F1 of 0.90", async () => {
-    const s = await score(generateCases(), parseRules);
-    expect(s.fieldF1).toBeGreaterThanOrEqual(0.9);
-    if (process.env.WRITE_RESULTS) {
-      const all = {
-        parser: "word matching (src/assistant/rules.ts)",
-        generated: s,
-        dev: await score(sets.dev, parseRules),
-        heldout: await score(sets.heldout, parseRules),
-        // written and labelled by agents that never saw the rules, after the rules were frozen (cases.json)
-        ...(sets.blind?.length ? { blind: await score(sets.blind, parseRules) } : {}),
-      };
-      writeFileSync(new URL("../../../results/assistant_word_matching.json", import.meta.url), `${JSON.stringify(all, null, 1)}\n`);
-    }
+  test("word matching scores as recorded and above the floors", async () => {
+    const all = {
+      parser: "word matching (src/assistant/rules.ts)",
+      generated: await score(generateCases(), parseRules),
+      dev: await score(sets.dev, parseRules),
+      heldout: await score(sets.heldout, parseRules),
+      // written and labelled after the rules were frozen by agents that never saw the rules (cases.json)
+      ...(sets.blind?.length ? { blind: await score(sets.blind, parseRules) } : {}),
+    };
+    expect(all.generated.fieldF1).toBeGreaterThanOrEqual(0.95);
+    expect(all.heldout.fieldF1).toBeGreaterThanOrEqual(0.9);
+    if (all.blind) expect(all.blind.fieldF1).toBeGreaterThanOrEqual(0.9); // the proposal's target
+    const record = fileURLToPath(new URL("../../../results/assistant_word_matching.json", import.meta.url));
+    if (process.env.WRITE_RESULTS) writeFileSync(record, `${JSON.stringify(all, null, 1)}\n`);
+    else expect(rounded(all)).toEqual(rounded(JSON.parse(readFileSync(record, "utf-8"))));
   });
 });
+
+/** The same object with every number to 12 significant digits, so a record compares across JavaScript engines. */
+function rounded(x: unknown): unknown {
+  return JSON.parse(JSON.stringify(x, (_, v) => (typeof v === "number" ? Number(v.toPrecision(12)) : v)));
+}
 
 // The in-browser AI model was scored once in the browser (#assistant-eval, 23 November 2026); its answer to every
 // message is in results/assistant_llm.json. Scoring those stored answers again must give the AI model's recorded
@@ -57,7 +64,9 @@ describe.runIf(existsSync(llmFile))("the stored AI answers", () => {
     site_policy_ai_only_where_word_matching_finds_nothing: (t) => choose(parseRules(t), answers.get(t) ?? null),
     word_matching_plus_ai: (t) => combine(parseRules(t), answers.get(t) ?? null),
   };
-  const all = { generated: generateCases(), dev: sets.dev, heldout: sets.heldout };
+  // the blind set once the AI model has answered it (it was scored on the blind set later, with the same files)
+  const blind = sets.blind?.length && sets.blind.every((c) => answers.has(c.text)) ? { blind: sets.blind } : {};
+  const all = { generated: generateCases(), dev: sets.dev, heldout: sets.heldout, ...blind };
 
   test("the AI model scores as recorded, and every policy gets its interval", async () => {
     const out: Record<string, Record<string, unknown>> = {};
@@ -82,7 +91,10 @@ describe.runIf(existsSync(llmFile))("the stored AI answers", () => {
     }
     if (process.env.WRITE_RESULTS) {
       const note = "95% bootstrap intervals over messages (1,000 resamples, seed 7), from the stored AI answers";
-      writeFileSync(new URL("../../../results/assistant_intervals.json", import.meta.url), `${JSON.stringify({ note, ...out }, null, 1)}\n`);
+      writeFileSync(
+        new URL("../../../results/assistant_intervals.json", import.meta.url),
+        `${JSON.stringify({ note, ...out }, null, 1)}\n`,
+      );
     }
   });
 });

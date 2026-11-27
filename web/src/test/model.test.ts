@@ -20,7 +20,13 @@ interface Golden {
   floor_area_m2: number;
 }
 
-const info: ModelInfo = { inputs: ["a", "kind"], categories: { kind: ["x", "y"] }, ranges: { a: [1, 2] }, elements: [], per_m2: true };
+const info: ModelInfo = {
+  inputs: ["a", "kind"],
+  categories: { kind: ["x", "y"] },
+  ranges: { a: [1, 2] },
+  elements: [],
+  per_m2: true,
+};
 
 describe("encoding", () => {
   test("numbers go to single precision and categories to their position", () => {

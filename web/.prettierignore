@@ -1,0 +1,6 @@
+dist
+node_modules
+public
+package-lock.json
+# data written by the Python pipeline or by the labelling agents, kept byte for byte
+src/**/*.json

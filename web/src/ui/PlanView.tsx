@@ -33,7 +33,15 @@ export function PlanView({ design, size = 200, compact = false }: Props) {
   const front = { x: dx * Math.cos(t), y: dx * Math.sin(t) };
 
   const rect = (r: Rect, cls: string, key: string | number) => (
-    <rect key={key} className={cls} x={r.x0} y={r.y0} width={r.x1 - r.x0} height={r.y1 - r.y0} vectorEffect="non-scaling-stroke" />
+    <rect
+      key={key}
+      className={cls}
+      x={r.x0}
+      y={r.y0}
+      width={r.x1 - r.x0}
+      height={r.y1 - r.y0}
+      vectorEffect="non-scaling-stroke"
+    />
   );
 
   return (

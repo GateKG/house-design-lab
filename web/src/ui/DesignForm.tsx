@@ -65,7 +65,18 @@ export function DesignForm({ design, onChange }: Props) {
                 onClick={() => set(field, v)}
                 title={optionLabel(field, v)}
               >
-                <PlanView design={{ ...design, shape: v, floors: 1, upper_floor_pct: 100, roof_room: "none", floor_area_m2: 400 }} size={44} compact />
+                <PlanView
+                  design={{
+                    ...design,
+                    shape: v,
+                    floors: 1,
+                    upper_floor_pct: 100,
+                    roof_room: "none",
+                    floor_area_m2: 400,
+                  }}
+                  size={44}
+                  compact
+                />
                 <span>{optionLabel(field, v)}</span>
               </button>
             ))}
@@ -83,7 +94,13 @@ export function DesignForm({ design, onChange }: Props) {
           <div className="compass">
             {COMPASS.map((v, i) =>
               v ? (
-                <button type="button" key={v} aria-pressed={design.front_faces === v} onClick={() => set(field, v)} title={ORIENTATION_LABEL[v]}>
+                <button
+                  type="button"
+                  key={v}
+                  aria-pressed={design.front_faces === v}
+                  onClick={() => set(field, v)}
+                  title={ORIENTATION_LABEL[v]}
+                >
                   {v}
                 </button>
               ) : (
@@ -112,7 +129,16 @@ export function DesignForm({ design, onChange }: Props) {
     return (
       <div className="field" key={field}>
         <label htmlFor={id}>{p.title}</label>
-        <select id={id} value={String(design[field])} onChange={(e) => set(field, p.enum!.find((v) => String(v) === e.target.value)!)}>
+        <select
+          id={id}
+          value={String(design[field])}
+          onChange={(e) =>
+            set(
+              field,
+              p.enum!.find((v) => String(v) === e.target.value)!,
+            )
+          }
+        >
           {p.enum.map((v) => {
             const missing = field === "location" && !HAS_WEATHER.has(String(v));
             return (

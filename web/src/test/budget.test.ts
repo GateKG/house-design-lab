@@ -102,7 +102,10 @@ describe.runIf(present)("the first visit and the ranking stay within budget", ()
         rank_ms_median: round(median),
         rank_ms_p90: round(p90),
         load_ms: Math.round(loadMs),
-        model_bytes: sizes(dir, gz().map((f) => f.slice(0, -".gz".length))),
+        model_bytes: sizes(
+          dir,
+          gz().map((f) => f.slice(0, -".gz".length)),
+        ),
         model_bytes_shipped: sizes(shipped, gz()),
         wasm_bytes: statSync(ortWasm()).size,
         node: process.version,
