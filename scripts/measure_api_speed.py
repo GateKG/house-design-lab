@@ -1,10 +1,10 @@
 """Time the JSON API on this machine and save results/api_speed.json.
 
-Starts `hdl serve` as a fresh process and times how long it takes to answer GET /health: the cold start, which
-covers starting Python, importing the packages and loading the seven ONNX files. Then it sends the default villa
-(examples/default_villa.json) to POST /predict and POST /rank one request at a time (200 each after 10 warm-up
-requests: median and 95th percentile), and finally 400 rankings from 8 clients at once (rankings a second). One
-server process with one worker, on localhost, so the times leave out the network.
+Starts `hdl serve` as a fresh process and times how long it takes to answer GET /health (the cold start: starting
+Python and importing the packages), then the first ranking, which opens the seven ONNX files. Then it sends the
+default villa (examples/default_villa.json) to POST /predict and POST /rank one request at a time (200 each after 10
+warm-up requests: median and 95th percentile), and finally 400 rankings from 8 clients at once (rankings a second).
+One server process with one worker, on localhost, so the times leave out the network.
 
     uv run python scripts/measure_api_speed.py
 """
@@ -96,9 +96,11 @@ def main() -> None:
     )
     try:
         cold_start = wait_for_health(started)
+        first_rank_ms = post("/rank")  # the first prediction opens the seven ONNX files
         out = {
             "description": __doc__.split("\n\n")[0] + " " + " ".join(__doc__.split("\n\n")[1].split()),
             "cold_start_s": round(cold_start, 2),
+            "first_rank_s": round(first_rank_ms / 1000, 2),
             "predict": latency("/predict"),
             "rank": latency("/rank"),
             "rank_concurrent": throughput("/rank"),
