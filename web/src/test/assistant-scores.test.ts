@@ -15,11 +15,22 @@ import { defaults, isValid } from "../domain/design";
 
 const sets = cases as unknown as { dev: Case[]; heldout: Case[]; blind?: (Case & { writer: string })[] };
 
-// Phrases from the blind set's labelling guide (docs/agent_evaluations/blind_test_set.workflow.js) that the rules
-// also match. A message that reuses one may be easier for the rules than an owner's own words, so the blind set
-// is also scored without those messages.
-const GUIDE_WORDING =
-  /should (?:i|we)\b|is it worth|would overhangs help|how much would|which part|lets in the most heat|design stage|cheapest|no cost/i;
+// What the blind set's writers were given besides the form (docs/agent_evaluations/blind_test_set.workflow.js):
+// the labelling guide's question phrases, its change examples and the places it names, and the places in the
+// writers' briefs. A message that reuses any of them may be easier for the rules than an owner's own words, so the
+// blind set is also scored without those messages.
+const GUIDE_WORDING = new RegExp(
+  [
+    // the guide's question phrases
+    String.raw`should (?:i|we)\b|is it worth|would overhangs help|how much would|which part|lets in the most heat`,
+    "design stage|cheapest|no cost",
+    // its change examples and the places it names
+    "paint(?:ing)? the roof white|three floors|white roof|whole roof|double glazing|khalifa city|ruwais",
+    // the places in the writers' briefs
+    String.raw`arabian ranches|\bsprings\b|mirdif`,
+  ].join("|"),
+  "i",
+);
 
 /** The blind set's scores overall, without the messages that reuse the guide's wording, and by writer. */
 async function blindScores(blind: (Case & { writer: string })[]) {

@@ -34,7 +34,7 @@ export const webgpuAvailable = () => typeof navigator !== "undefined" && "gpu" i
 
 const options = (field: string) => (schema.properties[field].enum ?? []).join(", ");
 
-/** A compact instruction (about 400 tokens), built from the schema so it never drifts from it. */
+/** A compact instruction (about 400 tokens): the fields and their allowed values come from the schema; the hints on owners' wording are written by hand. */
 export function systemPrompt(): string {
   const p = schema.properties;
   return [

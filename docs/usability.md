@@ -28,8 +28,7 @@ the local site (`npm run dev`), one at a time:
 | P4 | phone | both | 62 | yes | 69 | yes |
 | P5 | laptop | assistant | 126 | yes | 146 | yes |
 
-All five found both answers, right, within 2.5 minutes (median 78 seconds for both; with five trials the
-95% Wilson interval is 57-100%). The form held the villa they meant to describe in four of five cases: for
+All five found both answers, right, within 2.5 minutes (median 78 seconds for both). The form held the villa they meant to describe in four of five cases: for
 P2, "insulated walls" also set roof insulation, which P2 never mentioned (the checker, reading the page
 alone, counted five; P2's own notes in the CSV say so).
 Full records: `results/usability_walkthroughs.csv`. These are a proxy: agents read pages more patiently and

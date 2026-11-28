@@ -122,18 +122,15 @@ within 0.01 kWh/m² on every training row and golden case (a design every runtim
 each file's SHA-256.</p>
 <p><b>Website and API.</b> The React/TypeScript site re-implements the plan geometry and model inputs; tests
 hold them to Python within 1e-9, its predictions to the golden cases and its ranking to the API's. It ranks
-every single change that fits (up to 23), prices it with the region's utility tariff (Ajman and Umm Al Quwain
-at Sharjah's), sizes the AC and warns outside the training range. The assistant turns a description into
+every single change that fits (up to 23), prices it with the region's utility tariff (Ajman and Umm Al Quwain at Sharjah's, above their own supplier's), sizes the AC and warns outside the training range. The assistant turns a description into
 settings and a question type (word matching, or where that finds nothing an in-browser LLM, Qwen3 1.7B),
 checked against the schema; the app writes every reply from the model's numbers. A FastAPI service in Docker
-serves the same files. <b>Scale:</b> each visitor's device ranks its own villa (7 ms in headless Chrome, after
-a 21.2 MB first download); the stateless API answers a ranking in 22 ms (95th percentile 40 ms), 68 a second per worker with 8 clients, and grows by adding workers; EnergyPlus runs are independent and resumable (over 4,000 an hour on the laptop), so a batch could be split across machines.</p>
+serves the same files. <b>Scale:</b> each visitor's device ranks its own villa (7 ms in headless Chrome once the model has started in 3.8 s, after a 21.2 MB first download); the stateless API answers a ranking in 22 ms (95th percentile 40 ms) and 68 a second with 8 clients on the one worker measured; EnergyPlus runs are independent and resumable (over 4,000 an hour on the laptop), though the command cannot yet split a batch across machines.</p>
 <p><b>Changes from the proposal.</b> (1) Both borrowed models (NREL ResStock, an Egyptian dataset) were
-accurate at home but disagree with this project's UAE simulations by 59% and 54% (Table 2), so I simulated
+accurate at home but under-predict this project's UAE simulations by 59% and 54% (bias, Table 2), so I simulated
 UAE villas, kept the borrowed models as transfer tests and dropped the UCI buildings (not villas). (2) The
 scope grew to seven regions, nineteen design choices (about ten planned) and a served API. (3) Word matching
-reads the owner's words first; the planned in-browser LLM became a fallback (alone, F1 0.38). (4) AI agents
-graded the replies instead of me and wrote the blind test; AI-agent walkthroughs stood in for the sessions
+reads the owner's words first; the planned in-browser LLM became a fallback (alone, F1 0.38). (4) I chose blind AI graders over grading my own assistant's replies, and AI agents wrote the blind test; AI-agent walkthroughs stood in for the sessions
 with people, not yet run. (5) Working alone, I committed to main with CI on every push instead of pull
 requests. (6) The website is not yet published.</p>
 <p><b>Use of AI tools.</b> An AI coding assistant (Claude Code, Claude Opus models) drafted most of the code,
@@ -161,13 +158,13 @@ and those in Table 2. Bias (NMBE) is the summed error over the summed truth; bra
 <tr><td>2. Best change in top three (≥&nbsp;95%)</td><td>100%; top one 96.2% (rule of thumb 73.3%, 39.9%)</td><td>yes</td></tr>
 <tr><td>3. Assistant F1 (≥&nbsp;0.90)</td><td>0.910 (0.88–0.94) on 100 messages AI agents wrote blind to the code</td><td>partly</td></tr>
 <tr><td>3. Invented numbers (never)</td><td>never, by construction; tests check sampled replies</td><td>yes</td></tr>
-<tr><td>3. Ten replies graded (1–5)</td><td>correct 4.4, clear 3.8, by blind AI graders, not me</td><td>partly</td></tr>
+<tr><td>3. Ten replies graded (1–5)</td><td>correct 4.4, clear 3.8, by blind AI graders, not me</td><td>no</td></tr>
 <tr><td>4. Usability (4 of 5 people, 5 min)</td><td>no sessions yet; 5 of 5 AI walkthroughs</td><td>no</td></tr>
 </table>
 
 <p class="caption">Table 2. Borrowed models and baselines on the test villas (Egyptian: site energy).</p>
 <table>
-<tr><th style="width:36%">Model</th><th>At home</th><th>UAE: CV(RMSE), bias</th><th>Top three (rule)</th></tr>
+<tr><th style="width:36%">Model</th><th>At home: CV(RMSE)</th><th>UAE: CV(RMSE), bias</th><th>Top three (rule)</th></tr>
 <tr><td>US (ResStock, hot US climates)</td><td class="n">8.1%</td><td class="n">68.5%, −58.5%</td><td class="n">70% (73%)</td></tr>
 <tr><td>Egypt (Elbeltagi et al. [2])</td><td class="n">8.9%</td><td class="n">62.3%, −54.4%</td><td class="n">38% (73%)</td></tr>
 <tr><td>Region average per m²</td><td class="n">–</td><td class="n">25.2%, +5.1%</td><td class="n">–</td></tr>
@@ -183,16 +180,14 @@ signal; LightGBM cuts the error four-fold and ranks the best change first for 96
 Every UAE villa lies outside the Egyptian data, and 30% of the changes are invisible to it. These scores
 measure fidelity to EnergyPlus, not to metered bills; Appendix A has more results.</p>
 <p><b>Assistant and usability.</b> Criterion 3 is tested on 100 messages written and labelled, after the
-rules were frozen, by five AI agents that never saw the rules or the code. Their labelling guide shares some
-of the rules' phrasing; on the 75 messages that reuse none of it F1 is 0.905, and three of the five writers
-score below 0.90, so with no messages from people the target is only partly met. Five blind AI graders marked replies to ten of them: correct 4.4, clear 3.8 (weighted kappa 0.78 and 0.45).
+rules were frozen, by five AI agents whose prompts held a labelling guide, not the rules or the code. On the 53 messages that reuse nothing the guide or their briefs gave them, F1 is 0.884, and three of the five writers score below 0.90, so with no messages from people the target is only partly met. Five blind AI graders marked replies to ten of them: correct 4.4, clear 3.8 (weighted kappa 0.78 and 0.45).
 The LLM alone scored 0.38 and was not scored on the blind set. The walkthroughs show the answers are
 findable, not that people understand them.</p>
 
 <h2>4. Deliverables, setup and use</h2>
 <p>Repository: <a href="https://github.com/GateKG/house-design-lab">https://github.com/GateKG/house-design-lab</a>,
-commit <a href="https://github.com/GateKG/house-design-lab/tree/50512bd13810a435df5f04c761698b0246f7efb6"><code class="hash">50512bd13810a435df5f04c761698b0246f7efb6</code></a>
-(tag <code>v1.4</code>), private until submission; the <code>pages</code> workflow publishes the website at
+commit <a href="https://github.com/GateKG/house-design-lab/tree/0000000000000000000000000000000000000000"><code class="hash">0000000000000000000000000000000000000000</code></a>
+(tag <code>v1.5</code>), private until submission; the <code>pages</code> workflow publishes the website at
 <a href="https://gatekg.github.io/house-design-lab/">https://gatekg.github.io/house-design-lab/</a> once the
 repository is public. The README gives the exact commands, systems and hardware:
 <code>uv sync --locked</code>; <code>uv run hdl score-uae-model</code> re-derives the test scores in about two
@@ -205,7 +200,7 @@ API key is needed (re-running the AI-agent evaluations needs Claude Code).</p>
 <p>House Design Lab meets the proposal's accuracy and ranking criteria: on 925 test villas
 the model reproduces EnergyPlus with a CV(RMSE) of 0.99% and puts the best change in its top three for every
 villa, in about 7 ms in a browser. The main lesson: borrowed simulations disagreed with UAE ones by more than
-half, and only simulating the villas that matter fixed it; one schema and contract tests kept Python,
+half, and simulating UAE villas closed the gap (recalibrating the borrowed models was not tried); one schema and contract tests kept Python,
 TypeScript and ONNX in step. Shortfalls: no usability sessions with people (criterion 4), an assistant that
 meets its target only in part and was never tested on people's descriptions, AI graders instead of me, an LLM that only works as a fallback and an unpublished website. Next come those sessions, people's descriptions, combined changes, better Al Dhafra weather and calibration on metered villas.</p>
 
@@ -214,10 +209,10 @@ Abu Dhabi Media Office, 3 July 2026. [2] Elbeltagi, E. et al. (2024). Synthetic 
 hot-arid Egypt (v1). Zenodo, doi:10.5281/zenodo.13622940.</p>
 
 <h2 class="appendix">Appendix A. Additional results</h2>
-<p class="caption">Table A1. Validation villas (3,998 training villas held out, 3,997 scored): CV(RMSE) of the yearly heat.</p>
+<p class="caption">Table A1. Validation villas (3,998 training villas held out; one has no quality-checked base run, so 3,997 are scored): CV(RMSE) of the yearly heat.</p>
 <table>
 <tr><th style="width:70%">Model or training data</th><th>CV(RMSE)</th></tr>
-<tr><td>LightGBM, the shipped model (40-trial Optuna budget)</td><td class="n">1.31%</td></tr>
+<tr><td>LightGBM, the shipped settings fitted on the 80% split (40-trial Optuna budget)</td><td class="n">1.31%</td></tr>
 <tr><td>HistGradientBoosting: same inputs, per-element targets and budget</td><td class="n">1.28%</td></tr>
 <tr><td>One model of the total heat instead of the summed element models</td><td class="n">2.01%</td></tr>
 <tr><td>Trained on 500 / 2,000 / 15,994 villas (learning curve)</td><td class="n">3.46% / 2.54% / 1.31%</td></tr>
@@ -235,7 +230,7 @@ points of the villa's heat (95th percentile 1.35). A random order would put the 
 for 20.5%.</p>
 <p class="caption">Table A2. Assistant: F1 by message set (question type right in brackets).</p>
 <table>
-<tr><th style="width:30%">Reader</th><th>Generated (300)</th><th>Development (31)</th><th>Coding assistant's (20)</th><th>Blind (100)</th></tr>
+<tr><th style="width:30%">Reader</th><th>Generated from templates (300)</th><th>Development (31)</th><th>Coding assistant's (20)</th><th>Blind (100)</th></tr>
 <tr><td>Word matching (the site's default)</td><td class="n">0.975 (100%)</td><td class="n">1.000 (100%)</td><td class="n">0.973 (100%)</td><td class="n">0.910 (95%)</td></tr>
 <tr><td>Qwen3 1.7B alone</td><td class="n">0.38 (58%)</td><td class="n">0.53 (52%)</td><td class="n">0.50 (50%)</td><td class="n">not scored</td></tr>
 <tr><td>With Qwen3 on: Qwen3 where word matching finds nothing</td><td class="n">0.975 (100%)</td><td class="n">1.000 (100%)</td><td class="n">1.000 (95%)</td><td class="n">not scored</td></tr>
@@ -243,9 +238,7 @@ for 20.5%.</p>
 </table>
 <p>The 31 development messages guided the rules; the coding assistant wrote the 20 one by one with the first
 rules, so both are development data. The blind 100 were written and labelled after the rules were frozen by
-five AI agents playing different owners, who never saw the rules or the code, each label confirmed by a
-second agent: F1 0.910 (0.881–0.938), 63 of the 100 read completely right; 0.905 (0.869–0.939) on the 75 that
-reuse no phrase of the labelling guide that the rules also match; by writer 0.833, 0.896, 0.878, 0.986 and 0.950.
+five AI agents playing different users, whose prompts held the labelling guide and the form's settings but not the rules or the code, each label confirmed by a second agent: F1 0.910 (0.881–0.938), 63 of the 100 read completely right; 0.884 (0.838–0.924) on the 53 that reuse no question phrase, example or place from the guide or the writers' briefs; by writer 0.833, 0.896, 0.878, 0.986 and 0.950.
 Qwen3 added settings nobody mentioned to 293 of 300 generated messages. The rule to ask it only where word
 matching finds nothing was chosen after a first full run, so its scores are not a clean test. Qwen3 takes about 10 s a message on an integrated GPU. Its answer to one of the coding assistant's 20 was seen while its set-up was debugged, and nothing was changed because of it.</p>
 <p class="caption">Table A3. Graded replies: mean of the ten replies' median marks (1–5), and agreement.</p>

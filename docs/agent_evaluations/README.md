@@ -30,13 +30,10 @@ structured answers). Every agent had its own context and nothing but the prompt 
   description). The last is the fair measure: those messages were never used to change the assistant.
 - **Blind test set (26 November 2026).** After the rules were frozen at commit 83207d8, five writer agents
   (Opus, Sonnet twice, Fable twice), each playing a different user, wrote 20 messages and labelled them with a
-  labelling guide and the form's settings, without seeing the rules or the code. A second agent on another
+  labelling guide and the form's settings; the rules and the code were not in their prompts. A second agent on another
   model labelled every message blind; where the two differed, a third labelled it and two of three had to
   agree. 99 of the 100 labels matched at once, the third agent settled one, and all 100 describe a possible
-  villa. The guide, the personas and every label are in the script and the results file. The set is blind
-  to the code, not to its wording: the guide's examples ("should I add insulation?", "is it worth…", "which
-  part lets in the most heat", "at the design stage", "the cheapest") are phrases the rules also match, and
-  25 messages reuse one. Without them word matching scores F1 0.905 (0.910 on all 100); by writer it ranges
+  villa. The guide, the personas and every label are in the script and the results file. The set is blind to the code, not to its wording: the guide's question phrases ("should I add insulation?", "is it worth…", "which part lets in the most heat", "at the design stage", "the cheapest"), its change examples and places ("paint the roof white", "make it three floors", Khalifa City, Ruwais) and the places in the writers' briefs (Arabian Ranches, The Springs, Mirdif) reappear in 47 messages, and the rules match many of them. On the other 53 word matching scores F1 0.884 (0.910 on all 100); by writer it ranges
   from 0.83 to 0.99 (`results/assistant_word_matching.json`).
 - **The earlier graders and the visitors (25 November 2026)** were separate Claude Opus 5.5 agents
   (`claude-opus-5-5`, default settings). The visitors used only the page in their own browser tab of the

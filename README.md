@@ -8,8 +8,7 @@ or in their own words. A surrogate model of the EnergyPlus building simulator, t
 UAE villas made for this project, estimates the heat the air conditioner must remove each year, split by
 element (windows, walls, roof, ground, outside air, people and appliances). It then ranks every single
 change by how much heat it keeps out, marks it free (on the drawings) or paid (an upgrade), and turns it
-into dirhams with the published tariff of the region's utility (Ajman and Umm Al Quwain share the Sharjah
-region, so they are billed at Sharjah's SEWA tariff). Everything runs in the visitor's browser.
+into dirhams with the published tariff of the region's utility (Ajman and Umm Al Quwain share the Sharjah region, so they are billed at Sharjah's SEWA tariff, above their own supplier's). Everything runs in the visitor's browser.
 
 ![The website: a villa's yearly heat, bill and AC size, and where the heat comes in](docs/images/site.png)
 
@@ -30,7 +29,7 @@ bias (NMBE) is the summed error over the summed truth; brackets give 95% bootstr
 | 1. Yearly heat of unseen UAE villas, CV(RMSE) | ≤ 10% | **0.99%** (0.91–1.06%) on 925 test villas; bias +0.36%; every villa within 10%, the worst 4.1% off |
 | 1. Villas of a plan shape left out of training | reported separately | courtyard 1.04%, H 1.42% (15 villas, 0.72–1.99%), T 0.92%, Z 1.34%; scored with all of each villa's changes (the compact-box rebuild included), the best change is in the top three for every shape and first for 87–94% |
 | 2. Best change in the model's top three | ≥ 95% of villas | **100%** (top one 96.2%); a fixed rule of thumb 73.3% and 39.9%; a random order 20.5% |
-| 3. Assistant fills the form from ~300 test descriptions (F1) | ≥ 0.90 | **Partly met.** Word matching **0.910** (0.881–0.938) on the blind set: 100 messages written and labelled after the rules were frozen by five AI agents that never saw the rules or the code (each label confirmed by a second agent). Their labelling guide shares some of the rules' phrasing; on the 75 messages that reuse none of it, 0.905 (0.869–0.939). By writer 0.83 to 0.99, three of the five below 0.90. The interval reaches below 0.90 and no person wrote the messages, so the target is not shown with confidence. 0.975 on 300 messages generated from templates that reuse some of the rules' wording, and 0.973 on 20 messages the coding assistant wrote with the rules (development data). The in-browser AI model alone: 0.38 on the generated messages (not scored on the blind set) |
+| 3. Assistant fills the form from ~300 test descriptions (F1) | ≥ 0.90 | **Partly met.** Word matching **0.910** (0.881–0.938) on the blind set: 100 messages written and labelled after the rules were frozen by five AI agents whose prompts held a labelling guide, not the rules or the code (each label confirmed by a second agent). On the 53 messages that reuse nothing the guide or their briefs gave them, 0.884 (0.838–0.924). By writer 0.83 to 0.99, three of the five below 0.90. The interval reaches below 0.90 and no person wrote the messages, so the target is not shown with confidence. 0.975 on 300 messages generated from templates that reuse some of the rules' wording, and 0.973 on 20 messages the coding assistant wrote with the rules (development data). The in-browser AI model alone: 0.38 on the generated messages (not scored on the blind set) |
 | 3. No number in a reply differs from the model's | never | holds by construction (the app writes every reply from the model's numbers); tests check every number of sampled replies against the numbers the app computed, and fail on a changed or invented one |
 | 3. A sample of the assistant's replies graded | graded by me | on replies to ten unseen messages from the blind set: correct **4.4**, clear **3.8** out of 5, 7 of 10 at 4 or 5 on both, marked by a blind panel of five AI graders (Claude Opus, Sonnet and Fable) instead of by me, a change from the proposal. The ten earlier messages: 4.4 and 3.8 after the v1.3 fixes, 4.2 and 3.5 before (`results/assistant_grading.json`, `docs/usability.md`) |
 | 4. Usability: biggest heat source and best free change found within 5 minutes | 4 of 5 people | **not met yet: no sessions with people.** As a proxy, 5 of 5 AI-agent first-time walkthroughs found both, right, within 2.5 minutes (`results/usability_walkthroughs.csv`, `docs/usability.md`) |
@@ -68,7 +67,7 @@ the simulations and experiments I asked for. I set the scope, the data, the succ
 design choices (simulating UAE villas instead of borrowing data, the 80/20 split by runs, covering every
 region, keeping the language model to settings only), and I checked its output the way I check my own:
 the tests and CI on every push, the golden cases that Python, the browser and the API must all reproduce,
-the release check, and by tracing every reported number to a script and a results file. It made mistakes
+the release check, and results files that every reported number comes from. It made mistakes
 that these checks and reviews caught. AI review agents caught two: a cooling design day it derived for
 Al Dhafra was 1-2 °C too mild (most of that weather file is reanalysis fill), so Al Dhafra villas are sized
 on Abu Dhabi's published day; and the US transfer test gave the US model a 24 °C thermostat and 6 people
@@ -184,7 +183,7 @@ Nothing is needed for the models, evaluation, tests, website or API. Optional se
 variables or in a `.env` file copied from `.env.example` (`.env` is ignored by git and holds no secrets),
 except where marked:
 
-- `HDL_ENERGYPLUS_DIR`: the EnergyPlus folder, only for `hdl sim` (which stops at once without it).
+- `HDL_ENERGYPLUS_DIR`: the EnergyPlus folder, only for `hdl sim` (which stops without it, after writing the set's plan).
 - `HDL_RUNS_DIR`: scratch folder for EnergyPlus run files (default: the system temp folder).
 - `HDL_THREADS`: CPU threads for the US models (the UAE model's threads are fixed in `configs/uae_model.json`).
 - `HDL_MODEL_DIR`: another model folder for the API, relative to the repository root; the website build
@@ -247,10 +246,9 @@ curl -X POST http://localhost:8000/rank -H "Content-Type: application/json" -d @
 
 - Website: the visitor's device does the work, so more visitors cost no server time. A first visit downloads
   21.2 MB (6.3 MB of model files and 14.8 MB of WebAssembly, then cached); ranking the default villa's 22
-  changes takes 7.0 ms (median of 20) in headless Chrome on one thread (`npm run measure:speed:browser` with
+  changes takes 7.0 ms (median of 20) in headless Chrome on one thread, once the model has started (3.8 s from the local dev server) (`npm run measure:speed:browser` with
   the dev site running) and 5.1 ms in Node (`npm run measure:speed`).
-- API (`uv run python scripts/measure_api_speed.py`): 2.1 s from starting the process to its first answer (Python and the packages), and 1.5 s more for the first ranking, which opens the seven ONNX files; then one ranking takes 22 ms at the median and 40 ms at the 95th percentile, one prediction 12 and 34 ms; one worker answers 68 rankings a second to 8 clients at once. It
-  keeps no state between requests, so more workers or containers behind a load balancer add capacity.
+- API (`uv run python scripts/measure_api_speed.py`): 2.1 s from starting the process to its first answer (Python and the packages), and 1.5 s more for the first ranking, which opens the seven ONNX files; then one ranking takes 22 ms at the median and 40 ms at the 95th percentile, one prediction 12 and 34 ms; one worker answers 68 rankings a second to 8 clients at once. Only one worker was measured; the API keeps no state between requests, so more workers or containers behind a load balancer should add capacity.
 - Simulation: every EnergyPlus run is independent. `uv run hdl sim --set train --workers N` runs N at once and appends each
   result as it finishes, and running it again skips recorded runs, so a batch can stop and resume; splitting one batch across machines would need a way to give each machine its own villas, which the command does not have yet. Over 4,000 runs an hour on this laptop: the 74,934 runs took about 17.5 hours.
 
@@ -306,10 +304,7 @@ uv run mlflow ui --backend-store-uri sqlite:///mlruns/mlflow.db
   wrote two sets alongside the rules: 31 development messages that guided them, and 20 more one by one
   (named `heldout` in the file) committed with the first rules, some of whose words appear only in them, so
   neither is a clean test. The test is the `blind` set: 100 messages written and labelled after the rules were
-  frozen by five AI agents playing different owners, who never saw the rules or the code, each label confirmed
-  by a second agent on another model (`results/assistant_blind_set.json`). The labelling guide they followed
-  shares some of the rules' phrasing ("should I", "is it worth", "which part", "design stage"), so the record
-  also gives the score without the 25 messages that reuse such a phrase, and by writer. Messages written by
+  frozen by five AI agents playing different users, whose prompts held the labelling guide and the form's settings but not the rules or the code, each label confirmed by a second agent on another model (`results/assistant_blind_set.json`). The guide shares some of the rules' phrasing ("should I", "is it worth", "which part", "design stage") and gives example changes and places, so the record also gives the score on the 53 messages that reuse none of what the writers were given (F1 0.884), and by writer. Messages written by
   people are still to come.
 - Metric definitions are in `src/hdl/models/metrics.py` and `src/hdl/evaluation/uae_scores.py`; the first
   are unit-tested against hand calculations, the ranking scores on small made-up cases.
