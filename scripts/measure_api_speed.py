@@ -112,7 +112,7 @@ def main() -> None:
         server.terminate()
         server.wait(timeout=30)
     path = config.RESULTS_DIR / "api_speed.json"
-    path.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(out, indent=1))
 
 

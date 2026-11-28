@@ -4,8 +4,7 @@ The proposal's fourth success criterion: **in five sessions, at least four peopl
 biggest heat source and its best free change within five minutes.** It also promises a sample of the
 assistant's replies graded by hand (part of criterion 3). This page says what was run and how. **Neither
 was done by people.** The replies were graded by blind panels of AI graders (Claude Opus, Sonnet and Fable
-models) instead of by me, so the marks do not come from the person who built the assistant, and AI-agent
-walkthroughs stood in for the sessions (prompts and settings in [`agent_evaluations/`](agent_evaluations/));
+models) instead of by me, and AI-agent walkthroughs stood in for the sessions (prompts and settings in [`agent_evaluations/`](agent_evaluations/));
 both are changes from the proposal. Criterion 4 is therefore not met yet.
 
 ## AI-agent findability checks (run)
@@ -76,20 +75,23 @@ come from the person who built the assistant. Each reply gets two marks from 1 t
 
 A reply's mark is the median of its graders; the table gives the mean over the ten replies.
 
-| Round | Replies | Graders | Correct | Clear | 4 or 5 on both |
-|---|---|---|---|---|---|
-| 1-3 (25 Nov) | ten replies of release v1.0: the four hand-written questions, the on-page "why" question and the first five hand-written descriptions | three Claude Opus | 4.1 | 3.6 | 7 of 10 |
-| 4 (26 Nov) | the same ten messages, release v1.2 | five, blind: two Opus, two Sonnet, one Fable | 4.2 | 3.5 | 6 of 10 |
-| 5 (26 Nov) | the same ten messages after the v1.3 fixes | five, blind | 4.4 | 3.8 | 7 of 10 |
-| 6 (26 Nov) | ten unseen messages from the blind set, release v1.3 | five, blind | **4.4** | **3.8** | 7 of 10 |
+| Round | Replies | Graders | Correct | Clear | 4 or 5 on both | Agreement (kappa): correct, clear |
+|---|---|---|---|---|---|---|
+| 1-3 (25 Nov) | ten replies of release v1.0: the four hand-written questions, the on-page "why" question and the first five hand-written descriptions | three Claude Opus | 4.1 | 3.6 | 7 of 10 | 0.96, 0.73 (round 3) |
+| 4 (26 Nov) | the same ten messages, release v1.2 | five, blind: two Opus, two Sonnet, one Fable | 4.2 | 3.5 | 6 of 10 | 0.91, 0.48 |
+| 5 (26 Nov) | the same ten messages after the v1.3 fixes | five, blind | 4.4 | 3.8 | 7 of 10 | 0.58, 0.13 |
+| 6 (26 Nov) | ten unseen messages from the blind set, release v1.3 | five, blind | **4.4** | **3.8** | 7 of 10 | 0.78, 0.45 |
 
 Round 6 is the fair measure: its messages come from the blind set (written by agents that never saw the
 rules), picked by a rule fixed before any reply was made, and were never used to change the assistant.
 Rounds 4 and 5 use the ten messages the fixes were made for, so their rise shows that the fixes worked, not
-how the assistant does on new wording. The five graders agreed closely on correctness and less on clarity:
-mean quadratic-weighted kappa 0.78 and 0.45 in round 6 (0.91 and 0.48 in round 4), and within one point of
-each other for 100% of marks. Every grader's marks and notes are in `results/assistant_grading.json`; rounds
-1-3 are in `results/assistant_graded.csv`.
+how the assistant does on new wording. Agreement is the mean quadratic-weighted kappa over every pair of
+graders (round 3's from the three graders' marks in `results/assistant_graded.csv`). The graders agreed
+closely on correctness and less on clarity, where kappa fell to 0.13 in round 5 (its clarity marks bunched
+between 3 and 5, 58% of them 4, which leaves kappa little spread to work with); in every round 94-100% of
+each pair's marks were within one point of each other. Clarity
+marks are therefore the weaker evidence. Every grader's marks and notes are in
+`results/assistant_grading.json`; rounds 1-3 are in `results/assistant_graded.csv`.
 
 What round 4 found, and what changed in v1.3:
 

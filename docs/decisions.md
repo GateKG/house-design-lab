@@ -51,7 +51,8 @@ The heat breakdown is the product, so each element (windows, walls, roof, ground
 and appliances) has its own LightGBM model, and the total is their sum, so the parts always add up. The
 targets are per m2 of floor, so one model covers villas from 250 to 1,200 m2. The inputs are physical
 descriptors (glass area by direction times its solar gain coefficient, wall area times U-value, roof
-area in the sun, air changes times volume, climate statistics) rather than raw form fields, which lets
+area in the sun, air changes times volume, climate statistics) alongside a few form fields (floor area, floors,
+and plan shape and region as codes), which lets
 the model generalise to plan shapes it has not seen (checked in the evaluation).
 
 **Alternatives, measured on validation villas:** one model of the total on the same inputs
@@ -80,8 +81,10 @@ up); a smaller model in the browser (fewer trees cost accuracy; not measured).
 
 **Cost:** a first visit downloads 21.2 MB (the model files gzip-compressed, 6.3 MB, and the
 onnxruntime WebAssembly file, 14.8 MB), within the budget the website's tests enforce; ranking a villa's
-changes then takes about 5 ms on a laptop (timed in Node with the same onnxruntime-web build; not timed in
-a browser). The geometry is written twice, in Python and TypeScript.
+changes then takes about 7 ms on a laptop in headless Chrome on one thread, and 5 ms in Node with the same
+onnxruntime-web build (`results/web_speed_browser.json`, `results/web_speed.json`). The served API, for
+comparison, needs 32 ms per ranking at the median, network aside (`results/api_speed.json`). The geometry is
+written twice, in Python and TypeScript.
 
 ## 5. The language model chooses settings; the app writes every answer
 
@@ -91,10 +94,12 @@ while it generates and checked again against the design schema. The reply, and e
 written by the app from the heat model. The language model (Qwen3 1.7B through WebLLM) runs in the
 browser, so the privacy argument of decision 4 still holds; on devices without WebGPU, word matching
 does the same job. Both are scored on the same labelled messages: 300 generated from templates, 31
-development messages and 20 hand-written ones. The 20 were committed with the first rules, and some rule
-words appear only in them, so they are development data too. The clean test is a blind set of 100
-messages that AI agents wrote and labelled after the rules were frozen, without seeing them, each label
-confirmed by a second agent on another model (`results/assistant_blind_set.json`).
+development messages and 20 more the coding assistant wrote one by one. The 20 were committed with the
+first rules, and some rule words appear only in them, so they are development data too. The test is a blind
+set of 100 messages that AI agents wrote and labelled after the rules were frozen, without seeing the rules
+or the code, each label confirmed by a second agent on another model (`results/assistant_blind_set.json`);
+their labelling guide shares some of the rules' phrasing (F1 0.910 on all 100, 0.905 on the 75 that reuse
+none of it).
 
 Revisited after scoring: on the same messages the language model did far worse than word matching
 (F1 0.38 against 0.975 on 300 generated messages; 0.50 against 0.947 on the 20 hand-written ones). It added

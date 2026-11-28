@@ -1,4 +1,5 @@
-// Save ten replies from the shipped model for grading: results/assistant_reply_sample.json.
+// Save replies from the shipped model for grading: ten to the earlier messages (results/assistant_reply_sample.json)
+// and ten to unseen messages from the blind set (results/assistant_reply_sample_unseen.json).
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 

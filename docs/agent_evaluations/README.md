@@ -10,12 +10,12 @@ is listed as a change from the proposal in the report.
 |---|---|---|---|
 | Ten replies of the assistant, each marked 1-5 for correctness and clarity by a blind panel of five graders; three panels | the replies graded by me | [`grade_replies_panel_v12.workflow.js`](grade_replies_panel_v12.workflow.js), [`grade_replies_panel_v13.workflow.js`](grade_replies_panel_v13.workflow.js) | `results/assistant_grading.json` |
 | The same rubric on the v1.0 replies, three graders, three rounds | the replies graded by me | [`grade_replies.workflow.js`](grade_replies.workflow.js) | `results/assistant_graded.csv` |
-| 100 owner messages written and labelled by agents that never saw the assistant's rules (the clean test of the assistant) | descriptions written by people | [`blind_test_set.workflow.js`](blind_test_set.workflow.js) | `results/assistant_blind_set.json`; the `blind` set in `web/src/assistant/cases.json` |
+| 100 owner messages written and labelled by agents that never saw the assistant's rules or code (the assistant's test set) | descriptions written by people | [`blind_test_set.workflow.js`](blind_test_set.workflow.js) | `results/assistant_blind_set.json`; the `blind` set in `web/src/assistant/cases.json` |
 | Five first-time walkthroughs of the site, each followed by a checker that reads the page | five usability sessions with people | [`walkthroughs.workflow.js`](walkthroughs.workflow.js) | `results/usability_walkthroughs.csv` |
 
-The proposal said I would grade the sampled replies myself. Independent graders marked them instead, so
-the marks do not come from the person who built the assistant. No people were recruited for the usability
-sessions or to write test messages; both are still to do.
+The proposal said I would grade the sampled replies myself. Blind AI graders marked them instead, a change
+from the proposal. No people were recruited for the usability sessions or to write test messages; both are
+still to do.
 
 **How they ran.** Each script is a Claude Code workflow (JavaScript that starts agents and collects their
 structured answers). Every agent had its own context and nothing but the prompt in the script.
@@ -33,7 +33,11 @@ structured answers). Every agent had its own context and nothing but the prompt 
   labelling guide and the form's settings, without seeing the rules or the code. A second agent on another
   model labelled every message blind; where the two differed, a third labelled it and two of three had to
   agree. 99 of the 100 labels matched at once, the third agent settled one, and all 100 describe a possible
-  villa. The guide, the personas and every label are in the script and the results file.
+  villa. The guide, the personas and every label are in the script and the results file. The set is blind
+  to the code, not to its wording: the guide's examples ("should I add insulation?", "is it worth…", "which
+  part lets in the most heat", "at the design stage", "the cheapest") are phrases the rules also match, and
+  25 messages reuse one. Without them word matching scores F1 0.905 (0.910 on all 100); by writer it ranges
+  from 0.83 to 0.99 (`results/assistant_word_matching.json`).
 - **The earlier graders and the visitors (25 November 2026)** were separate Claude Opus 5.5 agents
   (`claude-opus-5-5`, default settings). The visitors used only the page in their own browser tab of the
   local site (`npm run dev`), at laptop or phone size, and timed themselves with the system clock; a

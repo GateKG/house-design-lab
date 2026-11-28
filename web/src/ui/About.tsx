@@ -55,8 +55,9 @@ export function About() {
         <li>The AC removes {DEFAULT_COP} units of heat per unit of electricity unless you change it.</li>
         <li>Lights and appliances use {Math.round(OTHER_KWH_PER_M2)} kWh per m² a year, as in the simulations.</li>
         <li>
-          Bills use each utility's published residential tariff with 5% VAT, and treat every month as the yearly
-          average, so summer bills are higher and winter bills lower.
+          Bills use the published residential tariff of the region's utility with 5% VAT, and treat every month as the
+          yearly average, so summer bills are higher and winter bills lower. Ajman and Umm Al Quwain share the Sharjah
+          region, so they are billed at Sharjah's (SEWA) tariff, not at their own utility's.
         </li>
       </ul>
       <p className="muted">

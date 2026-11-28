@@ -25,6 +25,7 @@
   th { font-weight: bold; }
   td.n { text-align: right; white-space: nowrap; }
   code { font-family: Consolas, "Courier New", monospace; font-size: 10.5pt; white-space: nowrap; }
+  code.hash { white-space: normal; word-break: break-all; }
   a { color: #000; }
   .appendix { break-before: page; }
   svg text { font-family: "Times New Roman", Times, serif; }
@@ -36,18 +37,18 @@
 <p class="team">Ghaith Al Mehairbi</p>
 
 <p><b>Abstract.</b> Much of the heat a UAE villa's air conditioner removes is decided on the drawings, yet
-owners cannot see where it comes in or which change would cut it most. I built a website that shows both
-in the browser. Models trained on borrowed US and Egyptian simulations failed on UAE villas, so I simulated
-20,925 UAE villas with EnergyPlus (74,934 runs) and trained a surrogate on them. On 925 test villas drawn
-like the UAE stock (region, age, plan and size) it reproduces the simulator's yearly heat with a CV(RMSE)
-of 0.99% and puts the best change in its top three for all 925 villas; a ranking takes about 5 ms on a laptop.</p>
+owners cannot see where it comes in or which change would cut it most. I built a website that shows both.
+Models trained on borrowed US and Egyptian simulations disagreed with UAE simulations by more than half, so
+I simulated 20,925 UAE villas with EnergyPlus (74,934 runs) and trained a surrogate on them. On 925 test
+villas drawn like the UAE stock it reproduces the simulator's yearly heat with a CV(RMSE) of 0.99% and puts
+the best change in its top three for every villa, ranking in about 7 ms in a browser. The assistant meets its
+target only in part, and the usability sessions with people have not been run.</p>
 
 <h2>1. Motivation and objectives</h2>
-<p>Air conditioning uses about 60–70% of the electricity in UAE buildings (Abu Dhabi Department of Energy,
-2026), and every unit of heat that enters a villa has to be pumped out again. How much gets in depends
-largely on decisions made on paper: plan shape, how much glass and on which side, glass type, insulation,
-colours, shading and air-tightness. A simulator such as EnergyPlus shows the effect of each, but needs an
-expert and a detailed model for every option.</p>
+<p>Air conditioning uses about 60–70% of the electricity in UAE buildings [1], and every unit of heat that
+enters a villa has to be pumped out again. How much gets in depends largely on decisions made on paper: plan
+shape, how much glass and on which side, glass type, insulation, colours, shading and air-tightness. A
+simulator such as EnergyPlus shows the effect of each, but needs an expert and a detailed model per option.</p>
 <p>The objective was a free website that, for a villa described with nineteen choices or in plain words,
 shows the heat the air conditioner removes each year, how it splits between windows, walls, roof, ground,
 outside air and people and appliances, and every single design change ranked by the heat it removes,
@@ -55,12 +56,13 @@ marked free or paid and priced with the local tariff. The proposal's four succes
 simulated villas the models never saw: (1) yearly heat within 10% CV(RMSE), the root-mean-square error over
 the mean (ASHRAE Guideline 14 accepts 15%), with unseen plan shapes reported; (2) the truly best change in
 the top three for at least 95% of villas; (3) an assistant that fills the form from about 300 descriptions
-with an F1 of at least 0.90 (the harmonic mean of recall and precision over the stated settings), never shows a number differing from the model, and has a sample of replies graded;
-(4) four of five people finding their villa's biggest heat source and best free change within five minutes.</p>
+with an F1 of at least 0.90 (the harmonic mean of recall and precision over the stated settings), never
+shows a number differing from the model, and has a sample of replies graded; (4) four of five people
+finding their villa's biggest heat source and best free change within five minutes.</p>
 
 <h2>2. Architecture and implementation</h2>
 <figure>
-<svg viewBox="0 0 600 182" width="100%" role="img" aria-label="Architecture of House Design Lab">
+<svg viewBox="0 0 600 168" width="100%" role="img" aria-label="Architecture of House Design Lab">
   <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
   <g fill="#fff" stroke="#000" stroke-width="1">
     <rect x="1" y="14" width="107" height="52" rx="4"/>
@@ -95,157 +97,175 @@ with an F1 of at least 0.90 (the harmonic mean of recall and precision over the 
   <g stroke="#000" stroke-width="1" fill="none" stroke-dasharray="4 3" marker-end="url(#a)">
     <path d="M30 66V110"/><path d="M30 92H250V110"/><path d="M250 92H460V110"/>
   </g>
-  <text x="1" y="178" font-size="12">CI on every push: lint, types, tests (Linux, Windows), a quality gate that re-scores the shipped files, API image.</text>
+  
 </svg>
-<figcaption>Figure 1. Architecture: offline in Python (top), online (bottom). The schema also drives the website form, the assistant and the API checks (dashed); all three run the released ONNX files.</figcaption>
+<figcaption>Figure 1. Architecture: offline in Python (top), online (bottom). The schema also drives the website form, the assistant and the API checks (dashed); the website and the API run the released ONNX files.</figcaption>
 </figure>
 
-<p><b>Simulation pipeline (Python, src/hdl/sim).</b> One JSON schema describes a villa for
-every component (Figure 1). A sampler draws villas the way the UAE stock looks: region from villas per
-emirate and Abu Dhabi census buildings, building period (which sets typical walls, glass and air-tightness),
-and plan shape and size from 64,530 machine-traced Abu Dhabi villa outlines that I sorted into eight plan
-families. Each villa becomes an EnergyPlus model with its region's typical-year weather and design day, a
-typical UAE household's usage and ideal-loads cooling to 22 °C, with a heat balance per element. Every run is quality-checked (no errors, breakdown within 3%
-of the heat removed, plausible heat per m², a design-day peak); 21 failing training runs are left out. The
-test set (925 villas, each with every single change that fits it, 14,952 runs) follows the real stock in
-region, age, plan and size (floors, glass, facing and colours are assumed or random); the
-training set (20,000 villas, 59,982 runs) spreads every option evenly; a test checks that they share no
-villa or changed version.</p>
+<p><b>Simulation pipeline (Python, src/hdl/sim).</b> One JSON schema describes a villa for every component
+(Figure 1). A sampler draws villas the way the UAE stock looks: region from villas per emirate and Abu Dhabi
+census buildings, building period (setting typical walls, glass and air-tightness), and plan shape and size
+from 64,530 machine-traced Abu Dhabi villa outlines in eight plan families. Each villa becomes an EnergyPlus
+model with its region's typical-year weather and design day, a typical UAE household and ideal-loads cooling
+to 22 °C. Every run is quality-checked (no errors, element heats within 3% of the heat removed, plausible heat
+per m², a design-day peak); 21 failing training runs are left out. The test set (925 villas with every single
+change that fits each, 14,952 runs) follows the real stock in region, age, plan and size; the training set
+(20,000 villas, 59,982 runs) spreads every option evenly; a test checks they share no villa or changed
+version.</p>
 <p><b>Models.</b> One LightGBM model per heat element predicts heat per m² of floor from physical inputs
 (glass area by direction times its solar gain coefficient, wall area times U-value, roof in the sun, air
 changes times volume, climate statistics), so the parts add up and one model covers 250–1,200 m²; a seventh
-predicts the design-day peak that sizes the AC. On validation villas held out from the training set,
-LightGBM and a challenger (scikit-learn HistGradientBoosting) got the same inputs, per-element targets and
-40-trial Optuna budget (1.31% against 1.28%; only the challenger treated plan shape and region as categories). LightGBM was kept
-because its ONNX export is the path the website and API run and the release check verifies; another learner
-would need a new export path and parity checks.
-Training is deterministic from the
-committed settings and tracked in MLflow. A release check fails unless the ONNX files match Python within
-0.01 kWh/m² on every training row and golden case (designs every runtime must reproduce), and records each
-file's SHA-256 with the code version.</p>
-<p><b>Website and API.</b> The React/TypeScript site re-implements the plan geometry and model inputs;
-tests hold them to Python within 1e-9, its predictions to the golden cases and its ranking to the API's. It
-ranks every single change that fits (up to 23), prices it with each utility's tariff, sizes the AC, warns
-outside the training range and keeps everything on the device. The assistant turns a description into
-settings and a question type (word matching, or where that finds nothing an in-browser LLM, Qwen3 1.7B);
-the app checks them against the schema and writes every reply from the model's numbers. A FastAPI service
-in Docker serves the same files.</p>
+predicts the design-day peak that sizes the AC. With the same inputs, targets and 40-trial Optuna budget, a
+challenger (scikit-learn HistGradientBoosting) came close on validation villas (1.28% against 1.31%);
+LightGBM was kept because its ONNX export is the path the site and API run and the release check verifies.
+Training is deterministic and tracked in MLflow. A release check fails unless the ONNX files match Python
+within 0.01 kWh/m² on every training row and golden case (a design every runtime must reproduce), and records
+each file's SHA-256.</p>
+<p><b>Website and API.</b> The React/TypeScript site re-implements the plan geometry and model inputs; tests
+hold them to Python within 1e-9, its predictions to the golden cases and its ranking to the API's. It ranks
+every single change that fits (up to 23), prices it with the region's utility tariff (Ajman and Umm Al Quwain
+at Sharjah's), sizes the AC and warns outside the training range. The assistant turns a description into
+settings and a question type (word matching, or where that finds nothing an in-browser LLM, Qwen3 1.7B),
+checked against the schema; the app writes every reply from the model's numbers. A FastAPI service in Docker
+serves the same files. <b>Scale:</b> each visitor's device ranks its own villa (7 ms in headless Chrome, after
+a 21.2 MB first download); the stateless API takes 32 ms a ranking (95th percentile 52 ms), 71 a second per
+worker, and grows by adding workers; EnergyPlus runs are independent and resumable (about 4,000 an hour on
+the laptop), so batches split across machines.</p>
 <p><b>Changes from the proposal.</b> (1) Both borrowed models (NREL ResStock, an Egyptian dataset) were
-accurate at home but under-predicted UAE villas by 59% and 54% (Table 2), so I simulated UAE
-villas, kept them as transfer tests and dropped the UCI buildings (not villas). (2) The scope grew to all seven regions, nineteen design choices (about ten planned) and a served API; Al Dhafra uses Abu Dhabi's
-design day, as its station has none.
-(3) AI agents graded the replies instead of me and wrote the clean test messages; five AI-agent walkthroughs stood in for sessions with people, not yet run. (4) Working alone, I committed to main with CI
-on every push instead of pull requests. (5) The website is not yet published.</p>
-<p><b>Use of AI tools.</b> An AI coding assistant (Claude Code, Claude Opus models) drafted most of the
-code, tests and documents to my specifications and ran the experiments; I set the scope, data, criteria
-and design choices. The same model family also reviewed the work, graded the replies, wrote the blind test and played the visitors, so those checks are not independent; the checks that rest on no model are the tests, golden cases,
-release check and numbers traced to scripts. AI reviews caught two errors (a too-mild Al Dhafra design day, wrong US-transfer inputs); a third, a bill on the old region's tariff, surfaced while the reply sample
-was built.</p>
+accurate at home but disagree with this project's UAE simulations by 59% and 54% (Table 2), so I simulated
+UAE villas, kept the borrowed models as transfer tests and dropped the UCI buildings (not villas). (2) The
+scope grew to seven regions, nineteen design choices (about ten planned) and a served API. (3) Word matching
+reads the owner's words first; the planned in-browser LLM became a fallback (alone, F1 0.38). (4) AI agents
+graded the replies instead of me and wrote the blind test; AI-agent walkthroughs stood in for the sessions
+with people, not yet run. (5) Working alone, I committed to main with CI on every push instead of pull
+requests. (6) The website is not yet published.</p>
+<p><b>Use of AI tools.</b> An AI coding assistant (Claude Code, Claude Opus models) drafted most of the code,
+tests and documents to my specifications and ran the experiments; I set the scope, data, criteria and design
+choices. The same model family reviewed the work, graded the replies, wrote the blind test and played the
+visitors, so those checks are not independent; the tests, golden cases, release check and scripted numbers
+rest on no model. AI reviews caught a too-mild Al Dhafra design day and wrong US-transfer inputs.</p>
 
 <h2>3. Testing, evaluation and results</h2>
-<p><b>Testing.</b> 204 Python tests run in CI on Linux and Windows on every push (with mypy and a 70% coverage floor), and 394 website tests: unit tests (geometry,
-schema rules, the core metrics against hand calculations), integration tests (the US tables built twice with
-SQL, byte-identical; training, export and scoring end to end on small data), contract tests between Python,
-TypeScript, ONNX and the API, three page tests, and a quality gate that re-scores the
-shipped ONNX files on the test villas, checks the recorded scores and file fingerprints, and fails below
-fixed floors between the targets and the measured scores (CV(RMSE) 1.5%, top three 98%). The publishing
-workflow runs all of them first; it has not run yet.</p>
-<p><b>Evaluation design.</b> Tuning and every model choice use validation villas; the test villas are scored
-once per model release, from the shipped files (878 villas for the first release, before Al Dhafra's 47
-were simulated; all 925 since). Baselines: a rule of thumb (each change ranked by its median cut on the other villas), a random order
-(top-three chance 20.5%) and those in Table 2. Bias (NMBE) is the summed
-error over the summed truth; brackets are 95% bootstrap intervals over villas.</p>
+<p><b>Testing.</b> CI runs on every push 203 of the 204 Python tests on Linux and Windows (the EnergyPlus run
+needs EnergyPlus), mypy, a 70% coverage floor and 394 website tests: unit tests (geometry, schema rules,
+metrics against hand calculations), integration tests (the US transfer tables built twice with SQL,
+byte-identical; training, export and scoring end to end on small data), contract tests between Python,
+TypeScript, ONNX and the API, six page tests and two quality gates. One re-scores the shipped ONNX files on the test villas, checks the recorded scores and fingerprints, and fails past fixed limits (CV(RMSE) over 1.5%, top three under 98%); the other re-scores word matching on all 451 labelled messages against its record and limits. The publishing workflow runs them all first.</p>
+<p><b>Evaluation design.</b> Tuning and model choices use validation villas; the test villas are scored once
+per release, from the shipped files (878 for the first release, 925 since Al Dhafra's were added). Baselines:
+a rule of thumb (each change ranked by its median cut on the other villas), a random order (top three 20.5%)
+and those in Table 2. Bias (NMBE) is the summed error over the summed truth; brackets are 95% bootstrap
+intervals over villas.</p>
 
-<p class="caption">Table 1. Success criteria and results on the 925 test villas.</p>
+<p class="caption">Table 1. The proposal's success criteria and the results (criteria 1 and 2 on the 925 test villas).</p>
 <table>
-<tr><th style="width:44%">Criterion (target)</th><th>Result</th></tr>
-<tr><td>1. Yearly heat, CV(RMSE) (≤&nbsp;10%)</td><td>0.99% (0.91–1.06%); bias +0.36%; worst villa 4.1%</td></tr>
-<tr><td>1. Unseen plan shapes (reported)</td><td>courtyard 1.04%, H 1.42%, T 0.92%, Z 1.34%; best change in top three for each</td></tr>
-<tr><td>2. Best change in top three (≥&nbsp;95%)</td><td>100%; top one 96.2% (rule of thumb 73.3%, 39.9%)</td></tr>
-<tr><td>3. Assistant F1 (≥&nbsp;0.90)</td><td>0.910 (0.88–0.94) on 100 unseen messages agents wrote blind; 0.975 on 300 generated</td></tr>
-<tr><td>3. A number differs from the model (never)</td><td>holds by construction; tests check sampled replies</td></tr>
-<tr><td>3. Ten replies graded (1–5)</td><td>unseen: correct 4.4, clear 3.8, by blind AI graders, not me</td></tr>
-<tr><td>4. Usability (4 of 5 people, 5 min)</td><td>not met: no sessions yet; 5 of 5 AI walkthroughs</td></tr>
+<tr><th style="width:36%">Criterion (target)</th><th>Result</th><th style="width:9%">Met?</th></tr>
+<tr><td>1. Yearly heat, CV(RMSE) (≤&nbsp;10%)</td><td>0.99% (0.91–1.06%); bias +0.36%; worst villa 4.1%</td><td>yes</td></tr>
+<tr><td>1. Unseen plan shapes (reported)</td><td>courtyard 1.04%, H 1.42%, T 0.92%, Z 1.34%</td><td>yes</td></tr>
+<tr><td>2. Best change in top three (≥&nbsp;95%)</td><td>100%; top one 96.2% (rule of thumb 73.3%, 39.9%)</td><td>yes</td></tr>
+<tr><td>3. Assistant F1 (≥&nbsp;0.90)</td><td>0.910 (0.88–0.94) on 100 messages AI agents wrote blind to the code</td><td>partly</td></tr>
+<tr><td>3. Reply numbers off the model (never)</td><td>never, by construction; tests check sampled replies</td><td>yes</td></tr>
+<tr><td>3. Ten replies graded (1–5)</td><td>correct 4.4, clear 3.8, by blind AI graders, not me</td><td>partly</td></tr>
+<tr><td>4. Usability (4 of 5 people, 5 min)</td><td>no sessions yet; 5 of 5 AI walkthroughs</td><td>no</td></tr>
 </table>
 
 <p class="caption">Table 2. Borrowed models and baselines on the test villas (Egyptian: site energy).</p>
 <table>
 <tr><th style="width:36%">Model</th><th>At home</th><th>UAE: CV(RMSE), bias</th><th>Top three (rule)</th></tr>
 <tr><td>US (ResStock, hot US climates)</td><td class="n">8.1%</td><td class="n">68.5%, −58.5%</td><td class="n">70% (73%)</td></tr>
-<tr><td>Egypt (Elbeltagi et al. 2024)</td><td class="n">8.9%</td><td class="n">62.3%, −54.4%</td><td class="n">38% (73%)</td></tr>
+<tr><td>Egypt (Elbeltagi et al. [2])</td><td class="n">8.9%</td><td class="n">62.3%, −54.4%</td><td class="n">38% (73%)</td></tr>
 <tr><td>Region average per m²</td><td class="n">–</td><td class="n">25.2%, +5.1%</td><td class="n">–</td></tr>
 <tr><td>Linear model, same inputs</td><td class="n">–</td><td class="n">4.0%, +0.6%</td><td class="n">95% (73%)</td></tr>
 <tr><td>This project's model</td><td class="n">1.31% (val.)</td><td class="n">0.99%, +0.36%</td><td class="n">100% (73%)</td></tr>
 </table>
 
-<p><b>Model results.</b> Every accuracy and ranking criterion is met with a wide margin (Table 1). On the
-test villas the error is similar in every region (0.83–1.51%); the largest heat source is named
-correctly for 97.8% of villas, the best free change is first for 86.7% (top three
-99.0%), and the AC size (CV(RMSE) 1.6%) is within half a ton for 99.7%. The small
-positive bias comes from the simulator: EnergyPlus's element heats sum 0.35% above the heat removed.
-A linear model on the same physics inputs already reaches 4.0% (Table 2), so the inputs carry most of the
+<p><b>Model results.</b> The accuracy and ranking criteria are met with a wide margin (Table 1). The error is
+similar in every region (0.83–1.51%); the largest heat source is named correctly for 97.8% of villas, the
+best free change is first for 86.7% (top three 99.0%), and the AC size (CV(RMSE) 1.6%) is within half a ton for 99.7% (the same size for 77%). The small positive bias comes from the simulator, whose element heats sum 0.35% above the heat
+removed. A linear model on the same physics inputs reaches 4.0% (Table 2), so the inputs carry most of the
 signal; LightGBM cuts the error four-fold and ranks the best change first for 96% of villas against 80%.
-Every UAE villa lies outside the Egyptian data, and 30% of the changes are invisible to it (validation
-results: Appendix A). These scores measure fidelity to EnergyPlus, not to metered bills.</p>
-<p><b>Assistant and usability.</b> The clean test of criterion 3 is 100 messages that AI agents wrote and
-labelled without seeing the rules, after they were frozen (the generated messages reuse the rules' wording).
-Five blind graders on three Claude models marked replies to ten of them: correct 4.4, clear 3.8
-(weighted kappa 0.78 and 0.45). The LLM alone scored 0.38: it added settings nobody mentioned, so the
-site asks it only when word matching finds nothing. The walkthroughs show the answers are findable, not that
-people understand them.</p>
+Every UAE villa lies outside the Egyptian data, and 30% of the changes are invisible to it. These scores
+measure fidelity to EnergyPlus, not to metered bills (more in Appendix A).</p>
+<p><b>Assistant and usability.</b> Criterion 3 is tested on 100 messages written and labelled, after the
+rules were frozen, by five AI agents that never saw the rules or the code. Their labelling guide shares some
+of the rules' phrasing; on the 75 messages that reuse none of it F1 is 0.905, and three of the five writers
+score below 0.90, so with no messages from people the target is only partly met. Five blind AI graders marked replies to ten of them: correct 4.4, clear 3.8 (weighted kappa 0.78 and 0.45).
+The LLM alone scored 0.38 and was not scored on the blind set. The walkthroughs show the answers are
+findable, not that people understand them.</p>
 
 <h2>4. Deliverables, setup and use</h2>
-<p class="left">Repository: <a href="https://github.com/GateKG/house-design-lab">https://github.com/GateKG/house-design-lab</a>,
-commit <a href="https://github.com/GateKG/house-design-lab/tree/19272d559f4d962cee7e1d0a5dde03889c7f41d5"><code>19272d559f4d962cee7e1d0a5dde03889c7f41d5</code></a>
-(tag <code>v1.3</code>), private until submission. The <code>pages</code> workflow publishes the website at
+<p>Repository: <a href="https://github.com/GateKG/house-design-lab">https://github.com/GateKG/house-design-lab</a>,
+commit <a href="https://github.com/GateKG/house-design-lab/tree/0000000000000000000000000000000000000000"><code class="hash">0000000000000000000000000000000000000000</code></a>
+(tag <code>v1.4</code>), private until submission; the <code>pages</code> workflow publishes the website at
 <a href="https://gatekg.github.io/house-design-lab/">https://gatekg.github.io/house-design-lab/</a> once the
-repository is public; until then it runs locally. The README gives the exact commands, tested systems and
-hardware: <code>uv sync --locked</code>; <code>uv run hdl score-uae-model</code> re-derives the UAE
-model's test scores from the committed model files in about two minutes and <code>uv run hdl train-uae-model</code>
-retrains it deterministically; <code>uv run hdl serve</code> starts the API; <code>npm ci</code> and
-<code>npm run dev</code> in <code>web/</code> start the website. Simulation results are CC BY 4.0, the
-villa outlines ODbL 1.0. Running it needs no paid service or API key (re-running the AI-agent evaluations
-needs Claude Code).</p>
+repository is public. The README gives the exact commands, systems and hardware:
+<code>uv sync --locked</code>; <code>uv run hdl score-uae-model</code> re-derives the test scores in about two
+minutes and <code>uv run hdl train-uae-model</code> retrains the model deterministically;
+<code>uv run hdl serve</code> starts the API; <code>npm ci</code> and <code>npm run dev</code> in
+<code>web/</code> start the website. Data: simulations CC BY 4.0, villa outlines ODbL 1.0. No paid service or
+API key is needed (re-running the AI-agent evaluations needs Claude Code).</p>
 
 <h2>5. Conclusion</h2>
-<p>House Design Lab meets the proposal's accuracy and ranking criteria with a wide margin: on the 925 test
-villas the model reproduces EnergyPlus with a CV(RMSE) of 0.99% (worst villa 4.1%) and puts the best
-change in its top three for all 925 villas, in about 5 ms on a laptop. The main lesson: borrowed simulations
-were not good enough, and only simulating the villas that matter fixed it; one schema and contract tests
-kept Python, TypeScript and ONNX in step. Several parts fell short: no
-usability sessions with people (criterion 4), AI graders instead of my own grading, no test of the assistant on descriptions written by people, an LLM that only works as a fallback, and a website not yet published. Next come those
-sessions, descriptions written by other people, combinations of changes, better Al Dhafra weather, and
-calibration against metered villas.</p>
+<p>House Design Lab meets the proposal's accuracy and ranking criteria: on 925 test villas
+the model reproduces EnergyPlus with a CV(RMSE) of 0.99% and puts the best change in its top three for every
+villa, in about 7 ms in a browser. The main lesson: borrowed simulations disagreed with UAE ones by more than
+half, and only simulating the villas that matter fixed it; one schema and contract tests kept Python,
+TypeScript and ONNX in step. Shortfalls: no usability sessions with people (criterion 4), an assistant that
+meets its target only in part and was never tested on people's descriptions, AI graders instead of mine, an LLM that only works as a fallback and an unpublished website. Next come those sessions, people's descriptions, combined changes, better Al Dhafra weather and calibration on metered villas.</p>
 
-<p><b>References.</b> Abu Dhabi Department of Energy (2026). Launch of the Abu Dhabi Cooling Load Manual,
-Abu Dhabi Media Office, 3 July 2026. Elbeltagi, E. et al. (2024). Synthetic residential energy dataset for
+<p><b>References.</b> [1] Abu Dhabi Department of Energy (2026). Launch of the Abu Dhabi Cooling Load Manual.
+Abu Dhabi Media Office, 3 July 2026. [2] Elbeltagi, E. et al. (2024). Synthetic residential energy dataset for
 hot-arid Egypt (v1). Zenodo, doi:10.5281/zenodo.13622940.</p>
 
 <h2 class="appendix">Appendix A. Additional results</h2>
-<p><b>Validation villas</b> (3,998 training villas held out). With the same budget, inputs and targets,
-LightGBM 1.31% and HistGradientBoosting 1.28%. The summed element models 1.31% against one
-model of the total 2.01%. Learning curve: 3.46% with 500 training villas, 2.54% with 2,000,
-1.31% with 15,994. The before/after pairs (the same villas with and without each change) help:
-1.41% with single runs only. AC size within half a ton for 99.2%. Validation error is above
-test error because the training villas spread every option evenly, so validation villas hold more unusual
+<p class="caption">Table A1. Validation villas (3,998 training villas held out): CV(RMSE) of the yearly heat.</p>
+<table>
+<tr><th style="width:70%">Model or training data</th><th>CV(RMSE)</th></tr>
+<tr><td>LightGBM, the shipped model (40-trial Optuna budget)</td><td class="n">1.31%</td></tr>
+<tr><td>HistGradientBoosting: same inputs, per-element targets and budget</td><td class="n">1.28%</td></tr>
+<tr><td>One model of the total heat instead of the summed element models</td><td class="n">2.01%</td></tr>
+<tr><td>Trained on 500 / 2,000 / 15,994 villas (learning curve)</td><td class="n">3.46% / 2.54% / 1.31%</td></tr>
+<tr><td>Without the changed versions of 2,840 training villas (one run per villa)</td><td class="n">1.41%</td></tr>
+</table>
+<p>The AC size is within half a ton for 99.2% of validation villas. Validation error is above test error
+because the training villas spread every option evenly, so validation villas hold more unusual
 combinations than the realistic test villas.</p>
-<p><b>Test villas, more detail</b> (95% intervals). Unseen plan shapes: courtyard 1.04%
-(0.77–1.30%, 45 villas), H 1.42% (0.72–1.99%, 15), T 0.92%
-(0.57–1.27%, 34), Z 1.34% (1.09–1.56%, 34); with all of each villa's changes, the compact-box rebuild
-included, the best change is in the top three for every shape and first for 87–94%. Top one 96.2% (94.9–97.4%). Showing each set of options that replace one another
-(the glass types, say) only by the option the model rates best keeps the best change in the top three for
-99.9%. The first free pick is wrong for 123 villas (13.3%); they lose a median 0.39 and at most 2.3 percentage
-points of the villa's heat (95th percentile 1.35). The random order would put the best change in the top three for 20.5%.</p>
-<p><b>Assistant</b> (F1 on 300 generated / 31 development / 20 hand-written / 100 blind messages). Word matching
-0.975 / 1.000 / 0.973 / 0.910 (0.88–0.94); question type right for all 20 and 95 of the blind 100; 63 of the
-100 read completely right. The blind messages were written and labelled by five AI agents that never saw the
-rules, after they were frozen, each label confirmed by a second agent. Qwen3 1.7B alone (scored once, before the blind set) 0.38 / 0.53 / 0.50 (0.36–0.64): it added settings nobody mentioned to 293 of 300 generated
-messages and picked the wrong question type for 42%. The site's rule (the LLM only where word matching finds
-nothing; chosen after a first full run, so not a clean test) 0.975 / 1.000 / 1.000, question type right for 95%
-of the 20. Word matching plus the LLM's extra settings 0.70 / 0.77 / 0.67. Graded replies (median of five
-blind graders): the ten earlier messages 4.4 correct, 3.8 clear after the v1.3 fixes (4.2 and 3.5
-before); ten unseen messages 4.4 and 3.8. About 10 s
-a message on an integrated GPU; one of the 20 was seen while debugging, and nothing was changed because of it.</p>
+<p><b>Test villas, more detail</b> (95% intervals). Unseen plan shapes: courtyard 1.04% (0.77–1.30%, 45
+villas), H 1.42% (0.72–1.99%, 15), T 0.92% (0.57–1.27%, 34), Z 1.34% (1.09–1.56%, 34); with all of each
+villa's changes, the compact-box rebuild included, the best change is in the top three for every shape and
+first for 87–94%. Top one 96.2% (94.9–97.4%). Showing each set of options that replace one another (the
+glass types, say) only by the option the model rates best keeps the best change in the top three for 99.9%.
+The first free pick is wrong for 123 villas (13.3%); they lose a median 0.39 and at most 2.3 percentage
+points of the villa's heat (95th percentile 1.35). A random order would put the best change in the top three
+for 20.5%.</p>
+<p class="caption">Table A2. Assistant: F1 by message set (question type right in brackets).</p>
+<table>
+<tr><th style="width:30%">Reader</th><th>Generated (300)</th><th>Development (31)</th><th>Coding assistant's (20)</th><th>Blind (100)</th></tr>
+<tr><td>Word matching (the site)</td><td class="n">0.975 (100%)</td><td class="n">1.000 (100%)</td><td class="n">0.973 (100%)</td><td class="n">0.910 (95%)</td></tr>
+<tr><td>Qwen3 1.7B alone</td><td class="n">0.38 (58%)</td><td class="n">0.53 (52%)</td><td class="n">0.50 (50%)</td><td class="n">not scored</td></tr>
+<tr><td>Qwen3 where word matching finds nothing</td><td class="n">0.975 (100%)</td><td class="n">1.000 (100%)</td><td class="n">1.000 (95%)</td><td class="n">not scored</td></tr>
+<tr><td>Word matching plus Qwen3's settings</td><td class="n">0.70 (58%)</td><td class="n">0.77 (55%)</td><td class="n">0.67 (65%)</td><td class="n">not scored</td></tr>
+</table>
+<p>The 31 development messages guided the rules; the coding assistant wrote the 20 one by one with the first
+rules, so both are development data. The blind 100 were written and labelled after the rules were frozen by
+five AI agents playing different owners, who never saw the rules or the code, each label confirmed by a
+second agent: F1 0.910 (0.881–0.938), 63 of the 100 read completely right; 0.905 (0.869–0.939) on the 75 that
+reuse no phrase of the labelling guide that the rules also match; by writer 0.83, 0.90, 0.88, 0.99 and 0.95.
+Qwen3 added settings nobody mentioned to 293 of 300 generated messages. The rule to ask it only where word
+matching finds nothing was chosen after a first full run, so its scores are not a clean test. It takes about
+10 s a message on an integrated GPU; one of the 20 was seen while debugging, and nothing was changed because
+of it.</p>
+<p class="caption">Table A3. Graded replies: mean of the ten replies' median marks (1–5), and agreement.</p>
+<table>
+<tr><th style="width:52%">Round: replies (graders)</th><th>Correct</th><th>Clear</th><th>Kappa: correct, clear</th></tr>
+<tr><td>1–3: release v1.0, the ten earlier messages (three Opus)</td><td class="n">4.1</td><td class="n">3.6</td><td class="n">0.96, 0.73</td></tr>
+<tr><td>4: release v1.2, the same ten (five, blind)</td><td class="n">4.2</td><td class="n">3.5</td><td class="n">0.91, 0.48</td></tr>
+<tr><td>5: after the v1.3 fixes, the same ten (five, blind)</td><td class="n">4.4</td><td class="n">3.8</td><td class="n">0.58, 0.13</td></tr>
+<tr><td>6: release v1.3, ten unseen blind messages (five, blind)</td><td class="n">4.4</td><td class="n">3.8</td><td class="n">0.78, 0.45</td></tr>
+</table>
+<p>Kappa is quadratic-weighted, averaged over every pair of graders (round 3 for rounds 1–3); in every round
+94–100% of each pair's marks were within one point. The blind graders were two Claude Opus, two Sonnet and
+one Fable agent, each seeing only the replies and the rubric.</p>
 <p><b>What the simulations show.</b> Across the test villas, windows are the largest heat source for 69% of
 villas (median share 32%, then outside air 20% and walls 18%). The best single change cuts the yearly heat by
 a median 18%, the best free change by 4.4%; Estidama-level wall insulation is the best change for 49% of
