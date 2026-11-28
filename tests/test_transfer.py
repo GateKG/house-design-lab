@@ -24,7 +24,8 @@ def test_every_model_input_is_filled_for_a_villa():
 
 
 def test_glass_share_is_the_area_weighted_average():
-    row = T.us_features(dz.defaults() | {"glass_front_pct": 40, "glass_other_pct": 20}, CLIMATE)
+    glass = {"glass_front_pct": 40, "glass_back_pct": 20, "glass_left_pct": 20, "glass_right_pct": 20}
+    row = T.us_features(dz.defaults() | glass, CLIMATE)
     assert 0.20 < row["wwr"] < 0.40
     assert row["window_solar_aperture_m2"] == pytest.approx(row["window_area_m2"] * 0.80)
 

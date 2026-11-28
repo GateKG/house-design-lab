@@ -1,6 +1,6 @@
 """Experiment tracking with MLflow (local, free, no account).
 
-Every training or evaluation run is logged with its parameters, metrics, code version and seed,
+Every training or evaluation run is logged with its parameters, metrics and code version,
 so any number in the report can be traced to the run that produced it. Runs are stored in
 `mlruns/` (not committed); summaries with run IDs are committed under `results/`.
 Browse them with: `uv run mlflow ui --backend-store-uri sqlite:///mlruns/mlflow.db`.

@@ -8,7 +8,7 @@ For every villa-sized outline (120-600 m2):
 2. snap each edge to horizontal or vertical, merge neighbours, drop jogs shorter than 2.5 m;
 3. read the plan from the corners of the right-angled outline:
    4 corners, or an outline filling at least 90% of its bounding rectangle: box (long box beyond 1.6:1); 6: L;
-   8 with two inward corners: next to each other = U, 2 and 4 edges apart = T, evenly spaced = Z;
+   8 with two inward corners: next to each other = U, 2 and 4 corners apart = T, evenly spaced or stepped = Z;
    12 with four inward corners: H; outlines with a hole, or more complex: courtyard (the most complex
    family the simulator builds).
 

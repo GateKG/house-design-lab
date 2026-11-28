@@ -3,7 +3,7 @@
 The website runs the model in the visitor's browser; this API runs the very same ONNX files on a server, for
 other programs. Every request is checked against the design schema before the model sees it. The interactive
 documentation at /docs is the contract: the request carries the design schema itself, and every response and
-error has a typed model.
+error has a typed model, except GET /schema, which returns plain JSON.
 
     GET  /health    status, the model folder, its release check and the fingerprints of its files
     GET  /schema    the design schema and the change catalogue

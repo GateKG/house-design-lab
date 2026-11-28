@@ -1,7 +1,7 @@
 """The heat model: one LightGBM regressor per heat element, plus a direct total model as a cross-check.
 
-Categories are turned into fixed integer codes stored with the model, and every runtime (training, the API,
-the browser's ONNX files) encodes inputs with the same function (`hdl.models.encoding`).
+Categories are turned into fixed integer codes stored with the model, and training, the release check and the API
+encode inputs with the same function (`hdl.models.encoding`); the website's TypeScript version is tested against it.
 """
 
 from __future__ import annotations

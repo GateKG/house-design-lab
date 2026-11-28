@@ -10,7 +10,7 @@ both are changes from the proposal. Criterion 4 is therefore not met yet.
 ## AI-agent findability checks (run)
 
 Sessions with people have not been run. In their place, five AI-agent first-time walkthroughs were run on
-the live site (the local build, `npm run dev`), one at a time:
+the local site (`npm run dev`), one at a time:
 
 - Each "visitor" was a separate language-model agent with no knowledge of the site or its code, given a
   persona and a villa to describe in its own way (regions: Al Ain, Dubai, Abu Dhabi, Al Dhafra, Sharjah; two
@@ -66,9 +66,7 @@ more successes out of five.
 
 ## Graded replies (run)
 
-The proposal said I would grade a sample of replies by hand. Blind panels of independent AI graders marked
-them instead, with the written rubric in [`agent_evaluations/`](agent_evaluations/), so the marks do not
-come from the person who built the assistant. Each reply gets two marks from 1 to 5:
+The proposal said I would grade a sample of replies by hand. Blind panels of AI graders marked them instead, with the written rubric in [`agent_evaluations/`](agent_evaluations/), a change from the proposal. Each reply gets two marks from 1 to 5:
 
 - **correct**: took every setting the message states and nothing else, and answers the question asked;
 - **clear**: an owner understands it at once.
@@ -77,7 +75,7 @@ A reply's mark is the median of its graders; the table gives the mean over the t
 
 | Round | Replies | Graders | Correct | Clear | 4 or 5 on both | Agreement (kappa): correct, clear |
 |---|---|---|---|---|---|---|
-| 1-3 (25 Nov) | ten replies of release v1.0: the four hand-written questions, the on-page "why" question and the first five hand-written descriptions | three Claude Opus | 4.1 | 3.6 | 7 of 10 | 0.96, 0.73 (round 3) |
+| 1-3 (25 Nov) | ten replies of release v1.0: the four questions and the first five descriptions among the 20 the coding assistant wrote, and "Why is my villa so hot?" | three Claude Opus | 4.1 | 3.6 | 7 of 10 | 0.96, 0.73 (round 3) |
 | 4 (26 Nov) | the same ten messages, release v1.2 | five, blind: two Opus, two Sonnet, one Fable | 4.2 | 3.5 | 6 of 10 | 0.91, 0.48 |
 | 5 (26 Nov) | the same ten messages after the v1.3 fixes | five, blind | 4.4 | 3.8 | 7 of 10 | 0.58, 0.13 |
 | 6 (26 Nov) | ten unseen messages from the blind set, release v1.3 | five, blind | **4.4** | **3.8** | 7 of 10 | 0.78, 0.45 |
@@ -89,7 +87,7 @@ how the assistant does on new wording. Agreement is the mean quadratic-weighted 
 graders (round 3's from the three graders' marks in `results/assistant_graded.csv`). The graders agreed
 closely on correctness and less on clarity, where kappa fell to 0.13 in round 5 (its clarity marks bunched
 between 3 and 5, 58% of them 4, which leaves kappa little spread to work with); in every round 94-100% of
-each pair's marks were within one point of each other. Clarity
+all pairs of marks were within one point of each other. Clarity
 marks are therefore the weaker evidence. Every grader's marks and notes are in
 `results/assistant_grading.json`; rounds 1-3 are in `results/assistant_graded.csv`.
 

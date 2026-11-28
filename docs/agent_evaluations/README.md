@@ -29,7 +29,7 @@ structured answers). Every agent had its own context and nothing but the prompt 
   any reply was made (from each writer, the first message that asks a question and the first plain
   description). The last is the fair measure: those messages were never used to change the assistant.
 - **Blind test set (26 November 2026).** After the rules were frozen at commit 83207d8, five writer agents
-  (Opus, Sonnet twice, Fable twice), each playing an owner, wrote 20 messages and labelled them with a
+  (Opus, Sonnet twice, Fable twice), each playing a different user, wrote 20 messages and labelled them with a
   labelling guide and the form's settings, without seeing the rules or the code. A second agent on another
   model labelled every message blind; where the two differed, a third labelled it and two of three had to
   agree. 99 of the 100 labels matched at once, the third agent settled one, and all 100 describe a possible

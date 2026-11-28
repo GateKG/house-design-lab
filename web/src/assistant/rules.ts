@@ -1,4 +1,4 @@
-// The fallback parser: keywords and numbers in the owner's words -> an Intent. It needs no download,
+// The first parser, word matching: keywords and numbers in the owner's words -> an Intent. It needs no download,
 // so the assistant works on any device, and it is the baseline the in-browser LLM is scored against.
 import type { Intent, Question } from "./intent";
 

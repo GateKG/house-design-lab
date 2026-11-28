@@ -237,7 +237,7 @@ def edges(rects: list[Rect]):
     out = []
     for i, r in enumerate(rects):
         sides = {
-            # side: (fixed coord, axis interval, p(t) builder, ordering)
+            # side: (axis interval, p(t) builder, reverse flag)
             "S": ((r.x0, r.x1), lambda t, r=r: (t, r.y0), False),
             "E": ((r.y0, r.y1), lambda t, r=r: (r.x1, t), False),
             "N": ((r.x0, r.x1), lambda t, r=r: (t, r.y1), True),

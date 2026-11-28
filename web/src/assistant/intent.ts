@@ -1,5 +1,5 @@
 // What the assistant may ask the app to do: set design fields and name a question. Nothing else.
-// Both parsers (the in-browser LLM and the rule-based fallback) return an Intent, and the app checks
+// Both parsers (word matching and the optional in-browser LLM) return an Intent, and the app checks
 // it against the design schema before anything changes. Replies are written by the app (reply.ts).
 import Ajv2020 from "ajv/dist/2020";
 import { type Design, isValid, schema } from "../domain/design";

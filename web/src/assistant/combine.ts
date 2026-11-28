@@ -1,5 +1,5 @@
 // How the two parsers work together. Word matching is precise, so it always goes first. The policy the
-// site uses (chosen on the dev messages): the AI model only reads messages in which word matching finds
+// site uses (chosen after a first full scoring run): the AI model only reads messages in which word matching finds
 // nothing. `combine` (word matching plus the AI's extra settings) is scored too, for comparison.
 import type { Intent } from "./intent";
 

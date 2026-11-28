@@ -1,6 +1,6 @@
 """Turn a villa design (the shared schema) into an EnergyPlus model specification for `idf.build()`.
 
-Fixed assumptions, the same for every villa (stated on the model card):
+Fixed assumptions, the same for every villa (usage and weather are also on the model card):
 - storey height 3.6 m and each plan shape's sizes, from the schema's x-geometry; the main front is the
   building's west side before rotation, so the back is east and, seen from the street, the left side is
   north and the right side south;

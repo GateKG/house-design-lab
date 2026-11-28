@@ -55,9 +55,9 @@ because the model only knows the options it was trained on.
    it as the first one in its list (a box plan, or Abu Dhabi), so it must be retrained. The command exports
    `models/uae_heat/` and stops if ONNX and Python disagree. Commit the model, then score it once on the test
    villas with `uv run hdl score-uae-model`.
-3. Website: `uv run hdl web-fixtures` rewrites `web/src/data/climate.json`, the golden cases
+3. Results and website: `uv run hdl findings` rewrites `results/findings.json`, which the site's card on what matters across UAE villas shows; repeat `uv run hdl evaluate-unseen-shapes`, `evaluate-uae` and `evaluate-egypt` too. `uv run hdl web-fixtures` rewrites `web/src/data/climate.json`, the golden cases
    (`golden.json`) and the API's ranking (`rank_golden.json`) that the website's tests compare with.
-4. Tests: `uv run pytest`, then in `web/`: `npm test`, `npm run typecheck` and `npm run lint`. The shape
+4. Tests: `uv run pytest`, then in `web/`: `npm test`, `npm run typecheck`, `npm run lint` and `npm run format:check`. The shape
    tests take the list of shapes from the schema, so they cover a new one.
 5. Commit it all together (`docs/deployment.md`) and update the counts quoted in `README.md`,
    `MODEL_CARD.md` and `data/README.md`.

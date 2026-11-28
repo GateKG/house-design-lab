@@ -83,8 +83,7 @@ function rounded(x: unknown): unknown {
   return JSON.parse(JSON.stringify(x, (_, v) => (typeof v === "number" ? Number(v.toPrecision(12)) : v)));
 }
 
-// The in-browser AI model was scored once in the browser (#assistant-eval, 23 November 2026); its answer to every
-// message is in results/assistant_llm.json. Scoring those stored answers again must give the AI model's recorded
+// The in-browser AI model was scored once in the browser (#assistant-eval, 23 November 2026); its answers to the first // 351 messages are in results/assistant_llm.json. Scoring those stored answers again must give the AI model's recorded
 // scores. The policies that also use word matching are scored with today's rules (the record holds their scores
 // with the rules of that day), and every policy gets its 95% interval (results/assistant_intervals.json with
 // WRITE_RESULTS=1).
@@ -99,7 +98,7 @@ describe.runIf(existsSync(llmFile))("the stored AI answers", () => {
     site_policy_ai_only_where_word_matching_finds_nothing: (t) => choose(parseRules(t), answers.get(t) ?? null),
     word_matching_plus_ai: (t) => combine(parseRules(t), answers.get(t) ?? null),
   };
-  // the blind set once the AI model has answered it (it was scored on the blind set later, with the same files)
+  // the blind set, if the AI model has answered it (not yet: its stored answers cover the first 351 messages)
   const blind = sets.blind?.length && sets.blind.every((c) => answers.has(c.text)) ? { blind: sets.blind } : {};
   const all = { generated: generateCases(), dev: sets.dev, heldout: sets.heldout, ...blind };
 

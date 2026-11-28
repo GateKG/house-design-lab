@@ -1,7 +1,7 @@
 // The first visit's download and the speed of a ranking stay within budget. The page downloads the heat
 // model (seven ONNX files, shipped gzip-compressed by scripts/sync-model.mjs) and onnxruntime-web's
 // WebAssembly file, and ranks the villa with all its single changes after every edit. The budgets are about
-// 10% above the sizes measured and about 3 times the speed measured on 26 Nov 2026 (results/web_speed.json;
+// 10% above the sizes measured and about 6 times the speed measured on 26 Nov 2026 (results/web_speed.json;
 // npm run measure:speed saves it again). Uses models/uae_heat, or HDL_MODEL_DIR.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -21,7 +21,7 @@ const present = existsSync(join(dir, "inputs.json"));
 const MB = 1_000_000;
 const MODEL_BUDGET = 7.0 * MB; // the seven .onnx.gz files: 6.31 MB measured (38.38 MB as plain ONNX)
 const WASM_BUDGET = 16.3 * MB; // onnxruntime-web's WebAssembly file: 14.85 MB measured
-const RANK_BUDGET_MS = 30; // median time to rank the default villa: 9.1 ms measured
+const RANK_BUDGET_MS = 30; // median time to rank the default villa: 5.1 ms measured
 
 const ort = join(web, "node_modules", "onnxruntime-web");
 const ortVersion = () => JSON.parse(readFileSync(join(ort, "package.json"), "utf-8")).version as string;

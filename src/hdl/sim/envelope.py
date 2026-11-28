@@ -7,7 +7,7 @@ so layer conductivities/densities below are ASSUMED typical values, and one
 "structural" layer per assembly is tuned so the assembly U (with ISO 6946
 surface resistances) equals the archetype or code target. Insulation (XPS,
 k = 0.034 W/mK, assumed) thickness is solved to hit the code U-values
-(Estidama PVRS 0.32 / 0.14, Al Sa'fat 0.57 / 0.30, 0.42).
+(Estidama PVRS 0.32 / 0.14, Al Sa'fat 0.57 / 0.30).
 """
 
 from __future__ import annotations

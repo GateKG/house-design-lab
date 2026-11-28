@@ -27,7 +27,7 @@ tests ("Phoenix test", "Cairo test").
 humidity and construction in its training range); a UAE dataset (none with villa heat by element exists:
 ArchEGraph covers offices only).
 
-**Cost:** 74,934 EnergyPlus runs (about 19 hours on one laptop), and a simulator in the code base.
+**Cost:** 74,934 EnergyPlus runs (about 17.5 hours on one laptop), and a simulator in the code base.
 
 ## 2. Test villas like the real stock, training villas spread over every option
 
@@ -59,7 +59,7 @@ the model generalise to plan shapes it has not seen (checked in the evaluation).
 (2.01% against 1.31% for the summed elements), which could not show the breakdown;
 scikit-learn HistGradientBoosting with the same inputs, targets and 40-trial budget (1.28% against
 1.31% for LightGBM; HistGradientBoosting was told that plan shape and region are categories, while
-LightGBM splits their codes as numbers, as the shipped model does). The challenger came out level, 0.02
+LightGBM splits their codes as numbers, as the shipped model does). The challenger came out level, 0.024 
 points ahead; LightGBM was kept because its ONNX export is the path the website and the API run and the
 release check verifies, and a new learner would need a new export path and new parity checks for that
 small gain.
@@ -83,7 +83,7 @@ up); a smaller model in the browser (fewer trees cost accuracy; not measured).
 onnxruntime WebAssembly file, 14.8 MB), within the budget the website's tests enforce; ranking a villa's
 changes then takes about 7 ms on a laptop in headless Chrome on one thread, and 5 ms in Node with the same
 onnxruntime-web build (`results/web_speed_browser.json`, `results/web_speed.json`). The served API, for
-comparison, needs 32 ms per ranking at the median, network aside (`results/api_speed.json`). The geometry is
+comparison, needs 22 ms per ranking at the median, network aside (`results/api_speed.json`). The geometry is
 written twice, in Python and TypeScript.
 
 ## 5. The language model chooses settings; the app writes every answer
@@ -102,7 +102,7 @@ their labelling guide shares some of the rules' phrasing (F1 0.910 on all 100, 0
 none of it).
 
 Revisited after scoring: on the same messages the language model did far worse than word matching
-(F1 0.38 against 0.975 on 300 generated messages; 0.50 against 0.947 on the 20 hand-written ones). It added
+(F1 0.38 against 0.975 on 300 generated messages; 0.50 against 0.973 on the 20 the coding assistant wrote). It added
 settings the owner never mentioned and often picked the wrong question. Word matching therefore reads
 every message, and the language model reads only the ones word matching cannot. Whatever it sets still
 passes the schema check and shows in the reply's "Updated:" line, and one Undo restores the villa.
@@ -154,7 +154,7 @@ the coast near Ruwais, where much of the region's housing is (used here), Dalma 
 (an inland oil field). Al Hamra is not in the ASHRAE tables, so it has no published cooling design day.
 A design day derived from its own hours, calibrated on the six other stations, was tried and dropped:
 ten of its twelve typical months are reanalysis fill that smooths the daily highs, so the derived day
-came out about 1-2 C too mild and would have under-sized the AC. Al Dhafra villas are therefore
+came out about 1-2 °C too mild and would have undersized the AC. Al Dhafra villas are therefore
 simulated with Al Hamra's hourly weather and sized on the published day of the nearest station that
 has one, Abu Dhabi (`src/hdl/design_day.py`). Their yearly heat is less certain than elsewhere, and the
 model card says so. Each set's manifest records which design day every region used, and a resumed
@@ -181,7 +181,7 @@ hosted anywhere.
 
 The proposal described issues, feature branches and pull requests merged when CI passes. Working alone,
 I committed straight to `main` and relied on CI running on every push (lint, types, tests on Linux and
-Windows, the website, the API container) and on tagged releases (`v1.0`, `v1.1`, `v1.2`, `v1.3`).
+Windows, the website, the API container) and on tagged releases (`v1.0` to `v1.4`).
 
 **Alternatives:** pull requests reviewed by nobody else (the same checks, more ceremony).
 

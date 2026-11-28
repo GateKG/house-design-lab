@@ -7,7 +7,7 @@ that this reproduces the scores recorded in results/uae_model_test.json, and tha
 release check passed. The floors sit between the proposal's targets and the measured scores (CV(RMSE) at most
 1.5% against 0.99% measured; best change in the top three for at least 98% against 100%), so a clearly worse
 model fails the build; the proposal's own targets (CV(RMSE) at most 10%, the best change in the top three for at
-least 95% of villas, assistant F1 at least 0.90) are all looser than these floors.
+least 95% of villas, assistant F1 at least 0.90) are no tighter than these floors.
 
 The assistant runs in TypeScript, so its scores are re-made by the website's tests instead: on every run they
 score word matching on every labelled message and fail unless the result equals the record this gate reads

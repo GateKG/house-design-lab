@@ -22,8 +22,8 @@ region, so they are billed at Sharjah's SEWA tariff). Everything runs in the vis
 ## Results at a glance
 
 The proposal's success criteria, measured on simulations the models never saw. CV(RMSE) is the
-root-mean-square error divided by the mean (ASHRAE Guideline 14 accepts 15% for a calibrated yearly model);
-bias (NMBE) is the summed error over the summed truth; brackets give 95% bootstrap intervals over villas.
+root-mean-square error divided by the mean (ASHRAE Guideline 14 accepts 15% for a model calibrated on monthly data);
+bias (NMBE) is the summed error over the summed truth; brackets give 95% bootstrap intervals over villas (or messages).
 
 | Criterion | Target | Result |
 |---|---|---|
@@ -32,7 +32,7 @@ bias (NMBE) is the summed error over the summed truth; brackets give 95% bootstr
 | 2. Best change in the model's top three | ≥ 95% of villas | **100%** (top one 96.2%); a fixed rule of thumb 73.3% and 39.9%; a random order 20.5% |
 | 3. Assistant fills the form from ~300 test descriptions (F1) | ≥ 0.90 | **Partly met.** Word matching **0.910** (0.881–0.938) on the blind set: 100 messages written and labelled after the rules were frozen by five AI agents that never saw the rules or the code (each label confirmed by a second agent). Their labelling guide shares some of the rules' phrasing; on the 75 messages that reuse none of it, 0.905 (0.869–0.939). By writer 0.83 to 0.99, three of the five below 0.90. The interval reaches below 0.90 and no person wrote the messages, so the target is not shown with confidence. 0.975 on 300 messages generated from templates that reuse some of the rules' wording, and 0.973 on 20 messages the coding assistant wrote with the rules (development data). The in-browser AI model alone: 0.38 on the generated messages (not scored on the blind set) |
 | 3. No number in a reply differs from the model's | never | holds by construction (the app writes every reply from the model's numbers); tests check every number of sampled replies against the numbers the app computed, and fail on a changed or invented one |
-| 3. A sample of the assistant's replies graded | 10 replies marked 1-5 | on replies to ten unseen messages from the blind set: correct **4.4**, clear **3.8** out of 5, 7 of 10 at 4 or 5 on both, marked by a blind panel of five AI graders (Claude Opus, Sonnet and Fable) instead of by me, a change from the proposal. The ten earlier messages: 4.4 and 3.8 after the v1.3 fixes, 4.2 and 3.5 before (`results/assistant_grading.json`, `docs/usability.md`) |
+| 3. A sample of the assistant's replies graded | graded by me | on replies to ten unseen messages from the blind set: correct **4.4**, clear **3.8** out of 5, 7 of 10 at 4 or 5 on both, marked by a blind panel of five AI graders (Claude Opus, Sonnet and Fable) instead of by me, a change from the proposal. The ten earlier messages: 4.4 and 3.8 after the v1.3 fixes, 4.2 and 3.5 before (`results/assistant_grading.json`, `docs/usability.md`) |
 | 4. Usability: biggest heat source and best free change found within 5 minutes | 4 of 5 people | **not met yet: no sessions with people.** As a proxy, 5 of 5 AI-agent first-time walkthroughs found both, right, within 2.5 minutes (`results/usability_walkthroughs.csv`, `docs/usability.md`) |
 
 Also on the test villas: the largest heat source is named correctly for 97.8% of villas; among
@@ -46,8 +46,7 @@ the error four-fold and ranks the best change first for 96% of villas against 80
 numbers say how faithfully it reproduces EnergyPlus, not metered bills.
 
 Why the model is trained on UAE simulations made for this project: models trained on borrowed
-simulations are accurate at home but disagree with this project's UAE simulations, under-predicting the
-yearly heat by 59% and 54% (925 test villas, 14,952 runs):
+simulations are accurate at home but disagree with this project's UAE simulations, under-predicting by 59% (yearly heat) and 54% (yearly site energy) (925 test villas, 14,952 runs):
 
 | Model | At home: yearly heat CV(RMSE) | On UAE villas: CV(RMSE), bias | Best change in its top three (rule of thumb) |
 |---|---|---|---|
@@ -78,10 +77,10 @@ third turned up while the reply sample was being built: a reply after a move to 
 the bill with the old region's tariff (fixed, with a test).
 
 The limit of this: the same model family wrote the code and the tests and also acted as the reviewers, the graders of the
-sampled replies, the writers of the blind test messages and the first-time visitors of the walkthroughs (their prompts are in
+sampled replies, the writers of the blind test messages and the first-time visitors of the walkthroughs (the prompts of the last three are in
 [`docs/agent_evaluations/`](docs/agent_evaluations/)), so those reviews are not independent of the author.
 The checks that rest on no model's judgement are the deterministic ones above. What still needs people: the five usability sessions, and owner
-descriptions written by people to test the assistant. I decided what to change.
+descriptions written by people to test the assistant. After the reviews, I decided what to change.
 
 ## How it works
 
@@ -131,7 +130,7 @@ house-design-lab/
 ├─ tests/                  Python tests (pytest); website tests are in web/src/test
 ├─ docs/                   API contract, design decisions, deployment, usability, extending, AI-agent evaluations
 ├─ report/                 the final report (report.html; report/build.py prints the PDF)
-├─ scripts/extract/        rebuild data extracts from the original downloads (optional)
+├─ scripts/                extract/ rebuilds the data extracts (optional); measure_api_speed.py times the API
 ├─ examples/               an example API request
 ├─ MODEL_CARD.md           what the model is for, how it was tested, its limits
 ├─ Dockerfile              the API image
@@ -205,22 +204,22 @@ All `hdl` commands run from the repository root; `uv run hdl --help` lists them.
 | `uv run hdl train-uae-model` | Trains the UAE model from `configs/uae_model.json` (deterministic): validation scores, learning curve, pairs, sum against a direct total; exports `models/uae_heat`, runs the release check, records the files' SHA-256 | ~10 min |
 | `uv run hdl score-uae-model` | Scores the shipped ONNX files on the test villas without training (after checking their SHA-256), with intervals and baselines: `results/uae_model_test.json`, `results/uae_test_predictions.csv` | ~2 min |
 | `uv run hdl evaluate-unseen-shapes` | Retrains without each of four plan shapes and scores that shape's test villas | ~5 min |
-| `uv run hdl evaluate-uae` | The US model on the UAE test villas (transfer) | ~1 min |
-| `uv run hdl evaluate-egypt` | A model trained on 12,000 Egyptian (Cairo) simulations on the UAE test villas (transfer) | ~2 min |
+| `uv run hdl evaluate-uae` | The US model on the UAE test villas (transfer) | ~30 s |
+| `uv run hdl evaluate-egypt` | A model trained on 12,000 Egyptian (Cairo) simulations on the UAE test villas (transfer) | ~30 s |
 | `uv run hdl findings` | What the test villas' simulations show (largest heat sources, best changes), `results/findings.json` | ~10 s |
 | `uv run hdl data` | Builds the US model tables with SQL, runs the data checks, writes `data/manifest.json` | ~10 s |
 | `uv run hdl train` | Trains the US heat models, exports ONNX, golden cases, release check (`--from-saved` re-exports) | ~3 min |
-| `uv run hdl evaluate-us` | Targets 1 and 2 on unseen US homes (5 splits, baselines, hotter-climate splits) | ~10 min |
-| `uv run hdl evaluate-us-ranking` | Target 3 on the Arizona single-upgrade simulations (5 folds) | ~3 min |
+| `uv run hdl evaluate-us` | Yearly heat and largest heat source on unseen US homes (5 splits, baselines, hotter-climate splits) | ~10 min |
+| `uv run hdl evaluate-us-ranking` | Best upgrade in the top three on the Arizona single-upgrade simulations (5 folds) | ~1 min |
 | `uv run hdl web-fixtures` | Writes the climate data, golden designs and the API's ranking that the website's tests compare with | ~20 s |
-| `uv run hdl serve` | JSON API (FastAPI) on http://127.0.0.1:8000: `POST /predict`, `POST /rank`, `GET /schema`, `GET /health`; interactive docs at `/docs` | starts in ~8 s |
+| `uv run hdl serve` | JSON API (FastAPI) on http://127.0.0.1:8000: `POST /predict`, `POST /rank`, `GET /schema`, `GET /health`; interactive docs at `/docs` | starts in ~2 s |
 
 **Reproducing the shipped model and its scores**, in order, each from a clean commit (`train-uae-model`
 and `score-uae-model` overwrite `models/uae_heat` and `results/`): `uv run hdl tune-uae-model` (optional:
 its settings are committed), `uv run hdl train-uae-model`, then `uv run hdl score-uae-model`. Training
 is deterministic, so with the same data, settings and thread count it reproduces the files byte for byte
-on the same platform (checked by training the release commit twice on the laptop below; another CPU or
-operating system may differ in the last digits, which the release check's 0.01 kWh/m² limit would show);
+on the same platform (checked by training the release commit twice on the laptop above; another CPU or
+operating system may differ in the last digits, which the files' recorded SHA-256 would show);
 `score-uae-model` alone re-derives every test number from the committed model files in about two minutes.
 
 Website (in `web/`): `npm run dev` for a local site at http://localhost:5173, `npm run build` for the
@@ -243,20 +242,17 @@ docker run --rm -p 8000:8000 house-design-lab-api
 curl -X POST http://localhost:8000/rank -H "Content-Type: application/json" -d @examples/default_villa.json
 ```
 
-**Speed and scale**, measured on the laptop below (`results/web_speed_browser.json`, `results/web_speed.json`,
+**Speed and scale**, measured on the laptop above (`results/web_speed_browser.json`, `results/web_speed.json`,
 `results/api_speed.json`):
 
 - Website: the visitor's device does the work, so more visitors cost no server time. A first visit downloads
   21.2 MB (6.3 MB of model files and 14.8 MB of WebAssembly, then cached); ranking the default villa's 22
   changes takes 7.0 ms (median of 20) in headless Chrome on one thread (`npm run measure:speed:browser` with
   the dev site running) and 5.1 ms in Node (`npm run measure:speed`).
-- API (`uv run python scripts/measure_api_speed.py`): 8.2 s from starting the process to the first answer
-  (Python, the packages and the seven ONNX files); one ranking takes 32 ms at the median and 52 ms at the 95th
-  percentile, one prediction 22 and 38 ms; one worker answers 71 rankings a second to 8 clients at once. It
+- API (`uv run python scripts/measure_api_speed.py`): 2.1 s from starting the process to its first answer (Python and the packages), and 1.5 s more for the first ranking, which opens the seven ONNX files; then one ranking takes 22 ms at the median and 40 ms at the 95th percentile, one prediction 12 and 34 ms; one worker answers 68 rankings a second to 8 clients at once. It
   keeps no state between requests, so more workers or containers behind a load balancer add capacity.
-- Simulation: every EnergyPlus run is independent. `uv run hdl sim --workers N` runs N at once and appends each
-  result as it finishes, and running it again skips recorded runs, so a batch can stop and resume or be split
-  by villa across machines. About 4,000 runs an hour on this laptop: the 74,934 runs took about 19 hours.
+- Simulation: every EnergyPlus run is independent. `uv run hdl sim --set train --workers N` runs N at once and appends each
+  result as it finishes, and running it again skips recorded runs, so a batch can stop and resume; splitting one batch across machines would need a way to give each machine its own villas, which the command does not have yet. Over 4,000 runs an hour on this laptop: the 74,934 runs took about 17.5 hours.
 
 ## Testing
 

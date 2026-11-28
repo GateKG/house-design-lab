@@ -107,7 +107,7 @@ def us_feature_frame(designs: list[Design], climate: dict[str, float] | None = N
 
 
 def out_of_range(row: dict, ranges: dict[str, list[float]], tol: float = 1e-9) -> list[str]:
-    """Inputs outside what the model saw in training (the app shows these as a warning)."""
+    """Inputs outside what the US model saw in training (the transfer test counts these)."""
     flags = []
     for col, (lo, hi) in ranges.items():
         v = row.get(col)

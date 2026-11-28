@@ -2,7 +2,7 @@
 
 `uv run hdl serve` (or the Docker image) serves the UAE heat model at http://127.0.0.1:8000. The OpenAPI
 document at `/openapi.json` (interactive at `/docs`) is the contract: the request's `design` is typed by the
-design schema itself (`components/schemas/Design`), and every answer and error has a typed model. The API
+design schema itself (`components/schemas/Design`), and every answer and error has a typed model, except `GET /schema`, which returns plain JSON. The API
 and the website run the same ONNX files (`models/uae_heat/`); tests check that both reproduce the model's
 golden cases and that the website ranks changes exactly as the API does.
 

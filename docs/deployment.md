@@ -5,8 +5,7 @@
 The site is static: HTML, JavaScript, the ONNX model files and the WebAssembly runtime. Nothing runs on
 a server and nothing a visitor enters leaves the browser.
 
-1. Every push to `main` runs CI (`.github/workflows/ci.yml`): Python lint, format, data build and the whole
-   test suite on Linux and Windows; the website's type check, lint, tests and build; and the API
+1. Every push to `main` runs CI (`.github/workflows/ci.yml`): Python lint, format, type check, data build and the whole test suite (with a 70% coverage floor) on Linux and Windows; the website's type check, lint, format check, tests and build; and the API
    container's build and smoke test. Working alone, I committed straight to `main` and relied on CI rather
    than on pull requests.
 2. Publishing is the `pages` workflow (`.github/workflows/pages.yml`), started by hand (Actions > pages >
@@ -42,8 +41,8 @@ hosted anywhere.
    ONNX and Python disagree (release check) and records each file's SHA-256 and the commit in
    `models/uae_heat/model.json`. Commit the model folder.
 3. From that commit, run `uv run hdl score-uae-model` (the test villas, once per release, from the shipped
-   files only) and `uv run hdl web-fixtures`, and commit `results/`. CI's quality gate re-scores the files
+   files only) and `uv run hdl web-fixtures`, and commit `results/` and `web/src/data/`. CI's quality gate re-scores the files
    and checks them against the floors.
 4. Tag the release and run the `pages` workflow.
 
-To roll back, check out the previous release's `models/uae_heat/` and `results/` and run `pages` again.
+To roll back, check out the previous release's `models/uae_heat/`, `results/` and `web/src/data/` and run `pages` again.

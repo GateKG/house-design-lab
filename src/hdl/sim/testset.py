@@ -4,7 +4,7 @@ Both sets come from the UAE villa population in `population.py`, with different 
 - Test set (925 villas whose region, age, plan shape and size follow the real villa stock, at least 30 per
   region; floors, glass, facing and colours are assumed or random): each villa plus every single change
   that fits it, so the true best change is known. Used only to test models.
-- Training set (20,000 villas spread evenly over the options and regions): one run per villa, plus every
+- Training set (20,000 villas, every option spread evenly, at least 700 per region): one run per villa, plus every
   single change for the first 2,840 villas. No test villa or changed version of one is in it.
 
 Results are appended as one JSON line per run (`runs.jsonl`); running the same command again resumes,
@@ -98,7 +98,7 @@ def plan_set(kind: str) -> list[dict]:
 
 
 def summarise(raw: dict, run: dict) -> dict:
-    """Keep only what the evaluation needs (about 1 KB per run) and add quality checks."""
+    """Keep only what the evaluation needs (about 2 KB per run) and add quality checks."""
     rec = {
         "run_id": run["run_id"],
         "villa_id": run["villa_id"],

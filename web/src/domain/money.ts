@@ -1,5 +1,4 @@
-// From heat to dirhams: the AC's electricity, plus lights and appliances, priced with each utility's
-// published residential tariff (data/reference/uae_electricity_tariffs.csv, read at build time).
+// From heat to dirhams: the AC's electricity, plus lights and appliances, priced with the // published residential tariff of the region's utility (data/reference/uae_electricity_tariffs.csv, read at build time).
 import tariffCsv from "../../../data/reference/uae_electricity_tariffs.csv?raw";
 import usage from "../../../data/reference/uae_usage.json";
 

@@ -22,7 +22,7 @@ const sets: Record<SetName, Case[]> = {
 const SET_NAMES: [SetName, string][] = [
   ["generated", "generated"],
   ["dev", "dev"],
-  ["heldout", "hand-written"],
+  ["heldout", "coding assistant's"],
   ["blind", "blind"],
 ];
 
@@ -181,12 +181,12 @@ export function AssistantEval() {
     <main className="app">
       <h1>Assistant scores</h1>
       <p className="muted">
-        300 generated owner messages (src/assistant/generate.ts, fingerprint {fingerprint(sets.generated)}) and
-        hand-written ones (src/assistant/cases.json). The dev set guided the word-matching rules and the AI prompt. The
-        20 hand-written messages were written with the first rules, and some rule words appear only in them, so they are
-        development data too; the generated set reuses some rule wording. The blind set is the test: written and
-        labelled after the rules were frozen by agents that never saw the rules or the code, each label confirmed by a
-        second agent; the labelling guide they followed shares some of the rules' phrasing.
+        300 generated owner messages (src/assistant/generate.ts, fingerprint {fingerprint(sets.generated)}) and labelled
+        ones (src/assistant/cases.json). The dev set guided the word-matching rules and the AI prompt. The 20 messages
+        the coding assistant wrote one by one were written with the first rules, and some rule words appear only in
+        them, so they are development data too; the generated set reuses some rule wording. The blind set is the test:
+        written and labelled after the rules were frozen by agents that never saw the rules or the code, each label
+        confirmed by a second agent; the labelling guide they followed shares some of the rules' phrasing.
       </p>
       <Table results={results} />
       <p>

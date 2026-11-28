@@ -2,8 +2,8 @@
 // docs/agent_evaluations/) and as an end-to-end check that every whole number in a real reply is one the app
 // computed (replyNumbers.ts). With WRITE_RESULTS=1 they are saved to results/assistant_reply_sample.json and
 // results/assistant_reply_sample_unseen.json (npm run sample:replies). The first sample, fixed in advance:
-// the four hand-written questions ('heldout' in cases.json), the on-page "why" question and the first five
-// hand-written descriptions, each sent to a fresh page (the default villa); the second is below.
+// the four questions in 'heldout' (cases.json, written by the coding assistant), "Why is my villa so hot?" and
+// the first five descriptions there, each sent to a fresh page (the default villa); the second is below.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
