@@ -92,8 +92,8 @@ export function Assistant({ model, design, onDesign, billFor }: Props) {
     <section className="card assistant" aria-labelledby="assistant-title">
       <h2 id="assistant-title">Ask in your own words</h2>
       <p className="muted">
-        Describe the villa or ask what to change. The form updates, and every number in the answer comes from the heat
-        model.
+        Describe the villa or ask what to change. The form updates, and the app computes every number in the answer from
+        the heat model, the tariff and your settings.
       </p>
       {messages.length > 0 && (
         <ol className="messages" aria-live="polite">

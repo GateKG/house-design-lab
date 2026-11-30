@@ -183,3 +183,14 @@ def test_serving_loads_no_training_libraries():
     )
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
     assert out.stdout.strip() == "[]"
+
+
+@pytest.mark.parametrize("field", ["floor_area_m2", "glass_front_pct"])
+@pytest.mark.parametrize("value", ["NaN", "Infinity", "-Infinity"])
+def test_numbers_that_are_not_finite_are_refused(client, field, value):
+    """JSON allows NaN and Infinity, which pass the schema's range checks; the API must refuse them by name."""
+    body = json.dumps({"design": defaults() | {field: 0}}).replace(f'"{field}": 0', f'"{field}": {value}')
+    for route in ("/predict", "/rank"):
+        r = client.post(route, content=body, headers={"Content-Type": "application/json"})
+        assert r.status_code == 422, (route, r.text)
+        assert r.json()["detail"]["field"] == field

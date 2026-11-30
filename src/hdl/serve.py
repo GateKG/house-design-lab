@@ -18,6 +18,7 @@ needs only the packages in the project's main dependencies (no training librarie
 from __future__ import annotations
 
 import json
+import math
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import Any, Literal
@@ -287,7 +288,13 @@ class BodySizeLimit:
 
 
 def _checked(design: dict) -> dict:
-    """The design if it fits the schema and its region has weather data; otherwise a 422 with the reason."""
+    """The design if it fits the schema and its region has weather data; otherwise a 422 with the reason.
+
+    JSON allows NaN and Infinity, which every range check in the schema lets through, so numbers that are not
+    finite are refused first."""
+    for field, value in design.items():
+        if isinstance(value, float) and not math.isfinite(value):
+            raise HTTPException(422, {"error": "A number is not finite.", "field": field, "detail": f"{value}"})
     try:
         validate(design)
     except jsonschema.ValidationError as e:

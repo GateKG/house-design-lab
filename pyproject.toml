@@ -1,6 +1,6 @@
 [project]
 name = "house-design-lab"
-version = "1.6.0"
+version = "1.7.0"
 description = "See where the heat gets into a UAE villa, and which design change keeps the most of it out."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"

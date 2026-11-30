@@ -57,7 +57,7 @@ simulated villas the models never saw: (1) yearly heat within 10% CV(RMSE), the 
 the mean (ASHRAE Guideline&nbsp;14 accepts 15%), with unseen plan shapes reported; (2) the truly best change in
 the top three for at least 95% of villas; (3) an assistant that fills the form from about 300 descriptions
 with an F1 of at least 0.90 (the harmonic mean of recall and precision over the stated settings), never
-shows a number differing from the model, and has a sample of replies graded; (4) four of five people
+shows a number differing from the model, and has a sample of replies graded by me; (4) four of five people
 finding their villa's biggest heat source and best free change within five minutes.</p>
 
 <h2>2. Architecture and implementation</h2>
@@ -132,7 +132,7 @@ UAE villas, kept the borrowed models as transfer tests and dropped the UCI build
 scope grew to seven regions, nineteen design choices (about ten planned) and a served API. (3) Word matching
 reads the owner's words first; the planned in-browser LLM became a fallback (alone, F1 0.38). (4) I chose blind AI graders over grading my own assistant's replies, and AI agents wrote the blind test; AI-agent walkthroughs stood in for the sessions
 with people, not yet run. (5) Working alone, I committed to main with CI on every push instead of pull
-requests. (6) The website is on Vercel, not GitHub Pages, at <a href="https://house-design-lab.vercel.app/">house-design-lab.vercel.app</a>, so the repository can stay private.</p>
+requests. (6) The website is deployed by hand to Vercel once CI has passed, not by the gated GitHub Pages workflow, at <a href="https://house-design-lab.vercel.app/">house-design-lab.vercel.app</a>, so the repository can stay private.</p>
 <p><b>Use of AI tools.</b> An AI coding assistant (Claude Code, Claude Opus models) drafted most of the code,
 tests and documents to my specifications and ran the experiments; I set the scope, data, criteria and design
 choices. The same model family reviewed the work, graded the replies, wrote the blind test and played the
@@ -140,8 +140,7 @@ visitors, so those checks are not independent; the tests, golden cases, release 
 rest on no model. AI reviews caught a too-mild Al Dhafra design day and wrong US-transfer inputs.</p>
 
 <h2>3. Testing, evaluation and results</h2>
-<p><b>Testing.</b> On every push CI runs 220 of 221 Python tests on Linux and Windows (one needs EnergyPlus;
-mypy; 86% line coverage, floor 70%) and 408 website tests: unit tests (geometry, schema rules, metrics against
+<p><b>Testing.</b> On every push CI runs 226 of 227 Python tests on Linux and Windows (one needs EnergyPlus; mypy; 84% line coverage, floor 70%) and 408 website tests: unit tests (geometry, schema rules, metrics against
 hand calculations), integration tests (SQL tables built twice, byte-identical; training, export and scoring end
 to end), contract tests between Python, TypeScript, ONNX and the API, six page tests, a headless-Chrome run of the
 built site, the API's start-up checks and two quality gates. One re-scores the shipped ONNX files on the test
@@ -182,14 +181,14 @@ signal; LightGBM cuts the error four-fold and ranks the best change first for 96
 Every UAE villa lies outside the Egyptian data, and 30% of the changes are invisible to it. These scores
 measure fidelity to EnergyPlus, not metered bills (more in Appendix A).</p>
 <p><b>Assistant and usability.</b> Criterion 3 is tested on 100 messages written and labelled, after the
-rules were frozen, by five AI agents whose prompts held a labelling guide, not the rules or the code. On the 53 messages that reuse nothing the guide or their briefs gave them, F1 is 0.884, and three of the five writers score below 0.90, so with no messages from people the target is only partly met. Five blind AI graders marked replies to ten of them: correct 4.4, clear 3.8 (weighted kappa 0.78 and 0.45).
+rules were frozen, by five AI agents whose prompts held a labelling guide, not the rules or the code. On the 53 messages that reuse none of the guide's phrases, examples or places, F1 is 0.884, and three of the five writers score below 0.90, so with no messages from people the target is only partly met. Five blind AI graders marked replies to ten of them: correct 4.4, clear 3.8 (weighted kappa 0.78 and 0.45).
 The LLM alone scored 0.38 and was not scored on the blind set. The walkthroughs show the answers are
 findable, not that people understand them.</p>
 
 <h2>4. Deliverables, setup and use</h2>
 <p>Repository: <a href="https://github.com/GateKG/house-design-lab">https://github.com/GateKG/house-design-lab</a>,
-commit <a href="https://github.com/GateKG/house-design-lab/tree/a5b2e60cf645e96681524619f1d9079c83408361"><code class="hash">a5b2e60cf645e96681524619f1d9079c83408361</code></a>
-(tag <code>v1.6</code>), private until submission. The website is live at
+commit <a href="https://github.com/GateKG/house-design-lab/tree/0000000000000000000000000000000000000000"><code class="hash">0000000000000000000000000000000000000000</code></a>
+(tag <code>v1.7</code>), private until submission. The website is live at
 <a href="https://house-design-lab.vercel.app/">https://house-design-lab.vercel.app/</a>. The README gives the exact commands, systems and hardware: after <code>uv sync --locked</code>,
 <code>uv run hdl score-uae-model</code> re-derives the test scores (two minutes),
 <code>uv run hdl train-uae-model</code> retrains the model and <code>uv run hdl serve</code> starts the API;

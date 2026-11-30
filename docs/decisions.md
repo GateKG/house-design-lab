@@ -97,7 +97,7 @@ does the same job. Both are scored on the same labelled messages: 300 generated 
 development messages and 20 more the coding assistant wrote one by one. The 20 were committed with the
 first rules, and some rule words appear only in them, so they are development data too. The test is a blind
 set of 100 messages that AI agents wrote and labelled after the rules were frozen, from prompts that held a labelling guide but not the rules or the code, each label confirmed by a second agent on another model (`results/assistant_blind_set.json`);
-their labelling guide shares some of the rules' phrasing (F1 0.910 on all 100, 0.884 on the 53 that reuse nothing the writers were given).
+their labelling guide shares some of the rules' phrasing (F1 0.910 on all 100, 0.884 on the 53 that reuse none of the guide's phrases, examples or places).
 
 Revisited after scoring: on the same messages the language model did far worse than word matching
 (F1 0.38 against 0.975 on 300 generated messages; 0.50 against 0.973 on the 20 the coding assistant wrote). It added
@@ -179,7 +179,7 @@ hosted anywhere.
 
 The proposal described issues, feature branches and pull requests merged when CI passes. Working alone,
 I committed straight to `main` and relied on CI running on every push (lint, types, tests on Linux and
-Windows, the website, the API container) and on tagged releases (`v1.0` to `v1.6`).
+Windows, the website, the API container) and on tagged releases (`v1.0` to `v1.7`).
 
 **Alternatives:** pull requests reviewed by nobody else (the same checks, more ceremony).
 

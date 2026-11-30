@@ -31,7 +31,7 @@ bias (NMBE) is the summed error over the summed truth; brackets give 95% bootstr
 | 1. Yearly heat of unseen UAE villas, CV(RMSE) | ≤ 10% | **0.99%** (0.91–1.06%) on 925 test villas; worst villa 4.1% | yes |
 | 1. Villas of a plan shape left out of training | reported | 0.92–1.42% for courtyard, H, T and Z villas (a) | yes |
 | 2. Best change in the model's top three | ≥ 95% of villas | **100%** (top one 96.2%; a fixed rule of thumb 73.3%) | yes |
-| 3. Assistant fills the form from descriptions (F1) | ≥ 0.90 | **0.910** (0.881–0.938) on 100 blind messages; **0.884** on the 53 that reuse nothing their writers were given (b) | partly |
+| 3. Assistant fills the form from descriptions (F1) | ≥ 0.90 | **0.910** (0.881–0.938) on 100 blind messages; **0.884** on the 53 that reuse none of the guide's phrases, examples or places (b) | partly |
 | 3. No number in a reply differs from the model's | never | holds by construction; tests check every number of sampled replies (c) | yes |
 | 3. A sample of the assistant's replies graded | graded by me | correct **4.4**, clear **3.8** out of 5, by a blind panel of five AI graders (d) | no |
 | 4. Biggest heat source and best free change found within 5 minutes | 4 of 5 people | **not run yet**; 5 of 5 AI-agent walkthroughs found both within 2.5 minutes (e) | – |
@@ -290,7 +290,7 @@ npm run format:check
 npm test
 ```
 
-221 Python tests (220 in CI, where the EnergyPlus run is skipped) and 408 website tests. The Python tests cover the schema and change
+227 Python tests (226 in CI, where the EnergyPlus run is skipped; 84% line coverage in CI, 86% with it) and 408 website tests. The Python tests cover the schema and change
 rules, villa geometry and the EnergyPlus model builder, the villa sampler and run sets (no villa in both
 sets; the committed run files match their fingerprints), the metrics in `metrics.py` against hand-worked
 values and the ranking scores on small made-up cases, the SQL
@@ -304,7 +304,7 @@ download and speed budgets, and the assistant (schema checks of every request, l
 number of a reply against the numbers the app computed, the scoring functions against worked answers); six of them render the page with a stand-in model. On every run the website tests also re-score word matching on all 451 labelled messages and fail
 unless the scores equal the record the quality gate reads (`results/assistant_word_matching.json`). CI runs
 all of it on every push to `main` (Python on Linux and Windows, at least 70% line coverage; the TypeScript
-formatted with Prettier), opens the built site in headless Chrome and checks that it ranks the default villa's 22 changes with the real model, and builds and smoke-tests the API container. A longer test drive, `npm run qa:site` in `web/` (about ten minutes, run by hand), works the built site on a laptop-sized and a phone-sized screen: every option of every control, 25 random combinations, every ranked change tried and undone, and 30 typed messages (Arabic, nonsense and impossible villas among them), checking the numbers, errors and layout after each of its 622 steps. Its first run found one fault, a long unbroken message that widened the page; after the fix it finds none.
+formatted with Prettier), opens the built site in headless Chrome and checks that it ranks the default villa's 22 changes with the real model, and builds and smoke-tests the API container. A longer test drive, `npm run qa:site` in `web/` (about ten minutes, run by hand), works the built site on a laptop-sized and a phone-sized screen: every option of every control, 25 random combinations, every ranked change tried and undone, and 30 typed messages (Arabic, nonsense and impossible villas among them), checking the numbers, errors and layout after each of its 622 steps. Its first run found one fault, a long unbroken message that widened the page; after the fix it finds none (record: `results/site_test_drive.json`).
 
 ## Evaluation
 
