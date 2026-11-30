@@ -83,7 +83,7 @@ up); a smaller model in the browser (fewer trees cost accuracy; not measured).
 onnxruntime WebAssembly file, 14.8 MB), within the budget the website's tests enforce; ranking a villa's
 changes then takes about 7 ms on a laptop in headless Chrome on one thread, and 5 ms in Node with the same
 onnxruntime-web build (`results/web_speed_browser.json`, `results/web_speed.json`). The served API, for
-comparison, needs 22 ms per ranking at the median, network aside (`results/api_speed.json`). The geometry is
+comparison, needs 20 ms per ranking at the median, network aside (`results/api_speed.json`). The geometry is
 written twice, in Python and TypeScript.
 
 ## 5. The language model chooses settings; the app writes every answer

@@ -1,25 +1,25 @@
 {
- "description": "Time the JSON API on this machine and save results/api_speed.json. Starts `hdl serve` as a fresh process and times how long it takes to answer GET /health (the cold start: starting Python and importing the packages), then the first ranking, which opens the seven ONNX files. Then it sends the default villa (examples/default_villa.json) to POST /predict and POST /rank one request at a time (200 each after 10 warm-up requests: median and 95th percentile), and finally 400 rankings from 8 clients at once (rankings a second). One server process with one worker, on localhost, so the times leave out the network.",
- "cold_start_s": 2.08,
- "first_rank_s": 1.5,
+ "description": "Time the JSON API on this machine and save results/api_speed.json. Starts `hdl serve` as a fresh process and times how long it takes to answer GET /health (the cold start: starting Python, importing the packages and the start-up checks, which hash and open the seven ONNX files), then the first ranking. Then it sends the default villa (examples/default_villa.json) to POST /predict and POST /rank one request at a time (200 each after 10 warm-up requests: median and 95th percentile), and finally 400 rankings from 8 clients at once (rankings a second). One server process with one worker, on localhost, so the times leave out the network.",
+ "cold_start_s": 4.15,
+ "first_rank_s": 0.05,
  "predict": {
   "requests": 200,
-  "ms_median": 12.43,
-  "ms_p95": 33.67
+  "ms_median": 11.71,
+  "ms_p95": 33.51
  },
  "rank": {
   "requests": 200,
-  "ms_median": 22.46,
-  "ms_p95": 40.17
+  "ms_median": 20.05,
+  "ms_p95": 40.49
  },
  "rank_concurrent": {
   "clients": 8,
   "requests": 400,
-  "per_second": 67.9
+  "per_second": 70.1
  },
  "python": "3.12.14",
  "cpu": "12th Gen Intel(R) Core(TM) i9-12900H",
  "system": "Windows 11",
- "code_version": "afe8f6c132e97d06337c4503bc8b3d70c6591a4d",
- "date": "2026-11-29"
+ "code_version": "529f628bbbb58ba1cf7f67bfec863901b8bd61ef",
+ "date": "2026-11-30"
 }
