@@ -1,7 +1,7 @@
 {
   "name": "web",
   "private": true,
-  "version": "1.5.0",
+  "version": "1.6.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -19,7 +19,8 @@
     "sample:replies": "node scripts/sample-replies.mjs",
     "measure:speed": "node scripts/measure-speed.mjs",
     "measure:speed:browser": "node scripts/measure-browser-speed.mjs",
-    "smoke:site": "node scripts/smoke-site.mjs"
+    "smoke:site": "node scripts/smoke-site.mjs",
+    "qa:site": "node scripts/qa-site.mjs"
   },
   "dependencies": {
     "@mlc-ai/web-llm": "0.2.87",

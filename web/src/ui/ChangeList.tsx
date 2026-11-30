@@ -32,9 +32,12 @@ function Row({
             ` (front faces ${ORIENTATION_LABEL[String(o.design.front_faces)].toLowerCase()})`}
           {/* the catalogue's free changes are choices made on the drawings (schema/changes.json) */}
           {o.change.cost === "free" && (
-            <span className="stage" title="A choice made on the drawings, before the villa is built">
-              design stage only
-            </span>
+            <>
+              {" "}
+              <span className="stage" title="A choice made on the drawings, before the villa is built">
+                design stage only
+              </span>
+            </>
           )}
         </span>
         <span className="change-numbers">

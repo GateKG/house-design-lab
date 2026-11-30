@@ -16,6 +16,7 @@ nothing a visitor enters leaves the page. The main README covers the whole proje
 | `npm run eval:assistant` | Score word matching on the 451 labelled messages and write the record that `npm test` compares with (`../results/assistant_word_matching.json`) |
 | `npm run sample:replies` | Ten replies to the earlier messages and ten to unseen messages from the blind set, from the shipped model, for grading (`../results/assistant_reply_sample.json`, `../results/assistant_reply_sample_unseen.json`) |
 | `npm run measure:speed` | Time the ranking of the default villa with the real model in Node and measure the first visit's download (`../results/web_speed.json`) |
+| `npm run qa:site` | After `npm run build`: a ten-minute test drive of the built site on laptop and phone screens (every option, random combinations, every change tried and undone, typed messages) |
 | `npm run measure:speed:browser` | With `npm run dev` running: time the same ranking in headless Chrome or Edge (`../results/web_speed_browser.json`) |
 
 Set `HDL_MODEL_DIR` (a path relative to the repository root) to use another model folder.

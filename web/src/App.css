@@ -439,7 +439,6 @@
 
 .stage {
   display: inline-block;
-  margin-left: 6px;
   padding: 0 7px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -549,6 +548,8 @@
   padding: 10px 12px;
   border-radius: 12px;
   max-width: 92%;
+  min-width: 0;
+  overflow-wrap: anywhere; /* a long word or link in a message wraps instead of widening the page */
 }
 
 .message p {
