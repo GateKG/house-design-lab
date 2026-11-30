@@ -12,7 +12,7 @@ import uvicorn
 from fastapi.testclient import TestClient
 
 from hdl.design import defaults
-from hdl.serve import Model, create_app, model_dir
+from hdl.serve import Model, create_app, model_dir, outside_ranges
 
 pytestmark = pytest.mark.skipif(not (model_dir() / "inputs.json").exists(), reason="no trained UAE model yet")
 
@@ -154,6 +154,19 @@ def test_the_openapi_contract_carries_the_design_schema_and_typed_answers(client
     assert predict["200"]["content"]["application/json"]["schema"] == {"$ref": "#/components/schemas/Prediction"}
     assert {"413", "422"} <= set(predict)
     assert predict["422"]["content"]["application/json"]["schema"] == {"$ref": "#/components/schemas/ErrorBody"}
+
+
+def test_a_value_past_an_end_of_its_range_by_less_than_the_slack_is_in_range_by_more_is_out():
+    """The website's rule and edge cases (web/src/test/model.test.ts): slack = 1e-6 x max(1, |min|, |max|)."""
+    area = {"floor_area_m2": [250.0, 1200.0]}  # slack 1e-6 x 1200 = 0.0012 m2 at both ends
+    assert outside_ranges({"floor_area_m2": 1200.0011}, area) == []
+    assert outside_ranges({"floor_area_m2": 249.9989}, area) == []
+    for value in (1200.0013, 249.9987):
+        want = [{"input": "floor_area_m2", "value": value, "min": 250.0, "max": 1200.0}]
+        assert outside_ranges({"floor_area_m2": value}, area) == want
+    air = {"ach": [0.2, 0.5]}  # ends below 1 still get 1e-6
+    assert outside_ranges({"ach": 0.5000009}, air) == []
+    assert outside_ranges({"ach": 0.5000011}, air) == [{"input": "ach", "value": 0.5000011, "min": 0.2, "max": 0.5}]
 
 
 def test_health_reports_the_fingerprints_of_the_files_it_serves(client, model):

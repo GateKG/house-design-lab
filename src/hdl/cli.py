@@ -203,9 +203,12 @@ def _cmd_pack_runs(args: argparse.Namespace) -> None:
 def _cmd_serve(args: argparse.Namespace) -> None:
     import uvicorn
 
-    from .serve import Model, create_app
+    from .serve import Model, ModelCheckError, create_app
 
-    model = Model()  # load now, so a missing model folder fails at start rather than on the first request
+    try:
+        model = Model()  # load and check now, so a missing or changed model fails at start, not on the first request
+    except ModelCheckError as e:
+        raise SystemExit(f"Not serving: {e}") from None
     print(f"House Design Lab API on http://{args.host}:{args.port} (docs at /docs; model: {model.folder})")
     uvicorn.run(create_app(model), host=args.host, port=args.port)
 
@@ -451,7 +454,7 @@ def _cmd_web_fixtures(args: argparse.Namespace) -> None:
     from .sim.testset import sample_designs
     from .uae_model import design_features
 
-    data = config.ROOT / "web" / "src" / "data"
+    data = args.out or config.ROOT / "web" / "src" / "data"
     data.mkdir(parents=True, exist_ok=True)
     available = [z for z in weather.locations() if weather.available(z)]
     write_json(data / "climate.json", {z: weather.climate(z) for z in available})
@@ -470,7 +473,7 @@ def _cmd_web_fixtures(args: argparse.Namespace) -> None:
         for d in designs[:80]
     ]
     write_json(data / "golden.json", {"cases": cases})
-    print(f"Wrote web/src/data/climate.json ({len(available)} locations) and golden.json ({len(cases)} designs)")
+    print(f"Wrote {data / 'climate.json'} ({len(available)} locations) and golden.json ({len(cases)} designs)")
     from .serve import Model, model_dir
 
     if (model_dir() / "inputs.json").exists():  # the API's ranking, which the website's ranking must match
@@ -485,7 +488,7 @@ def _cmd_web_fixtures(args: argparse.Namespace) -> None:
             options.sort(key=lambda o: o["heat_kwh"])
             ranked.append({"design": d, "heat_kwh": heats[0], "options": options})
         write_json(data / "rank_golden.json", {"model_files_sha256": model.files_sha256, "cases": ranked})
-        print(f"Wrote web/src/data/rank_golden.json (the API's ranking of {len(ranked)} designs)")
+        print(f"Wrote {data / 'rank_golden.json'} (the API's ranking of {len(ranked)} designs)")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -494,6 +497,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     wf = sub.add_parser("web-fixtures", help="Write climate data and golden cases for the website's tests.")
+    wf.add_argument("--out", type=Path, default=None, help="folder to write to (default web/src/data)")
     wf.set_defaults(func=_cmd_web_fixtures)
 
     tu = sub.add_parser("tune-uae-model", help="Tune LightGBM and a challenger (same budget); save the settings.")

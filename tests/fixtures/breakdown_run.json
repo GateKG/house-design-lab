@@ -1,0 +1,389 @@
+{
+ "about": "One EnergyPlus run of the default villa at 300 m2, reduced to the run-period report rows that hdl.sim.runner.breakdown reads (values in J), with the heat by element (kWh) the run gave; written by scripts/make_breakdown_fixture.py",
+ "energyplus": "EnergyPlus, Version 26.2.0-4bd7a1f26f",
+ "design": {
+  "location": "abu_dhabi",
+  "floor_area_m2": 300,
+  "floors": 2,
+  "upper_floor_pct": 100,
+  "roof_room": "none",
+  "shape": "box",
+  "front_faces": "W",
+  "glass_front_pct": 40,
+  "glass_back_pct": 20,
+  "glass_left_pct": 20,
+  "glass_right_pct": 20,
+  "glass_type": "single_clear",
+  "walls": "none",
+  "roof": "none",
+  "wall_colour": "dark",
+  "roof_colour": "dark",
+  "shading": "none",
+  "roof_shade": "none",
+  "air_tightness": "leaky"
+ },
+ "meta": {
+  "windows": [
+   {
+    "name": "Z0F0_W0S_Win",
+    "orient": "S"
+   },
+   {
+    "name": "Z0F0_W1E_Win",
+    "orient": "E"
+   },
+   {
+    "name": "Z0F0_W2N_Win",
+    "orient": "N"
+   },
+   {
+    "name": "Z0F0_W3W_Win",
+    "orient": "W"
+   },
+   {
+    "name": "Z0F1_W0S_Win",
+    "orient": "S"
+   },
+   {
+    "name": "Z0F1_W1E_Win",
+    "orient": "E"
+   },
+   {
+    "name": "Z0F1_W2N_Win",
+    "orient": "N"
+   },
+   {
+    "name": "Z0F1_W3W_Win",
+    "orient": "W"
+   }
+  ],
+  "surfaces": [
+   {
+    "name": "Z0F0_W0S",
+    "element": "wall",
+    "orient": "S"
+   },
+   {
+    "name": "Z0F0_W1E",
+    "element": "wall",
+    "orient": "E"
+   },
+   {
+    "name": "Z0F0_W2N",
+    "element": "wall",
+    "orient": "N"
+   },
+   {
+    "name": "Z0F0_W3W",
+    "element": "wall",
+    "orient": "W"
+   },
+   {
+    "name": "Z0F0_Floor",
+    "element": "ground_floor",
+    "orient": ""
+   },
+   {
+    "name": "Z0F0_CeilC",
+    "element": "interzone",
+    "orient": ""
+   },
+   {
+    "name": "Z0F1_W0S",
+    "element": "wall",
+    "orient": "S"
+   },
+   {
+    "name": "Z0F1_W1E",
+    "element": "wall",
+    "orient": "E"
+   },
+   {
+    "name": "Z0F1_W2N",
+    "element": "wall",
+    "orient": "N"
+   },
+   {
+    "name": "Z0F1_W3W",
+    "element": "wall",
+    "orient": "W"
+   },
+   {
+    "name": "Z0F1_Floor",
+    "element": "interzone",
+    "orient": ""
+   },
+   {
+    "name": "Z0F1_Roof0",
+    "element": "roof",
+    "orient": ""
+   }
+  ],
+  "zones": [
+   {
+    "name": "Z0F0"
+   },
+   {
+    "name": "Z0F1"
+   }
+  ]
+ },
+ "environments": [
+  {
+   "env": 1,
+   "name": "ABU.DHABI.INTL.AP ANN CLG .4% CONDNS DB=>MWB",
+   "type": 1,
+   "breakdown_kwh": {
+    "windows_N": 35.17202678315394,
+    "window_solar_N": 18.58734935930405,
+    "windows_E": 68.93434017291007,
+    "window_solar_E": 46.43686687110586,
+    "windows_S": 40.70740574498825,
+    "window_solar_S": 23.87880485085902,
+    "windows_W": 137.17820408317496,
+    "window_solar_W": 92.89681838576371,
+    "walls_N": 37.82270878908703,
+    "walls_E": 57.57611864985577,
+    "walls_S": 41.93845402968531,
+    "walls_W": 42.85820484916661,
+    "roof": 66.9872829307454,
+    "ground_floor": -34.25356901124272,
+    "interzone": -6.01857451515601,
+    "partition": 0.0,
+    "internal_mass": -3.7258284214291444,
+    "infiltration_sensible": 65.32769464807663,
+    "infiltration_latent": -1.6972988151025685,
+    "internal_total": 39.717532937978525,
+    "internal_latent": 1.7929179836667863,
+    "cooling_total": 587.7077023703454,
+    "cooling_sensible": 587.7077023703453,
+    "cooling_latent": 2.971016025791565e-14,
+    "heating_total": 1.9053914002142843e-13,
+    "heating_sensible": 0.0,
+    "sensible_gain_sum": 588.4290836873279,
+    "sensible_closure_err": 0.7213813169826153
+   }
+  },
+  {
+   "env": 2,
+   "name": "ANNUAL",
+   "type": 3,
+   "breakdown_kwh": {
+    "windows_N": 5836.429140856574,
+    "window_solar_N": 5168.087054690912,
+    "windows_E": 19721.40757381775,
+    "window_solar_E": 17469.799803161535,
+    "windows_S": 15399.477371823046,
+    "window_solar_S": 13656.590930252376,
+    "windows_W": 31602.138685210062,
+    "window_solar_W": 28360.53932568124,
+    "walls_N": 3649.0411944757675,
+    "walls_E": 10251.462197556775,
+    "walls_S": 8193.723523245537,
+    "walls_W": 5840.233361555291,
+    "roof": 10374.298337381186,
+    "ground_floor": 4349.7770549480565,
+    "interzone": -4.379992555572471,
+    "partition": 0.0,
+    "internal_mass": -3.2665148921951066,
+    "infiltration_sensible": 10600.308045089876,
+    "infiltration_latent": 14301.218921466918,
+    "internal_total": 14496.899522362552,
+    "internal_latent": 654.0642893136177,
+    "cooling_total": 154203.94301723642,
+    "cooling_sensible": 139393.41680708772,
+    "cooling_latent": 14810.526210148255,
+    "heating_total": 9.069519135707083e-12,
+    "heating_sensible": 0.0,
+    "sensible_gain_sum": 139653.48521156108,
+    "sensible_closure_err": 260.06840447336435
+   }
+  }
+ ],
+ "report_rows_j": {
+  "1": {
+   "Zone Total Internal Latent Gain Energy": {
+    "Z0F0": 3227252.3706002156,
+    "Z0F1": 3227252.3706002156
+   },
+   "Zone Total Internal Total Heating Energy": {
+    "Z0F0": 71491559.28836136,
+    "Z0F1": 71491559.28836136
+   },
+   "Surface Window Transmitted Solar Radiation Energy": {
+    "Z0F0_W0S_WIN": 42981848.73154625,
+    "Z0F0_W1E_WIN": 83586360.3679906,
+    "Z0F0_W2N_WIN": 33457228.846747305,
+    "Z0F0_W3W_WIN": 167214273.0943747,
+    "Z0F1_W0S_WIN": 42981848.73154622,
+    "Z0F1_W1E_WIN": 83586360.36799052,
+    "Z0F1_W2N_WIN": 33457228.84674727,
+    "Z0F1_W3W_WIN": 167214273.0943747
+   },
+   "Surface Window Heat Gain Energy": {
+    "Z0F0_W0S_WIN": 74682637.36181428,
+    "Z0F0_W1E_WIN": 125842763.63414736,
+    "Z0F0_W2N_WIN": 64466740.81319808,
+    "Z0F0_W3W_WIN": 249998372.37134376,
+    "Z0F1_W0S_WIN": 71864023.32014343,
+    "Z0F1_W1E_WIN": 122320860.98832889,
+    "Z0F1_W2N_WIN": 62152555.60615611,
+    "Z0F1_W3W_WIN": 243843162.32808614
+   },
+   "Surface Window Heat Loss Energy": {
+    "Z0F0_W0S_WIN": 0.0,
+    "Z0F0_W1E_WIN": 0.0,
+    "Z0F0_W2N_WIN": 0.0,
+    "Z0F0_W3W_WIN": 0.0,
+    "Z0F1_W0S_WIN": 0.0,
+    "Z0F1_W1E_WIN": 0.0,
+    "Z0F1_W2N_WIN": 0.0,
+    "Z0F1_W3W_WIN": 0.0
+   },
+   "Surface Inside Face Conduction Heat Transfer Energy": {
+    "Z0F0_W0S": 78330237.8926265,
+    "Z0F0_W1E": 107494226.60046089,
+    "Z0F0_W2N": 70605765.75106572,
+    "Z0F0_W3W": 80254934.93712108,
+    "Z0F0_FLOOR": -123312848.44047378,
+    "Z0F0_CEILC": 26061817.888461735,
+    "Z0F0_MASS": -12419415.766715605,
+    "Z0F1_W0S": 72648196.61424063,
+    "Z0F1_W1E": 99779800.5390199,
+    "Z0F1_W2N": 65555985.8896476,
+    "Z0F1_W3W": 74034602.51987873,
+    "Z0F1_FLOOR": -47728686.14302337,
+    "Z0F1_ROOF0": 241154218.55068344,
+    "Z0F1_MASS": -993566.5504293158
+   },
+   "Zone Infiltration Sensible Heat Loss Energy": {
+    "Z0F0": 0.0,
+    "Z0F1": 0.0
+   },
+   "Zone Infiltration Sensible Heat Gain Energy": {
+    "Z0F0": 117671809.5286528,
+    "Z0F1": 117507891.20442308
+   },
+   "Zone Infiltration Latent Heat Loss Energy": {
+    "Z0F0": 3039762.9253338384,
+    "Z0F1": 3070512.8090354083
+   },
+   "Zone Infiltration Latent Heat Gain Energy": {
+    "Z0F0": 0.0,
+    "Z0F1": 0.0
+   },
+   "Zone Ideal Loads Zone Sensible Heating Energy": {
+    "Z0F0_IDEAL": 0.0,
+    "Z0F1_IDEAL": 0.0
+   },
+   "Zone Ideal Loads Zone Total Heating Energy": {
+    "Z0F0_IDEAL": 2.7666828827932477e-07,
+    "Z0F1_IDEAL": 4.092726157978177e-07
+   },
+   "Zone Ideal Loads Zone Sensible Cooling Energy": {
+    "Z0F0_IDEAL": 926616345.3778272,
+    "Z0F1_IDEAL": 1189131383.1554163
+   },
+   "Zone Ideal Loads Zone Latent Cooling Energy": {
+    "Z0F0_IDEAL": 4.583853296935558e-08,
+    "Z0F1_IDEAL": 6.111804395914078e-08
+   },
+   "Zone Ideal Loads Zone Total Cooling Energy": {
+    "Z0F0_IDEAL": 926616345.3778274,
+    "Z0F1_IDEAL": 1189131383.1554163
+   }
+  },
+  "2": {
+   "Zone Total Internal Latent Gain Energy": {
+    "Z0F0": 1177717148.6455398,
+    "Z0F1": 1176914292.883484
+   },
+   "Zone Total Internal Total Heating Energy": {
+    "Z0F0": 26094419140.252594,
+    "Z0F1": 26094419140.252594
+   },
+   "Surface Window Transmitted Solar Radiation Energy": {
+    "Z0F0_W0S_WIN": 24581863674.45429,
+    "Z0F0_W1E_WIN": 31445639645.690784,
+    "Z0F0_W2N_WIN": 9302556698.443647,
+    "Z0F0_W3W_WIN": 51048970786.22624,
+    "Z0F1_W0S_WIN": 24581863674.454273,
+    "Z0F1_W1E_WIN": 31445639645.690746,
+    "Z0F1_W2N_WIN": 9302556698.443638,
+    "Z0F1_W3W_WIN": 51048970786.226234
+   },
+   "Surface Window Heat Gain Energy": {
+    "Z0F0_W0S_WIN": 29123973219.017097,
+    "Z0F0_W1E_WIN": 37211722083.986046,
+    "Z0F0_W2N_WIN": 11914270936.764969,
+    "Z0F0_W3W_WIN": 60311485843.90397,
+    "Z0F1_W0S_WIN": 29018396458.77453,
+    "Z0F1_W1E_WIN": 37083948635.48965,
+    "Z0F1_W2N_WIN": 11911131171.26102,
+    "Z0F1_W3W_WIN": 60101499223.4056
+   },
+   "Surface Window Heat Loss Energy": {
+    "Z0F0_W0S_WIN": 1365587027.0371711,
+    "Z0F0_W1E_WIN": 1667458607.4468746,
+    "Z0F0_W2N_WIN": 1427059638.4848895,
+    "Z0F0_W3W_WIN": 3365840153.4693446,
+    "Z0F1_W0S_WIN": 1338664112.1914845,
+    "Z0F1_W1E_WIN": 1631144846.2849145,
+    "Z0F1_W2N_WIN": 1387197562.4574306,
+    "Z0F1_W3W_WIN": 3279445647.083999
+   },
+   "Surface Inside Face Conduction Heat Transfer Energy": {
+    "Z0F0_W0S": 15182492635.305782,
+    "Z0F0_W1E": 18973159886.738483,
+    "Z0F0_W2N": 6675937252.258489,
+    "Z0F0_W3W": 10884795543.908207,
+    "Z0F0_FLOOR": 15659197397.813005,
+    "Z0F0_CEILC": 4461963872.439994,
+    "Z0F0_MASS": -9209475.643783689,
+    "Z0F1_W0S": 14314912048.378153,
+    "Z0F1_W1E": 17932104024.465908,
+    "Z0F1_W2N": 6460611047.854275,
+    "Z0F1_W3W": 10140044557.690842,
+    "Z0F1_FLOOR": -4477731845.640055,
+    "Z0F1_ROOF0": 37347474014.57227,
+    "Z0F1_MASS": -2549977.9681186955
+   },
+   "Zone Infiltration Sensible Heat Loss Energy": {
+    "Z0F0": 1756196208.3560479,
+    "Z0F1": 1729063406.3316486
+   },
+   "Zone Infiltration Sensible Heat Gain Energy": {
+    "Z0F0": 20848083814.365135,
+    "Z0F1": 20798284762.64612
+   },
+   "Zone Infiltration Latent Heat Loss Energy": {
+    "Z0F0": 934199209.416317,
+    "Z0F1": 925577676.7969441
+   },
+   "Zone Infiltration Latent Heat Gain Energy": {
+    "Z0F0": 26659760281.431877,
+    "Z0F1": 26684404722.062294
+   },
+   "Zone Ideal Loads Zone Sensible Heating Energy": {
+    "Z0F0_IDEAL": 0.0,
+    "Z0F1_IDEAL": 0.0
+   },
+   "Zone Ideal Loads Zone Total Heating Energy": {
+    "Z0F0_IDEAL": 1.64628612076001e-05,
+    "Z0F1_IDEAL": 1.6187407680945398e-05
+   },
+   "Zone Ideal Loads Zone Sensible Cooling Energy": {
+    "Z0F0_IDEAL": 246104415567.51447,
+    "Z0F1_IDEAL": 255711884938.0014
+   },
+   "Zone Ideal Loads Zone Latent Cooling Energy": {
+    "Z0F0_IDEAL": 26656507763.38525,
+    "Z0F1_IDEAL": 26661386593.148468
+   },
+   "Zone Ideal Loads Zone Total Cooling Energy": {
+    "Z0F0_IDEAL": 272760923330.90042,
+    "Z0F1_IDEAL": 282373271531.1507
+   }
+  }
+ }
+}

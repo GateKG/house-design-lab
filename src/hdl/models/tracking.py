@@ -29,6 +29,7 @@ def git_commit() -> str:
             cwd=config.ROOT,
             capture_output=True,
             text=True,
+            timeout=10,
         )
         return out.stdout.strip() + ("+uncommitted" if dirty.stdout.strip() else "")
     except Exception:  # noqa: BLE001

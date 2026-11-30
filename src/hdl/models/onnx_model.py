@@ -36,15 +36,20 @@ class OnnxModel:
         self.peak: str | None = meta.get("peak")
         self.per_m2: bool = bool(meta.get("per_m2"))
 
+    @property
+    def files(self) -> dict[str, Path]:
+        """The ONNX file of each target (the elements, and the peak if there is one)."""
+        targets = self.elements + ([self.peak] if self.peak else [])
+        return {t: self.folder / f"{t}.onnx" for t in targets}
+
     @cached_property
     def sessions(self) -> dict[str, ort.InferenceSession]:
         """One ONNX Runtime session per target (the elements, and the peak if there is one), opened on first use."""
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = 1
-        targets = self.elements + ([self.peak] if self.peak else [])
         return {
-            t: ort.InferenceSession(str(self.folder / f"{t}.onnx"), opts, providers=["CPUExecutionProvider"])
-            for t in targets
+            t: ort.InferenceSession(str(path), opts, providers=["CPUExecutionProvider"])
+            for t, path in self.files.items()
         }
 
     def encode(self, rows: pd.DataFrame | list[dict]) -> np.ndarray:

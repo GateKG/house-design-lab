@@ -25,6 +25,7 @@ from typing import Any
 
 from .. import config
 from .. import design as dz
+from ..data.manifest import sha256
 from . import population, runner
 from .spec import USAGE_FILE, to_spec
 
@@ -189,11 +190,6 @@ def energyplus_version() -> str:
         return p.stdout.strip() or p.stderr.strip()
     except Exception as ex:  # noqa: BLE001
         return f"unknown ({ex})"
-
-
-def sha256(path: Path) -> str:
-    """SHA-256 fingerprint of a file, as a hex string."""
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def design_day_conflicts(records, current: dict[str, str], before: dict[str, str]) -> dict[str, str]:

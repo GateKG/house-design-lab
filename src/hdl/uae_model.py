@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import concurrent.futures as cf
 import math
+import multiprocessing
 from pathlib import Path
 
 import numpy as np
@@ -138,7 +139,8 @@ def load_table(results: Path, workers: int = 8) -> pd.DataFrame:
     chunks = [recs[i : i + 500] for i in range(0, len(recs), 500)]
     rows: list[dict] = []
     if len(chunks) > 1 and workers > 1:
-        with cf.ProcessPoolExecutor(workers) as pool:
+        # fresh worker processes on every system (Linux would otherwise fork this multi-threaded process)
+        with cf.ProcessPoolExecutor(workers, mp_context=multiprocessing.get_context("spawn")) as pool:
             for part in pool.map(_rows, chunks):
                 rows += part
     else:

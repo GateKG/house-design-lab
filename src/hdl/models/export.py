@@ -14,7 +14,6 @@ writes, in the model folder:
 
 from __future__ import annotations
 
-import hashlib
 import json
 from importlib.metadata import version
 from pathlib import Path
@@ -22,6 +21,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from ..data.manifest import sha256
 from .heat_model import HeatModel
 
 OPSET = 15
@@ -87,11 +87,6 @@ def golden_expected(model: HeatModel, rows: pd.DataFrame, targets: list[str]) ->
     enc = model.encode(rows)
     preds = {t: model.models[t].predict(enc) for t in targets}
     return [{t: float(preds[t][i]) for t in targets} for i in range(len(enc))]
-
-
-def sha256(path: Path) -> str:
-    """SHA-256 fingerprint of a file, as a hex string."""
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def record_release(folder: Path, files: list[Path], extra: dict | None = None) -> dict:

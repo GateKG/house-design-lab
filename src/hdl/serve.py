@@ -5,12 +5,13 @@ other programs. Every request is checked against the design schema before the mo
 documentation at /docs is the contract: the request carries the design schema itself, and every response and
 error has a typed model, except GET /schema, which returns plain JSON.
 
-    GET  /health    status, the model folder, its release check and the fingerprints of its files
+    GET  /health    status, the model folder, its release check and the SHA-256 of the files it serves
     GET  /schema    the design schema and the change catalogue
     POST /predict   {"design": {...}} -> heat per element and in total (kWh a year), peak load and AC size
     POST /rank      {"design": {...}} -> the heat now and every single change, biggest cut first
 
-Run it with `uv run hdl serve` (http://127.0.0.1:8000). `HDL_MODEL_DIR` picks another model folder. Serving
+Run it with `uv run hdl serve` (http://127.0.0.1:8000). `HDL_MODEL_DIR` picks another model folder. The model
+folder is checked at start-up (see `Model`); the API refuses to start on one that fails a check. Serving
 needs only the packages in the project's main dependencies (no training libraries).
 """
 
@@ -32,9 +33,10 @@ from pydantic import BaseModel, Field
 
 from . import config, weather
 from .constants import ac_tons
+from .data.manifest import sha256
 from .design import change_catalog, defaults, schema, validate, variants
 from .models.onnx_model import OnnxModel
-from .uae_model import ELEMENTS, design_features
+from .uae_model import CATEGORICAL, ELEMENTS, design_features
 
 MAX_BODY_BYTES = 64 * 1024
 
@@ -45,8 +47,30 @@ def model_dir() -> Path:
     return config.ROOT / (config.setting("HDL_MODEL_DIR") or "models/uae_heat")
 
 
+class ModelCheckError(RuntimeError):
+    """A model folder failed a start-up check, so the API refuses to serve it."""
+
+
+def outside_ranges(row: dict, ranges: dict[str, list[float]]) -> list[dict]:
+    """The inputs of `row` outside their training range, each with its value and that range.
+
+    A value counts as outside only beyond a slack of 1e-6 x max(1, |min|, |max|), the website's rule
+    (web/src/domain/model.ts), so the API and the website flag the same inputs."""
+    out = []
+    for name, (lo, hi) in ranges.items():
+        value = float(row[name])
+        slack = 1e-6 * max(1.0, abs(lo), abs(hi))
+        if value < lo - slack or value > hi + slack:
+            out.append({"input": name, "value": value, "min": lo, "max": hi})
+    return out
+
+
 class Model:
-    """The exported ONNX files of one model folder (heat per m2 by element, and the design-day peak)."""
+    """The exported ONNX files of one model folder (heat per m2 by element, and the design-day peak).
+
+    Loading a folder checks it before anything is served and raises `ModelCheckError` if a check fails: the model
+    knows every plan shape and location the design schema allows, every ONNX file it serves has the SHA-256 in the
+    release record (model.json), and every ONNX session opens."""
 
     def __init__(self, folder: Path | None = None):
         self.folder = folder or model_dir()
@@ -56,7 +80,50 @@ class Model:
         self.release = json.loads(parity.read_text(encoding="utf-8")) if parity.exists() else None
         meta = self.folder / "model.json"
         record = json.loads(meta.read_text(encoding="utf-8")).get("release", {}) if meta.exists() else {}
-        self.files_sha256: dict[str, str] | None = record.get("onnx_sha256")
+        self.files_sha256: dict[str, str] | None = record.get("onnx_sha256")  # as recorded at release
+        self._check_categories()
+        self.served_sha256 = self._check_files()  # as computed from the files now served (GET /health)
+        self.sessions = self._open_sessions()
+
+    def _check_categories(self) -> None:
+        """Refuse a model that lacks a plan shape or location the schema allows (it would read one it never saw as
+        its first category; see hdl.models.encoding)."""
+        props = schema()["properties"]
+        known = self.onnx.categories
+        missing = {name: [v for v in props[name]["enum"] if v not in known.get(name, [])] for name in CATEGORICAL}
+        if any(missing.values()):
+            listed = "; ".join(f"{name} {', '.join(values)}" for name, values in missing.items() if values)
+            raise ModelCheckError(f"{self.folder / 'inputs.json'} lacks categories the design schema allows: {listed}")
+
+    def _check_files(self) -> dict[str, str]:
+        """SHA-256 of every ONNX file served, by file name; the folder is refused unless they equal the release
+        record in model.json, file for file."""
+        recorded = self.files_sha256 or {}
+        if not recorded:
+            raise ModelCheckError(f"{self.folder / 'model.json'} has no release record (release.onnx_sha256)")
+        files = {path.name: path for path in self.onnx.files.values()}
+        problems = [f"{name} is recorded but not served" for name in recorded if name not in files]
+        served: dict[str, str] = {}
+        for name, path in sorted(files.items()):
+            if not path.exists():
+                problems.append(f"{name} is missing")
+            elif name not in recorded:
+                problems.append(f"{name} has no recorded SHA-256")
+            else:
+                served[name] = sha256(path)
+                if served[name] != recorded[name]:
+                    problems.append(f"{name} has SHA-256 {served[name]}, the record says {recorded[name]}")
+        if problems:
+            where = f"the model files in {self.folder} do not match the release record in model.json"
+            raise ModelCheckError(f"{where}: {'; '.join(problems)}")
+        return served
+
+    def _open_sessions(self) -> dict[str, Any]:
+        """Every ONNX session, opened now, so a file that does not load stops the start rather than a request."""
+        try:
+            return self.onnx.sessions
+        except Exception as e:  # onnxruntime raises its own error types
+            raise ModelCheckError(f"an ONNX file in {self.folder} does not open: {e}") from e
 
     def encode(self, rows: list[dict]):
         """Single-precision model matrix (the shared encoding in hdl.models.encoding)."""
@@ -87,12 +154,7 @@ class Model:
 
     def outside_training(self, design: dict) -> list[dict]:
         """The design's inputs that lie outside the ranges the model learned, each with its value and range."""
-        row = design_features(design)
-        return [
-            {"input": k, "value": float(row[k]), "min": lo, "max": hi}
-            for k, (lo, hi) in self.info["ranges"].items()
-            if not lo - 1e-9 <= float(row[k]) <= hi + 1e-9
-        ]
+        return outside_ranges(design_features(design), self.info["ranges"])
 
 
 # ---- the contract: request, responses and errors -------------------------------------------------------------
@@ -164,7 +226,10 @@ class Health(BaseModel):
     model: str
     elements: list[str]
     release_check: dict[str, Any] | None = Field(description="The release check (the model folder's parity.json).")
-    model_files_sha256: dict[str, str] | None = Field(description="SHA-256 of each ONNX file, from model.json.")
+    model_files_sha256: dict[str, str] = Field(
+        description="SHA-256 of each ONNX file served, computed from the files at start-up (the API does not start "
+        "unless they equal the release record in model.json)."
+    )
 
 
 class ErrorDetail(BaseModel):
@@ -255,7 +320,9 @@ def _openapi(app: FastAPI) -> dict:
 
 
 def create_app(model: Model | None = None) -> FastAPI:
-    """The API. The model folder is read once, on the first request that needs it (or passed in)."""
+    """The API for `model` (by default the folder `model_dir()` names, loaded and checked now, so a folder that fails
+    a start-up check stops the start)."""
+    m = model or Model()
     app = FastAPI(
         title="House Design Lab API",
         version=_version(),
@@ -265,12 +332,6 @@ def create_app(model: Model | None = None) -> FastAPI:
     app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"], allow_headers=["*"])
     app.add_middleware(BodySizeLimit, max_bytes=MAX_BODY_BYTES)
     app.openapi = lambda: _openapi(app)  # type: ignore[method-assign]  # FastAPI's documented override
-    loaded: dict[str, Model] = {}
-
-    def current() -> Model:
-        if "model" not in loaded:
-            loaded["model"] = model or Model()
-        return loaded["model"]
 
     @app.exception_handler(RequestValidationError)
     async def bad_body(request: Request, exc: RequestValidationError) -> JSONResponse:
@@ -281,13 +342,12 @@ def create_app(model: Model | None = None) -> FastAPI:
 
     @app.get("/health", response_model=Health)
     def health() -> dict:
-        m = current()
         return {
             "status": "ok",
             "model": m.folder.name,
             "elements": ELEMENTS,
             "release_check": m.release,
-            "model_files_sha256": m.files_sha256,
+            "model_files_sha256": m.served_sha256,
         }
 
     @app.get("/schema")
@@ -297,7 +357,6 @@ def create_app(model: Model | None = None) -> FastAPI:
     @app.post("/predict", response_model=Prediction, responses=ERRORS)
     def predict(req: DesignRequest) -> dict:
         design = _checked(req.design)
-        m = current()
         heat = m.heat([design])[0]
         area = float(design["floor_area_m2"])
         peak = m.peak_kw(design)
@@ -312,7 +371,6 @@ def create_app(model: Model | None = None) -> FastAPI:
     @app.post("/rank", response_model=Ranking, responses=ERRORS)
     def rank(req: DesignRequest) -> dict:
         design = _checked(req.design)
-        m = current()
         changed = variants(design)
         heats = m.heat([design] + [d for _, d in changed])
         base = heats[0]["total"]

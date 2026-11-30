@@ -184,6 +184,66 @@ def test_scoring_refuses_files_that_differ_from_the_release_record(tmp_path):
         S.verify_files(tmp_path)
 
 
+def _villas(n: int, seed: int, per_m2) -> pd.DataFrame:
+    """Villas with four single-change runs each, shaped like load_table's output, without noise: element i lets in
+    per_m2(inputs, i) kWh a year per m2 of floor."""
+    designs = sample_designs(n + 20, seed=seed, minimum_per_zone=0, mode="balanced")
+    designs = [d for d in designs if weather.available(d["location"])][:n]
+    df = pd.DataFrame(
+        [
+            U.design_features(changed) | {"villa_id": f"s{seed}v{i:03d}", "change_id": cid, "design": changed}
+            for i, d in enumerate(designs)
+            for cid, changed in [("base", d)] + [(c["id"], v) for c, v in dz.variants(d)[:4]]
+        ]
+    )
+    for i, e in enumerate(U.ELEMENTS):
+        df[f"heat_{e}_m2"] = per_m2(df, i)
+        df[f"heat_{e}"] = df[f"heat_{e}_m2"] * df["floor_area_m2"]
+    df[U.TOTAL] = df[U.TARGETS].sum(axis=1)
+    df["heat_total"] = df[U.TOTAL] * df["floor_area_m2"]
+    return df
+
+
+# the region average gives every change of a villa the same heat, so their rank correlation is undefined (NaN)
+NO_RANK_CORRELATION = pytest.mark.filterwarnings("ignore:Mean of empty slice:RuntimeWarning")
+
+
+@NO_RANK_CORRELATION
+def test_the_region_average_baseline_is_exact_when_heat_per_m2_depends_only_on_the_region():
+    from hdl.evaluation.uae_model_test import baselines
+
+    level = {z: 20.0 + 5 * k for k, z in enumerate(weather.locations())}
+
+    def by_region(df, i):  # the windows let in the most heat in every region, the indoor gains the least
+        return df["location"].map(level) * (6 - i)
+
+    train, test = _villas(70, 5, by_region), _villas(21, 6, by_region)
+    assert set(test["location"]) <= set(train["location"])
+    # the averages are of the villas themselves: change runs, here with three times the heat, must not move them
+    changes = train.change_id != "base"
+    train.loc[changes, U.TARGETS] *= 3
+    out = baselines(train, test)
+    assert set(out) == {"region_average", "linear"}
+    region = out["region_average"]
+    assert region["villas"] == 21
+    assert region["cv_rmse_pct"] == pytest.approx(0.0, abs=1e-9)
+    assert region["nmbe_pct"] == pytest.approx(0.0, abs=1e-9)
+    assert region["within_10pct"] == 1.0 and region["largest_source_accuracy"] == 1.0
+
+
+@NO_RANK_CORRELATION
+def test_the_linear_baseline_follows_heat_that_grows_linearly_with_the_inputs():
+    from hdl.evaluation.uae_model_test import baselines
+
+    def sun(df, i):  # sun on the glass and on the roof, the same in every region
+        return 20 + 60 * (i + 1) * df["sun_glass_W_per_floor"] + 30 * df["roof_sun_per_floor"]
+
+    out = baselines(_villas(60, 7, sun), _villas(24, 8, sun))
+    assert out["linear"]["villas"] == out["region_average"]["villas"] == 24
+    assert out["linear"]["cv_rmse_pct"] < 2.0
+    assert out["linear"]["cv_rmse_pct"] < out["region_average"]["cv_rmse_pct"] / 3
+
+
 def test_an_unseen_shape_keeps_each_villa_with_all_its_change_runs():
     """The change that rebuilds the plan as a compact box has another shape, but it is one of the villa's options
     (and often its best one), so it must stay in that villa's ranking."""

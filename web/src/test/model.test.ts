@@ -43,6 +43,23 @@ describe("encoding", () => {
     expect(outOfRange(info, { a: 1.5 })).toEqual([]);
     expect(outOfRange(info, { a: 3 })).toEqual([{ input: "a", value: 3, min: 1, max: 2 }]);
   });
+
+  test("a value past an end by less than the slack is in range, by more is out", () => {
+    // slack = 1e-6 x max(1, |min|, |max|): 1e-6 x 1200 = 0.0012 m2 at both ends of 250 to 1,200 m2
+    const area: ModelInfo = { ...info, ranges: { floor_area_m2: [250, 1200] } };
+    expect(outOfRange(area, { floor_area_m2: 1200.0011 })).toEqual([]);
+    expect(outOfRange(area, { floor_area_m2: 249.9989 })).toEqual([]);
+    expect(outOfRange(area, { floor_area_m2: 1200.0013 })).toEqual([
+      { input: "floor_area_m2", value: 1200.0013, min: 250, max: 1200 },
+    ]);
+    expect(outOfRange(area, { floor_area_m2: 249.9987 })).toEqual([
+      { input: "floor_area_m2", value: 249.9987, min: 250, max: 1200 },
+    ]);
+    // ends below 1 still get 1e-6: air changes of 0.2 to 0.5 an hour
+    const air: ModelInfo = { ...info, ranges: { ach: [0.2, 0.5] } };
+    expect(outOfRange(air, { ach: 0.5000009 })).toEqual([]);
+    expect(outOfRange(air, { ach: 0.5000011 })).toEqual([{ input: "ach", value: 0.5000011, min: 0.2, max: 0.5 }]);
+  });
 });
 
 // In CI the trained model must be there; locally the check waits until it has been trained.
