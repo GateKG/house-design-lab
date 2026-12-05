@@ -675,11 +675,11 @@
  },
  "heldout": {
   "cases": 20,
-  "fieldRecall": 0.9473684210526315,
+  "fieldRecall": 0.9736842105263158,
   "fieldPrecision": 1,
-  "fieldF1": 0.972972972972973,
+  "fieldF1": 0.9866666666666666,
   "fieldF1Ci95": [
-   0.9180327868852458,
+   0.9433962264150945,
    1
   ],
   "questionAccuracy": 1,
@@ -687,7 +687,7 @@
    1,
    1
   ],
-  "exactMatch": 0.9,
+  "exactMatch": 0.95,
   "failures": [
    {
     "text": "Glass covers 45% of the front wall",
@@ -699,35 +699,24 @@
     "extra": [],
     "questionOk": true,
     "exact": false
-   },
-   {
-    "text": "Let's say the roof were white",
-    "correct": 0,
-    "missing": [
-     "roof_colour"
-    ],
-    "wrong": [],
-    "extra": [],
-    "questionOk": true,
-    "exact": false
    }
   ]
  },
  "blind": {
   "cases": 100,
-  "fieldRecall": 0.8805970149253731,
-  "fieldPrecision": 0.9424920127795527,
-  "fieldF1": 0.9104938271604939,
+  "fieldRecall": 0.8835820895522388,
+  "fieldPrecision": 0.9487179487179487,
+  "fieldF1": 0.9149922720247294,
   "fieldF1Ci95": [
-   0.8810289389067525,
-   0.9377593360995851
+   0.8855721393034826,
+   0.9408000000000001
   ],
-  "questionAccuracy": 0.95,
+  "questionAccuracy": 0.94,
   "questionAccuracyCi95": [
-   0.91,
-   0.99
+   0.89,
+   0.98
   ],
-  "exactMatch": 0.63,
+  "exactMatch": 0.64,
   "failures": [
    {
     "text": "salam, our villa is in al ain, G+1 around 5000 sqft. built in 96 so its old, and all the windows are single glass",
@@ -823,15 +812,6 @@
     "exact": false
    },
    {
-    "text": "is the heat coming thru the roof or the windws? the bedrooms are like an oven by 3pm",
-    "correct": 0,
-    "missing": [],
-    "wrong": [],
-    "extra": [],
-    "questionOk": false,
-    "exact": false
-   },
-   {
     "text": "long villa with a wide front facing north, about 10% glass on both sides, double glazed. got solar panels too. can u check it",
     "correct": 3,
     "missing": [
@@ -864,17 +844,6 @@
     ],
     "wrong": [],
     "extra": [],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "Are window overhangs worth paying for, or is that money better spent elsewhere?",
-    "correct": 0,
-    "missing": [],
-    "wrong": [],
-    "extra": [
-     "shading"
-    ],
     "questionOk": true,
     "exact": false
    },
@@ -938,17 +907,6 @@
     "exact": false
    },
    {
-    "text": "Which is better value for money, shading the entire roof or putting in deep overhangs?",
-    "correct": 0,
-    "missing": [],
-    "wrong": [],
-    "extra": [
-     "shading"
-    ],
-    "questionOk": false,
-    "exact": false
-   },
-   {
     "text": "Khalifa City villa, 600 m², typical air-tightness, Estidama double glazing. What would cut my bill the most?",
     "correct": 3,
     "missing": [
@@ -960,21 +918,19 @@
     "exact": false
    },
    {
+    "text": "Single-storey U-shaped villa in Fujairah, 280 m2, cream walls and cream roof, uninsulated. Does the cream colour make much difference?",
+    "correct": 8,
+    "missing": [],
+    "wrong": [],
+    "extra": [],
+    "questionOk": false,
+    "exact": false
+   },
+   {
     "text": "Client's plot is on Saadiyat, 3 storeys (G+2), 950 sqm, U-shaped plan around a pool. 40% glazing on the front elevation, 30% on the rear. What can we do at design stage to cut the cooling load?",
     "correct": 5,
     "missing": [
      "glass_back_pct"
-    ],
-    "wrong": [],
-    "extra": [],
-    "questionOk": true,
-    "exact": false
-   },
-   {
-    "text": "What happens if we rotate the main front to face north?",
-    "correct": 0,
-    "missing": [
-     "front_faces"
     ],
     "wrong": [],
     "extra": [],
@@ -1119,6 +1075,15 @@
     "exact": false
    },
    {
+    "text": "the front will have like 40% glass and the back 25%, tinted glass, front facing south. its in sharjah. is that too much glass?",
+    "correct": 5,
+    "missing": [],
+    "wrong": [],
+    "extra": [],
+    "questionOk": false,
+    "exact": false
+   },
+   {
     "text": "villa in ajman al helio, 2 floors + a pool in the back, we want solar panels later. walls are insulated, roof well insulated, walls painted beige. which part lets in the most heat",
     "correct": 4,
     "missing": [],
@@ -1142,6 +1107,15 @@
     "exact": false
    },
    {
+    "text": "does the direction the villa faces really matter that much?",
+    "correct": 0,
+    "missing": [],
+    "wrong": [],
+    "extra": [],
+    "questionOk": false,
+    "exact": false
+   },
+   {
     "text": "Courtyard villa in Sharjah, G+2, 7500 sqft, low e glass, overhangs on all windows, roof insulated to estidama. is adding wall insulation worth it?",
     "correct": 7,
     "missing": [],
@@ -1156,27 +1130,27 @@
  },
  "blind_without_guide_wording": {
   "cases": 53,
-  "fieldF1": 0.8841463414634145,
-  "questionAccuracy": 0.9245283018867925,
+  "fieldF1": 0.892966360856269,
+  "questionAccuracy": 0.9056603773584906,
   "fieldF1Ci95": [
-   0.8376623376623377,
-   0.923943661971831
+   0.8491620111731845,
+   0.9325842696629214
   ]
  },
  "blind_by_writer": {
   "W1": {
    "cases": 20,
    "fieldF1": 0.8333333333333333,
-   "questionAccuracy": 0.9
+   "questionAccuracy": 0.95
   },
   "W2": {
    "cases": 20,
-   "fieldF1": 0.8955223880597014,
+   "fieldF1": 0.909090909090909,
    "questionAccuracy": 0.95
   },
   "W3": {
    "cases": 20,
-   "fieldF1": 0.8783783783783783,
+   "fieldF1": 0.8859060402684563,
    "questionAccuracy": 0.95
   },
   "W4": {
@@ -1187,7 +1161,7 @@
   "W5": {
    "cases": 20,
    "fieldF1": 0.95,
-   "questionAccuracy": 1
+   "questionAccuracy": 0.9
   }
  }
 }

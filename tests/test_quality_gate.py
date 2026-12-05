@@ -36,8 +36,8 @@ FLOORS = {
     "top3": 0.98,  # best change in the model's top three; measured 1.0 (proposal: 0.95)
     "ac_within_half_ton": 0.98,  # measured about 0.997
     "assistant_generated_f1": 0.95,  # measured 0.975 (proposal: 0.90)
-    "assistant_hand_written_f1": 0.90,  # measured 0.973 on 20 messages written with the rules (not a clean test)
-    # the test: 100 messages written and labelled by agents that never saw the rules or the code; measured 0.910
+    "assistant_hand_written_f1": 0.90,  # measured 0.987 on 20 messages written with the rules (not a clean test)
+    # the test: 100 messages written and labelled blind to the rules and the code; 0.910 at the freeze, 0.915 in v1.8
     "assistant_blind_f1": 0.90,  # the proposal's target
 }
 

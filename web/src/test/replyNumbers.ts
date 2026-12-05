@@ -3,10 +3,10 @@
 // (reply.ts) write every reply, so this holds by construction; the tests check it on every build, and a
 // number changed or added anywhere (for example by a language model) fails the check.
 import type { Rejected } from "../assistant/intent";
-import { drivers, valueText } from "../assistant/reply";
+import { CHAT, drivers, valueText } from "../assistant/reply";
 import { catalogue } from "../domain/design";
 import { ELEMENTS, type Analysis } from "../domain/rank";
-import { aed, kwh, pct } from "../ui/format";
+import { acTons, aed, kwh, pct } from "../ui/format";
 import { bounds } from "../ui/rules";
 
 /** Every number written in a text, as the replies write them: "149,000", "0.32", "22" (from "22%"). */
@@ -51,7 +51,8 @@ export function knownNumbers(
   }
   for (const c of catalogue) out.push(c.label);
   for (const e of ELEMENTS) out.push(drivers(e, after.design)); // design facts from the schema, not model output
-  out.push(EXAMPLE);
+  out.push(EXAMPLE, ...Object.values(CHAT));
+  if (after.peakKw !== undefined) out.push(String(acTons(after.peakKw)), String(Math.round(after.peakKw)));
   return new Set(out.flatMap(numbersIn));
 }
 

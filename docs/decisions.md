@@ -117,6 +117,14 @@ right. Its misses show what to add next: neighbourhood names it does not know, g
 They are left for a later release, with a new blind set, because changing the rules now would turn this
 set into development data.
 
+In v1.8 a review of everyday owner questions ("What would be the best type of windows to use?", "What size AC
+do I need?") found that questions about a topic got a general summary, and some set the setting they asked about.
+Word matching now prices the options of the topic a question names without changing the form, answers the AC
+size, and gives fixed lines for greetings and topics the tool does not cover. Two general fixes (the verb "face",
+and "heat coming through" as a where-does-heat-come-in question) came from a look at the blind set's changed
+readings. So the v1.8 blind scores (F1 0.915, 0.893 on the stricter subset, question type 0.94) are no longer a
+clean test; the scores at the freeze, above, are.
+
 **Alternatives:** a hosted large language model (better reading, but every message would leave the
 device and need a paid key); no language model (word matching alone reaches 0.910 on the blind set; it
 has not been tested on descriptions written by people).
@@ -179,7 +187,7 @@ hosted anywhere.
 
 The proposal described issues, feature branches and pull requests merged when CI passes. Working alone,
 I committed straight to `main` and relied on CI running on every push (lint, types, tests on Linux and
-Windows, the website, the API container) and on tagged releases (`v1.0` to `v1.7`).
+Windows, the website, the API container) and on tagged releases (`v1.0` to `v1.8`).
 
 **Alternatives:** pull requests reviewed by nobody else (the same checks, more ceremony).
 

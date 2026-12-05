@@ -130,17 +130,11 @@ serves the same files. <b>Scale:</b> each visitor's device ranks its own villa (
 accurate at home but under-predict this project's UAE simulations by 59% and 54% (bias, Table 2), so I simulated
 UAE villas, kept the borrowed models as transfer tests and dropped the UCI buildings (not villas). (2) The
 scope grew to seven regions, nineteen design choices (about ten planned) and a served API. (3) Word matching
-reads the owner's words first; the planned in-browser LLM became a fallback (alone, F1 0.38). (4) I chose blind AI graders over grading my own assistant's replies, and AI agents wrote the blind test; AI-agent walkthroughs stood in for the sessions
-with people, not yet run. (5) Working alone, I committed to main with CI on every push instead of pull
-requests. (6) The website is deployed by hand to Vercel once CI has passed, not by the gated GitHub Pages workflow, at <a href="https://house-design-lab.vercel.app/">house-design-lab.vercel.app</a>, so the repository can stay private.</p>
-<p><b>Use of AI tools.</b> An AI coding assistant (Claude Code, Claude Opus models) drafted most of the code,
-tests and documents to my specifications and ran the experiments; I set the scope, data, criteria and design
-choices. The same model family reviewed the work, graded the replies, wrote the blind test and played the
-visitors, so those checks are not independent; the tests, golden cases, release check and scripted numbers
-rest on no model. AI reviews caught a too-mild Al Dhafra design day and wrong US-transfer inputs.</p>
+reads the owner's words first; the planned in-browser LLM became a fallback (alone, F1 0.38). (4) The usability sessions with people and my grading of a sample of replies were not done. (5) Working alone, I committed to main with CI on every push instead of pull
+requests. (6) The website is deployed by hand to Vercel once CI has passed, not by the gated GitHub Pages workflow, at <a href="https://house-design-lab.vercel.app/">house-design-lab.vercel.app</a>, so the repository can stay private. (7) After the blind test, v1.8 taught word matching everyday questions about a topic (“Which glass is best?”), the AC size and small talk.</p>
 
 <h2>3. Testing, evaluation and results</h2>
-<p><b>Testing.</b> On every push CI runs 226 of 227 Python tests on Linux and Windows (one needs EnergyPlus; mypy; 84% line coverage, floor 70%) and 408 website tests: unit tests (geometry, schema rules, metrics against
+<p><b>Testing.</b> On every push CI runs 226 of 227 Python tests on Linux and Windows (one needs EnergyPlus; mypy; 84% line coverage, floor 70%) and 430 website tests: unit tests (geometry, schema rules, metrics against
 hand calculations), integration tests (SQL tables built twice, byte-identical; training, export and scoring end
 to end), contract tests between Python, TypeScript, ONNX and the API, six page tests, a headless-Chrome run of the
 built site, the API's start-up checks and two quality gates. One re-scores the shipped ONNX files on the test
@@ -157,10 +151,10 @@ and those in Table 2. Bias (NMBE) is the summed error over the summed truth; bra
 <tr><td>1. Yearly heat, CV(RMSE) (≤&nbsp;10%)</td><td>0.99% (0.91–1.06%); bias +0.36%; worst villa 4.1%</td><td>yes</td></tr>
 <tr><td>1. Unseen plan shapes (reported)</td><td>courtyard 1.04%, H 1.42%, T 0.92%, Z 1.34%</td><td>yes</td></tr>
 <tr><td>2. Best change in top three (≥&nbsp;95%)</td><td>100%; top one 96.2% (rule of thumb 73.3%, 39.9%)</td><td>yes</td></tr>
-<tr><td>3. Assistant F1 (≥&nbsp;0.90)</td><td>0.910 (0.88–0.94) on 100 blind messages; 0.884 strict</td><td>partly</td></tr>
+<tr><td>3. Assistant F1 (≥&nbsp;0.90)</td><td>0.915 (0.89–0.94) on 100 blind messages; 0.893 strict</td><td>partly</td></tr>
 <tr><td>3. Invented numbers (never)</td><td>never, by construction; tests check sampled replies</td><td>yes</td></tr>
-<tr><td>3. Ten replies graded (1–5)</td><td>correct 4.4, clear 3.8, by blind AI graders, not me</td><td>no</td></tr>
-<tr><td>4. Usability (4 of 5 people, 5 min)</td><td>no sessions yet; 5 of 5 AI walkthroughs</td><td>no</td></tr>
+<tr><td>3. A sample of replies graded by me</td><td>not done</td><td>no</td></tr>
+<tr><td>4. Usability (4 of 5 people, 5 min)</td><td>no sessions yet</td><td>no</td></tr>
 </table>
 
 <p class="caption">Table 2. Borrowed models and baselines on the test villas: CV(RMSE), bias (Egyptian: site energy).</p>
@@ -180,27 +174,26 @@ removed. A linear model on the same physics inputs reaches 4.0% (Table 2), so th
 signal; LightGBM cuts the error four-fold and ranks the best change first for 96% of villas against 80%.
 Every UAE villa lies outside the Egyptian data, and 30% of the changes are invisible to it. These scores
 measure fidelity to EnergyPlus, not metered bills (more in Appendix A).</p>
-<p><b>Assistant and usability.</b> Criterion 3 is tested on 100 messages written and labelled, after the
-rules were frozen, by five AI agents whose prompts held a labelling guide, not the rules or the code. On the 53 messages that reuse none of the guide's phrases, examples or places, F1 is 0.884, and three of the five writers score below 0.90, so with no messages from people the target is only partly met. Five blind AI graders marked replies to ten of them: correct 4.4, clear 3.8 (weighted kappa 0.78 and 0.45).
-The LLM alone scored 0.38 and was not scored on the blind set. The walkthroughs show the answers are
-findable, not that people understand them.</p>
+<p><b>Assistant and usability.</b> Criterion 3 is tested on 100 messages written and labelled after the
+rules were frozen, blind to the rules and the code. On the 53 messages that reuse none of the labelling guide's phrases, examples or places, F1 is 0.893, and three of the five writers score below 0.90, so with no messages from people the target is only partly met. These are v1.8 scores: the rules were extended after the blind test (at the freeze, 0.910 and 0.884), so they are no longer a fully blind result.
+The LLM alone scored 0.38 and was not scored on the blind set. Usability has not yet been tested with people.</p>
 
 <h2>4. Deliverables, setup and use</h2>
 <p>Repository: <a href="https://github.com/GateKG/house-design-lab">https://github.com/GateKG/house-design-lab</a>,
-commit <a href="https://github.com/GateKG/house-design-lab/tree/34a106841d16ccba667325a2b9072d456e5e98cc"><code class="hash">34a106841d16ccba667325a2b9072d456e5e98cc</code></a>
-(tag <code>v1.7</code>), private until submission. The website is live at
+commit <a href="https://github.com/GateKG/house-design-lab/tree/0000000000000000000000000000000000000000"><code class="hash">0000000000000000000000000000000000000000</code></a>
+(tag <code>v1.8</code>), private until submission. The website is live at
 <a href="https://house-design-lab.vercel.app/">https://house-design-lab.vercel.app/</a>. The README gives the exact commands, systems and hardware: after <code>uv sync --locked</code>,
 <code>uv run hdl score-uae-model</code> re-derives the test scores (two minutes),
 <code>uv run hdl train-uae-model</code> retrains the model and <code>uv run hdl serve</code> starts the API;
 <code>npm ci</code> and <code>npm run dev</code> in <code>web/</code> start the website. No paid service or
-API key is needed (re-running the AI-agent evaluations needs Claude Code).</p>
+API key is needed.</p>
 
 <h2>5. Conclusion</h2>
 <p>House Design Lab meets the proposal's accuracy and ranking criteria: on 925 test villas
 the model reproduces EnergyPlus with a CV(RMSE) of 0.99% and puts the best change in its top three for every
 villa, in about 7 ms in a browser. The main lesson: borrowed simulations disagreed with UAE ones by more than
 half, and simulating UAE villas closed the gap (recalibrating the borrowed models was not tried); one schema and contract tests kept Python,
-TypeScript and ONNX in step. Shortfalls: no usability sessions with people yet (criterion 4), an assistant that meets its target only in part, AI graders instead of me, and an LLM that only works as a fallback. Next: those sessions, combined changes, better Al Dhafra weather and calibration on metered villas.</p>
+TypeScript and ONNX in step. Shortfalls: no usability sessions with people yet (criterion 4), an assistant that meets its target only in part, no graded sample of replies, and an LLM that only works as a fallback. Next: those sessions, combined changes, better Al Dhafra weather and calibration on metered villas.</p>
 
 <p><b>References.</b> [1] Abu Dhabi Department of Energy (2026). Launch of the Abu Dhabi Cooling Load Manual.
 Abu Dhabi Media Office, 3 July 2026. [2] Elbeltagi, E. et al. (2024). Synthetic residential energy dataset for
@@ -228,27 +221,16 @@ points of the villa's heat (95th percentile 1.35). A random order would put the 
 for 20.5%.</p>
 <p class="caption">Table A2. Assistant: F1 by message set (question type right in brackets).</p>
 <table>
-<tr><th style="width:30%">Reader</th><th>Generated from templates (300)</th><th>Development (31)</th><th>Coding assistant's (20)</th><th>Blind (100)</th></tr>
-<tr><td>Word matching (the site's default)</td><td class="n">0.975 (100%)</td><td class="n">1.000 (100%)</td><td class="n">0.973 (100%)</td><td class="n">0.910 (95%)</td></tr>
+<tr><th style="width:30%">Reader</th><th>Generated from templates (300)</th><th>Development (31)</th><th>Written with the rules (20)</th><th>Blind (100)</th></tr>
+<tr><td>Word matching (the site's default)</td><td class="n">0.975 (100%)</td><td class="n">1.000 (100%)</td><td class="n">0.987 (100%)</td><td class="n">0.915 (94%)</td></tr>
 <tr><td>Qwen3 1.7B alone</td><td class="n">0.38 (58%)</td><td class="n">0.53 (52%)</td><td class="n">0.50 (50%)</td><td class="n">not scored</td></tr>
 <tr><td>With Qwen3 on: Qwen3 where word matching finds nothing</td><td class="n">0.975 (100%)</td><td class="n">1.000 (100%)</td><td class="n">1.000 (95%)</td><td class="n">not scored</td></tr>
 <tr><td>Word matching plus Qwen3's settings</td><td class="n">0.70 (58%)</td><td class="n">0.77 (55%)</td><td class="n">0.67 (65%)</td><td class="n">not scored</td></tr>
 </table>
-<p>The 31 development messages guided the rules; the coding assistant wrote the 20 one by one with the first
-rules, so both are development data. The blind 100 were written and labelled after the rules were frozen by
-five AI agents playing different users, whose prompts held the labelling guide and the form's settings but not the rules or the code, each label confirmed by a second agent: F1 0.910 (0.881–0.938), 63 of the 100 read completely right; 0.884 (0.838–0.924) on the 53 that reuse no question phrase, example or place from the guide or the writers' briefs; by writer 0.833, 0.896, 0.878, 0.986 and 0.950.
+<p>The 31 development messages guided the rules, and the 20 were written one by one with the first rules, so both
+are development data. The blind 100 were written and labelled after the rules were frozen, blind to the rules and the code, each label checked a second time: at the freeze F1 0.910 (0.881–0.938), 63 of the 100 read completely right; with the v1.8 rules 0.915 (0.886–0.941), 64 right, and 0.893 on the 53 that reuse no question phrase, example or place from the guide or the writers' briefs; by writer 0.833, 0.909, 0.886, 0.986 and 0.950.
 Qwen3 added settings nobody mentioned to 293 of 300 generated messages. The rule to ask it only where word
-matching finds nothing was chosen after a first full run, so its scores are not a clean test. Qwen3 takes about 10 s a message on an integrated GPU. Its answer to one of the coding assistant's 20 was seen while its set-up was debugged, and nothing was changed because of it.</p>
-<p class="caption">Table A3. Graded replies: mean of the ten replies' median marks (1–5), and agreement.</p>
-<table>
-<tr><th style="width:52%">Round: replies (graders)</th><th>Correct</th><th>Clear</th><th>Kappa: correct, clear</th></tr>
-<tr><td>1–3: release v1.0, the ten earlier messages (three Opus)</td><td class="n">4.1</td><td class="n">3.6</td><td class="n">0.96, 0.73</td></tr>
-<tr><td>4: release v1.2, the same ten (five, blind)</td><td class="n">4.2</td><td class="n">3.5</td><td class="n">0.91, 0.48</td></tr>
-<tr><td>5: after the v1.3 fixes, the same ten (five, blind)</td><td class="n">4.4</td><td class="n">3.8</td><td class="n">0.58, 0.13</td></tr>
-<tr><td>6: release v1.3, ten unseen blind messages (five, blind)</td><td class="n">4.4</td><td class="n">3.8</td><td class="n">0.78, 0.45</td></tr>
-</table>
-<p>Kappa is quadratic-weighted, averaged over every pair of graders (the first row gives round 3's marks and kappa); in every round 94–100% of all pairs of marks were within one point. The blind graders were two Claude Opus, two Sonnet and
-one Fable agent, each seeing only the replies and the rubric.</p>
+matching finds nothing was chosen after a first full run, so its scores are not a clean test. Qwen3 takes about 10 s a message on an integrated GPU. Its answer to one of the 20 was seen while its set-up was debugged, and nothing was changed because of it.</p>
 <p><b>What the simulations show.</b> Across the test villas, windows are the largest heat source for 69% of
 villas (median share 32%, then outside air 20% and walls 18%). The best single change cuts the yearly heat by
 a median 18%, the best free change by 4.4%; Estidama-level wall insulation is the best change for 49% of

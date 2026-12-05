@@ -384,3 +384,87 @@ test("air leaks are described as how often the air inside is replaced", () => {
     "replaces all the air inside about every 2 hours (0.5 air changes an hour)",
   );
 });
+
+describe("everyday questions about a topic are answered for the villa as it is", () => {
+  test.each([
+    ["What would be the best type of windows to use?", ["glass_type"]],
+    ["Which glass is best for my villa?", ["glass_type"]],
+    ["Do I need double glazing?", ["glass_type"]],
+    ["What's the best insulation for the walls?", ["walls"]],
+    ["Which roof insulation is best?", ["roof"]],
+    ["What shading should I put on the windows?", ["shading"]],
+    ["What colour should I paint the walls?", ["wall_colour"]],
+    ["How do I stop air leaks?", ["air_tightness"]],
+    ["Which direction should my villa face?", ["front_faces"]],
+    ["What if I insulate the roof?", ["roof"]],
+  ])("%s", (text, about) => {
+    const intent = parseRules(text);
+    expect(intent.about).toEqual(about);
+    expect(intent.set).toEqual({}); // a question changes nothing on the form
+  });
+
+  test("a statement before the question is still what the villa has", () => {
+    const intent = parseRules("We have single glazing. Which glass is best?");
+    expect(intent.set).toEqual({ glass_type: "single_clear" });
+    expect(intent.about).toEqual(["glass_type"]);
+  });
+
+  test("a what-if that names a value still sets it", () => {
+    expect(parseRules("What if the front faced north?").set).toEqual({ front_faces: "N" });
+    expect(parseRules("Let's say the roof were white").set).toEqual({ roof_colour: "light" });
+    expect(parseRules("What happens if we rotate the main front to face north?").set).toEqual({ front_faces: "N" });
+  });
+
+  test("a question about one topic compares its best options", async () => {
+    const a = await analyse(fake, defaults());
+    const lines = reply({
+      before: a,
+      after: a,
+      changed: [],
+      rejected: [],
+      question: "best_paid",
+      about: ["glass_type"],
+      bill: (h) => h / 10,
+    });
+    const glass = a.options.filter((o) => o.saving > 0 && o.design.glass_type !== a.design.glass_type);
+    expect(lines.filter((l) => glass.some((o) => l.startsWith(o.change.label))).length).toBe(Math.min(3, glass.length));
+  });
+});
+
+test.each([
+  ["How big should my AC be?", { ac: true }],
+  ["What size AC do I need?", { ac: true }],
+  ["Hi", { chat: "greeting" }],
+  ["Thanks!", { chat: "thanks" }],
+  ["How does this work?", { chat: "help" }],
+  ["What is a U-value?", { chat: "u_value" }],
+  ["Can I install solar panels?", { chat: "outside" }],
+  ["What temperature should I set my AC to?", { chat: "setpoint" }],
+  ["Which room is the hottest?", { chat: "rooms" }],
+])("%s gets its own answer", (text, expected) => {
+  expect(parseRules(text)).toMatchObject(expected);
+});
+
+test("the AC size is answered from the model's peak, and a greeting with a fixed line", async () => {
+  const a = { ...(await analyse(fake, defaults())), peakKw: 47 };
+  const ac = reply({
+    before: a,
+    after: a,
+    changed: [],
+    rejected: [],
+    question: "summary",
+    ac: true,
+    bill: (h) => h / 10,
+  });
+  expect(ac[0]).toContain("13.5 tons");
+  const hi = reply({
+    before: a,
+    after: a,
+    changed: [],
+    rejected: [],
+    question: "summary",
+    chat: "greeting",
+    bill: (h) => h / 10,
+  });
+  expect(hi).toHaveLength(1);
+});

@@ -4,8 +4,26 @@
 import { type Design, label, optionValues, schema } from "../domain/design";
 import { UTILITY } from "../domain/money";
 import { ELEMENTS, type Analysis, type Element, type Option } from "../domain/rank";
-import { ORIENTATION_LABEL, aed, kwh, pct } from "../ui/format";
-import type { Question, Rejected } from "./intent";
+import { ORIENTATION_LABEL, acTons, aed, kwh, pct } from "../ui/format";
+import type { Chat, Question, Rejected } from "./intent";
+
+/** The fixed answers to messages the heat model cannot answer. */
+export const CHAT: Record<Chat, string> = {
+  greeting:
+    "Hello! Tell me about your villa (where it is, its size and floors, the glass and the insulation) or ask what to change, for example “Which glass is best for my villa?”",
+  thanks: "You’re welcome. Ask me anything else about your villa’s heat or what to change.",
+  help: "I read your words into the form’s settings and answer from the heat model: where the heat comes in, what a change would save, the best free change or upgrade, and the AC size. Try “Which glass is best for my villa?” or “What can I change for free?”",
+  u_value:
+    "A U-value is how much heat passes through one square metre of wall, roof or glass for each degree between outside and inside: the lower it is, the less heat gets through. The form’s insulation and glass choices set them.",
+  setpoint:
+    "Every estimate assumes the air conditioner holds 22 °C, a typical UAE household’s setting; the tool does not change it yet. A warmer setting means less heat to remove.",
+  outside:
+    "That is outside what this tool covers: it estimates the heat a villa takes in and what single design changes save. Ask about glass, insulation, shading, colours, air leaks, the plan shape or which way the villa faces.",
+  rooms:
+    "The tool works out the heat of the whole villa, not room by room. Ask “Where does most of the heat come in?” to see which parts let it in.",
+  price:
+    "The tool does not price upgrades: it gives each change’s saving in heat and dirhams a year, to weigh against a quote. Ask, for example, “How much would low-e glass save?”",
+};
 
 // where heat comes in, as a reply names it (the page's labels are short headings)
 const SOURCE: Record<Element, string> = {
@@ -79,6 +97,8 @@ interface ReplyInput {
   rejected: Rejected[];
   question: Question;
   about?: string[]; // settings an advice question asks about: their upgrades are priced, not applied
+  ac?: boolean; // the message asks the AC's size
+  chat?: Chat; // a message the heat model cannot answer
   bill: (heatKwh: number) => number; // yearly bill in AED for a yearly heat of the villa as it is now
 }
 
@@ -117,6 +137,8 @@ const TOPIC: Record<string, string> = {
   wall_colour: "lighter walls",
   roof_colour: "a light (cool) roof",
   air_tightness: "sealing air leaks",
+  front_faces: "turning the villa",
+  shape: "a different plan shape",
 };
 const RANK = [
   "best",
@@ -137,10 +159,19 @@ export function reply({
   rejected,
   question,
   about = [],
+  ac = false,
+  chat,
   bill,
 }: ReplyInput): string[] {
   const lines: string[] = [];
   const design: Design = after.design;
+  if (chat && !changed.length && !kept.length && !rejected.length) return [CHAT[chat]];
+  // the AC's size, from the model's design-day peak
+  const acLine =
+    after.peakKw === undefined
+      ? undefined
+      : `It needs an air conditioner of about ${acTons(after.peakKw)} tons (${Math.round(after.peakKw)} kW of cooling at the hottest hour).`;
+  if (ac && acLine) lines.push(acLine);
   if (changed.length)
     lines.push(`Updated: ${changed.map((f) => `${fieldTitle(f)} → ${valueText(f, design[f])}`).join("; ")}.`);
   if (kept.length)
@@ -184,9 +215,11 @@ export function reply({
   if (about.length) {
     // an advice question: price the upgrades it names against the villa as it is, without changing it
     const topic = [...new Set(about.map((f) => TOPIC[f] ?? fieldTitle(f).toLowerCase()))].join(" and ");
-    // the best option for each setting asked about ("insulation": the walls and the roof), best first
+    // the best options for the settings asked about ("insulation": the walls and the roof), best first; for one
+    // setting ("which glass?") its best three, so the options can be compared
+    const perField = new Set(about.map((f) => TOPIC[f] ?? f)).size === 1 ? 3 : 1;
     const asked = [
-      ...new Set(about.map((f) => helpful.find((o) => o.design[f] !== design[f])).filter((o) => o !== undefined)),
+      ...new Set(about.flatMap((f) => helpful.filter((o) => o.design[f] !== design[f]).slice(0, perField))),
     ].sort((a, b) => helpful.indexOf(a) - helpful.indexOf(b));
     if (!asked.length) {
       lines.push(
@@ -194,7 +227,7 @@ export function reply({
       );
     } else {
       lines.push(`What ${topic} would do for ${subject} (the form is not changed):`);
-      for (const o of asked.slice(0, 2)) {
+      for (const o of asked.slice(0, perField === 3 ? 3 : 4)) {
         const rank = helpful.indexOf(o);
         const place = rank < RANK.length ? ` It is the ${RANK[rank]} of all the changes for this villa.` : "";
         lines.push(`${optionLine(o, design, bill, total, true)}${place}`);
@@ -255,6 +288,7 @@ export function reply({
       if (changed.length) lines.push(`The largest share of its heat comes from the ${share(gains[0])}.`);
       else if (!rejected.length) {
         lines.push(`${cap(subject)} takes in ${ownNumbers}; the largest share comes from the ${share(gains[0])}.`);
+        if (acLine && !ac) lines.push(acLine);
         if (!kept.length) {
           lines.push(
             "Tell me about the villa (for example: “a two-floor L-shaped villa in Dubai, 600 m², front facing south, single glazing”) or ask what to change.",

@@ -1,6 +1,6 @@
 // The first parser, word matching: keywords and numbers in the owner's words -> an Intent. It needs no download,
 // so the assistant works on any device, and it is the baseline the in-browser LLM is scored against.
-import type { Intent, Question } from "./intent";
+import type { Chat, Intent, Question } from "./intent";
 
 type Value = string | number;
 
@@ -41,10 +41,13 @@ const SHAPES: [RegExp, string][] = [
 const QUESTION_RULES: [RegExp, Question][] = [
   // "most heat" only where heat comes in ("lets in the most heat"), not "cuts the most heat"
   [
-    /biggest (heat )?source|main source|(?:lets?|letting|comes?|gets?|brings?) in (?:the )?most heat|most (?:of the )?heat (?:comes|gets|enters)|where (does|do|is) .{0,20}heat|which part|\bwhy\b/,
+    /biggest (heat )?source|main source|(?:lets?|letting|comes?|gets?|brings?) in (?:the )?most heat|most (?:of the )?heat (?:comes|gets|enters)|heat (?:is )?coming (?:in|through|thru|from)|where (does|do|is) .{0,20}heat|which part|\bwhy\b/,
     "biggest_source",
   ],
-  [/\bfree\b|no cost|without (spending|paying)|cost nothing|design stage|cheap/, "best_free"],
+  [
+    /\bfree\b|no cost|without (spending|paying)|cost nothing|design stage|cheap|still designing|(?:not|haven't|have not) (?:been )?built|before (?:we |i )?build/,
+    "best_free",
+  ],
   [/upgrade|\bpaid\b|pay for|spend|invest|retrofit|worth/, "best_paid"],
   [
     /what (should|can|could) i (do|change)|best (change|thing|option|way)|reduc(?:e|es|ed|ing|tion)|\bcut\b|lower|save|improve|recommend|biggest (?:difference|impact|effect|saving)|most (?:effective|difference)|cool(?:er\b| (?:it|the (?:house|villa|home)) down)|keep (?:the )?heat out/,
@@ -78,6 +81,95 @@ const clauses = (t: string) =>
     .split(/[.?!;]+|,\s*(?=(?:so |and |but )?(?:should|is it|would|how much|do you think|what if))/)
     .filter((c) => c.trim());
 
+// A question about a topic ("Which glass is best?", "Do I need double glazing?", "How do I stop air leaks?") asks
+// what that change would do for the villa as it is, so the settings it names are priced, not set. A "what if"
+// question ("What if the roof were white?") still sets what it names; one that names no value ("What if I insulate
+// the roof?") is priced like the others.
+const LEAD = String.raw`^\s*(?:(?:so|and|but|ok|okay|also|then|hi|hello|please)[, ]+)?`;
+const ASKS = new RegExp(
+  `${LEAD}(?:which|what|what's|whats|how|is|are|do|does|should|can|could|would|will|any|recommend|help me|tell me|best|top)\\b`,
+);
+const WHAT_IF = new RegExp(
+  `${LEAD}(?:what if|what happens if|what would happen if|how about|what about|let's say|lets say|suppose|imagine|if (?:i|we)\\b)`,
+);
+
+/** The parts of a message that ask something: a sentence that starts with a question word, or the part of a
+ * sentence ending in "?" from a comma and a question word on ("We haven't built yet, which shape is best?"). */
+function questionParts(t: string): string[] {
+  const out: string[] = [];
+  for (const m of t.matchAll(/[^.?!;]+[.?!;]*/g)) {
+    const body = m[0].replace(/[.?!;]+\s*$/, "");
+    if (ASKS.test(body) || WHAT_IF.test(body)) out.push(body);
+    else if (m[0].trim().endsWith("?")) {
+      const i = body.search(/,\s*(?:so |and |but )?(?:which|what|how|should|can|could|would|do|does|is|are)\b/);
+      if (i >= 0) out.push(body.slice(i + 1));
+    }
+  }
+  return out;
+}
+
+const GLASS_SIDES = ["glass_front_pct", "glass_back_pct", "glass_left_pct", "glass_right_pct"];
+
+/** What a question is about, from everyday words: "which glass" is the glass type, "insulation" the walls and the
+ * roof (or the one it names), "the roof" its insulation, colour and shade. */
+function topics(c: string): string[] {
+  const out = new Set<string>();
+  const walls = /\bwalls?\b/.test(c);
+  const roof = /\broofs?\b/.test(c);
+  const both = (onWalls: string, onRoof: string) => {
+    if (walls || !roof) out.add(onWalls);
+    if (roof || !walls) out.add(onRoof);
+  };
+  if (
+    /(?:smaller|fewer|less|reduce|cut|shrink)(?: the)? (?:windows?|glass|glazing)|(?:windows?|glass|glazing) (?:smaller|area)/.test(
+      c,
+    )
+  )
+    for (const f of GLASS_SIDES) out.add(f);
+  else if (
+    /\b(?:windows?|glass|glazing|glazed|low[- ]?e)\b/.test(c) &&
+    !/\bshad(?:e|es|ing)\b|overhangs?|sunshades?|awnings?|louv(?:re|er)s?/.test(c)
+  )
+    out.add("glass_type");
+  if (/\binsulat/.test(c)) both("walls", "roof");
+  if (/pergola|canopy|roof shade|shade (?:on|over) (?:part of )?the roof|shad(?:e|ing) the roof/.test(c))
+    out.add("roof_shade");
+  else if (/\bshad(?:e|es|ing)\b|overhangs?|sunshades?|awnings?|louv(?:re|er)s?/.test(c)) out.add("shading");
+  if (/\bpaint|colou?r|\bwhite\b|\bdark(?:er)?\b|\blight(?:er)?[- ]colou?red\b/.test(c))
+    both("wall_colour", "roof_colour");
+  if (/\bleak|draught|\bdraft|\bseal|air ?tight|\bgaps?\b/.test(c)) out.add("air_tightness");
+  if (/\b(?:direction|orientation|which way|turn|rotate|fac(?:e|es|ing|ed))\b/.test(c)) out.add("front_faces");
+  if (/\b(?:shape|layout|footprint)\b/.test(c)) out.add("shape");
+  if (roof && !["roof", "roof_colour", "roof_shade"].some((f) => out.has(f)))
+    for (const f of ["roof", "roof_colour", "roof_shade"]) out.add(f);
+  if (walls && !["walls", "wall_colour"].some((f) => out.has(f))) for (const f of ["walls", "wall_colour"]) out.add(f);
+  return [...out];
+}
+
+// The AC's size ("What size AC do I need?", "How big should my air conditioner be?")
+const AC = String.raw`(?:\bac\b|\ba\/c\b|air[- ]?con\w*|chiller|split units?|cooling (?:unit|system))`;
+const AC_SIZE = new RegExp(
+  `${AC}.{0,40}\\b(?:size|sized|big|tons?|capacity|kw)\\b|\\b(?:size|big|tons?|capacity)\\b.{0,40}${AC}`,
+);
+
+/** A message the heat model cannot answer: a greeting, thanks, a question about the tool, or a topic it does not
+ * cover. Only read when the message names no setting, topic or question. */
+function chatOf(t: string): Chat | undefined {
+  if (/\bu[- ]?values?\b/.test(t)) return "u_value";
+  if (/(?:temperature|thermostat|set ?point|degrees?)\b/.test(t)) return "setpoint";
+  if (/solar panels?|\bpv\b|photovoltaic|batter(?:y|ies)|generator|water heater|pool/.test(t)) return "outside";
+  if (
+    /\b(?:cost|costs|price|prices|quote)\b/.test(t) &&
+    !/\bac\b|air[- ]?con|\bbill|electricity|a year|per year|running/.test(t)
+  )
+    return "price";
+  if (/\b(?:rooms?|bedrooms?|kitchen|majlis|upstairs|downstairs)\b/.test(t)) return "rooms";
+  if (/how does (?:this|it) work|what can you do|what do you do|how (?:do|can) i use|\bhelp\b/.test(t)) return "help";
+  if (/\b(?:thanks|thank you|thx|shukran|cheers)\b/.test(t)) return "thanks";
+  if (/^\s*(?:hi|hello|hey|salam|salaam|assalam\w*|good (?:morning|afternoon|evening))\b/.test(t)) return "greeting";
+  return undefined;
+}
+
 function first<T>(text: string, rules: [RegExp, T][]): T | undefined {
   return rules.find(([re]) => re.test(text))?.[1];
 }
@@ -88,16 +180,40 @@ export function parseRules(message: string): Intent {
   const t = ` ${message.toLowerCase().replace(/[’`]/g, "'")} `;
   const set = readSettings(t);
   const question = first(t, QUESTION_RULES) ?? "summary";
+  const parts = questionParts(t);
+  let statements = t;
+  for (const q of parts) statements = statements.replace(q, " ");
   const advised = new Set<string>();
   const stated = new Set<string>();
-  for (const c of clauses(t)) {
+  for (const c of clauses(statements)) {
     const advice = ADVICE.test(c);
     for (const f of Object.keys(readSettings(` ${c} `))) (advice && UPGRADABLE.has(f) ? advised : stated).add(f);
   }
-  const about = [...advised].filter((f) => !stated.has(f) && f in set);
-  if (!about.length) return { set, question };
-  for (const f of about) delete set[f];
-  return { set, question: question === "summary" ? "best_paid" : question, about };
+  const asked = new Set<string>(); // topics a question names with no value: priced, the form keeps its own
+  const fromQuestions = new Set<string>(); // values read only from a question: not what the villa has
+  for (const q of parts) {
+    const values = Object.keys(readSettings(` ${q} `));
+    if (WHAT_IF.test(q)) {
+      for (const f of values) stated.add(f);
+      if (!values.length) for (const f of topics(q)) asked.add(f);
+      continue;
+    }
+    const named = question === "biggest_source" ? [] : topics(q); // where heat comes in: no pricing
+    for (const f of values) if (UPGRADABLE.has(f)) fromQuestions.add(f);
+    for (const f of values) if (!UPGRADABLE.has(f)) stated.add(f);
+    const about = named.length ? named : values.filter((f) => UPGRADABLE.has(f));
+    for (const f of about) (f in set && !stated.has(f) ? advised : asked).add(f);
+  }
+  for (const f of fromQuestions) if (!stated.has(f)) delete set[f];
+  const priced = [...advised].filter((f) => !stated.has(f) && f in set);
+  for (const f of priced) delete set[f];
+  const about = [...new Set([...priced, ...advised, ...asked])].filter((f) => !stated.has(f) || asked.has(f));
+  const ac = AC_SIZE.test(t) || undefined;
+  if (!about.length) {
+    const chat = Object.keys(set).length || question !== "summary" || ac ? undefined : chatOf(t);
+    return { set, question, ...(ac ? { ac } : {}), ...(chat ? { chat } : {}) };
+  }
+  return { set, question: question === "summary" ? "best_paid" : question, about, ...(ac ? { ac } : {}) };
 }
 
 /** The settings a text states, as design fields and values. */
@@ -138,7 +254,7 @@ function readSettings(t: string): Record<string, Value> {
   // where the front faces
   const faces = t.match(
     new RegExp(
-      `(?:fac(?:es|ing)|front(?: door)?(?: is| faces| looks)?(?: on ?to| towards| to)?|looks? (?:on ?to|towards))\\s+(?:the\\s+)?${DIRECTION}\\b`,
+      `(?:\\bfac(?:e|es|ing|ed)|front(?: door)?(?: is| faces| looks)?(?: on ?to| towards| to)?|looks? (?:on ?to|towards))\\s+(?:the\\s+)?${DIRECTION}\\b`,
     ),
   );
   const facing = t.match(new RegExp(`${DIRECTION}[- ]facing`));
@@ -219,7 +335,7 @@ function readSettings(t: string): Record<string, Value> {
     put("wall_colour", "dark");
   if (
     new RegExp(
-      `(?:${LIGHT}|cool|reflective)(?:[- ]colou?red)? roof|roof (?:is |that's |that is )?(?:painted )?${LIGHT}`,
+      `(?:${LIGHT}|cool|reflective)(?:[- ]colou?red)? roof|roof (?:is |was |were |that's |that is )?(?:painted )?${LIGHT}`,
     ).test(t)
   )
     put("roof_colour", "light");

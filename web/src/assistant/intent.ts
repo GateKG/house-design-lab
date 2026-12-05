@@ -15,7 +15,12 @@ export interface Intent {
   // upgrades against the villa as it is, and they are not set. Only word matching gives it; the LLM's output
   // schema (intentSchema) has no such field.
   about?: string[];
+  ac?: boolean; // the message asks the AC's size
+  chat?: Chat; // a message the heat model cannot answer (word matching only)
 }
+
+/** Messages answered with a fixed line: a greeting, thanks, how the tool works, or a topic it does not cover. */
+export type Chat = "greeting" | "thanks" | "help" | "u_value" | "setpoint" | "outside" | "price" | "rooms";
 
 /** JSON schema of an Intent; the LLM's output is constrained to it while it is generated. */
 export function intentSchema(): object {
