@@ -79,7 +79,7 @@ def test_an_older_villa_gets_every_relevant_change():
     assert "walls_estidama" in ids
     assert "turn_90" in ids
     assert "shape_box" not in ids  # it is already a compact box
-    assert len(ids) == 22
+    assert len(ids) == 20
 
 
 def test_each_change_alters_only_what_it_says():

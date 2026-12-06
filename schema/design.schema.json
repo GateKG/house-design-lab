@@ -114,12 +114,12 @@
     },
     "wall_colour": {
       "title": "Wall colour",
-      "type": "string", "enum": ["dark", "light"], "default": "dark",
+      "type": "string", "enum": ["dark", "light"], "default": "light",
       "x-values": {"dark": {"solar_absorptance": 0.6}, "light": {"solar_absorptance": 0.3}}
     },
     "roof_colour": {
       "title": "Roof colour",
-      "type": "string", "enum": ["dark", "light"], "default": "dark",
+      "type": "string", "enum": ["dark", "light"], "default": "light",
       "x-values": {"dark": {"solar_absorptance": 0.7}, "light": {"solar_absorptance": 0.3}}
     },
     "shading": {

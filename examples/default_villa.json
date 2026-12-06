@@ -14,8 +14,8 @@
   "glass_type": "single_clear",
   "walls": "none",
   "roof": "none",
-  "wall_colour": "dark",
-  "roof_colour": "dark",
+  "wall_colour": "light",
+  "roof_colour": "light",
   "shading": "none",
   "roof_shade": "none",
   "air_tightness": "leaky"

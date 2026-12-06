@@ -197,7 +197,7 @@ describe("every number in a reply is one the app computed", () => {
     // "Your villa now takes in about 117,000 kWh of heat a year ... That is 32,000 kWh less heat (22%) than
     // before this update ... Changes that would cut the heat most: Insulate the walls to Estidama level ..."
     async function lowEGlass() {
-      const design = { ...defaults(), front_faces: "W" }; // a fixed villa, whatever the form starts with
+      const design = { ...defaults(), front_faces: "W", wall_colour: "dark", roof_colour: "dark" }; // a fixed villa, whatever the form starts with
       const applied = applyIntent(design, parseRules("we have low-e glass"), everywhere);
       const before = await analyse(fake, design);
       const after = await analyse(fake, applied.design);
@@ -375,7 +375,7 @@ test("free changes are said to be for the drawings, with the best upgrade for a 
 });
 
 test("a turn says where the front ends up, and a glass cut what it leaves", async () => {
-  const a = await analyse(fake, { ...defaults(), front_faces: "W" });
+  const a = await analyse(fake, { ...defaults(), front_faces: "W", wall_colour: "dark", roof_colour: "dark" });
   const names = a.options.map((o) => optionName(o, a.design));
   expect(names).toContain("Turn the house a quarter turn clockwise (front faces north)");
   expect(names).toContain("Smaller windows on the back (from 20% to 10% of that wall)");

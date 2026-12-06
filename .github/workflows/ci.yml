@@ -70,5 +70,5 @@ jobs:
           docker run -d --name api -p 8000:8000 house-design-lab-api
           for i in $(seq 1 60); do curl -sf http://localhost:8000/health && break; sleep 1; done
           curl -sf -X POST http://localhost:8000/rank -H "Content-Type: application/json" -d @examples/default_villa.json \
-            | python3 -c "import json,sys; b=json.load(sys.stdin); assert len(b['options']) == 22, b; print('total heat', round(b['heat_kwh']['total']))"
+            | python3 -c "import json,sys; b=json.load(sys.stdin); assert len(b['options']) == 20, b; print('total heat', round(b['heat_kwh']['total']))"
           docker rm -f api

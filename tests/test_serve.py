@@ -107,7 +107,7 @@ def test_a_region_without_weather_data_is_refused(client, monkeypatch):
 def test_ranking_scores_every_change_biggest_first(client):
     body = client.post("/rank", json={"design": defaults()}).json()
     savings = [o["saving_kwh"] for o in body["options"]]
-    assert len(savings) == 22 and savings == sorted(savings, reverse=True)
+    assert len(savings) == 20 and savings == sorted(savings, reverse=True)
     assert body["heat_kwh"]["total"] == pytest.approx(sum(v for k, v in body["heat_kwh"].items() if k != "total"))
 
 

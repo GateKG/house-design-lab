@@ -1,7 +1,7 @@
 // Smoke test of the built site in a real browser (CI runs it after npm run build). Vite's preview server serves dist/
 // on a free port, headless Chrome opens it over the DevTools protocol (as scripts/measure-browser-speed.mjs does) and,
 // once the page has loaded the real ONNX model, the page must show the default villa's yearly heat, the six heat
-// elements and its 22 ranked changes. Usage: npm run build, then npm run smoke:site
+// elements and its 20 ranked changes. Usage: npm run build, then npm run smoke:site
 import { spawn } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { createServer } from "node:net";
@@ -13,7 +13,7 @@ import { preview } from "vite";
 const web = fileURLToPath(new URL("..", import.meta.url));
 const dist = join(web, "dist");
 const ELEMENTS = 6; // windows, walls, roof, ground, outside air, people and appliances
-const CHANGES = 22; // the default villa's single changes (the API's smoke test in .github/workflows/ci.yml expects 22)
+const CHANGES = 20; // the default villa's single changes (the API's smoke test in .github/workflows/ci.yml expects 20)
 const MODEL_WAIT_S = 60;
 const BROWSERS = [
   "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
