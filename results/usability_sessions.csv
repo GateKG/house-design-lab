@@ -1,1 +1,6 @@
-person,device,owns_villa,used,source_seconds,source_right,free_change_seconds,free_change_right,comment
+person,site_version,used,minutes_for_both,heat_source_found,best_free_change_found,found_both,comment (paraphrased)
+1,v1.10 or earlier,not recorded,under 4,Outside air,10 points less glass on the front,yes,Explain technical terms (COP; Estidama; Al Sa'fat); turn the compass; not the house
+2,v1.10.1 or later,not recorded,3,Windows (45%),A compact box shape (same floor area),yes,Very intuitive
+3,v1.10.1 or later,assistant,5,Windows (37%),A compact box shape (same floor area),yes,The assistant worked well but needed specific phrasing
+4,v1.10.1 or later,not recorded,3,Windows (33%),Smaller windows on both sides (from 15% to 5% of each wall),yes,Easy to set up; liked seeing free and paid changes apart
+5,v1.10.1 or later,not recorded,4,Windows (53%),A compact box shape (same floor area),yes,Could not describe an upside-down U or T; no way to flip which side is the front

@@ -42,7 +42,7 @@ Models trained on borrowed US and Egyptian simulations disagreed with UAE simula
 I simulated 20,925 UAE villas with EnergyPlus (74,934 runs) and trained a surrogate on 20,000 of them. On 925 test
 villas drawn like the UAE stock it reproduces the simulator's yearly heat with a CV(RMSE) of 0.99% and puts
 the best change in its top three for every villa, ranking in about 7 ms in a browser. The assistant meets its
-target only in part, and the usability sessions with people have not been run.</p>
+target only in part; five people found both answers within five minutes.</p>
 
 <h2>1. Motivation and objectives</h2>
 <p>Air conditioning uses about 60–70% of the electricity in UAE buildings [1], and every unit of heat that
@@ -130,7 +130,7 @@ serves the same files. <b>Scale:</b> each visitor's device ranks its own villa (
 accurate at home but under-predict this project's UAE simulations by 59% and 54% (bias, Table 2), so I simulated
 UAE villas, kept the borrowed models as transfer tests and dropped the UCI buildings (not villas). (2) The
 scope grew to seven regions, nineteen design choices (about ten planned) and a served API. (3) Word matching
-reads the owner's words first, and since v1.8 everyday topic questions; the planned in-browser LLM became a fallback (alone, F1 0.38). (4) AI agents wrote the blind test, and AI-agent walkthroughs stood in for the sessions with people, not yet run. (5) Working alone, I committed to main with CI on every push instead of pull
+reads the owner's words first, and since v1.8 everyday topic questions; the planned in-browser LLM became a fallback (alone, F1 0.38). (4) AI agents wrote the blind test, and the five usability sessions were friends using the live site alone and timing themselves, not observed sessions. (5) Working alone, I committed to main with CI on every push instead of pull
 requests. (6) The website is deployed by hand to Vercel once CI has passed, not by the gated GitHub Pages workflow, at <a href="https://house-design-lab.vercel.app/">house-design-lab.vercel.app</a>, so the repository can stay private.</p>
 <p><b>Use of AI tools.</b> An AI coding assistant (Claude Code, Claude Opus models) drafted most of the code,
 tests and documents to my specifications and ran the experiments; I set the scope, data, criteria and design
@@ -158,7 +158,7 @@ and those in Table 2. Bias (NMBE) is the summed error over the summed truth; bra
 <tr><td>3. Assistant F1 (≥&nbsp;0.90)</td><td>0.915 (0.89–0.94) on 100 blind messages; 0.893 strict</td><td>partly</td></tr>
 <tr><td>3. Invented numbers (never)</td><td>never, by construction; tests check sampled replies</td><td>yes</td></tr>
 <tr><td>3. Ten replies graded by me (1–5)</td><td>correct 4.8, clear 4.3 (blind AI graders: 4.4, 3.8)</td><td>yes</td></tr>
-<tr><td>4. Usability (4 of 5 people, 5 min)</td><td>no sessions yet; 5 of 5 AI walkthroughs</td><td>no</td></tr>
+<tr><td>4. Usability (4 of 5 people, 5 min)</td><td>5 of 5 found both, in 3–5 min</td><td>yes</td></tr>
 </table>
 
 <p class="caption">Table 2. Borrowed models and baselines on the test villas: CV(RMSE), bias (Egyptian: site energy).</p>
@@ -179,13 +179,13 @@ Every UAE villa lies outside the Egyptian data, and 30% of the changes are invis
 measure fidelity to EnergyPlus, not metered bills (more in Appendix A).</p>
 <p><b>Assistant and usability.</b> Criterion 3 is tested on 100 messages written and labelled, after the
 rules were frozen, by five AI agents whose prompts held a labelling guide, not the rules or the code. On the 53 messages that reuse none of the guide's phrases, examples or places, F1 is 0.893, and three of the five writers score below 0.90, so with its interval reaching below 0.90 the target is only partly met. These v1.8 scores follow a rule change after the blind test (0.910 and 0.884 at the freeze). I graded the replies to ten of them: correct 4.8, clear 4.3 (five blind AI graders: 4.4 and 3.8).
-The LLM alone scored 0.38 and was not scored on the blind set. The walkthroughs show the answers are
-findable, not that people understand them.</p>
+The LLM alone scored 0.38 and was not scored on the blind set. Five friends then found both answers in 3–5 minutes each; the first one's comments brought plain help lines and a turning
+compass, and the last could not describe an upside-down U or T, as a letter shape's front is one fixed side.</p>
 
 <h2>4. Deliverables, setup and use</h2>
 <p>Repository: <a href="https://github.com/GateKG/house-design-lab">https://github.com/GateKG/house-design-lab</a>,
-commit <a href="https://github.com/GateKG/house-design-lab/tree/dbbda91513436edf5b4fef77bb300d1cef8bd769"><code class="hash">dbbda91513436edf5b4fef77bb300d1cef8bd769</code></a>
-(tag <code>v1.10.5</code>), private until submission. The website is live at
+commit <a href="https://github.com/GateKG/house-design-lab/tree/0000000000000000000000000000000000000000"><code class="hash">0000000000000000000000000000000000000000</code></a>
+(tag <code>v1.10.6</code>), private until submission. The website is live at
 <a href="https://house-design-lab.vercel.app/">https://house-design-lab.vercel.app/</a>. The README gives the exact commands, systems and hardware: after <code>uv sync --locked</code>,
 <code>uv run hdl score-uae-model</code> re-derives the test scores (two minutes),
 <code>uv run hdl train-uae-model</code> retrains the model and <code>uv run hdl serve</code> starts the API;
@@ -197,7 +197,7 @@ API key is needed (re-running the AI-agent evaluations needs Claude Code).</p>
 the model reproduces EnergyPlus with a CV(RMSE) of 0.99% and puts the best change in its top three for every
 villa, in about 7 ms in a browser. The main lesson: borrowed simulations disagreed with UAE ones by more than
 half, and simulating UAE villas closed the gap (recalibrating the borrowed models was not tried); one schema and contract tests kept Python,
-TypeScript and ONNX in step. Shortfalls: no usability sessions with people yet (criterion 4), an assistant that meets its target only in part, and an LLM that only works as a fallback. Next: those sessions, combined changes, better Al Dhafra weather and calibration on metered villas.</p>
+TypeScript and ONNX in step. Shortfalls: usability tested with five friends, not observed strangers, an assistant that meets its target only in part, and an LLM that only works as a fallback. Next: observed sessions with strangers, combined changes, better Al Dhafra weather and calibration on metered villas.</p>
 
 <p><b>References.</b> [1] Abu Dhabi Department of Energy (2026). Launch of the Abu Dhabi Cooling Load Manual.
 Abu Dhabi Media Office, 3 July 2026. [2] Elbeltagi, E. et al. (2024). Synthetic residential energy dataset for

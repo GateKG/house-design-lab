@@ -5,11 +5,40 @@ biggest heat source and its best free change within five minutes.** It also prom
 assistant's replies graded by hand (part of criterion 3). This page says what was run and how. I graded ten
 replies myself on 6 Dec 2026 (correct 4.8, clear 4.3; `results/assistant_grading_by_me.json`); before that, blind
 panels of AI graders (Claude Opus, Sonnet and Fable models) had graded them, and AI-agent walkthroughs stood in for the sessions (prompts and settings in [`agent_evaluations/`](agent_evaluations/));
-both are changes from the proposal. Criterion 4 is therefore not met yet.
+both are changes from the proposal. On 6 Dec 2026 five friends of mine then used the live site on their own:
+all five found both answers within five minutes, so criterion 4 is met (below).
 
-## AI-agent findability checks (run)
+## Sessions with people (run)
 
-Sessions with people have not been run. In their place, five AI-agent first-time walkthroughs were run on
+Five friends of mine, none of them building-energy people, opened the live site on their own devices,
+described a villa and sent me back the biggest heat source, the best free change, how long it took and one
+comment. This differs from the protocol further down: I did not watch, they timed themselves, and they gave one
+time for both answers. Each answer was copied from the site's own cards ("Where the heat comes in" and the top
+of "Free at the design stage"), so each is right for the villa they entered.
+
+| Person | Site | Heat source | Best free change | Minutes for both | Found both |
+|---|---|---|---|---:|---|
+| 1 | v1.10 or earlier | Outside air | 10 points less glass on the front | under 4 | yes |
+| 2 | v1.10.1 or later | Windows (45%) | A compact box shape | 3 | yes |
+| 3 | v1.10.1 or later | Windows (37%) | A compact box shape | 5 | yes |
+| 4 | v1.10.1 or later | Windows (33%) | Smaller windows on both sides | 3 | yes |
+| 5 | v1.10.1 or later | Windows (53%) | A compact box shape | 4 | yes |
+
+All five found both within five minutes (person 3 at five exactly). Full records:
+`results/usability_sessions.csv`.
+
+What they said (paraphrased), and what was done:
+
+- Person 1: explain the technical terms (COP, Estidama, Al Sa'fat); turn the compass, not the house. Done in
+  v1.10.1–v1.10.2: plain help lines and change names, and a needle that shows north on a front-up villa.
+- Person 2: very intuitive.
+- Person 3: the assistant worked well but needed specific phrasing (the word-matching limit of criterion 3).
+- Person 4: easy to set up; liked seeing free and paid changes apart.
+- Person 5: could not describe an upside-down U or T, as a letter shape's front is one fixed side. Not fixed.
+
+## AI-agent findability checks (run before the sessions)
+
+Before the sessions with people, five AI-agent first-time walkthroughs were run on
 the local site (`npm run dev`), one at a time:
 
 - Each "visitor" was a separate language-model agent with no knowledge of the site or its code, given a
@@ -44,7 +73,7 @@ What the visitors reported, and what was done:
 - One saw the page scroll sideways at the browser pane's first width. It was not reproduced: at 375,
   470, 560, 700, 760, 820 and 1,000 px the page is never wider than the window.
 
-## Sessions with people (protocol, not yet run)
+## Sessions with people (the protocol as planned)
 
 Five people who might plan or own a villa, without building-energy training. About 15 minutes each:
 
@@ -58,8 +87,8 @@ Five people who might plan or own a villa, without building-energy training. Abo
 > most heat, and the best change that costs nothing at the design stage. Think aloud as you go. There are
 > no wrong answers; I am testing the website, not you."
 
-Record one row per person in `results/usability_sessions.csv` (`person`, `device`, `owns_villa`, `used`,
-`source_seconds`, `source_right`, `free_change_seconds`, `free_change_right`, `comment`). A session
+The plan was one row per person with seconds for each answer; the sessions as run fill the columns
+they could (above). A session
 succeeds when both answers are right and each took under five minutes; the criterion is met with four or
 more successes out of five.
 

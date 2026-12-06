@@ -644,7 +644,7 @@ wheels = [
 
 [[package]]
 name = "house-design-lab"
-version = "1.10.5"
+version = "1.10.6"
 source = { editable = "." }
 dependencies = [
     { name = "fastapi" },

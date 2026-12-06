@@ -34,7 +34,7 @@ bias (NMBE) is the summed error over the summed truth; brackets give 95% bootstr
 | 3. Assistant fills the form from descriptions (F1) | ≥ 0.90 | **0.915** (0.886–0.941) on 100 blind messages; **0.893** on the 53 that reuse none of the guide's phrases, examples or places (b) | partly |
 | 3. No number in a reply differs from the model's | never | holds by construction; tests check every number of sampled replies (c) | yes |
 | 3. A sample of the assistant's replies graded | graded by me | correct **4.8**, clear **4.3** out of 5 on ten unseen replies, graded by me (d) | yes |
-| 4. Biggest heat source and best free change found within 5 minutes | 4 of 5 people | **not run yet**; 5 of 5 AI-agent walkthroughs found both within 2.5 minutes (e) | – |
+| 4. Biggest heat source and best free change found within 5 minutes | 4 of 5 people | **5 of 5** friends found both, in 3 to 5 minutes, timing themselves at home (e) | yes |
 
 (a) Courtyard 1.04%, H 1.42% (15 villas, 0.72–1.99%), T 0.92%, Z 1.34%. Scored with all of each villa's changes (the
 compact-box rebuild included), the best change is in the top three for every shape and first for 87–94%.
@@ -56,7 +56,7 @@ from Hugging Face runs at about 40 KB/s on this connection.
 (`results/assistant_grading_by_me.json`). Blind panels of AI graders (Claude Opus, Sonnet and Fable) had marked the v1.3
 replies to the same ten 4.4 and 3.8, and the ten earlier messages 4.4 and 3.8 after the v1.3 fixes, 4.2 and 3.5 before (`results/assistant_grading.json`, `docs/usability.md`).
 
-(e) `results/usability_walkthroughs.csv`; the protocol for the sessions with people is in `docs/usability.md`.
+(e) `results/usability_sessions.csv`: five friends of mine used the live site on their own and sent their answers, times and a comment; the first one's comments led to plain help lines and a compass that turns. Not observed sessions as planned, so the times are their own. Before them, 5 of 5 AI-agent walkthroughs found both within 2.5 minutes (`results/usability_walkthroughs.csv`; both in `docs/usability.md`).
 
 Also on the test villas: the largest heat source is named correctly for 97.8% of villas; among
 the free changes alone the best one is ranked first for 86.7% and in the top three for
@@ -102,7 +102,7 @@ the bill with the old region's tariff (fixed, with a test).
 The limit of this: the same model family wrote the code and the tests and also acted as the reviewers, the graders of the
 sampled replies, the writers of the blind test messages and the first-time visitors of the walkthroughs (the prompts of the last three are in
 [`docs/agent_evaluations/`](docs/agent_evaluations/)), so those reviews are not independent of the author.
-The checks that rest on no model's judgement are the deterministic ones above. What still needs people: the five usability sessions. After the reviews, I decided what to change.
+The checks that rest on no model's judgement are the deterministic ones above. The five usability sessions were run with people (friends of mine, timing themselves). After the reviews, I decided what to change.
 
 ## How it works
 
