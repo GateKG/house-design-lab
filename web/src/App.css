@@ -725,12 +725,10 @@ table.eval tbody th {
 }
 
 .landing-points li {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 12px 14px;
   display: grid;
   gap: 2px;
+  padding-left: 14px;
+  border-left: 3px solid var(--accent);
 }
 
 .landing-points span {
