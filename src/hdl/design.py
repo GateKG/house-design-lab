@@ -125,9 +125,9 @@ def variants(design: Design) -> list[tuple[dict, Design]]:
     return out
 
 
-# ---- the owner's names for a T, U or H --------------------------------------------------------------------------
-# The simulator's front is the plan's west side. For a T, U or H the owner's front is the plan's north side (the T's
-# long bar, the U's open side, the top of the H; `front: "N"` in the schema's x-geometry): the same simulated villa,
+# ---- the owner's names for an L, T, U, H or Z ------------------------------------------------------------------
+# The simulator's front is the plan's west side. For an L, T, U, H or Z the owner's front is the plan's north side,
+# the top of the letter (`front: "N"` in the schema's x-geometry): the same simulated villa,
 # turned a quarter turn, with its four glass sides named from the owner's front. The schema's ranges are the
 # simulator's, so the API checks and prices a design in the simulator's names. The website does the same (toSim in
 # web/src/domain/design.ts). The simulator, the training data and the test set use the simulator's names throughout.

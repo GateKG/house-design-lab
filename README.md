@@ -127,7 +127,7 @@ the plan geometry in its `x-geometry` block), the website form, the API's reques
 assistant's output shape. The website recomputes the plan geometry and model inputs in TypeScript, and
 tests check that it matches Python to 1e-9, that its ONNX predictions match Python's golden cases, and
 that it ranks every change exactly as the API does. The simulator's front is the plan's west side; for a
-T, U or H the owner's front is the north side (the T's long bar, the U's open side, the top of the H), so the
+L, T, U, H or Z the owner's front is the north side (the shape's top as drawn on its button, so each reads as its letter), so the
 website and the API turn the plan a quarter turn and rename the four glass sides before pricing it (decision 11).
 
 ## Project structure

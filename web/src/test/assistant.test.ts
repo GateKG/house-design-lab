@@ -37,7 +37,7 @@ const fake: Predictor = {
 describe("labelled owner messages", () => {
   test("every labelled setting is a real setting with an allowed value", () => {
     for (const c of [...sets.dev, ...sets.heldout, ...(sets.blind ?? [])]) {
-      // set the way the app sets them: each value in turn, the rest pulled into range (the front of a T, U or H
+      // set the way the app sets them: each value in turn, the rest pulled into range (the front of an L, T, U, H or Z
       // was simulated with at most 35% glass, so "big windows on the front" of an H is held at 35%)
       for (const k of Object.keys(c.set)) expect(schema.properties[k], k).toBeDefined();
       const d = Object.entries(c.set).reduce((acc, [k, v]) => setField(acc, k, v as string | number), defaults());

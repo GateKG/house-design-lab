@@ -130,7 +130,7 @@ def test_a_t_u_or_h_is_named_from_its_north_side():
     )
     assert dz.sim_to_owner(sim) == owner
     assert dz.owner_to_sim(dz.defaults()) == dz.defaults()  # a box keeps the simulator's names
-    assert {s for s in dz.schema()["properties"]["shape"]["enum"] if dz.front_is_north(s)} == {"t", "u", "h"}
+    assert {s for s in dz.schema()["properties"]["shape"]["enum"] if dz.front_is_north(s)} == {"l", "t", "u", "h", "z"}
 
 
 def test_each_side_of_a_u_takes_the_range_its_simulated_side_had():

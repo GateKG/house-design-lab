@@ -84,8 +84,8 @@ export function DesignForm({ design, onChange }: Props) {
             ))}
           </div>
           <p className="note">
-            Each shape is drawn as it stands with its front facing north (up); the orange triangle marks the front. A
-            U's front is its open side, a T's its long bar, an H's its top.
+            Each shape is drawn with its front at the top, marked by the orange triangle, so each letter stands upright.
+            In the drawing of your villa the compass needle shows where north is.
           </p>
         </fieldset>
       );

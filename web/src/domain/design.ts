@@ -53,7 +53,7 @@ export function defaults(): Design {
   return Object.fromEntries(Object.entries(schema.properties).map(([k, p]) => [k, p.default]));
 }
 
-// The simulator's front is the plan's west side. For a T, U or H the owner's front is the plan's north side
+// The simulator's front is the plan's west side. For an L, T, U, H or Z the owner's front is the plan's north side
 // (the T's long bar, the U's open side, the top of the H): the same simulated villa, turned a quarter turn
 // with its four glass sides named from the owner's front. The schema's ranges are the simulator's, so a
 // design is checked, drawn and priced in the simulator's names (a port of hdl.design.owner_to_sim).
@@ -67,7 +67,7 @@ const SIM_FIELD: Record<string, string> = {
 /** True if the owner's front of this shape is the plan's north side rather than the simulator's west side. */
 export const frontIsNorth = (shape: string | number) => schema["x-geometry"].shapes[String(shape)]?.front === "N";
 
-/** The simulator's name for one of the owner's settings (only the glass sides differ, for a T, U or H). */
+/** The simulator's name for one of the owner's settings (only the glass sides differ, for an L, T, U, H or Z). */
 export const simField = (d: Design, field: string) => (frontIsNorth(d.shape) ? (SIM_FIELD[field] ?? field) : field);
 
 /** The design in the simulator's names: the plan turned so its west side is the front. */

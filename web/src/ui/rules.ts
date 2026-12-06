@@ -17,7 +17,7 @@ export interface Bounds {
   fixed?: string | number;
 }
 
-// A glass side of a T, U or H takes the range of the simulator's side it stands for (see toSim).
+// A glass side of an L, T, U, H or Z takes the range of the simulator's side it stands for (see toSim).
 export function bounds(d: Design, field: string): Bounds {
   const sim = simField(d, field);
   const p = schema.properties[sim];

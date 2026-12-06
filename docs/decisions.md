@@ -187,26 +187,26 @@ hosted anywhere.
 
 The proposal described issues, feature branches and pull requests merged when CI passes. Working alone,
 I committed straight to `main` and relied on CI running on every push (lint, types, tests on Linux and
-Windows, the website, the API container) and on tagged releases (`v1.0` to `v1.10.1`).
+Windows, the website, the API container) and on tagged releases (`v1.0` to `v1.10.2`).
 
 **Alternatives:** pull requests reviewed by nobody else (the same checks, more ceremony).
 
 **Cost:** no review record in pull requests; a failing push is fixed by the next commit, not blocked.
 
-## 11. The front of a T, U or H is its north side
+## 11. The front of a letter-shaped plan (L, T, U, H, Z) is its north side
 
 The simulator puts every villa's front on the plan's west side, so a U's front was the outer wall of one
-arm and, with its front to the north, the U opened to the east. Owners read a U by its open side, a T by its
-long bar and an H by its top, so I made that side the front of those three shapes. It is the same simulated
+arm and, with its front to the north, the U opened to the east. Owners read the letter shapes (L, T, U, H, Z) upright, a U by its open side, a T by its long bar, so I
+made the top of each letter its front. It is the same simulated
 villa, renamed: the website and the API turn the plan a quarter turn and give the four glass sides the
 simulator's names before pricing it (front to its left side, back to its right, left to its back, right to
-its front). Each side keeps the glass range its simulated wall had, so the front of a T, U or H takes 10 to
+its front). Each side keeps the glass range its simulated wall had, so the front of an L, T, U, H or Z takes 10 to
 35% glass, not 50%. The shape picker draws every shape with its front facing north.
 
 **Alternatives:** keep the arm wall as the front and only label it (true, but a U facing north looked
-sideways to everyone who tried it); re-simulate the three shapes with the front on the north side (days of
+sideways to everyone who tried it); re-simulate the five shapes with the front on the north side (days of
 runs and a retrained model).
 
-**Cost:** the front of a T, U or H allows less glass than the other shapes', and the training data, the
+**Cost:** the front of an L, T, U, H or Z allows less glass than the other shapes', and the training data, the
 test set and the simulator keep the old names, so code that reads them must not rename them again.
 

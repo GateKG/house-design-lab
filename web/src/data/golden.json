@@ -1184,11 +1184,7 @@
     "upper_floor_pct": 60,
     "roof_room": "yes",
     "shape": "z",
-    "front_faces": "N",
-    "glass_front_pct": 15.0,
-    "glass_back_pct": 30.0,
-    "glass_left_pct": 35.0,
-    "glass_right_pct": 10.0,
+    "front_faces": "E",
     "glass_type": "double_clear",
     "walls": "safat",
     "roof": "estidama",
@@ -1196,7 +1192,11 @@
     "roof_colour": "dark",
     "shading": "small",
     "roof_shade": "none",
-    "air_tightness": "tight"
+    "air_tightness": "tight",
+    "glass_front_pct": 35.0,
+    "glass_back_pct": 10.0,
+    "glass_left_pct": 30.0,
+    "glass_right_pct": 15.0
    },
    "variants": [
     {
@@ -1208,11 +1208,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "E",
       "glass_type": "lowe_solar",
       "walls": "safat",
       "roof": "estidama",
@@ -1220,7 +1216,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -1232,11 +1232,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "E",
       "glass_type": "safat_silver",
       "walls": "safat",
       "roof": "estidama",
@@ -1244,7 +1240,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -1256,11 +1256,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "E",
       "glass_type": "estidama_double",
       "walls": "safat",
       "roof": "estidama",
@@ -1268,11 +1264,15 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 15.0
      }
     },
     {
-     "id": "back_glass_less",
+     "id": "front_glass_less",
      "design": {
       "location": "dubai",
       "floor_area_m2": 370.0,
@@ -1280,11 +1280,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "E",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "estidama",
@@ -1292,7 +1288,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 25.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -1304,11 +1304,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "E",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "estidama",
@@ -1316,7 +1312,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -1328,11 +1328,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "E",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "estidama",
@@ -1340,7 +1336,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "half",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -1352,11 +1352,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "E",
       "glass_type": "double_clear",
       "walls": "estidama",
       "roof": "estidama",
@@ -1364,7 +1360,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -1376,11 +1376,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "E",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "estidama",
@@ -1388,7 +1384,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -1400,11 +1400,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "E",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "estidama",
@@ -1412,7 +1408,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -1424,11 +1424,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "E",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "estidama",
@@ -1436,7 +1432,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -1448,11 +1448,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "E",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "S",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "estidama",
@@ -1460,7 +1456,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -1472,11 +1472,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "S",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "W",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "estidama",
@@ -1484,7 +1480,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -1496,11 +1496,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "W",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "N",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "estidama",
@@ -1508,7 +1504,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -1520,11 +1520,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "box",
-      "front_faces": "N",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "E",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "estidama",
@@ -1532,7 +1528,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 15.0
      }
     }
    ],
@@ -5180,11 +5180,7 @@
     "upper_floor_pct": 100,
     "roof_room": "none",
     "shape": "z",
-    "front_faces": "N",
-    "glass_front_pct": 40.0,
-    "glass_back_pct": 20.0,
-    "glass_left_pct": 5.0,
-    "glass_right_pct": 20.0,
+    "front_faces": "E",
     "glass_type": "safat_silver",
     "walls": "none",
     "roof": "none",
@@ -5192,7 +5188,11 @@
     "roof_colour": "light",
     "shading": "none",
     "roof_shade": "none",
-    "air_tightness": "leaky"
+    "air_tightness": "leaky",
+    "glass_front_pct": 5.0,
+    "glass_back_pct": 20.0,
+    "glass_left_pct": 20.0,
+    "glass_right_pct": 40.0
    },
    "variants": [
     {
@@ -5204,11 +5204,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "E",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "none",
@@ -5216,31 +5212,11 @@
       "roof_colour": "light",
       "shading": "none",
       "roof_shade": "none",
-      "air_tightness": "leaky"
-     }
-    },
-    {
-     "id": "front_glass_less",
-     "design": {
-      "location": "al_ain",
-      "floor_area_m2": 400.0,
-      "floors": 1,
-      "upper_floor_pct": 100,
-      "roof_room": "none",
-      "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 30.0,
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
       "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 20.0,
-      "glass_type": "safat_silver",
-      "walls": "none",
-      "roof": "none",
-      "wall_colour": "dark",
-      "roof_colour": "light",
-      "shading": "none",
-      "roof_shade": "none",
-      "air_tightness": "leaky"
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     },
     {
@@ -5252,11 +5228,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 10.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "E",
       "glass_type": "safat_silver",
       "walls": "none",
       "roof": "none",
@@ -5264,7 +5236,35 @@
       "roof_colour": "light",
       "shading": "none",
       "roof_shade": "none",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
+     }
+    },
+    {
+     "id": "side_glass_less",
+     "design": {
+      "location": "al_ain",
+      "floor_area_m2": 400.0,
+      "floors": 1,
+      "upper_floor_pct": 100,
+      "roof_room": "none",
+      "shape": "z",
+      "front_faces": "E",
+      "glass_type": "safat_silver",
+      "walls": "none",
+      "roof": "none",
+      "wall_colour": "dark",
+      "roof_colour": "light",
+      "shading": "none",
+      "roof_shade": "none",
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 10.0,
+      "glass_right_pct": 30.0
      }
     },
     {
@@ -5276,11 +5276,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "E",
       "glass_type": "safat_silver",
       "walls": "none",
       "roof": "none",
@@ -5288,7 +5284,11 @@
       "roof_colour": "light",
       "shading": "none",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     },
     {
@@ -5300,11 +5300,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "E",
       "glass_type": "safat_silver",
       "walls": "none",
       "roof": "none",
@@ -5312,7 +5308,11 @@
       "roof_colour": "light",
       "shading": "none",
       "roof_shade": "half",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     },
     {
@@ -5324,11 +5324,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "E",
       "glass_type": "safat_silver",
       "walls": "estidama",
       "roof": "none",
@@ -5336,7 +5332,11 @@
       "roof_colour": "light",
       "shading": "none",
       "roof_shade": "none",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     },
     {
@@ -5348,11 +5348,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "E",
       "glass_type": "safat_silver",
       "walls": "safat",
       "roof": "none",
@@ -5360,7 +5356,11 @@
       "roof_colour": "light",
       "shading": "none",
       "roof_shade": "none",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     },
     {
@@ -5372,11 +5372,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "E",
       "glass_type": "safat_silver",
       "walls": "none",
       "roof": "estidama",
@@ -5384,7 +5380,11 @@
       "roof_colour": "light",
       "shading": "none",
       "roof_shade": "none",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     },
     {
@@ -5396,11 +5396,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "E",
       "glass_type": "safat_silver",
       "walls": "none",
       "roof": "safat",
@@ -5408,7 +5404,11 @@
       "roof_colour": "light",
       "shading": "none",
       "roof_shade": "none",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     },
     {
@@ -5420,11 +5420,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "E",
       "glass_type": "safat_silver",
       "walls": "none",
       "roof": "none",
@@ -5432,7 +5428,11 @@
       "roof_colour": "light",
       "shading": "none",
       "roof_shade": "none",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     },
     {
@@ -5444,11 +5444,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "E",
       "glass_type": "safat_silver",
       "walls": "none",
       "roof": "none",
@@ -5456,7 +5452,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     },
     {
@@ -5468,11 +5468,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "E",
       "glass_type": "safat_silver",
       "walls": "none",
       "roof": "none",
@@ -5480,7 +5476,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     },
     {
@@ -5492,11 +5492,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "E",
       "glass_type": "safat_silver",
       "walls": "none",
       "roof": "none",
@@ -5504,7 +5500,11 @@
       "roof_colour": "light",
       "shading": "none",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     },
     {
@@ -5516,11 +5516,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "E",
       "glass_type": "safat_silver",
       "walls": "none",
       "roof": "none",
@@ -5528,7 +5524,11 @@
       "roof_colour": "light",
       "shading": "none",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     },
     {
@@ -5540,11 +5540,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "E",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "S",
       "glass_type": "safat_silver",
       "walls": "none",
       "roof": "none",
@@ -5552,7 +5548,11 @@
       "roof_colour": "light",
       "shading": "none",
       "roof_shade": "none",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     },
     {
@@ -5564,11 +5564,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "S",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "W",
       "glass_type": "safat_silver",
       "walls": "none",
       "roof": "none",
@@ -5576,7 +5572,11 @@
       "roof_colour": "light",
       "shading": "none",
       "roof_shade": "none",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     },
     {
@@ -5588,35 +5588,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "W",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 20.0,
-      "glass_type": "safat_silver",
-      "walls": "none",
-      "roof": "none",
-      "wall_colour": "dark",
-      "roof_colour": "light",
-      "shading": "none",
-      "roof_shade": "none",
-      "air_tightness": "leaky"
-     }
-    },
-    {
-     "id": "shape_box",
-     "design": {
-      "location": "al_ain",
-      "floor_area_m2": 400.0,
-      "floors": 1,
-      "upper_floor_pct": 100,
-      "roof_room": "none",
-      "shape": "box",
       "front_faces": "N",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 20.0,
       "glass_type": "safat_silver",
       "walls": "none",
       "roof": "none",
@@ -5624,7 +5596,11 @@
       "roof_colour": "light",
       "shading": "none",
       "roof_shade": "none",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     }
    ],
@@ -8216,11 +8192,7 @@
     "upper_floor_pct": 60,
     "roof_room": "none",
     "shape": "l",
-    "front_faces": "N",
-    "glass_front_pct": 20.0,
-    "glass_back_pct": 15.0,
-    "glass_left_pct": 10.0,
-    "glass_right_pct": 35.0,
+    "front_faces": "E",
     "glass_type": "single_tinted",
     "walls": "none",
     "roof": "none",
@@ -8228,7 +8200,11 @@
     "roof_colour": "light",
     "shading": "deep",
     "roof_shade": "none",
-    "air_tightness": "tight"
+    "air_tightness": "tight",
+    "glass_front_pct": 10.0,
+    "glass_back_pct": 35.0,
+    "glass_left_pct": 15.0,
+    "glass_right_pct": 20.0
    },
    "variants": [
     {
@@ -8240,11 +8216,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 10.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "E",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "none",
@@ -8252,7 +8224,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 10.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -8264,11 +8240,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 10.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "E",
       "glass_type": "safat_silver",
       "walls": "none",
       "roof": "none",
@@ -8276,7 +8248,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 10.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -8288,11 +8264,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 10.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "E",
       "glass_type": "estidama_double",
       "walls": "none",
       "roof": "none",
@@ -8300,31 +8272,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "tight"
-     }
-    },
-    {
-     "id": "front_glass_less",
-     "design": {
-      "location": "dubai",
-      "floor_area_m2": 850.0,
-      "floors": 3,
-      "upper_floor_pct": 60,
-      "roof_room": "none",
-      "shape": "l",
-      "front_faces": "N",
+      "air_tightness": "tight",
       "glass_front_pct": 10.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 10.0,
-      "glass_right_pct": 35.0,
-      "glass_type": "single_tinted",
-      "walls": "none",
-      "roof": "none",
-      "wall_colour": "light",
-      "roof_colour": "light",
-      "shading": "deep",
-      "roof_shade": "none",
-      "air_tightness": "tight"
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -8336,11 +8288,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 5.0,
-      "glass_left_pct": 10.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "E",
       "glass_type": "single_tinted",
       "walls": "none",
       "roof": "none",
@@ -8348,7 +8296,35 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 10.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 20.0
+     }
+    },
+    {
+     "id": "side_glass_less",
+     "design": {
+      "location": "dubai",
+      "floor_area_m2": 850.0,
+      "floors": 3,
+      "upper_floor_pct": 60,
+      "roof_room": "none",
+      "shape": "l",
+      "front_faces": "E",
+      "glass_type": "single_tinted",
+      "walls": "none",
+      "roof": "none",
+      "wall_colour": "light",
+      "roof_colour": "light",
+      "shading": "deep",
+      "roof_shade": "none",
+      "air_tightness": "tight",
+      "glass_front_pct": 10.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 5.0,
+      "glass_right_pct": 10.0
      }
     },
     {
@@ -8360,11 +8336,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 10.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "E",
       "glass_type": "single_tinted",
       "walls": "none",
       "roof": "none",
@@ -8372,7 +8344,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "full",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 10.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -8384,11 +8360,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 10.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "E",
       "glass_type": "single_tinted",
       "walls": "none",
       "roof": "none",
@@ -8396,7 +8368,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 10.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -8408,11 +8384,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 10.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "E",
       "glass_type": "single_tinted",
       "walls": "estidama",
       "roof": "none",
@@ -8420,7 +8392,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 10.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -8432,11 +8408,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 10.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "E",
       "glass_type": "single_tinted",
       "walls": "safat",
       "roof": "none",
@@ -8444,7 +8416,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 10.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -8456,11 +8432,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 10.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "E",
       "glass_type": "single_tinted",
       "walls": "none",
       "roof": "estidama",
@@ -8468,7 +8440,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 10.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -8480,11 +8456,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 10.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "E",
       "glass_type": "single_tinted",
       "walls": "none",
       "roof": "safat",
@@ -8492,7 +8464,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 10.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -8504,11 +8480,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 10.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "S",
       "glass_type": "single_tinted",
       "walls": "none",
       "roof": "none",
@@ -8516,7 +8488,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 10.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -8528,11 +8504,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "S",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 10.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "W",
       "glass_type": "single_tinted",
       "walls": "none",
       "roof": "none",
@@ -8540,7 +8512,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 10.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -8552,11 +8528,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "W",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 10.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "N",
       "glass_type": "single_tinted",
       "walls": "none",
       "roof": "none",
@@ -8564,7 +8536,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 10.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -8576,11 +8552,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "box",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 10.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "E",
       "glass_type": "single_tinted",
       "walls": "none",
       "roof": "none",
@@ -8588,7 +8560,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 10.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 20.0
      }
     }
    ],
@@ -8684,11 +8660,7 @@
     "upper_floor_pct": 80,
     "roof_room": "none",
     "shape": "z",
-    "front_faces": "SW",
-    "glass_front_pct": 35.0,
-    "glass_back_pct": 25.0,
-    "glass_left_pct": 15.0,
-    "glass_right_pct": 15.0,
+    "front_faces": "NW",
     "glass_type": "lowe_solar",
     "walls": "none",
     "roof": "none",
@@ -8696,33 +8668,13 @@
     "roof_colour": "light",
     "shading": "small",
     "roof_shade": "none",
-    "air_tightness": "typical"
+    "air_tightness": "typical",
+    "glass_front_pct": 15.0,
+    "glass_back_pct": 15.0,
+    "glass_left_pct": 25.0,
+    "glass_right_pct": 35.0
    },
    "variants": [
-    {
-     "id": "front_glass_less",
-     "design": {
-      "location": "dubai",
-      "floor_area_m2": 790.0,
-      "floors": 2,
-      "upper_floor_pct": 80,
-      "roof_room": "none",
-      "shape": "z",
-      "front_faces": "SW",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 15.0,
-      "glass_type": "lowe_solar",
-      "walls": "none",
-      "roof": "none",
-      "wall_colour": "dark",
-      "roof_colour": "light",
-      "shading": "small",
-      "roof_shade": "none",
-      "air_tightness": "typical"
-     }
-    },
     {
      "id": "back_glass_less",
      "design": {
@@ -8732,11 +8684,7 @@
       "upper_floor_pct": 80,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "SW",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "NW",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "none",
@@ -8744,7 +8692,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 5.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -8756,11 +8708,7 @@
       "upper_floor_pct": 80,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "SW",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 5.0,
+      "front_faces": "NW",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "none",
@@ -8768,7 +8716,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -8780,11 +8732,7 @@
       "upper_floor_pct": 80,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "SW",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "NW",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "none",
@@ -8792,7 +8740,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -8804,11 +8756,7 @@
       "upper_floor_pct": 80,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "SW",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "NW",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "none",
@@ -8816,7 +8764,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -8828,11 +8780,7 @@
       "upper_floor_pct": 80,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "SW",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "NW",
       "glass_type": "lowe_solar",
       "walls": "estidama",
       "roof": "none",
@@ -8840,7 +8788,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -8852,11 +8804,7 @@
       "upper_floor_pct": 80,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "SW",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "NW",
       "glass_type": "lowe_solar",
       "walls": "safat",
       "roof": "none",
@@ -8864,7 +8812,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -8876,11 +8828,7 @@
       "upper_floor_pct": 80,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "SW",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "NW",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "estidama",
@@ -8888,7 +8836,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -8900,11 +8852,7 @@
       "upper_floor_pct": 80,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "SW",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "NW",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "safat",
@@ -8912,7 +8860,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -8924,11 +8876,7 @@
       "upper_floor_pct": 80,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "SW",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "NW",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "none",
@@ -8936,7 +8884,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -8948,11 +8900,7 @@
       "upper_floor_pct": 80,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "SW",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "NW",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "none",
@@ -8960,7 +8908,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -8972,11 +8924,7 @@
       "upper_floor_pct": 80,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "SW",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "NW",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "none",
@@ -8984,7 +8932,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -8996,11 +8948,7 @@
       "upper_floor_pct": 80,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "NW",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "NE",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "none",
@@ -9008,7 +8956,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -9020,11 +8972,7 @@
       "upper_floor_pct": 80,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "NE",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "SE",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "none",
@@ -9032,7 +8980,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -9044,11 +8996,7 @@
       "upper_floor_pct": 80,
       "roof_room": "none",
       "shape": "z",
-      "front_faces": "SE",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "SW",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "none",
@@ -9056,7 +9004,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -9068,11 +9020,7 @@
       "upper_floor_pct": 80,
       "roof_room": "none",
       "shape": "box",
-      "front_faces": "SW",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "NW",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "none",
@@ -9080,7 +9028,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     }
    ],
@@ -9524,11 +9476,7 @@
     "upper_floor_pct": 100,
     "roof_room": "yes",
     "shape": "l",
-    "front_faces": "E",
-    "glass_front_pct": 40.0,
-    "glass_back_pct": 20.0,
-    "glass_left_pct": 5.0,
-    "glass_right_pct": 30.0,
+    "front_faces": "S",
     "glass_type": "safat_silver",
     "walls": "safat",
     "roof": "none",
@@ -9536,7 +9484,11 @@
     "roof_colour": "light",
     "shading": "small",
     "roof_shade": "full",
-    "air_tightness": "leaky"
+    "air_tightness": "leaky",
+    "glass_front_pct": 5.0,
+    "glass_back_pct": 30.0,
+    "glass_left_pct": 20.0,
+    "glass_right_pct": 40.0
    },
    "variants": [
     {
@@ -9548,11 +9500,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "S",
       "glass_type": "lowe_solar",
       "walls": "safat",
       "roof": "none",
@@ -9560,31 +9508,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
-     }
-    },
-    {
-     "id": "front_glass_less",
-     "design": {
-      "location": "dubai",
-      "floor_area_m2": 390.0,
-      "floors": 3,
-      "upper_floor_pct": 100,
-      "roof_room": "yes",
-      "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 30.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 30.0,
-      "glass_type": "safat_silver",
-      "walls": "safat",
-      "roof": "none",
-      "wall_colour": "light",
-      "roof_colour": "light",
-      "shading": "small",
-      "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     },
     {
@@ -9596,11 +9524,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 10.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "S",
       "glass_type": "safat_silver",
       "walls": "safat",
       "roof": "none",
@@ -9608,7 +9532,35 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
+     }
+    },
+    {
+     "id": "side_glass_less",
+     "design": {
+      "location": "dubai",
+      "floor_area_m2": 390.0,
+      "floors": 3,
+      "upper_floor_pct": 100,
+      "roof_room": "yes",
+      "shape": "l",
+      "front_faces": "S",
+      "glass_type": "safat_silver",
+      "walls": "safat",
+      "roof": "none",
+      "wall_colour": "light",
+      "roof_colour": "light",
+      "shading": "small",
+      "roof_shade": "full",
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 10.0,
+      "glass_right_pct": 30.0
      }
     },
     {
@@ -9620,11 +9572,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "S",
       "glass_type": "safat_silver",
       "walls": "estidama",
       "roof": "none",
@@ -9632,7 +9580,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     },
     {
@@ -9644,11 +9596,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "S",
       "glass_type": "safat_silver",
       "walls": "safat",
       "roof": "estidama",
@@ -9656,7 +9604,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     },
     {
@@ -9668,11 +9620,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "S",
       "glass_type": "safat_silver",
       "walls": "safat",
       "roof": "safat",
@@ -9680,7 +9628,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     },
     {
@@ -9692,11 +9644,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "S",
       "glass_type": "safat_silver",
       "walls": "safat",
       "roof": "none",
@@ -9704,7 +9652,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     },
     {
@@ -9716,11 +9668,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "S",
       "glass_type": "safat_silver",
       "walls": "safat",
       "roof": "none",
@@ -9728,7 +9676,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     },
     {
@@ -9740,11 +9692,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "S",
       "glass_type": "safat_silver",
       "walls": "safat",
       "roof": "none",
@@ -9752,7 +9700,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     },
     {
@@ -9764,11 +9716,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "S",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "W",
       "glass_type": "safat_silver",
       "walls": "safat",
       "roof": "none",
@@ -9776,7 +9724,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     },
     {
@@ -9788,11 +9740,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "W",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "N",
       "glass_type": "safat_silver",
       "walls": "safat",
       "roof": "none",
@@ -9800,7 +9748,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     },
     {
@@ -9812,35 +9764,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 30.0,
-      "glass_type": "safat_silver",
-      "walls": "safat",
-      "roof": "none",
-      "wall_colour": "light",
-      "roof_colour": "light",
-      "shading": "small",
-      "roof_shade": "full",
-      "air_tightness": "leaky"
-     }
-    },
-    {
-     "id": "shape_box",
-     "design": {
-      "location": "dubai",
-      "floor_area_m2": 390.0,
-      "floors": 3,
-      "upper_floor_pct": 100,
-      "roof_room": "yes",
-      "shape": "box",
       "front_faces": "E",
-      "glass_front_pct": 40.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 30.0,
       "glass_type": "safat_silver",
       "walls": "safat",
       "roof": "none",
@@ -9848,7 +9772,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 40.0
      }
     }
    ],
@@ -10316,11 +10244,7 @@
     "upper_floor_pct": 60,
     "roof_room": "none",
     "shape": "l",
-    "front_faces": "N",
-    "glass_front_pct": 20.0,
-    "glass_back_pct": 30.0,
-    "glass_left_pct": 5.0,
-    "glass_right_pct": 25.0,
+    "front_faces": "E",
     "glass_type": "double_clear",
     "walls": "safat",
     "roof": "none",
@@ -10328,7 +10252,11 @@
     "roof_colour": "dark",
     "shading": "deep",
     "roof_shade": "half",
-    "air_tightness": "typical"
+    "air_tightness": "typical",
+    "glass_front_pct": 5.0,
+    "glass_back_pct": 25.0,
+    "glass_left_pct": 30.0,
+    "glass_right_pct": 20.0
    },
    "variants": [
     {
@@ -10340,11 +10268,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "E",
       "glass_type": "lowe_solar",
       "walls": "safat",
       "roof": "none",
@@ -10352,7 +10276,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -10364,11 +10292,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "E",
       "glass_type": "safat_silver",
       "walls": "safat",
       "roof": "none",
@@ -10376,7 +10300,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -10388,11 +10316,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "E",
       "glass_type": "estidama_double",
       "walls": "safat",
       "roof": "none",
@@ -10400,31 +10324,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "typical"
-     }
-    },
-    {
-     "id": "front_glass_less",
-     "design": {
-      "location": "abu_dhabi",
-      "floor_area_m2": 730.0,
-      "floors": 3,
-      "upper_floor_pct": 60,
-      "roof_room": "none",
-      "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 10.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
-      "glass_type": "double_clear",
-      "walls": "safat",
-      "roof": "none",
-      "wall_colour": "light",
-      "roof_colour": "dark",
-      "shading": "deep",
-      "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -10436,11 +10340,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 20.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "E",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "none",
@@ -10448,7 +10348,35 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 20.0
+     }
+    },
+    {
+     "id": "side_glass_less",
+     "design": {
+      "location": "abu_dhabi",
+      "floor_area_m2": 730.0,
+      "floors": 3,
+      "upper_floor_pct": 60,
+      "roof_room": "none",
+      "shape": "l",
+      "front_faces": "E",
+      "glass_type": "double_clear",
+      "walls": "safat",
+      "roof": "none",
+      "wall_colour": "light",
+      "roof_colour": "dark",
+      "shading": "deep",
+      "roof_shade": "half",
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 20.0,
+      "glass_right_pct": 10.0
      }
     },
     {
@@ -10460,11 +10388,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "E",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "none",
@@ -10472,7 +10396,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "full",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -10484,11 +10412,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "E",
       "glass_type": "double_clear",
       "walls": "estidama",
       "roof": "none",
@@ -10496,7 +10420,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -10508,11 +10436,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "E",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "estidama",
@@ -10520,7 +10444,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -10532,11 +10460,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "E",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "safat",
@@ -10544,7 +10468,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -10556,11 +10484,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "E",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "none",
@@ -10568,7 +10492,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -10580,11 +10508,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "E",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "none",
@@ -10592,7 +10516,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -10604,11 +10532,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "S",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "none",
@@ -10616,7 +10540,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -10628,11 +10556,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "S",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "W",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "none",
@@ -10640,7 +10564,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -10652,35 +10580,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "W",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
-      "glass_type": "double_clear",
-      "walls": "safat",
-      "roof": "none",
-      "wall_colour": "light",
-      "roof_colour": "dark",
-      "shading": "deep",
-      "roof_shade": "half",
-      "air_tightness": "typical"
-     }
-    },
-    {
-     "id": "shape_box",
-     "design": {
-      "location": "abu_dhabi",
-      "floor_area_m2": 730.0,
-      "floors": 3,
-      "upper_floor_pct": 60,
-      "roof_room": "none",
-      "shape": "box",
       "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "none",
@@ -10688,7 +10588,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 20.0
      }
     }
    ],
@@ -12188,11 +12092,7 @@
     "upper_floor_pct": 60,
     "roof_room": "yes",
     "shape": "z",
-    "front_faces": "NE",
-    "glass_front_pct": 25.0,
-    "glass_back_pct": 10.0,
-    "glass_left_pct": 35.0,
-    "glass_right_pct": 35.0,
+    "front_faces": "SE",
     "glass_type": "single_tinted",
     "walls": "estidama",
     "roof": "safat",
@@ -12200,7 +12100,11 @@
     "roof_colour": "light",
     "shading": "small",
     "roof_shade": "none",
-    "air_tightness": "typical"
+    "air_tightness": "typical",
+    "glass_front_pct": 35.0,
+    "glass_back_pct": 35.0,
+    "glass_left_pct": 10.0,
+    "glass_right_pct": 25.0
    },
    "variants": [
     {
@@ -12212,11 +12116,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "NE",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 10.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "SE",
       "glass_type": "lowe_solar",
       "walls": "estidama",
       "roof": "safat",
@@ -12224,7 +12124,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 10.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -12236,11 +12140,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "NE",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 10.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "SE",
       "glass_type": "safat_silver",
       "walls": "estidama",
       "roof": "safat",
@@ -12248,7 +12148,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 10.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -12260,11 +12164,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "NE",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 10.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "SE",
       "glass_type": "estidama_double",
       "walls": "estidama",
       "roof": "safat",
@@ -12272,7 +12172,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 10.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -12284,11 +12188,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "NE",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 10.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "SE",
       "glass_type": "single_tinted",
       "walls": "estidama",
       "roof": "safat",
@@ -12296,11 +12196,15 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 25.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 10.0,
+      "glass_right_pct": 25.0
      }
     },
     {
-     "id": "side_glass_less",
+     "id": "back_glass_less",
      "design": {
       "location": "sharjah",
       "floor_area_m2": 260.0,
@@ -12308,11 +12212,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "NE",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 10.0,
-      "glass_left_pct": 25.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "SE",
       "glass_type": "single_tinted",
       "walls": "estidama",
       "roof": "safat",
@@ -12320,7 +12220,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 10.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -12332,11 +12236,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "NE",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 10.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "SE",
       "glass_type": "single_tinted",
       "walls": "estidama",
       "roof": "safat",
@@ -12344,7 +12244,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 10.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -12356,11 +12260,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "NE",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 10.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "SE",
       "glass_type": "single_tinted",
       "walls": "estidama",
       "roof": "safat",
@@ -12368,7 +12268,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 10.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -12380,11 +12284,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "NE",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 10.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "SE",
       "glass_type": "single_tinted",
       "walls": "estidama",
       "roof": "estidama",
@@ -12392,7 +12292,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 10.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -12404,11 +12308,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "NE",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 10.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "SE",
       "glass_type": "single_tinted",
       "walls": "estidama",
       "roof": "safat",
@@ -12416,7 +12316,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 10.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -12428,11 +12332,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "NE",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 10.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "SE",
       "glass_type": "single_tinted",
       "walls": "estidama",
       "roof": "safat",
@@ -12440,7 +12340,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 10.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -12452,11 +12356,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "NE",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 10.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "SE",
       "glass_type": "single_tinted",
       "walls": "estidama",
       "roof": "safat",
@@ -12464,7 +12364,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 10.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -12476,11 +12380,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "SE",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 10.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "SW",
       "glass_type": "single_tinted",
       "walls": "estidama",
       "roof": "safat",
@@ -12488,7 +12388,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 10.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -12500,11 +12404,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "SW",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 10.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "NW",
       "glass_type": "single_tinted",
       "walls": "estidama",
       "roof": "safat",
@@ -12512,7 +12412,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 10.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -12524,11 +12428,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "NW",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 10.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "NE",
       "glass_type": "single_tinted",
       "walls": "estidama",
       "roof": "safat",
@@ -12536,7 +12436,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 10.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -12548,11 +12452,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "box",
-      "front_faces": "NE",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 10.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 35.0,
+      "front_faces": "SE",
       "glass_type": "single_tinted",
       "walls": "estidama",
       "roof": "safat",
@@ -12560,7 +12460,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 35.0,
+      "glass_left_pct": 10.0,
+      "glass_right_pct": 25.0
      }
     }
    ],
@@ -13124,11 +13028,7 @@
     "upper_floor_pct": 60,
     "roof_room": "none",
     "shape": "l",
-    "front_faces": "W",
-    "glass_front_pct": 25.0,
-    "glass_back_pct": 25.0,
-    "glass_left_pct": 30.0,
-    "glass_right_pct": 10.0,
+    "front_faces": "N",
     "glass_type": "double_clear",
     "walls": "safat",
     "roof": "none",
@@ -13136,7 +13036,11 @@
     "roof_colour": "dark",
     "shading": "small",
     "roof_shade": "full",
-    "air_tightness": "leaky"
+    "air_tightness": "leaky",
+    "glass_front_pct": 30.0,
+    "glass_back_pct": 10.0,
+    "glass_left_pct": 25.0,
+    "glass_right_pct": 25.0
    },
    "variants": [
     {
@@ -13148,11 +13052,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "W",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "N",
       "glass_type": "lowe_solar",
       "walls": "safat",
       "roof": "none",
@@ -13160,7 +13060,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -13172,11 +13076,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "W",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "N",
       "glass_type": "safat_silver",
       "walls": "safat",
       "roof": "none",
@@ -13184,7 +13084,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -13196,11 +13100,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "W",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "N",
       "glass_type": "estidama_double",
       "walls": "safat",
       "roof": "none",
@@ -13208,7 +13108,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -13220,11 +13124,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "W",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "N",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "none",
@@ -13232,11 +13132,15 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 25.0
      }
     },
     {
-     "id": "back_glass_less",
+     "id": "side_glass_less",
      "design": {
       "location": "sharjah",
       "floor_area_m2": 290.0,
@@ -13244,11 +13148,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "W",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "N",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "none",
@@ -13256,7 +13156,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -13268,11 +13172,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "W",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "N",
       "glass_type": "double_clear",
       "walls": "estidama",
       "roof": "none",
@@ -13280,7 +13180,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -13292,11 +13196,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "W",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "N",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "estidama",
@@ -13304,7 +13204,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -13316,11 +13220,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "W",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "N",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "safat",
@@ -13328,7 +13228,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -13340,11 +13244,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "W",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "N",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "none",
@@ -13352,7 +13252,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -13364,11 +13268,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "W",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "N",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "none",
@@ -13376,7 +13276,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -13388,11 +13292,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "W",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "N",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "none",
@@ -13400,7 +13300,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -13412,11 +13316,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "W",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "N",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "none",
@@ -13424,7 +13324,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -13436,11 +13340,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "W",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "N",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "none",
@@ -13448,7 +13348,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -13460,11 +13364,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "E",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "none",
@@ -13472,7 +13372,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -13484,11 +13388,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "S",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "none",
@@ -13496,7 +13396,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -13508,11 +13412,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "S",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "W",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "none",
@@ -13520,7 +13420,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -13532,11 +13436,7 @@
       "upper_floor_pct": 60,
       "roof_room": "none",
       "shape": "box",
-      "front_faces": "W",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "N",
       "glass_type": "double_clear",
       "walls": "safat",
       "roof": "none",
@@ -13544,7 +13444,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 25.0
      }
     }
    ],
@@ -19184,11 +19088,7 @@
     "upper_floor_pct": 100,
     "roof_room": "none",
     "shape": "l",
-    "front_faces": "NE",
-    "glass_front_pct": 45.0,
-    "glass_back_pct": 40.0,
-    "glass_left_pct": 30.0,
-    "glass_right_pct": 20.0,
+    "front_faces": "SE",
     "glass_type": "single_clear",
     "walls": "none",
     "roof": "none",
@@ -19196,7 +19096,11 @@
     "roof_colour": "dark",
     "shading": "none",
     "roof_shade": "half",
-    "air_tightness": "tight"
+    "air_tightness": "tight",
+    "glass_front_pct": 30.0,
+    "glass_back_pct": 20.0,
+    "glass_left_pct": 40.0,
+    "glass_right_pct": 45.0
    },
    "variants": [
     {
@@ -19208,11 +19112,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "NE",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "SE",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "none",
@@ -19220,7 +19120,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "half",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -19232,11 +19136,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "NE",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "SE",
       "glass_type": "safat_silver",
       "walls": "none",
       "roof": "none",
@@ -19244,7 +19144,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "half",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -19256,11 +19160,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "NE",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "SE",
       "glass_type": "estidama_double",
       "walls": "none",
       "roof": "none",
@@ -19268,7 +19168,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "half",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -19280,11 +19184,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "NE",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "SE",
       "glass_type": "double_clear",
       "walls": "none",
       "roof": "none",
@@ -19292,7 +19192,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "half",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -19304,11 +19208,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "NE",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "SE",
       "glass_type": "single_clear",
       "walls": "none",
       "roof": "none",
@@ -19316,7 +19216,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "half",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -19328,11 +19232,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "NE",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "SE",
       "glass_type": "single_clear",
       "walls": "none",
       "roof": "none",
@@ -19340,7 +19240,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "half",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -19352,11 +19256,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "NE",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "SE",
       "glass_type": "single_clear",
       "walls": "none",
       "roof": "none",
@@ -19364,7 +19264,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "half",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 30.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -19376,11 +19280,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "NE",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "SE",
       "glass_type": "single_clear",
       "walls": "none",
       "roof": "none",
@@ -19388,7 +19288,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "full",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -19400,11 +19304,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "NE",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "SE",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "none",
@@ -19412,7 +19312,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "half",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -19424,11 +19328,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "NE",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "SE",
       "glass_type": "single_clear",
       "walls": "safat",
       "roof": "none",
@@ -19436,7 +19336,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "half",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -19448,11 +19352,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "NE",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "SE",
       "glass_type": "single_clear",
       "walls": "none",
       "roof": "estidama",
@@ -19460,7 +19360,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "half",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -19472,11 +19376,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "NE",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "SE",
       "glass_type": "single_clear",
       "walls": "none",
       "roof": "safat",
@@ -19484,7 +19384,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "half",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -19496,11 +19400,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "NE",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "SE",
       "glass_type": "single_clear",
       "walls": "none",
       "roof": "none",
@@ -19508,7 +19408,11 @@
       "roof_colour": "light",
       "shading": "none",
       "roof_shade": "half",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -19520,11 +19424,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "NE",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "SE",
       "glass_type": "single_clear",
       "walls": "none",
       "roof": "none",
@@ -19532,7 +19432,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -19544,11 +19448,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "NE",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "SE",
       "glass_type": "single_clear",
       "walls": "none",
       "roof": "none",
@@ -19556,7 +19456,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "half",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -19568,11 +19472,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "SE",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "SW",
       "glass_type": "single_clear",
       "walls": "none",
       "roof": "none",
@@ -19580,7 +19480,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "half",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -19592,11 +19496,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "SW",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "NW",
       "glass_type": "single_clear",
       "walls": "none",
       "roof": "none",
@@ -19604,7 +19504,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "half",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -19616,35 +19520,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "NW",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 20.0,
-      "glass_type": "single_clear",
-      "walls": "none",
-      "roof": "none",
-      "wall_colour": "light",
-      "roof_colour": "dark",
-      "shading": "none",
-      "roof_shade": "half",
-      "air_tightness": "tight"
-     }
-    },
-    {
-     "id": "shape_box",
-     "design": {
-      "location": "dubai",
-      "floor_area_m2": 270.0,
-      "floors": 1,
-      "upper_floor_pct": 100,
-      "roof_room": "none",
-      "shape": "box",
       "front_faces": "NE",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 30.0,
-      "glass_right_pct": 20.0,
       "glass_type": "single_clear",
       "walls": "none",
       "roof": "none",
@@ -19652,7 +19528,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "half",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 30.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 45.0
      }
     }
    ],
@@ -20960,11 +20840,7 @@
     "upper_floor_pct": 100,
     "roof_room": "yes",
     "shape": "l",
-    "front_faces": "N",
-    "glass_front_pct": 45.0,
-    "glass_back_pct": 15.0,
-    "glass_left_pct": 20.0,
-    "glass_right_pct": 30.0,
+    "front_faces": "E",
     "glass_type": "single_tinted",
     "walls": "none",
     "roof": "estidama",
@@ -20972,7 +20848,11 @@
     "roof_colour": "dark",
     "shading": "small",
     "roof_shade": "half",
-    "air_tightness": "leaky"
+    "air_tightness": "leaky",
+    "glass_front_pct": 20.0,
+    "glass_back_pct": 30.0,
+    "glass_left_pct": 15.0,
+    "glass_right_pct": 45.0
    },
    "variants": [
     {
@@ -20984,11 +20864,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "E",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "estidama",
@@ -20996,7 +20872,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "half",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -21008,11 +20888,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "E",
       "glass_type": "safat_silver",
       "walls": "none",
       "roof": "estidama",
@@ -21020,7 +20896,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "half",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -21032,11 +20912,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "E",
       "glass_type": "estidama_double",
       "walls": "none",
       "roof": "estidama",
@@ -21044,7 +20920,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "half",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -21056,11 +20936,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "E",
       "glass_type": "single_tinted",
       "walls": "none",
       "roof": "estidama",
@@ -21068,7 +20944,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "half",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 10.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -21080,11 +20960,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 5.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "E",
       "glass_type": "single_tinted",
       "walls": "none",
       "roof": "estidama",
@@ -21092,7 +20968,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "half",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 20.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -21104,11 +20984,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 10.0,
-      "glass_right_pct": 20.0,
+      "front_faces": "E",
       "glass_type": "single_tinted",
       "walls": "none",
       "roof": "estidama",
@@ -21116,7 +20992,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "half",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 5.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -21128,11 +21008,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "E",
       "glass_type": "single_tinted",
       "walls": "none",
       "roof": "estidama",
@@ -21140,7 +21016,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -21152,11 +21032,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "E",
       "glass_type": "single_tinted",
       "walls": "estidama",
       "roof": "estidama",
@@ -21164,7 +21040,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "half",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -21176,11 +21056,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "E",
       "glass_type": "single_tinted",
       "walls": "safat",
       "roof": "estidama",
@@ -21188,7 +21064,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "half",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -21200,11 +21080,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "E",
       "glass_type": "single_tinted",
       "walls": "none",
       "roof": "estidama",
@@ -21212,7 +21088,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "half",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -21224,11 +21104,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "E",
       "glass_type": "single_tinted",
       "walls": "none",
       "roof": "estidama",
@@ -21236,7 +21112,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "half",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -21248,11 +21128,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "E",
       "glass_type": "single_tinted",
       "walls": "none",
       "roof": "estidama",
@@ -21260,7 +21136,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -21272,11 +21152,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "E",
       "glass_type": "single_tinted",
       "walls": "none",
       "roof": "estidama",
@@ -21284,7 +21160,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "half",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -21296,11 +21176,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "E",
       "glass_type": "single_tinted",
       "walls": "none",
       "roof": "estidama",
@@ -21308,7 +21184,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -21320,11 +21200,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "S",
       "glass_type": "single_tinted",
       "walls": "none",
       "roof": "estidama",
@@ -21332,7 +21208,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "half",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -21344,11 +21224,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "S",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 30.0,
+      "front_faces": "W",
       "glass_type": "single_tinted",
       "walls": "none",
       "roof": "estidama",
@@ -21356,7 +21232,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "half",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 45.0
      }
     },
     {
@@ -21368,35 +21248,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "W",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 30.0,
-      "glass_type": "single_tinted",
-      "walls": "none",
-      "roof": "estidama",
-      "wall_colour": "dark",
-      "roof_colour": "dark",
-      "shading": "small",
-      "roof_shade": "half",
-      "air_tightness": "leaky"
-     }
-    },
-    {
-     "id": "shape_box",
-     "design": {
-      "location": "sharjah",
-      "floor_area_m2": 300.0,
-      "floors": 1,
-      "upper_floor_pct": 100,
-      "roof_room": "yes",
-      "shape": "box",
       "front_faces": "N",
-      "glass_front_pct": 45.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 30.0,
       "glass_type": "single_tinted",
       "walls": "none",
       "roof": "estidama",
@@ -21404,7 +21256,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "half",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 30.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 45.0
      }
     }
    ],
@@ -21500,11 +21356,7 @@
     "upper_floor_pct": 60,
     "roof_room": "yes",
     "shape": "z",
-    "front_faces": "S",
-    "glass_front_pct": 10.0,
-    "glass_back_pct": 15.0,
-    "glass_left_pct": 25.0,
-    "glass_right_pct": 25.0,
+    "front_faces": "W",
     "glass_type": "lowe_solar",
     "walls": "none",
     "roof": "estidama",
@@ -21512,9 +21364,37 @@
     "roof_colour": "light",
     "shading": "deep",
     "roof_shade": "full",
-    "air_tightness": "leaky"
+    "air_tightness": "leaky",
+    "glass_front_pct": 25.0,
+    "glass_back_pct": 25.0,
+    "glass_left_pct": 15.0,
+    "glass_right_pct": 10.0
    },
    "variants": [
+    {
+     "id": "front_glass_less",
+     "design": {
+      "location": "sharjah",
+      "floor_area_m2": 460.0,
+      "floors": 3,
+      "upper_floor_pct": 60,
+      "roof_room": "yes",
+      "shape": "z",
+      "front_faces": "W",
+      "glass_type": "lowe_solar",
+      "walls": "none",
+      "roof": "estidama",
+      "wall_colour": "dark",
+      "roof_colour": "light",
+      "shading": "deep",
+      "roof_shade": "full",
+      "air_tightness": "leaky",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 10.0
+     }
+    },
     {
      "id": "back_glass_less",
      "design": {
@@ -21524,11 +21404,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "S",
-      "glass_front_pct": 10.0,
-      "glass_back_pct": 5.0,
-      "glass_left_pct": 25.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "W",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "estidama",
@@ -21536,31 +21412,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "full",
-      "air_tightness": "leaky"
-     }
-    },
-    {
-     "id": "side_glass_less",
-     "design": {
-      "location": "sharjah",
-      "floor_area_m2": 460.0,
-      "floors": 3,
-      "upper_floor_pct": 60,
-      "roof_room": "yes",
-      "shape": "z",
-      "front_faces": "S",
-      "glass_front_pct": 10.0,
+      "air_tightness": "leaky",
+      "glass_front_pct": 25.0,
       "glass_back_pct": 15.0,
       "glass_left_pct": 15.0,
-      "glass_right_pct": 15.0,
-      "glass_type": "lowe_solar",
-      "walls": "none",
-      "roof": "estidama",
-      "wall_colour": "dark",
-      "roof_colour": "light",
-      "shading": "deep",
-      "roof_shade": "full",
-      "air_tightness": "leaky"
+      "glass_right_pct": 10.0
      }
     },
     {
@@ -21572,11 +21428,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "S",
-      "glass_front_pct": 10.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 25.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "W",
       "glass_type": "lowe_solar",
       "walls": "estidama",
       "roof": "estidama",
@@ -21584,7 +21436,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 25.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 10.0
      }
     },
     {
@@ -21596,11 +21452,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "S",
-      "glass_front_pct": 10.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 25.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "W",
       "glass_type": "lowe_solar",
       "walls": "safat",
       "roof": "estidama",
@@ -21608,7 +21460,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 25.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 10.0
      }
     },
     {
@@ -21620,11 +21476,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "S",
-      "glass_front_pct": 10.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 25.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "W",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "estidama",
@@ -21632,7 +21484,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 25.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 10.0
      }
     },
     {
@@ -21644,11 +21500,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "S",
-      "glass_front_pct": 10.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 25.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "W",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "estidama",
@@ -21656,7 +21508,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "full",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 25.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 10.0
      }
     },
     {
@@ -21668,11 +21524,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "S",
-      "glass_front_pct": 10.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 25.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "W",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "estidama",
@@ -21680,7 +21532,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "full",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 25.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 10.0
      }
     },
     {
@@ -21692,11 +21548,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "W",
-      "glass_front_pct": 10.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 25.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "N",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "estidama",
@@ -21704,7 +21556,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 25.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 10.0
      }
     },
     {
@@ -21716,11 +21572,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 10.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 25.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "E",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "estidama",
@@ -21728,7 +21580,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 25.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 10.0
      }
     },
     {
@@ -21740,11 +21596,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "E",
-      "glass_front_pct": 10.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 25.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "S",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "estidama",
@@ -21752,7 +21604,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 25.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 10.0
      }
     },
     {
@@ -21764,11 +21620,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "box",
-      "front_faces": "S",
-      "glass_front_pct": 10.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 25.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "W",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "estidama",
@@ -21776,7 +21628,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 25.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 10.0
      }
     }
    ],
@@ -23696,11 +23552,7 @@
     "upper_floor_pct": 100,
     "roof_room": "yes",
     "shape": "l",
-    "front_faces": "SE",
-    "glass_front_pct": 35.0,
-    "glass_back_pct": 25.0,
-    "glass_left_pct": 15.0,
-    "glass_right_pct": 10.0,
+    "front_faces": "SW",
     "glass_type": "single_clear",
     "walls": "estidama",
     "roof": "none",
@@ -23708,7 +23560,11 @@
     "roof_colour": "dark",
     "shading": "none",
     "roof_shade": "full",
-    "air_tightness": "leaky"
+    "air_tightness": "leaky",
+    "glass_front_pct": 15.0,
+    "glass_back_pct": 10.0,
+    "glass_left_pct": 25.0,
+    "glass_right_pct": 35.0
    },
    "variants": [
     {
@@ -23720,11 +23576,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "SE",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "SW",
       "glass_type": "lowe_solar",
       "walls": "estidama",
       "roof": "none",
@@ -23732,7 +23584,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -23744,11 +23600,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "SE",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "SW",
       "glass_type": "safat_silver",
       "walls": "estidama",
       "roof": "none",
@@ -23756,7 +23608,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -23768,11 +23624,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "SE",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "SW",
       "glass_type": "estidama_double",
       "walls": "estidama",
       "roof": "none",
@@ -23780,7 +23632,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -23792,11 +23648,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "SE",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "SW",
       "glass_type": "double_clear",
       "walls": "estidama",
       "roof": "none",
@@ -23804,11 +23656,15 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
-     "id": "front_glass_less",
+     "id": "side_glass_less",
      "design": {
       "location": "al_ain",
       "floor_area_m2": 990.0,
@@ -23816,11 +23672,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "SE",
-      "glass_front_pct": 25.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "SW",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "none",
@@ -23828,31 +23680,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "full",
-      "air_tightness": "leaky"
-     }
-    },
-    {
-     "id": "back_glass_less",
-     "design": {
-      "location": "al_ain",
-      "floor_area_m2": 990.0,
-      "floors": 3,
-      "upper_floor_pct": 100,
-      "roof_room": "yes",
-      "shape": "l",
-      "front_faces": "SE",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 15.0,
+      "air_tightness": "leaky",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 10.0,
       "glass_left_pct": 15.0,
-      "glass_right_pct": 10.0,
-      "glass_type": "single_clear",
-      "walls": "estidama",
-      "roof": "none",
-      "wall_colour": "dark",
-      "roof_colour": "dark",
-      "shading": "none",
-      "roof_shade": "full",
-      "air_tightness": "leaky"
+      "glass_right_pct": 25.0
      }
     },
     {
@@ -23864,11 +23696,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "SE",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "SW",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "estidama",
@@ -23876,7 +23704,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -23888,11 +23720,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "SE",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "SW",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "safat",
@@ -23900,7 +23728,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -23912,11 +23744,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "SE",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "SW",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "none",
@@ -23924,7 +23752,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -23936,11 +23768,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "SE",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "SW",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "none",
@@ -23948,7 +23776,11 @@
       "roof_colour": "light",
       "shading": "none",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -23960,11 +23792,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "SE",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "SW",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "none",
@@ -23972,7 +23800,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -23984,11 +23816,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "SE",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "SW",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "none",
@@ -23996,7 +23824,11 @@
       "roof_colour": "dark",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -24008,11 +23840,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "SE",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "SW",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "none",
@@ -24020,7 +23848,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "full",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -24032,11 +23864,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "SE",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "SW",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "none",
@@ -24044,7 +23872,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "full",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -24056,11 +23888,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "SW",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "NW",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "none",
@@ -24068,7 +23896,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -24080,11 +23912,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "NW",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "NE",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "none",
@@ -24092,7 +23920,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -24104,11 +23936,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "NE",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "SE",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "none",
@@ -24116,7 +23944,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     },
     {
@@ -24128,11 +23960,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "box",
-      "front_faces": "SE",
-      "glass_front_pct": 35.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 15.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "SW",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "none",
@@ -24140,7 +23968,11 @@
       "roof_colour": "dark",
       "shading": "none",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 15.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 35.0
      }
     }
    ],
@@ -24728,11 +24560,7 @@
     "upper_floor_pct": 100,
     "roof_room": "none",
     "shape": "l",
-    "front_faces": "E",
-    "glass_front_pct": 15.0,
-    "glass_back_pct": 15.0,
-    "glass_left_pct": 20.0,
-    "glass_right_pct": 15.0,
+    "front_faces": "S",
     "glass_type": "single_clear",
     "walls": "estidama",
     "roof": "none",
@@ -24740,7 +24568,11 @@
     "roof_colour": "dark",
     "shading": "deep",
     "roof_shade": "none",
-    "air_tightness": "typical"
+    "air_tightness": "typical",
+    "glass_front_pct": 20.0,
+    "glass_back_pct": 15.0,
+    "glass_left_pct": 15.0,
+    "glass_right_pct": 15.0
    },
    "variants": [
     {
@@ -24752,11 +24584,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "S",
       "glass_type": "lowe_solar",
       "walls": "estidama",
       "roof": "none",
@@ -24764,7 +24592,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -24776,11 +24608,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "S",
       "glass_type": "safat_silver",
       "walls": "estidama",
       "roof": "none",
@@ -24788,7 +24616,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -24800,11 +24632,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "S",
       "glass_type": "estidama_double",
       "walls": "estidama",
       "roof": "none",
@@ -24812,7 +24640,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -24824,11 +24656,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "S",
       "glass_type": "double_clear",
       "walls": "estidama",
       "roof": "none",
@@ -24836,7 +24664,35 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 15.0
+     }
+    },
+    {
+     "id": "front_glass_less",
+     "design": {
+      "location": "ras_al_khaimah",
+      "floor_area_m2": 400.0,
+      "floors": 1,
+      "upper_floor_pct": 100,
+      "roof_room": "none",
+      "shape": "l",
+      "front_faces": "S",
+      "glass_type": "single_clear",
+      "walls": "estidama",
+      "roof": "none",
+      "wall_colour": "dark",
+      "roof_colour": "dark",
+      "shading": "deep",
+      "roof_shade": "none",
+      "air_tightness": "typical",
+      "glass_front_pct": 10.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -24848,43 +24704,19 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 15.0,
+      "front_faces": "S",
+      "glass_type": "single_clear",
+      "walls": "estidama",
+      "roof": "none",
+      "wall_colour": "dark",
+      "roof_colour": "dark",
+      "shading": "deep",
+      "roof_shade": "none",
+      "air_tightness": "typical",
+      "glass_front_pct": 20.0,
       "glass_back_pct": 5.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 15.0,
-      "glass_type": "single_clear",
-      "walls": "estidama",
-      "roof": "none",
-      "wall_colour": "dark",
-      "roof_colour": "dark",
-      "shading": "deep",
-      "roof_shade": "none",
-      "air_tightness": "typical"
-     }
-    },
-    {
-     "id": "side_glass_less",
-     "design": {
-      "location": "ras_al_khaimah",
-      "floor_area_m2": 400.0,
-      "floors": 1,
-      "upper_floor_pct": 100,
-      "roof_room": "none",
-      "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 10.0,
-      "glass_right_pct": 5.0,
-      "glass_type": "single_clear",
-      "walls": "estidama",
-      "roof": "none",
-      "wall_colour": "dark",
-      "roof_colour": "dark",
-      "shading": "deep",
-      "roof_shade": "none",
-      "air_tightness": "typical"
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -24896,11 +24728,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "S",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "none",
@@ -24908,7 +24736,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "full",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -24920,11 +24752,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "S",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "none",
@@ -24932,7 +24760,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -24944,11 +24776,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "S",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "estidama",
@@ -24956,7 +24784,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -24968,11 +24800,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "S",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "safat",
@@ -24980,7 +24808,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -24992,11 +24824,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "S",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "none",
@@ -25004,7 +24832,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -25016,11 +24848,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "S",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "none",
@@ -25028,7 +24856,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -25040,11 +24872,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "S",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "none",
@@ -25052,7 +24880,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -25064,11 +24896,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "S",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "W",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "none",
@@ -25076,7 +24904,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -25088,11 +24920,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "W",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "N",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "none",
@@ -25100,7 +24928,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -25112,11 +24944,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "E",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "none",
@@ -25124,7 +24952,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 15.0
      }
     },
     {
@@ -25136,11 +24968,7 @@
       "upper_floor_pct": 100,
       "roof_room": "none",
       "shape": "box",
-      "front_faces": "E",
-      "glass_front_pct": 15.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 20.0,
-      "glass_right_pct": 15.0,
+      "front_faces": "S",
       "glass_type": "single_clear",
       "walls": "estidama",
       "roof": "none",
@@ -25148,7 +24976,11 @@
       "roof_colour": "dark",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 20.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 15.0
      }
     }
    ],
@@ -27272,11 +27104,7 @@
     "upper_floor_pct": 60,
     "roof_room": "yes",
     "shape": "z",
-    "front_faces": "W",
-    "glass_front_pct": 10.0,
-    "glass_back_pct": 40.0,
-    "glass_left_pct": 35.0,
-    "glass_right_pct": 10.0,
+    "front_faces": "N",
     "glass_type": "lowe_solar",
     "walls": "none",
     "roof": "estidama",
@@ -27284,11 +27112,15 @@
     "roof_colour": "light",
     "shading": "small",
     "roof_shade": "none",
-    "air_tightness": "leaky"
+    "air_tightness": "leaky",
+    "glass_front_pct": 35.0,
+    "glass_back_pct": 10.0,
+    "glass_left_pct": 40.0,
+    "glass_right_pct": 10.0
    },
    "variants": [
     {
-     "id": "back_glass_less",
+     "id": "front_glass_less",
      "design": {
       "location": "abu_dhabi",
       "floor_area_m2": 930.0,
@@ -27296,11 +27128,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "W",
-      "glass_front_pct": 10.0,
-      "glass_back_pct": 30.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "N",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "estidama",
@@ -27308,7 +27136,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 25.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 10.0
      }
     },
     {
@@ -27320,11 +27152,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "W",
-      "glass_front_pct": 10.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "N",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "estidama",
@@ -27332,7 +27160,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "full",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 10.0
      }
     },
     {
@@ -27344,11 +27176,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "W",
-      "glass_front_pct": 10.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "N",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "estidama",
@@ -27356,7 +27184,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "half",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 10.0
      }
     },
     {
@@ -27368,11 +27200,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "W",
-      "glass_front_pct": 10.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "N",
       "glass_type": "lowe_solar",
       "walls": "estidama",
       "roof": "estidama",
@@ -27380,7 +27208,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 10.0
      }
     },
     {
@@ -27392,11 +27224,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "W",
-      "glass_front_pct": 10.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "N",
       "glass_type": "lowe_solar",
       "walls": "safat",
       "roof": "estidama",
@@ -27404,7 +27232,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 10.0
      }
     },
     {
@@ -27416,11 +27248,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "W",
-      "glass_front_pct": 10.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "N",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "estidama",
@@ -27428,7 +27256,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 10.0
      }
     },
     {
@@ -27440,11 +27272,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "W",
-      "glass_front_pct": 10.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "N",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "estidama",
@@ -27452,7 +27280,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "none",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 10.0
      }
     },
     {
@@ -27464,11 +27296,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "W",
-      "glass_front_pct": 10.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "N",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "estidama",
@@ -27476,7 +27304,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 10.0
      }
     },
     {
@@ -27488,11 +27320,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "W",
-      "glass_front_pct": 10.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "N",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "estidama",
@@ -27500,7 +27328,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 10.0
      }
     },
     {
@@ -27512,11 +27344,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "N",
-      "glass_front_pct": 10.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "E",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "estidama",
@@ -27524,7 +27352,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 10.0
      }
     },
     {
@@ -27536,11 +27368,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "E",
-      "glass_front_pct": 10.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
+      "front_faces": "S",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "estidama",
@@ -27548,7 +27376,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 10.0
      }
     },
     {
@@ -27560,35 +27392,7 @@
       "upper_floor_pct": 60,
       "roof_room": "yes",
       "shape": "z",
-      "front_faces": "S",
-      "glass_front_pct": 10.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
-      "glass_type": "lowe_solar",
-      "walls": "none",
-      "roof": "estidama",
-      "wall_colour": "dark",
-      "roof_colour": "light",
-      "shading": "small",
-      "roof_shade": "none",
-      "air_tightness": "leaky"
-     }
-    },
-    {
-     "id": "shape_box",
-     "design": {
-      "location": "abu_dhabi",
-      "floor_area_m2": 930.0,
-      "floors": 3,
-      "upper_floor_pct": 60,
-      "roof_room": "yes",
-      "shape": "box",
       "front_faces": "W",
-      "glass_front_pct": 10.0,
-      "glass_back_pct": 40.0,
-      "glass_left_pct": 35.0,
-      "glass_right_pct": 10.0,
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "estidama",
@@ -27596,7 +27400,11 @@
       "roof_colour": "light",
       "shading": "small",
       "roof_shade": "none",
-      "air_tightness": "leaky"
+      "air_tightness": "leaky",
+      "glass_front_pct": 35.0,
+      "glass_back_pct": 10.0,
+      "glass_left_pct": 40.0,
+      "glass_right_pct": 10.0
      }
     }
    ],
@@ -32660,11 +32468,7 @@
     "upper_floor_pct": 100,
     "roof_room": "yes",
     "shape": "l",
-    "front_faces": "N",
-    "glass_front_pct": 20.0,
-    "glass_back_pct": 25.0,
-    "glass_left_pct": 5.0,
-    "glass_right_pct": 25.0,
+    "front_faces": "E",
     "glass_type": "estidama_double",
     "walls": "none",
     "roof": "none",
@@ -32672,7 +32476,11 @@
     "roof_colour": "light",
     "shading": "deep",
     "roof_shade": "half",
-    "air_tightness": "typical"
+    "air_tightness": "typical",
+    "glass_front_pct": 5.0,
+    "glass_back_pct": 25.0,
+    "glass_left_pct": 25.0,
+    "glass_right_pct": 20.0
    },
    "variants": [
     {
@@ -32684,11 +32492,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "E",
       "glass_type": "lowe_solar",
       "walls": "none",
       "roof": "none",
@@ -32696,7 +32500,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -32708,11 +32516,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "E",
       "glass_type": "safat_silver",
       "walls": "none",
       "roof": "none",
@@ -32720,31 +32524,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "typical"
-     }
-    },
-    {
-     "id": "front_glass_less",
-     "design": {
-      "location": "sharjah",
-      "floor_area_m2": 640.0,
-      "floors": 2,
-      "upper_floor_pct": 100,
-      "roof_room": "yes",
-      "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 10.0,
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
       "glass_back_pct": 25.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
-      "glass_type": "estidama_double",
-      "walls": "none",
-      "roof": "none",
-      "wall_colour": "dark",
-      "roof_colour": "light",
-      "shading": "deep",
-      "roof_shade": "half",
-      "air_tightness": "typical"
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -32756,11 +32540,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 15.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "E",
       "glass_type": "estidama_double",
       "walls": "none",
       "roof": "none",
@@ -32768,7 +32548,35 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 15.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 20.0
+     }
+    },
+    {
+     "id": "side_glass_less",
+     "design": {
+      "location": "sharjah",
+      "floor_area_m2": 640.0,
+      "floors": 2,
+      "upper_floor_pct": 100,
+      "roof_room": "yes",
+      "shape": "l",
+      "front_faces": "E",
+      "glass_type": "estidama_double",
+      "walls": "none",
+      "roof": "none",
+      "wall_colour": "dark",
+      "roof_colour": "light",
+      "shading": "deep",
+      "roof_shade": "half",
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 15.0,
+      "glass_right_pct": 10.0
      }
     },
     {
@@ -32780,11 +32588,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "E",
       "glass_type": "estidama_double",
       "walls": "none",
       "roof": "none",
@@ -32792,7 +32596,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "full",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -32804,11 +32612,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "E",
       "glass_type": "estidama_double",
       "walls": "estidama",
       "roof": "none",
@@ -32816,7 +32620,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -32828,11 +32636,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "E",
       "glass_type": "estidama_double",
       "walls": "safat",
       "roof": "none",
@@ -32840,7 +32644,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -32852,11 +32660,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "E",
       "glass_type": "estidama_double",
       "walls": "none",
       "roof": "estidama",
@@ -32864,7 +32668,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -32876,11 +32684,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "E",
       "glass_type": "estidama_double",
       "walls": "none",
       "roof": "safat",
@@ -32888,7 +32692,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -32900,11 +32708,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "E",
       "glass_type": "estidama_double",
       "walls": "none",
       "roof": "none",
@@ -32912,7 +32716,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -32924,11 +32732,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "E",
       "glass_type": "estidama_double",
       "walls": "none",
       "roof": "none",
@@ -32936,7 +32740,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "tight"
+      "air_tightness": "tight",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -32948,11 +32756,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "E",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "S",
       "glass_type": "estidama_double",
       "walls": "none",
       "roof": "none",
@@ -32960,7 +32764,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -32972,11 +32780,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "S",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
+      "front_faces": "W",
       "glass_type": "estidama_double",
       "walls": "none",
       "roof": "none",
@@ -32984,7 +32788,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 20.0
      }
     },
     {
@@ -32996,35 +32804,7 @@
       "upper_floor_pct": 100,
       "roof_room": "yes",
       "shape": "l",
-      "front_faces": "W",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
-      "glass_type": "estidama_double",
-      "walls": "none",
-      "roof": "none",
-      "wall_colour": "dark",
-      "roof_colour": "light",
-      "shading": "deep",
-      "roof_shade": "half",
-      "air_tightness": "typical"
-     }
-    },
-    {
-     "id": "shape_box",
-     "design": {
-      "location": "sharjah",
-      "floor_area_m2": 640.0,
-      "floors": 2,
-      "upper_floor_pct": 100,
-      "roof_room": "yes",
-      "shape": "box",
       "front_faces": "N",
-      "glass_front_pct": 20.0,
-      "glass_back_pct": 25.0,
-      "glass_left_pct": 5.0,
-      "glass_right_pct": 25.0,
       "glass_type": "estidama_double",
       "walls": "none",
       "roof": "none",
@@ -33032,7 +32812,11 @@
       "roof_colour": "light",
       "shading": "deep",
       "roof_shade": "half",
-      "air_tightness": "typical"
+      "air_tightness": "typical",
+      "glass_front_pct": 5.0,
+      "glass_back_pct": 25.0,
+      "glass_left_pct": 25.0,
+      "glass_right_pct": 20.0
      }
     }
    ],

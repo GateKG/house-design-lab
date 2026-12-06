@@ -30,7 +30,7 @@ describe("the website follows the shared schema", () => {
   });
 });
 
-describe("a T, U or H is named from its north side", () => {
+describe("an L, T, U, H or Z is named from its north side", () => {
   const u: Design = {
     ...defaults(),
     shape: "u",

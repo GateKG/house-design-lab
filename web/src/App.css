@@ -324,6 +324,12 @@
   fill: var(--ink);
 }
 
+.plan .plan-north circle {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 0.3;
+}
+
 .plan .plan-north text {
   fill: var(--ink);
   font-weight: 700;
