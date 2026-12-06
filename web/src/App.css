@@ -139,6 +139,13 @@
   opacity: 0.55;
 }
 
+.help {
+  margin: -8px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
 .note {
   margin: 4px 0 0;
   font-size: 0.82rem;
@@ -738,8 +745,18 @@ table.eval tbody th {
 
 .landing-choices {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 14px;
+}
+
+.choice-or {
+  align-self: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .choice {
@@ -785,6 +802,11 @@ table.eval tbody th {
   .landing-points,
   .landing-choices {
     grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .choice-or {
+    justify-self: center;
   }
 }
 
@@ -899,4 +921,8 @@ table.eval tbody th {
   .results {
     margin-top: 12px;
   }
+}
+
+.summary-text .help {
+  margin: 10px 0 0;
 }

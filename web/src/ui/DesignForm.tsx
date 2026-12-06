@@ -1,8 +1,10 @@
 // The villa form, generated from schema/design.schema.json: titles, options, labels and limits.
+import { Fragment } from "react";
 import climate from "../data/climate.json";
 import { type Design, label, schema } from "../domain/design";
 import { ORIENTATION_LABEL } from "./format";
 import { GROUPS } from "./groups";
+import { helpText } from "./help";
 import { PlanView } from "./PlanView";
 import { bounds, setField } from "./rules";
 
@@ -81,7 +83,10 @@ export function DesignForm({ design, onChange }: Props) {
               </button>
             ))}
           </div>
-          <p className="note">The orange triangle marks each shape's front, the side set by "Main front faces".</p>
+          <p className="note">
+            Each shape is drawn as it stands with its front facing north (up); the orange triangle marks the front. A
+            U's front is its open side, a T's its long bar, an H's its top.
+          </p>
         </fieldset>
       );
     }
@@ -159,7 +164,17 @@ export function DesignForm({ design, onChange }: Props) {
       {GROUPS.map((g) => (
         <details key={g.title} open={g.open}>
           <summary>{g.title}</summary>
-          <div className="group">{g.fields.map(control)}</div>
+          <div className="group">
+            {g.fields.map((f) => {
+              const help = helpText(f, design[f]);
+              return (
+                <Fragment key={f}>
+                  {control(f)}
+                  {help && <p className="help">{help}</p>}
+                </Fragment>
+              );
+            })}
+          </div>
         </details>
       ))}
     </form>

@@ -448,7 +448,7 @@ def _cmd_evaluate_unseen_shapes(args: argparse.Namespace) -> None:
 def _cmd_web_fixtures(args: argparse.Namespace) -> None:
     """Climate per location and golden cases that the website's TypeScript must reproduce exactly."""
     from . import weather
-    from .design import defaults, variants
+    from .design import defaults, owner_to_sim, owner_variants, sim_to_owner
     from .models.export import write_json
     from .sim import spec
     from .sim.testset import sample_designs
@@ -458,17 +458,20 @@ def _cmd_web_fixtures(args: argparse.Namespace) -> None:
     data.mkdir(parents=True, exist_ok=True)
     available = [z for z in weather.locations() if weather.available(z)]
     write_json(data / "climate.json", {z: weather.climate(z) for z in available})
+    # sampled in the simulator's names, written as the owner names them (hdl.design.sim_to_owner)
     designs = [defaults()]
     designs += [
-        d for d in sample_designs(60, seed=21, minimum_per_zone=0, mode="balanced") if d["location"] in available
+        sim_to_owner(d)
+        for d in sample_designs(60, seed=21, minimum_per_zone=0, mode="balanced")
+        if d["location"] in available
     ]
-    designs += [d for d in sample_designs(60, seed=22, minimum_per_zone=0) if d["location"] in available]
+    designs += [sim_to_owner(d) for d in sample_designs(60, seed=22, minimum_per_zone=0) if d["location"] in available]
     cases = [
         {
             "design": d,
-            "variants": [{"id": c["id"], "design": v} for c, v in variants(d)],
-            "geometry": spec.features(d),
-            "features": design_features(d),
+            "variants": [{"id": c["id"], "design": v} for c, v in owner_variants(d)],
+            "geometry": spec.features(owner_to_sim(d)),
+            "features": design_features(owner_to_sim(d)),
         }
         for d in designs[:80]
     ]
@@ -480,8 +483,8 @@ def _cmd_web_fixtures(args: argparse.Namespace) -> None:
         model = Model()
         ranked = []
         for d in designs[:12]:
-            changed = variants(d)
-            heats = model.heat([d] + [v for _, v in changed])
+            changed = owner_variants(d)
+            heats = model.heat([owner_to_sim(x) for x in [d] + [v for _, v in changed]])
             options = [
                 {"change": c["id"], "heat_kwh": h["total"]} for (c, _), h in zip(changed, heats[1:], strict=True)
             ]

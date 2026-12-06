@@ -115,3 +115,28 @@ def test_a_fully_upgraded_villa_only_has_design_moves_left():
     }
     ids = {c["id"] for c, _ in dz.variants(upgraded)}
     assert ids == {"front_glass_less", "back_glass_less", "side_glass_less", "turn_90", "turn_180", "turn_270"}
+
+
+def test_a_t_u_or_h_is_named_from_its_north_side():
+    owner = dz.defaults() | {"shape": "u", "front_faces": "N", "glass_front_pct": 30, "glass_back_pct": 15}
+    owner |= {"glass_left_pct": 45, "glass_right_pct": 10}
+    sim = dz.owner_to_sim(owner)
+    assert sim["front_faces"] == "W"  # the open side faces north: the plan's west side faces west
+    assert (sim["glass_left_pct"], sim["glass_right_pct"], sim["glass_back_pct"], sim["glass_front_pct"]) == (
+        30,
+        15,
+        45,
+        10,
+    )
+    assert dz.sim_to_owner(sim) == owner
+    assert dz.owner_to_sim(dz.defaults()) == dz.defaults()  # a box keeps the simulator's names
+    assert {s for s in dz.schema()["properties"]["shape"]["enum"] if dz.front_is_north(s)} == {"t", "u", "h"}
+
+
+def test_each_side_of_a_u_takes_the_range_its_simulated_side_had():
+    owner = dz.defaults() | {"shape": "u", "glass_front_pct": 35, "glass_left_pct": 20, "glass_right_pct": 45}
+    dz.owner_validate(owner)
+    with pytest.raises(jsonschema.ValidationError) as e:
+        dz.owner_validate(owner | {"glass_front_pct": 40})
+    assert e.value.relative_path[0] == "glass_front_pct"
+    assert all(dz.is_valid(dz.owner_to_sim(new)) for _, new in dz.owner_variants(owner))

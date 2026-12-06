@@ -1,5 +1,5 @@
 // The heat in a design, element by element, and every single change ranked by the heat it removes.
-import { type Change, type Design, variants } from "./design";
+import { type Change, type Design, toSim, variants } from "./design";
 import { designFeatures } from "./features";
 import { type HeatModel, type OutOfRange, outOfRange } from "./model";
 
@@ -39,7 +39,7 @@ export function toHeat(byElement: Record<string, number>): Heat {
 
 export async function analyse(model: Predictor, design: Design): Promise<Analysis> {
   const changed = variants(design);
-  const rows = [design, ...changed.map((v) => v.design)].map(designFeatures);
+  const rows = [design, ...changed.map((v) => v.design)].map((d) => designFeatures(toSim(d)));
   const raw = await model.predict(rows);
   const heats = raw.map(toHeat);
   const base = heats[0];

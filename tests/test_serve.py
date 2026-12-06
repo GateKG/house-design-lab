@@ -11,7 +11,7 @@ import pytest
 import uvicorn
 from fastapi.testclient import TestClient
 
-from hdl.design import defaults
+from hdl.design import defaults, owner_to_sim, sim_to_owner
 from hdl.serve import Model, create_app, model_dir, outside_ranges
 
 pytestmark = pytest.mark.skipif(not (model_dir() / "inputs.json").exists(), reason="no trained UAE model yet")
@@ -37,8 +37,8 @@ def test_health_schema_and_docs(client):
 
 def test_predictions_match_the_golden_cases(model, client):
     golden = json.loads((model.folder / "golden_cases.json").read_text(encoding="utf-8"))["cases"]
-    for case in golden:
-        r = client.post("/predict", json={"design": case["design"]})
+    for case in golden:  # simulator designs, sent as the owner names them
+        r = client.post("/predict", json={"design": sim_to_owner(case["design"])})
         assert r.status_code == 200
         body = r.json()
         for element, per_m2 in case["expected_per_m2"].items():
@@ -57,6 +57,17 @@ def test_the_encoding_matches_python_training(model):
     want = np.array([np.nan if v is None else v for v in golden["inputs"].values()], dtype=np.float32)
     assert list(golden["inputs"]) == model.info["inputs"]
     np.testing.assert_array_equal(x, want)
+
+
+def test_a_u_is_priced_as_the_simulated_villa_it_names(model, client):
+    owner = defaults() | {"shape": "u", "front_faces": "N", "glass_front_pct": 30, "glass_right_pct": 45}
+    r = client.post("/predict", json={"design": owner})
+    assert r.status_code == 200
+    assert r.json()["heat_kwh"]["total"] == pytest.approx(model.heat([owner_to_sim(owner)])[0]["total"], rel=1e-6)
+    ranked = client.post("/rank", json={"design": owner}).json()
+    assert ranked["heat_kwh"]["total"] == pytest.approx(r.json()["heat_kwh"]["total"], rel=1e-9)
+    too_much = client.post("/predict", json={"design": owner | {"glass_front_pct": 40}})
+    assert too_much.status_code == 422 and too_much.json()["detail"]["field"] == "glass_front_pct"
 
 
 def test_bad_requests_are_refused_with_a_reason(client):

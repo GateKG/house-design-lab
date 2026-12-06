@@ -111,6 +111,9 @@ export default function App() {
               <strong>Describe your villa in words</strong>
               <span>Type it as you would tell a friend, or ask a question</span>
             </button>
+            <span className="choice-or" aria-hidden="true">
+              or
+            </span>
             <button type="button" className="choice" onClick={() => open("details")}>
               <strong>Set the details yourself</strong>
               <span>Pick the shape, glass, insulation and more</span>
@@ -261,6 +264,11 @@ export default function App() {
                           />
                         </label>
                       </div>
+                      <p className="help">
+                        AC efficiency (COP) is how much heat the AC removes for each unit of electricity it uses: higher
+                        is better, about 3 for a typical unit and 4 or more for an efficient one. A ton is the usual
+                        unit of AC size in the UAE: one ton cools about 3.5 kW.
+                      </p>
                     </div>
                   </section>
 

@@ -1,17 +1,19 @@
 // A top-down drawing of the villa, built from the same geometry the simulator and the model use,
 // turned so that north is up and the front faces the way the owner chose.
-import type { Design } from "../domain/design";
+import { type Design, frontIsNorth, toSim } from "../domain/design";
 import { massingParams, northAxis } from "../domain/features";
 import { type Rect, massingLevels } from "../domain/geometry";
 
 interface Props {
   design: Design;
   size?: number;
-  compact?: boolean; // just the ground plan, front at the bottom and marked (for the shape picker)
+  compact?: boolean; // just the ground plan, front facing north (up) and marked (for the shape picker)
 }
 
 export function PlanView({ design, size = 200, compact = false }: Props) {
-  const levels = massingLevels(massingParams(design)).map((l) => [...l.values()]);
+  // the picker shows each shape as it stands when its front faces north: the front at the top
+  const sim = toSim(compact ? { ...design, front_faces: "N" } : design);
+  const levels = massingLevels(massingParams(sim)).map((l) => [...l.values()]);
   const room = design.roof_room === "yes" ? levels.pop()?.[0] : undefined;
   const ground = levels[0];
   const upper = levels.length > 1 ? levels[levels.length - 1] : [];
@@ -22,16 +24,18 @@ export function PlanView({ design, size = 200, compact = false }: Props) {
   const y1 = Math.max(...all.map((r) => r.y1));
   const cx = (x0 + x1) / 2;
   const cy = (y0 + y1) / 2;
-  // the picker shows each shape as seen from the street: front at the bottom (as if it faced south)
-  const theta = northAxis(compact ? "S" : String(design.front_faces));
+  const theta = northAxis(String(sim.front_faces));
   const radius = Math.hypot(x1 - x0, y1 - y0) / 2;
   const s = radius / 16; // markers grow with the villa so they keep the same size on screen
   const half = compact ? (Math.max(x1 - x0, y1 - y0) / 2) * 1.08 + 4 * s : radius + 6 * s;
 
-  // the front marker sits just outside the local west side (the front), turned with the villa
+  // the front marker sits just outside the owner's front (the plan's west side, or its north side for a
+  // T, U or H), pointing away from the villa and turned with it
+  const north = frontIsNorth(design.shape);
+  const [ox, oy] = north ? [0, y1 - cy + 2.6 * s] : [x0 - cx - 2.6 * s, 0];
   const t = (theta * Math.PI) / 180;
-  const dx = x0 - cx - 2.6 * s;
-  const front = { x: dx * Math.cos(t), y: dx * Math.sin(t) };
+  const front = { x: ox * Math.cos(t) + oy * Math.sin(t), y: ox * Math.sin(t) - oy * Math.cos(t) };
+  const pointing = theta + (north ? -90 : 180);
 
   const rect = (r: Rect, cls: string, key: string | number) => (
     <rect
@@ -59,7 +63,7 @@ export function PlanView({ design, size = 200, compact = false }: Props) {
         {!compact && upper.map((r, i) => rect(r, "plan-upper", `u${i}`))}
         {!compact && room && rect(room, "plan-room", "room")}
       </g>
-      <g transform={`translate(${front.x},${front.y}) rotate(${theta + 180}) scale(${s})`}>
+      <g transform={`translate(${front.x},${front.y}) rotate(${pointing}) scale(${s})`}>
         <path className="plan-front" d="M -1.4 -1.6 L 1.6 0 L -1.4 1.6 Z" />
       </g>
       {!compact && (

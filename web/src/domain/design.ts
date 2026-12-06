@@ -30,6 +30,7 @@ export interface Change {
 /** How one plan shape is drawn (the schema's x-geometry, whose description explains each value). */
 export interface ShapeGeometry {
   family: string;
+  front?: "N"; // the owner's front is the plan's north side (default: its west side, the simulator's front)
   aspect?: number;
   long_axis?: "x" | "y";
   depth?: { sqrt_area_factor: number; min_m: number; max_m: number };
@@ -52,12 +53,45 @@ export function defaults(): Design {
   return Object.fromEntries(Object.entries(schema.properties).map(([k, p]) => [k, p.default]));
 }
 
+// The simulator's front is the plan's west side. For a T, U or H the owner's front is the plan's north side
+// (the T's long bar, the U's open side, the top of the H): the same simulated villa, turned a quarter turn
+// with its four glass sides named from the owner's front. The schema's ranges are the simulator's, so a
+// design is checked, drawn and priced in the simulator's names (a port of hdl.design.owner_to_sim).
+const SIM_FIELD: Record<string, string> = {
+  glass_front_pct: "glass_left_pct",
+  glass_back_pct: "glass_right_pct",
+  glass_left_pct: "glass_back_pct",
+  glass_right_pct: "glass_front_pct",
+};
+
+/** True if the owner's front of this shape is the plan's north side rather than the simulator's west side. */
+export const frontIsNorth = (shape: string | number) => schema["x-geometry"].shapes[String(shape)]?.front === "N";
+
+/** The simulator's name for one of the owner's settings (only the glass sides differ, for a T, U or H). */
+export const simField = (d: Design, field: string) => (frontIsNorth(d.shape) ? (SIM_FIELD[field] ?? field) : field);
+
+/** The design in the simulator's names: the plan turned so its west side is the front. */
+export function toSim(d: Design): Design {
+  if (!frontIsNorth(d.shape)) return d;
+  const sim: Design = { ...d, front_faces: rotate(String(d.front_faces), -90) };
+  for (const [owner, simName] of Object.entries(SIM_FIELD)) if (owner in d) sim[simName] = d[owner];
+  return sim;
+}
+
+/** The owner's design for a design in the simulator's names (the inverse of toSim). */
+export function fromSim(sim: Design): Design {
+  if (!frontIsNorth(sim.shape)) return sim;
+  const d: Design = { ...sim, front_faces: rotate(String(sim.front_faces), 90) };
+  for (const [owner, simName] of Object.entries(SIM_FIELD)) if (simName in sim) d[owner] = sim[simName];
+  return d;
+}
+
 export function isValid(design: Design): boolean {
-  return validator(design) as boolean;
+  return validator(toSim(design)) as boolean;
 }
 
 export function validationErrors(design: Design): string[] {
-  validator(design);
+  validator(toSim(design));
   return (validator.errors ?? []).map((e) => `${e.instancePath || "design"} ${e.message ?? ""}`.trim());
 }
 

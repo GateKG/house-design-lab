@@ -10,6 +10,7 @@ import { LLM_MODEL, LLM_REVISION, extractJson, pinned, systemPrompt } from "../a
 import { defaults, isValid, schema } from "../domain/design";
 import { type Predictor, analyse } from "../domain/rank";
 import { aed, kwh } from "../ui/format";
+import { setField } from "../ui/rules";
 import { knownNumbers, unknownNumbers } from "./replyNumbers";
 
 const sets = cases as unknown as { dev: Case[]; heldout: Case[]; blind?: Case[] };
@@ -36,8 +37,10 @@ const fake: Predictor = {
 describe("labelled owner messages", () => {
   test("every labelled setting is a real setting with an allowed value", () => {
     for (const c of [...sets.dev, ...sets.heldout, ...(sets.blind ?? [])]) {
-      const d = { ...defaults(), ...c.set };
+      // set the way the app sets them: each value in turn, the rest pulled into range (the front of a T, U or H
+      // was simulated with at most 35% glass, so "big windows on the front" of an H is held at 35%)
       for (const k of Object.keys(c.set)) expect(schema.properties[k], k).toBeDefined();
+      const d = Object.entries(c.set).reduce((acc, [k, v]) => setField(acc, k, v as string | number), defaults());
       expect(isValid(d), c.text).toBe(true);
     }
   });

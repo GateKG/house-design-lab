@@ -12,6 +12,7 @@ import { fingerprint, generateCases } from "../assistant/generate";
 import type { Intent } from "../assistant/intent";
 import { parseRules } from "../assistant/rules";
 import { defaults, isValid } from "../domain/design";
+import { setField } from "../ui/rules";
 
 const sets = cases as unknown as { dev: Case[]; heldout: Case[]; blind?: (Case & { writer: string })[] };
 
@@ -68,7 +69,9 @@ describe("generated owner messages", () => {
     expect(generateCases().map((c) => c.text)).toEqual(a.map((c) => c.text));
     // pinned, so a different JavaScript engine (Node, a browser) cannot quietly score other messages
     expect(fingerprint(a)).toBe("c67b8e7f");
-    for (const c of a) expect(isValid({ ...defaults(), ...c.set }), c.text).toBe(true);
+    const set = (c: (typeof a)[number]) =>
+      Object.entries(c.set).reduce((acc, [k, v]) => setField(acc, k, v as string | number), defaults());
+    for (const c of a) expect(isValid(set(c)), c.text).toBe(true);
   });
 
   test("word matching scores as recorded and above the floors", async () => {

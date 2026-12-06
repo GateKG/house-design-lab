@@ -35,7 +35,7 @@ from pydantic import BaseModel, Field
 from . import config, weather
 from .constants import ac_tons
 from .data.manifest import sha256
-from .design import change_catalog, defaults, schema, validate, variants
+from .design import change_catalog, defaults, owner_to_sim, owner_validate, owner_variants, schema
 from .models.onnx_model import OnnxModel
 from .uae_model import CATEGORICAL, ELEMENTS, design_features
 
@@ -296,7 +296,7 @@ def _checked(design: dict) -> dict:
         if isinstance(value, float) and not math.isfinite(value):
             raise HTTPException(422, {"error": "A number is not finite.", "field": field, "detail": f"{value}"})
     try:
-        validate(design)
+        owner_validate(design)
     except jsonschema.ValidationError as e:
         where = "/".join(str(p) for p in e.absolute_path) or "design"
         raise HTTPException(422, {"error": "The design breaks the schema.", "field": where, "detail": e.message}) from e
@@ -363,7 +363,7 @@ def create_app(model: Model | None = None) -> FastAPI:
 
     @app.post("/predict", response_model=Prediction, responses=ERRORS)
     def predict(req: DesignRequest) -> dict:
-        design = _checked(req.design)
+        design = owner_to_sim(_checked(req.design))  # priced in the simulator's names (hdl.design.owner_to_sim)
         heat = m.heat([design])[0]
         area = float(design["floor_area_m2"])
         peak = m.peak_kw(design)
@@ -378,8 +378,8 @@ def create_app(model: Model | None = None) -> FastAPI:
     @app.post("/rank", response_model=Ranking, responses=ERRORS)
     def rank(req: DesignRequest) -> dict:
         design = _checked(req.design)
-        changed = variants(design)
-        heats = m.heat([design] + [d for _, d in changed])
+        changed = owner_variants(design)
+        heats = m.heat([owner_to_sim(d) for d in [design] + [d for _, d in changed]])
         base = heats[0]["total"]
         options = [
             {
@@ -393,6 +393,6 @@ def create_app(model: Model | None = None) -> FastAPI:
             for (c, _), h in zip(changed, heats[1:], strict=True)
         ]
         options.sort(key=lambda o: -o["saving_kwh"])
-        return {"heat_kwh": heats[0], "options": options, "outside_training": m.outside_training(design)}
+        return {"heat_kwh": heats[0], "options": options, "outside_training": m.outside_training(owner_to_sim(design))}
 
     return app

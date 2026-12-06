@@ -123,3 +123,77 @@ def variants(design: Design) -> list[tuple[dict, Design]]:
         if new != design and is_valid(new):
             out.append((change, new))
     return out
+
+
+# ---- the owner's names for a T, U or H --------------------------------------------------------------------------
+# The simulator's front is the plan's west side. For a T, U or H the owner's front is the plan's north side (the T's
+# long bar, the U's open side, the top of the H; `front: "N"` in the schema's x-geometry): the same simulated villa,
+# turned a quarter turn, with its four glass sides named from the owner's front. The schema's ranges are the
+# simulator's, so the API checks and prices a design in the simulator's names. The website does the same (toSim in
+# web/src/domain/design.ts). The simulator, the training data and the test set use the simulator's names throughout.
+
+SIM_FIELD = {
+    "glass_front_pct": "glass_left_pct",
+    "glass_back_pct": "glass_right_pct",
+    "glass_left_pct": "glass_back_pct",
+    "glass_right_pct": "glass_front_pct",
+}
+OWNER_FIELD = {sim: owner for owner, sim in SIM_FIELD.items()}
+
+
+def front_is_north(shape: Any) -> bool:
+    """True if the owner's front of this shape is the plan's north side rather than the simulator's west side."""
+    return schema()["x-geometry"]["shapes"].get(shape, {}).get("front") == "N"
+
+
+def owner_to_sim(design: Design) -> Design:
+    """The owner's design in the simulator's names: the plan turned so its west side is the front."""
+    if not front_is_north(design.get("shape")):
+        return design
+    sim = dict(design)
+    if "front_faces" in design:
+        sim["front_faces"] = rotate(design["front_faces"], -90)
+    for name in SIM_FIELD.values():
+        sim.pop(name, None)
+    for owner, name in SIM_FIELD.items():
+        if owner in design:
+            sim[name] = design[owner]
+    return sim
+
+
+def sim_to_owner(sim: Design) -> Design:
+    """The inverse of `owner_to_sim`: a design in the simulator's names as the owner names it."""
+    if not front_is_north(sim.get("shape")):
+        return sim
+    design = dict(sim)
+    if "front_faces" in sim:
+        design["front_faces"] = rotate(sim["front_faces"], 90)
+    for owner in OWNER_FIELD.values():
+        design.pop(owner, None)
+    for name, owner in OWNER_FIELD.items():
+        if name in sim:
+            design[owner] = sim[name]
+    return design
+
+
+def owner_validate(design: Design) -> Design:
+    """`validate` for an owner's design; an error names the owner's field. Returns the design unchanged."""
+    try:
+        validate(owner_to_sim(design))
+    except jsonschema.ValidationError as e:
+        if front_is_north(design.get("shape")) and e.relative_path and e.relative_path[0] in OWNER_FIELD:
+            e.relative_path[0] = OWNER_FIELD[e.relative_path[0]]
+        raise
+    return design
+
+
+def owner_variants(design: Design) -> list[tuple[dict, Design]]:
+    """`variants` for an owner's design: every single change that fits, each checked in the simulator's names."""
+    out = []
+    for change in change_catalog():
+        if not is_applicable(design, change):
+            continue
+        new = apply_change(design, change)
+        if new != design and is_valid(owner_to_sim(new)):
+            out.append((change, new))
+    return out

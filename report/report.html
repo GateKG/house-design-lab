@@ -139,7 +139,7 @@ visitors, so those checks are not independent; the tests, golden cases, release 
 rest on no model. AI reviews caught a too-mild Al Dhafra design day and wrong US-transfer inputs.</p>
 
 <h2>3. Testing, evaluation and results</h2>
-<p><b>Testing.</b> On every push CI runs 226 of 227 Python tests on Linux and Windows (one needs EnergyPlus; mypy; 84% line coverage, floor 70%) and 433 website tests: unit tests (geometry, schema rules, metrics against
+<p><b>Testing.</b> On every push CI runs 229 of 230 Python tests on Linux and Windows (one needs EnergyPlus; mypy; 84% line coverage, floor 70%) and 436 website tests: unit tests (geometry, schema rules, metrics against
 hand calculations), integration tests (SQL tables built twice, byte-identical; training, export and scoring end
 to end), contract tests between Python, TypeScript, ONNX and the API, six page tests, a headless-Chrome run of the
 built site, the API's start-up checks and two quality gates. One re-scores the shipped ONNX files on the test
@@ -184,8 +184,8 @@ findable, not that people understand them.</p>
 
 <h2>4. Deliverables, setup and use</h2>
 <p>Repository: <a href="https://github.com/GateKG/house-design-lab">https://github.com/GateKG/house-design-lab</a>,
-commit <a href="https://github.com/GateKG/house-design-lab/tree/7d54bcd724d59de8a4033b364dfdd9766c515fd7"><code class="hash">7d54bcd724d59de8a4033b364dfdd9766c515fd7</code></a>
-(tag <code>v1.9.1</code>), private until submission. The website is live at
+commit <a href="https://github.com/GateKG/house-design-lab/tree/0000000000000000000000000000000000000000"><code class="hash">0000000000000000000000000000000000000000</code></a>
+(tag <code>v1.10</code>), private until submission. The website is live at
 <a href="https://house-design-lab.vercel.app/">https://house-design-lab.vercel.app/</a>. The README gives the exact commands, systems and hardware: after <code>uv sync --locked</code>,
 <code>uv run hdl score-uae-model</code> re-derives the test scores (two minutes),
 <code>uv run hdl train-uae-model</code> retrains the model and <code>uv run hdl serve</code> starts the API;

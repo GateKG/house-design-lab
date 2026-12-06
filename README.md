@@ -126,7 +126,9 @@ One schema describes a villa for every part: the sampler and simulator, the mode
 the plan geometry in its `x-geometry` block), the website form, the API's request checks and the
 assistant's output shape. The website recomputes the plan geometry and model inputs in TypeScript, and
 tests check that it matches Python to 1e-9, that its ONNX predictions match Python's golden cases, and
-that it ranks every change exactly as the API does.
+that it ranks every change exactly as the API does. The simulator's front is the plan's west side; for a
+T, U or H the owner's front is the north side (the T's long bar, the U's open side, the top of the H), so the
+website and the API turn the plan a quarter turn and rename the four glass sides before pricing it (decision 11).
 
 ## Project structure
 
@@ -291,7 +293,7 @@ npm run format:check
 npm test
 ```
 
-227 Python tests (226 in CI, where the EnergyPlus run is skipped; 84% line coverage in CI, 86% with it) and 433 website tests. The Python tests cover the schema and change
+230 Python tests (229 in CI, where the EnergyPlus run is skipped; 84% line coverage in CI, 86% with it) and 436 website tests. The Python tests cover the schema and change
 rules, villa geometry and the EnergyPlus model builder, the villa sampler and run sets (no villa in both
 sets; the committed run files match their fingerprints), the metrics in `metrics.py` against hand-worked
 values and the ranking scores on small made-up cases, the SQL
