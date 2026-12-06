@@ -1,0 +1,127 @@
+{
+ "description": "The proposal's criterion 3 sample: ten replies of the v1.8 assistant to the ten unseen blind-set messages (the same rule as results/assistant_reply_sample_unseen.json), each sent to a fresh page with the site's example villa, graded by the author on 6 Dec 2026. Correct: did it read the message right and answer what was asked (1-5). Clear: would a villa owner understand it easily (1-5).",
+ "release": "v1.8",
+ "graded_by": "the author",
+ "replies": [
+  {
+   "message": "why is the villa so hot in summer even with the AC on full?? where is all the heat coming from",
+   "reply": [
+    "In the villa on the form, most heat comes from the windows (43%), then the outside air leaking in (18%) and the walls (17%).",
+    "Windows: glass covers 40% of the west-facing front, and its single clear glass lets 80% of the sun's heat through, with no overhangs to shade it.",
+    "Outside air leaking in: the villa is leaky, so outside air replaces all the air inside about every 2 hours (0.5 air changes an hour), and that hot, humid air has to be cooled and dried.",
+    "Walls: the walls have no insulation and are dark, so the sun-heated walls pass their heat inside."
+   ],
+   "correct": 5,
+   "clear": 4
+  },
+  {
+   "message": "salam, our villa is in al ain, G+1 around 5000 sqft. built in 96 so its old, and all the windows are single glass",
+   "reply": [
+    "Updated: Where the villa is → Al Ain (inland desert); Built-up floor area → 460 m².",
+    "Already set as you said: Floors → Ground + 1; Glass type → Single clear.",
+    "Your villa now takes in about 200,000 kWh of heat a year for its air conditioner to remove (436 kWh for each m² of floor), and its electricity bill is about AED 6,100 a year at the TAQA tariff.",
+    "The largest share of its heat comes from the windows (47%)."
+   ],
+   "correct": 5,
+   "clear": 5
+  },
+  {
+   "message": "Renting a 4,000 sq ft villa in Arabian Ranches, G+1, front faces south. August DEWA bill is silly. Where is the heat actually coming in?",
+   "reply": [
+    "Updated: Where the villa is → Dubai (Gulf coast); Built-up floor area → 370 m²; Main front faces → South.",
+    "Already set as you said: Floors → Ground + 1.",
+    "Your villa now takes in about 191,000 kWh of heat a year for its air conditioner to remove (515 kWh for each m² of floor), and its electricity bill is about AED 29,000 a year at the DEWA tariff.",
+    "In your villa, most heat comes from the windows (44%), then the outside air leaking in (19%) and the walls (17%).",
+    "Windows: glass covers 40% of the south-facing front, and its single clear glass lets 80% of the sun's heat through, with no overhangs to shade it.",
+    "Outside air leaking in: the villa is leaky, so outside air replaces all the air inside about every 2 hours (0.5 air changes an hour), and that hot, humid air has to be cooled and dried.",
+    "Walls: the walls have no insulation and are dark, so the sun-heated walls pass their heat inside."
+   ],
+   "correct": 4,
+   "clear": 3
+  },
+  {
+   "message": "Two-storey villa in The Springs, single glazing throughout, no insulation in walls or roof.",
+   "reply": [
+    "Already set as you said: Floors → Ground + 1; Glass type → Single clear; Wall insulation → None (plain block); Roof insulation → None.",
+    "Your villa takes in about 225,000 kWh of heat a year for its air conditioner to remove (451 kWh for each m² of floor), and its electricity bill is about AED 6,800 a year at the TAQA tariff; the largest share comes from the windows (43%).",
+    "It needs an air conditioner of about 13.5 tons (47 kW of cooling at the hottest hour)."
+   ],
+   "correct": 5,
+   "clear": 4
+  },
+  {
+   "message": "Where does most of the heat gain come from in a villa like this?",
+   "reply": [
+    "In the villa on the form, most heat comes from the windows (43%), then the outside air leaking in (18%) and the walls (17%).",
+    "Windows: glass covers 40% of the west-facing front, and its single clear glass lets 80% of the sun's heat through, with no overhangs to shade it.",
+    "Outside air leaking in: the villa is leaky, so outside air replaces all the air inside about every 2 hours (0.5 air changes an hour), and that hot, humid air has to be cooled and dried.",
+    "Walls: the walls have no insulation and are dark, so the sun-heated walls pass their heat inside."
+   ],
+   "correct": 5,
+   "clear": 4
+  },
+  {
+   "message": "Concept A: G+1 villa in Khalifa City, 620 m2 BUA, compact box plan, main front facing south.",
+   "reply": [
+    "Updated: Built-up floor area → 620 m²; Main front faces → South.",
+    "Already set as you said: Where the villa is → Abu Dhabi city (Gulf coast); Plan shape → Compact box; Floors → Ground + 1.",
+    "Your villa now takes in about 263,000 kWh of heat a year for its air conditioner to remove (424 kWh for each m² of floor), and its electricity bill is about AED 8,000 a year at the TAQA tariff.",
+    "The largest share of its heat comes from the windows (42%)."
+   ],
+   "correct": 5,
+   "clear": 5
+  },
+  {
+   "message": "Why is my villa so hot in the afternoons? We are in Fujairah, near the mountains, and the living room gets like an oven even with the AC on all day.",
+   "reply": [
+    "Updated: Where the villa is → Fujairah (east coast and mountains).",
+    "Your villa now takes in about 229,000 kWh of heat a year for its air conditioner to remove (458 kWh for each m² of floor), and its electricity bill is about AED 7,700 a year at the EtihadWE tariff.",
+    "In your villa, most heat comes from the windows (42%), then the outside air leaking in (21%) and the walls (16%).",
+    "Windows: glass covers 40% of the west-facing front, and its single clear glass lets 80% of the sun's heat through, with no overhangs to shade it.",
+    "Outside air leaking in: the villa is leaky, so outside air replaces all the air inside about every 2 hours (0.5 air changes an hour), and that hot, humid air has to be cooled and dried.",
+    "Walls: the walls have no insulation and are dark, so the sun-heated walls pass their heat inside."
+   ],
+   "correct": 4,
+   "clear": 4
+  },
+  {
+   "message": "Hello, I am retired and we live in an old villa in Ras Al Khaimah, built maybe thirty years ago so I think it is quite leaky around the doors. Two floors, about 450 square metres. The bill last August was terrible, my wife nearly fainted.",
+   "reply": [
+    "Updated: Where the villa is → Ras Al Khaimah (north, foot of the mountains); Built-up floor area → 450 m².",
+    "Already set as you said: Floors → Ground + 1; Air-tightness → Leaky (older build).",
+    "Your villa now takes in about 202,000 kWh of heat a year for its air conditioner to remove (450 kWh for each m² of floor), and its electricity bill is about AED 6,800 a year at the EtihadWE tariff.",
+    "The largest share of its heat comes from the windows (44%)."
+   ],
+   "correct": 5,
+   "clear": 5
+  },
+  {
+   "message": "hey so we're building our first villa in ajman, G+1, around 4500 sqft. where does most of the heat come in??",
+   "reply": [
+    "Updated: Where the villa is → Sharjah, Ajman, Umm Al Quwain (Gulf coast); Built-up floor area → 420 m².",
+    "Already set as you said: Floors → Ground + 1.",
+    "Your villa now takes in about 198,000 kWh of heat a year for its air conditioner to remove (470 kWh for each m² of floor), and its electricity bill is about AED 31,000 a year at the SEWA tariff.",
+    "In your villa, most heat comes from the windows (43%), then the outside air leaking in (19%) and the walls (17%).",
+    "Windows: glass covers 40% of the west-facing front, and its single clear glass lets 80% of the sun's heat through, with no overhangs to shade it.",
+    "Outside air leaking in: the villa is leaky, so outside air replaces all the air inside about every 2 hours (0.5 air changes an hour), and that hot, humid air has to be cooled and dried.",
+    "Walls: the walls have no insulation and are dark, so the sun-heated walls pass their heat inside."
+   ],
+   "correct": 5,
+   "clear": 4
+  },
+  {
+   "message": "Villa in sharjah, 2 floors, 380 sqm, double glazing and cream walls",
+   "reply": [
+    "Updated: Where the villa is → Sharjah, Ajman, Umm Al Quwain (Gulf coast); Built-up floor area → 380 m²; Glass type → Double clear; Wall colour → Light.",
+    "Already set as you said: Floors → Ground + 1.",
+    "Your villa now takes in about 166,000 kWh of heat a year for its air conditioner to remove (436 kWh for each m² of floor), and its electricity bill is about AED 25,000 a year at the SEWA tariff.",
+    "The largest share of its heat comes from the windows (45%)."
+   ],
+   "correct": 5,
+   "clear": 5
+  }
+ ],
+ "mean_correct": 4.8,
+ "mean_clear": 4.3,
+ "at_4_or_5_on_both": 9
+}

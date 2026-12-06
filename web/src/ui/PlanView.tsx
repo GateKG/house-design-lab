@@ -7,7 +7,7 @@ import { type Rect, massingLevels } from "../domain/geometry";
 interface Props {
   design: Design;
   size?: number;
-  compact?: boolean; // just the ground plan, front to the left (for the shape picker)
+  compact?: boolean; // just the ground plan, front at the bottom and marked (for the shape picker)
 }
 
 export function PlanView({ design, size = 200, compact = false }: Props) {
@@ -22,10 +22,11 @@ export function PlanView({ design, size = 200, compact = false }: Props) {
   const y1 = Math.max(...all.map((r) => r.y1));
   const cx = (x0 + x1) / 2;
   const cy = (y0 + y1) / 2;
-  const theta = compact ? 0 : northAxis(String(design.front_faces));
+  // the picker shows each shape as seen from the street: front at the bottom (as if it faced south)
+  const theta = northAxis(compact ? "S" : String(design.front_faces));
   const radius = Math.hypot(x1 - x0, y1 - y0) / 2;
   const s = radius / 16; // markers grow with the villa so they keep the same size on screen
-  const half = compact ? (Math.max(x1 - x0, y1 - y0) / 2) * 1.08 : radius + 6 * s;
+  const half = compact ? (Math.max(x1 - x0, y1 - y0) / 2) * 1.08 + 4 * s : radius + 6 * s;
 
   // the front marker sits just outside the local west side (the front), turned with the villa
   const t = (theta * Math.PI) / 180;
@@ -58,11 +59,11 @@ export function PlanView({ design, size = 200, compact = false }: Props) {
         {!compact && upper.map((r, i) => rect(r, "plan-upper", `u${i}`))}
         {!compact && room && rect(room, "plan-room", "room")}
       </g>
+      <g transform={`translate(${front.x},${front.y}) rotate(${theta + 180}) scale(${s})`}>
+        <path className="plan-front" d="M -1.4 -1.6 L 1.6 0 L -1.4 1.6 Z" />
+      </g>
       {!compact && (
         <>
-          <g transform={`translate(${front.x},${front.y}) rotate(${theta + 180}) scale(${s})`}>
-            <path className="plan-front" d="M -1.4 -1.6 L 1.6 0 L -1.4 1.6 Z" />
-          </g>
           <g className="plan-north" transform={`translate(${half - 2.4 * s},${-half + 3.2 * s}) scale(${s})`}>
             <path d="M 0 -2.6 L 1.3 1.3 L 0 0.5 L -1.3 1.3 Z" />
             <text y={4.4} textAnchor="middle" fontSize={3}>

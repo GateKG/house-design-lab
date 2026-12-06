@@ -37,7 +37,7 @@ describe("the page", () => {
   test("shows the heat, its breakdown and the ranked changes", async () => {
     render(<App />);
     expect(await screen.findByText("Heat your AC removes in a year")).toBeTruthy();
-    expect(screen.getByText("Where the heat comes in")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Where the heat comes in" })).toBeTruthy();
     expect(screen.getAllByRole("button", { name: "Try it" }).length).toBeGreaterThan(0);
   });
 
@@ -97,5 +97,24 @@ describe("the page", () => {
     expect(free.length).toBeGreaterThan(0);
     for (const row of free) expect(within(row).getByText("design stage only")).toBeTruthy();
     expect(within(group("Paid upgrades")).queryByText("design stage only")).toBeNull();
+  });
+});
+
+describe("the start screen", () => {
+  test("offers the two ways in, each opening step 1 on its tab", async () => {
+    render(<App />);
+    expect(screen.getByRole("heading", { name: "Keep the heat out of your villa" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /Set the details yourself/ }));
+    expect(screen.getByRole("tab", { name: "Set the details" }).getAttribute("aria-selected")).toBe("true");
+    expect(screen.queryByRole("heading", { name: "Keep the heat out of your villa" })).toBeNull();
+    fireEvent.click(screen.getByRole("tab", { name: "Describe it" }));
+    expect(screen.getByRole("tab", { name: "Describe it" }).getAttribute("aria-selected")).toBe("true");
+  });
+
+  test("the steps are numbered and named", async () => {
+    render(<App />);
+    await screen.findByText("Heat your AC removes in a year");
+    for (const name of ["Your villa", "Your results", "What to change"])
+      expect(screen.getByRole("heading", { name })).toBeTruthy();
   });
 });

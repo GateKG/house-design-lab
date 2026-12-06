@@ -74,13 +74,14 @@ export function DesignForm({ design, onChange }: Props) {
                     roof_room: "none",
                     floor_area_m2: 400,
                   }}
-                  size={44}
+                  size={56}
                   compact
                 />
                 <span>{optionLabel(field, v)}</span>
               </button>
             ))}
           </div>
+          <p className="note">The orange triangle marks each shape's front, the side set by "Main front faces".</p>
         </fieldset>
       );
     }

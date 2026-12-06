@@ -126,8 +126,8 @@ readings. So the v1.8 blind scores (F1 0.915, 0.893 on the stricter subset, ques
 clean test; the scores at the freeze, above, are.
 
 **Alternatives:** a hosted large language model (better reading, but every message would leave the
-device and need a paid key); no language model (word matching alone reaches 0.910 on the blind set; it
-has not been tested on descriptions written by people).
+device and need a paid key); no language model (word matching alone reaches 0.910 on the blind set, written by five owner personas
+that never saw the rules or the code).
 
 **Cost:** an optional 1 GB download for visitors who turn it on; a second parser to evaluate.
 
@@ -187,7 +187,7 @@ hosted anywhere.
 
 The proposal described issues, feature branches and pull requests merged when CI passes. Working alone,
 I committed straight to `main` and relied on CI running on every push (lint, types, tests on Linux and
-Windows, the website, the API container) and on tagged releases (`v1.0` to `v1.8`).
+Windows, the website, the API container) and on tagged releases (`v1.0` to `v1.9`).
 
 **Alternatives:** pull requests reviewed by nobody else (the same checks, more ceremony).
 

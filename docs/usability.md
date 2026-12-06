@@ -2,9 +2,9 @@
 
 The proposal's fourth success criterion: **in five sessions, at least four people find their villa's
 biggest heat source and its best free change within five minutes.** It also promises a sample of the
-assistant's replies graded by hand (part of criterion 3). This page says what was run and how. **Neither
-was done by people.** The replies were graded by blind panels of AI graders (Claude Opus, Sonnet and Fable
-models) instead of by me, and AI-agent walkthroughs stood in for the sessions (prompts and settings in [`agent_evaluations/`](agent_evaluations/));
+assistant's replies graded by hand (part of criterion 3). This page says what was run and how. I graded ten
+replies myself on 6 Dec 2026 (correct 4.8, clear 4.3; `results/assistant_grading_by_me.json`); before that, blind
+panels of AI graders (Claude Opus, Sonnet and Fable models) had graded them, and AI-agent walkthroughs stood in for the sessions (prompts and settings in [`agent_evaluations/`](agent_evaluations/));
 both are changes from the proposal. Criterion 4 is therefore not met yet.
 
 ## AI-agent findability checks (run)
@@ -65,7 +65,8 @@ more successes out of five.
 
 ## Graded replies (run)
 
-The proposal said I would grade a sample of replies by hand. Blind panels of AI graders marked them instead, with the written rubric in [`agent_evaluations/`](agent_evaluations/), a change from the proposal. Each reply gets two marks from 1 to 5:
+The proposal said I would grade a sample of replies by hand; I did so on 6 Dec 2026, for the v1.8 replies to the ten
+unseen messages below: correct 4.8, clear 4.3, 9 of 10 at 4 or 5 on both. Before that, blind panels of AI graders marked them, with the written rubric in [`agent_evaluations/`](agent_evaluations/), a change from the proposal. Each reply gets two marks from 1 to 5:
 
 - **correct**: took every setting the message states and nothing else, and answers the question asked;
 - **clear**: an owner understands it at once.

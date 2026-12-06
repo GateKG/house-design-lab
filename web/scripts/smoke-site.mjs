@@ -153,7 +153,7 @@ try {
   };
 
   await send("Runtime.enable");
-  const nav = await send("Page.navigate", { url: site });
+  const nav = await send("Page.navigate", { url: `${site}#details` });
   if (nav.errorText) fail(`Chrome could not open ${site}: ${nav.errorText}`);
 
   // the results appear once the page has fetched the model, started its ONNX sessions and ranked the villa

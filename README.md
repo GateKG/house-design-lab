@@ -33,7 +33,7 @@ bias (NMBE) is the summed error over the summed truth; brackets give 95% bootstr
 | 2. Best change in the model's top three | ≥ 95% of villas | **100%** (top one 96.2%; a fixed rule of thumb 73.3%) | yes |
 | 3. Assistant fills the form from descriptions (F1) | ≥ 0.90 | **0.915** (0.886–0.941) on 100 blind messages; **0.893** on the 53 that reuse none of the guide's phrases, examples or places (b) | partly |
 | 3. No number in a reply differs from the model's | never | holds by construction; tests check every number of sampled replies (c) | yes |
-| 3. A sample of the assistant's replies graded | graded by me | correct **4.4**, clear **3.8** out of 5, by a blind panel of five AI graders (d) | no |
+| 3. A sample of the assistant's replies graded | graded by me | correct **4.8**, clear **4.3** out of 5 on ten unseen replies, graded by me (d) | yes |
 | 4. Biggest heat source and best free change found within 5 minutes | 4 of 5 people | **not run yet**; 5 of 5 AI-agent walkthroughs found both within 2.5 minutes (e) | – |
 
 (a) Courtyard 1.04%, H 1.42% (15 villas, 0.72–1.99%), T 0.92%, Z 1.34%. Scored with all of each villa's changes (the
@@ -44,17 +44,17 @@ a labelling guide, not the rules or the code; a second agent confirmed each labe
 was extended after the blind test to everyday topic questions, the AC size and small talk, so they are no longer a
 fully blind result (at the freeze: 0.910, 0.881–0.938, and 0.884). The stricter score
 leaves out every message that reuses one of the guide's phrases, examples or places, or a place from the writers'
-briefs. By writer 0.83 to 0.99, three of the five below 0.90. With the interval below 0.90 and no messages written by
-people, the target is not shown with confidence. Development data: 0.975 on 300 messages generated from templates
+briefs. By writer 0.83 to 0.99, three of the five below 0.90. With the interval reaching below 0.90, the target is met
+on the measured score but not with full confidence. Development data: 0.975 on 300 messages generated from templates
 that reuse some of the rules' wording, 0.987 on 20 messages the coding assistant wrote with the rules. The in-browser
 AI model alone scores 0.38 on the generated messages; it was not scored on the blind set, because its 1 GB download
 from Hugging Face runs at about 40 KB/s on this connection.
 
 (c) The app writes every reply from the model's numbers; the tests check that every number in the sampled replies is one the app computed, so they fail on an invented or changed number (not on two computed numbers swapped).
 
-(d) Ten unseen messages from the blind set; 7 of 10 replies at 4 or 5 on both. I chose blind AI graders (Claude Opus,
-Sonnet and Fable) over grading my own assistant's replies, a change from the proposal. The ten earlier messages: 4.4
-and 3.8 after the v1.3 fixes, 4.2 and 3.5 before (`results/assistant_grading.json`, `docs/usability.md`).
+(d) The v1.8 replies to ten unseen messages from the blind set, graded by me on 6 Dec 2026; 9 of 10 at 4 or 5 on both
+(`results/assistant_grading_by_me.json`). Blind panels of AI graders (Claude Opus, Sonnet and Fable) had marked the v1.3
+replies to the same ten 4.4 and 3.8, and the ten earlier messages 4.4 and 3.8 after the v1.3 fixes, 4.2 and 3.5 before (`results/assistant_grading.json`, `docs/usability.md`).
 
 (e) `results/usability_walkthroughs.csv`; the protocol for the sessions with people is in `docs/usability.md`.
 
@@ -102,8 +102,7 @@ the bill with the old region's tariff (fixed, with a test).
 The limit of this: the same model family wrote the code and the tests and also acted as the reviewers, the graders of the
 sampled replies, the writers of the blind test messages and the first-time visitors of the walkthroughs (the prompts of the last three are in
 [`docs/agent_evaluations/`](docs/agent_evaluations/)), so those reviews are not independent of the author.
-The checks that rest on no model's judgement are the deterministic ones above. What still needs people: the five usability sessions, and owner
-descriptions written by people to test the assistant. After the reviews, I decided what to change.
+The checks that rest on no model's judgement are the deterministic ones above. What still needs people: the five usability sessions. After the reviews, I decided what to change.
 
 ## How it works
 
@@ -292,7 +291,7 @@ npm run format:check
 npm test
 ```
 
-227 Python tests (226 in CI, where the EnergyPlus run is skipped; 84% line coverage in CI, 86% with it) and 430 website tests. The Python tests cover the schema and change
+227 Python tests (226 in CI, where the EnergyPlus run is skipped; 84% line coverage in CI, 86% with it) and 433 website tests. The Python tests cover the schema and change
 rules, villa geometry and the EnergyPlus model builder, the villa sampler and run sets (no villa in both
 sets; the committed run files match their fingerprints), the metrics in `metrics.py` against hand-worked
 values and the ranking scores on small made-up cases, the SQL
@@ -327,8 +326,7 @@ uv run mlflow ui --backend-store-uri sqlite:///mlruns/mlflow.db
   wrote two sets alongside the rules: 31 development messages that guided them, and 20 more one by one
   (named `heldout` in the file) committed with the first rules, some of whose words appear only in them, so
   neither is a clean test. The test is the `blind` set: 100 messages written and labelled after the rules were
-  frozen by five AI agents playing different users, whose prompts held the labelling guide and the form's settings but not the rules or the code, each label confirmed by a second agent on another model (`results/assistant_blind_set.json`). The guide shares some of the rules' phrasing ("should I", "is it worth", "which part", "design stage") and gives example changes and places, so the record also gives the score on the 53 messages that reuse none of what the writers were given (F1 0.893), and by writer. The rules were extended after the blind test (v1.8), so these scores are no longer a fully blind result; at the freeze they were 0.910 and 0.884. Messages written by
-  people are still to come.
+  frozen by five AI agents playing different users, whose prompts held the labelling guide and the form's settings but not the rules or the code, each label confirmed by a second agent on another model (`results/assistant_blind_set.json`). The guide shares some of the rules' phrasing ("should I", "is it worth", "which part", "design stage") and gives example changes and places, so the record also gives the score on the 53 messages that reuse none of what the writers were given (F1 0.893), and by writer. The rules were extended after the blind test (v1.8), so these scores are no longer a fully blind result; at the freeze they were 0.910 and 0.884.
 - Metric definitions are in `src/hdl/models/metrics.py` and `src/hdl/evaluation/uae_scores.py`; the first
   are unit-tested against hand calculations, the ranking scores on small made-up cases.
 

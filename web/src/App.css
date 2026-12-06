@@ -46,7 +46,7 @@
 
 .layout {
   display: grid;
-  grid-template-columns: 360px minmax(0, 1fr);
+  grid-template-columns: 400px minmax(0, 1fr);
   gap: 20px;
   align-items: start;
 }
@@ -666,13 +666,6 @@ table.eval tbody th {
   border-radius: 8px;
 }
 
-/* on phones the answer comes first; the assistant and the form follow */
-@media (max-width: 900px) {
-  .results {
-    order: -1;
-  }
-}
-
 .jump {
   display: none;
   align-self: center;
@@ -689,4 +682,223 @@ table.eval tbody th {
 
 .findings h3 {
   margin: 14px 0 4px;
+}
+
+/* ---- the start screen ---- */
+.is-hidden {
+  display: none !important;
+}
+
+.landing {
+  max-width: 760px;
+  margin: 6vh auto 0;
+  display: grid;
+  gap: 18px;
+}
+
+.landing-eyebrow {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+}
+
+.landing h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.landing-lead {
+  font-size: 1.12rem;
+  color: var(--muted);
+}
+
+.landing-points {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.landing-points li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 2px;
+}
+
+.landing-points span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.landing-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.choice {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+}
+
+.choice strong {
+  font-size: 1.1rem;
+}
+
+.choice span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.choice:hover {
+  border-color: var(--accent);
+}
+
+.choice-main {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.landing-foot {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 640px) {
+  .landing {
+    margin-top: 2vh;
+  }
+  .landing-points,
+  .landing-choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- the three steps ---- */
+.home {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.step {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+}
+
+.step-head {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.step-num {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.step-title {
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.step-text {
+  color: var(--muted);
+  margin: 2px 0 0;
+  font-size: 0.94rem;
+}
+
+.step-villa .panel {
+  position: static;
+  max-height: none;
+  overflow: visible;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  background: var(--soft);
+  border-radius: 12px;
+}
+
+.tab {
+  border: none;
+  background: none;
+  padding: 9px 8px;
+  border-radius: 9px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tab-on {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+}
+
+.example-note {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  font-size: 0.94rem;
+}
+
+.jump-results {
+  display: none;
+}
+
+.more {
+  display: grid;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+@media (max-width: 900px) {
+  .jump-results {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .results {
+    margin-top: 12px;
+  }
 }

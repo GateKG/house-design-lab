@@ -293,7 +293,7 @@ try {
       mobile: screen.mobile,
     });
     await send("Emulation.setTouchEmulationEnabled", { enabled: screen.mobile });
-    await send("Page.navigate", { url: site });
+    await send("Page.navigate", { url: `${site}#details` });
     for (let i = 0; i < 240; i++) {
       await sleep(250);
       const ready = await run(() => Boolean(document.getElementById("summary-title"))).catch(() => false);
