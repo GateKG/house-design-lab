@@ -144,7 +144,7 @@ hand calculations), integration tests (SQL tables built twice, byte-identical; t
 to end), contract tests between Python, TypeScript, ONNX and the API, six page tests, a headless-Chrome run of the
 built site, the API's start-up checks and two quality gates. One re-scores the shipped ONNX files on the test
 villas and fails past fixed limits (CV(RMSE) over 1.5%, top three under 98%); the other re-scores word matching on
-all 451 labelled messages against its record. A 634-step scripted drive on laptop and phone screens passes.</p>
+all 451 labelled messages against its record. A 632-step scripted drive on laptop and phone screens passes.</p>
 <p><b>Evaluation design.</b> Tuning and model choices use validation villas; the 925 test villas are scored once per release, from the shipped files. Baselines:
 a rule of thumb (each change ranked by its median cut on the other villas), a random order (top three 20.5%)
 and those in Table 2. Bias (NMBE) is the summed error over the summed truth; brackets are 95% bootstrap intervals over villas or messages.</p>
@@ -184,8 +184,8 @@ findable, not that people understand them.</p>
 
 <h2>4. Deliverables, setup and use</h2>
 <p>Repository: <a href="https://github.com/GateKG/house-design-lab">https://github.com/GateKG/house-design-lab</a>,
-commit <a href="https://github.com/GateKG/house-design-lab/tree/cf4ed0774261d10e674c82ae084f1c6d96967356"><code class="hash">cf4ed0774261d10e674c82ae084f1c6d96967356</code></a>
-(tag <code>v1.10.2</code>), private until submission. The website is live at
+commit <a href="https://github.com/GateKG/house-design-lab/tree/0000000000000000000000000000000000000000"><code class="hash">0000000000000000000000000000000000000000</code></a>
+(tag <code>v1.10.3</code>), private until submission. The website is live at
 <a href="https://house-design-lab.vercel.app/">https://house-design-lab.vercel.app/</a>. The README gives the exact commands, systems and hardware: after <code>uv sync --locked</code>,
 <code>uv run hdl score-uae-model</code> re-derives the test scores (two minutes),
 <code>uv run hdl train-uae-model</code> retrains the model and <code>uv run hdl serve</code> starts the API;

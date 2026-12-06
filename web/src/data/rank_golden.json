@@ -17,7 +17,7 @@
     "upper_floor_pct": 100,
     "roof_room": "none",
     "shape": "box",
-    "front_faces": "W",
+    "front_faces": "N",
     "glass_front_pct": 40,
     "glass_back_pct": 20,
     "glass_left_pct": 20,
@@ -32,101 +32,101 @@
     "air_tightness": "leaky"
    },
    "heat_kwh": {
-    "windows": 97535.51483154297,
-    "walls": 37458.95767211914,
-    "roof": 18334.442138671875,
-    "floor": 6435.176372528076,
-    "air": 41360.56137084961,
-    "indoor": 24151.62467956543,
-    "total": 225276.2770652771
+    "windows": 83669.35729980469,
+    "walls": 39683.109283447266,
+    "roof": 19988.759994506836,
+    "floor": 6847.990036010742,
+    "air": 41353.416442871094,
+    "indoor": 24152.587890625,
+    "total": 215695.22094726562
    },
    "options": [
     {
      "change": "glass_lowe_solar",
-     "heat_kwh": 178750.87642669678
+     "heat_kwh": 174837.73136138916
     },
     {
      "change": "glass_safat_silver",
-     "heat_kwh": 183694.07272338867
+     "heat_kwh": 178420.74584960938
     },
     {
      "change": "glass_estidama_double",
-     "heat_kwh": 186478.33061218262
+     "heat_kwh": 182044.08073425293
     },
     {
      "change": "walls_estidama",
-     "heat_kwh": 195145.12395858765
+     "heat_kwh": 183395.29752731323
     },
     {
      "change": "walls_safat",
-     "heat_kwh": 199501.07288360596
+     "heat_kwh": 188013.35382461548
     },
     {
      "change": "air_tight",
-     "heat_kwh": 200555.06324768066
-    },
-    {
-     "change": "shading_deep",
-     "heat_kwh": 204388.26990127563
+     "heat_kwh": 190860.49127578735
     },
     {
      "change": "roof_estidama",
-     "heat_kwh": 211006.10971450806
+     "heat_kwh": 199882.9414844513
+    },
+    {
+     "change": "shading_deep",
+     "heat_kwh": 201149.29723739624
     },
     {
      "change": "walls_light",
-     "heat_kwh": 211916.30792617798
+     "heat_kwh": 201764.30130004883
     },
     {
      "change": "roof_safat",
-     "heat_kwh": 212942.94261932373
-    },
-    {
-     "change": "air_typical",
-     "heat_kwh": 212977.17571258545
+     "heat_kwh": 202017.12131500244
     },
     {
      "change": "roof_light",
-     "heat_kwh": 213370.42665481567
-    },
-    {
-     "change": "shading_small",
-     "heat_kwh": 214373.95763397217
-    },
-    {
-     "change": "glass_double_clear",
-     "heat_kwh": 214756.48164749146
-    },
-    {
-     "change": "turn_90",
-     "heat_kwh": 215695.22094726562
-    },
-    {
-     "change": "roof_shade_full",
-     "heat_kwh": 216475.37469863892
-    },
-    {
-     "change": "back_glass_less",
-     "heat_kwh": 218253.73029708862
+     "heat_kwh": 203202.6753425598
     },
     {
      "change": "side_glass_less",
-     "heat_kwh": 218265.6388282776
+     "heat_kwh": 203251.24549865723
     },
     {
-     "change": "front_glass_less",
-     "heat_kwh": 218880.31768798828
+     "change": "air_typical",
+     "heat_kwh": 203330.7557106018
+    },
+    {
+     "change": "roof_shade_full",
+     "heat_kwh": 205340.8341407776
+    },
+    {
+     "change": "glass_double_clear",
+     "heat_kwh": 205441.1678314209
+    },
+    {
+     "change": "back_glass_less",
+     "heat_kwh": 207401.3237953186
+    },
+    {
+     "change": "shading_small",
+     "heat_kwh": 209418.74074935913
     },
     {
      "change": "roof_shade_half",
-     "heat_kwh": 221182.4197769165
+     "heat_kwh": 210184.49687957764
     },
     {
-     "change": "turn_270",
-     "heat_kwh": 225110.51845550537
+     "change": "front_glass_less",
+     "heat_kwh": 211868.65854263306
     },
     {
      "change": "turn_180",
+     "heat_kwh": 225110.51845550537
+    },
+    {
+     "change": "turn_270",
+     "heat_kwh": 225276.2770652771
+    },
+    {
+     "change": "turn_90",
      "heat_kwh": 226509.83238220215
     }
    ]

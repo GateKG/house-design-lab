@@ -64,7 +64,7 @@
     },
     "front_faces": {
       "title": "Main front faces",
-      "type": "string", "enum": ["N", "NE", "E", "SE", "S", "SW", "W", "NW"], "default": "W"
+      "type": "string", "enum": ["N", "NE", "E", "SE", "S", "SW", "W", "NW"], "default": "N"
     },
     "glass_front_pct": {
       "title": "Glass on the front (% of the wall)",

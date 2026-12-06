@@ -6,7 +6,7 @@
   "upper_floor_pct": 100,
   "roof_room": "none",
   "shape": "box",
-  "front_faces": "W",
+  "front_faces": "N",
   "glass_front_pct": 40,
   "glass_back_pct": 20,
   "glass_left_pct": 20,
