@@ -295,7 +295,12 @@ export default function App() {
                   text="Every single change that fits your villa, ranked by the heat it cuts: free changes on the drawings, and paid upgrades. Try any one to see its effect."
                 />
                 <div className={current ? "" : "stale"}>
-                  <ChangeList options={analysis.options} aedSaving={aedSaving} onTry={(o) => edit(o.design)} />
+                  <ChangeList
+                    design={analysis.design}
+                    options={analysis.options}
+                    aedSaving={aedSaving}
+                    onTry={(o) => edit(o.design)}
+                  />
                 </div>
               </section>
             )}

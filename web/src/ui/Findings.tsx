@@ -1,7 +1,7 @@
 // What matters most across UAE villas: straight from the simulations of the test villas (no model),
 // written by `uv run hdl findings` to results/findings.json.
 import findingsFile from "../../../results/findings.json";
-import { label } from "../domain/design";
+import { catalogue, label } from "../domain/design";
 import { ELEMENTS, type Element } from "../domain/rank";
 import { ELEMENT_INFO, pct } from "./format";
 
@@ -29,6 +29,9 @@ interface FindingsFile {
 }
 
 const f = findingsFile as unknown as FindingsFile;
+// the findings were computed with the catalogue's earlier names; show each change by its current name
+const NAMES = new Map(catalogue.map((c) => [c.id, c.label]));
+const changeLabel = (c: ChangeFinding) => NAMES.get(c.change_id) ?? c.label;
 
 export function Findings() {
   const shares = [...ELEMENTS].sort((a, b) => f.element_share_pct_median[b] - f.element_share_pct_median[a]);
@@ -60,7 +63,7 @@ export function Findings() {
       <ul>
         {paid.map((c) => (
           <li key={c.change_id}>
-            {c.label}: {pct(c.cut_pct_median)} median cut (half of villas between {pct(c.cut_pct_p25)} and{" "}
+            {changeLabel(c)}: {pct(c.cut_pct_median)} median cut (half of villas between {pct(c.cut_pct_p25)} and{" "}
             {pct(c.cut_pct_p75)});{" "}
             {c.best_for_share > 0
               ? `the best change for ${pct(100 * c.best_for_share)} of villas`
@@ -72,8 +75,8 @@ export function Findings() {
       <ul>
         {free.map((c) => (
           <li key={c.change_id}>
-            {c.label}: the best free change for {pct(100 * c.best_free_for_share)} of villas ({pct(c.cut_pct_median)}{" "}
-            median cut)
+            {changeLabel(c)}: the best free change for {pct(100 * c.best_free_for_share)} of villas (
+            {pct(c.cut_pct_median)} median cut)
           </li>
         ))}
       </ul>

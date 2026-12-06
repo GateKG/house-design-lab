@@ -79,7 +79,7 @@ export function drivers(e: Element, d: Design): string {
       const ach = Number(v("air_tightness").ach);
       return (
         `the villa is ${SEALING[String(d.air_tightness)] ?? d.air_tightness}, so outside air replaces all the air inside ` +
-        `about every ${Math.round(1 / ach)} hours (${ach} air changes an hour), and that hot, humid air has to be cooled and dried`
+        `about every ${Math.round(1 / ach)} hours, and that hot, humid air has to be cooled and dried`
       );
     }
     case "floor":

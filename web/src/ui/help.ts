@@ -52,19 +52,31 @@ export const HELP: Record<string, Help> = {
   wall_colour: {
     what: "Light walls reflect sunlight; dark walls soak it up and heat up. Light is cooler.",
     options: {
-      dark: "Soaks up about 60% of the sunlight that hits it.",
-      light: "Soaks up about 30% of the sunlight that hits it.",
+      dark: "A dark wall soaks up about 60% of the sunlight that hits it.",
+      light: "A light wall soaks up about 30% of the sunlight that hits it, half as much as a dark one.",
     },
   },
   roof_colour: {
     what: "A light roof reflects sunlight; a dark roof soaks it up and heats up. Light is cooler.",
     options: {
-      dark: "Soaks up about 70% of the sunlight that hits it.",
-      light: "Soaks up about 30% of the sunlight that hits it.",
+      dark: "A dark roof soaks up about 70% of the sunlight that hits it.",
+      light: "A light roof soaks up about 30% of the sunlight that hits it, less than half as much as a dark one.",
     },
   },
-  shading: { what: "A ledge above each window that shades it from the high summer sun. Deeper is cooler." },
-  roof_shade: { what: "A canopy or pergola over the roof keeps the sun off it." },
+  shading: {
+    what: "A ledge above each window that shades it from the high summer sun. Deeper is cooler.",
+    options: {
+      small: "A ledge a quarter as deep as the window is tall, over every window.",
+      deep: "A ledge half as deep as the window is tall, over every window.",
+    },
+  },
+  roof_shade: {
+    what: "A canopy or pergola over the roof keeps the sun off it.",
+    options: {
+      half: "A canopy or pergola over half the roof keeps the sun off that half.",
+      full: "A canopy or pergola over the whole roof keeps the sun off it.",
+    },
+  },
   air_tightness: {
     what: "How much hot outside air leaks in through gaps around doors, windows and walls. Tighter is cooler.",
     options: {
@@ -74,6 +86,9 @@ export const HELP: Record<string, Help> = {
     },
   },
 };
+
+/** The plain explanation of one option of a setting alone, or an empty string. */
+export const optionHelp = (field: string, value: string | number) => HELP[field]?.options?.[String(value)] ?? "";
 
 /** The plain explanation of a setting and of its chosen option, or an empty string. */
 export function helpText(field: string, value: string | number): string {

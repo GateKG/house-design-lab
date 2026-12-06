@@ -438,6 +438,12 @@
   font-weight: 600;
 }
 
+.change-help {
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
 .change-numbers {
   font-size: 0.86rem;
   color: var(--muted);

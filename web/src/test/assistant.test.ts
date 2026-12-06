@@ -378,14 +378,12 @@ test("a turn says where the front ends up, and a glass cut what it leaves", asyn
   const a = await analyse(fake, defaults());
   const names = a.options.map((o) => optionName(o, a.design));
   expect(names).toContain("Turn the house a quarter turn clockwise (front faces north)");
-  expect(names).toContain("10 points less glass on the back (from 20% to 10% of that wall)");
-  expect(names).toContain("10 points less glass on both sides (from 20% to 10% of each wall)");
+  expect(names).toContain("Smaller windows on the back (from 20% to 10% of that wall)");
+  expect(names).toContain("Smaller windows on both sides (from 20% to 10% of each wall)");
 });
 
 test("air leaks are described as how often the air inside is replaced", () => {
-  expect(drivers("air", defaults())).toContain(
-    "replaces all the air inside about every 2 hours (0.5 air changes an hour)",
-  );
+  expect(drivers("air", defaults())).toContain("replaces all the air inside about every 2 hours");
 });
 
 describe("everyday questions about a topic are answered for the villa as it is", () => {

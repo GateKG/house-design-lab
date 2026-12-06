@@ -1,23 +1,36 @@
 // Every single change that fits the villa, ranked by the heat it removes, free ones apart from paid ones.
 import { useState } from "react";
+import { optionName } from "../assistant/reply";
+import type { Design } from "../domain/design";
 import type { Option } from "../domain/rank";
-import { ORIENTATION_LABEL, aed, kwh, pct } from "./format";
+import { aed, kwh, pct } from "./format";
+import { optionHelp } from "./help";
 
 const SHORT_LIST = 5; // per group, until the owner asks for all
 
 interface Props {
+  design: Design;
   options: Option[];
   aedSaving: (o: Option) => number;
   onTry: (o: Option) => void;
 }
 
+// what a change does, in the words the form uses for the option it picks (help.ts)
+const changeHelp = (o: Option) =>
+  Object.entries(o.change.op.set ?? {})
+    .map(([field, value]) => optionHelp(field, value))
+    .filter(Boolean)
+    .join(" ");
+
 function Row({
   o,
+  design,
   top,
   aedSaving,
   onTry,
 }: {
   o: Option;
+  design: Design;
   top: number;
   aedSaving: (o: Option) => number;
   onTry: (o: Option) => void;
@@ -27,9 +40,7 @@ function Row({
     <li className="change">
       <div className="change-text">
         <span className="change-label">
-          {o.change.label}
-          {o.change.op.rotate !== undefined &&
-            ` (front faces ${ORIENTATION_LABEL[String(o.design.front_faces)].toLowerCase()})`}
+          {optionName(o, design)}
           {/* the catalogue's free changes are choices made on the drawings (schema/changes.json) */}
           {o.change.cost === "free" && (
             <>
@@ -40,6 +51,7 @@ function Row({
             </>
           )}
         </span>
+        {changeHelp(o) && <span className="change-help">{changeHelp(o)}</span>}
         <span className="change-numbers">
           {o.saving >= 0 ? "−" : "+"}
           {kwh(Math.abs(o.saving), 2)} a year ({pct(Math.abs(o.savingPct))}){" · "}
@@ -57,7 +69,7 @@ function Row({
   );
 }
 
-export function ChangeList({ options, aedSaving, onTry }: Props) {
+export function ChangeList({ design, options, aedSaving, onTry }: Props) {
   const [showWorse, setShowWorse] = useState(false);
   const [expanded, setExpanded] = useState({ free: false, paid: false });
   const helpful = options.filter((o) => o.saving > 0);
@@ -77,7 +89,7 @@ export function ChangeList({ options, aedSaving, onTry }: Props) {
             {all.length ? (
               <ol className="changes">
                 {shown.map((o) => (
-                  <Row key={o.change.id} o={o} top={top} aedSaving={aedSaving} onTry={onTry} />
+                  <Row key={o.change.id} o={o} design={design} top={top} aedSaving={aedSaving} onTry={onTry} />
                 ))}
               </ol>
             ) : (
@@ -104,7 +116,7 @@ export function ChangeList({ options, aedSaving, onTry }: Props) {
           {showWorse && (
             <ol className="changes changes-worse">
               {worse.map((o) => (
-                <Row key={o.change.id} o={o} top={top} aedSaving={aedSaving} onTry={onTry} />
+                <Row key={o.change.id} o={o} design={design} top={top} aedSaving={aedSaving} onTry={onTry} />
               ))}
             </ol>
           )}
