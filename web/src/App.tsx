@@ -266,8 +266,10 @@ export default function App() {
                       </div>
                       <p className="help">
                         AC efficiency (COP) is how much heat the AC removes for each unit of electricity it uses: higher
-                        is better, about 3 for a typical unit and 4 or more for an efficient one. A ton is the usual
-                        unit of AC size in the UAE: one ton cools about 3.5 kW.
+                        is better, about 3 for a typical unit and 4 or more for an efficient one. Find it on the outdoor
+                        unit&apos;s sticker or in the manual, as COP or EER (an EER in Btu per watt-hour, around 9 to
+                        13, divided by 3.4 gives the COP); if unsure, leave 3. A ton is the usual unit of AC size in the
+                        UAE: one ton cools about 3.5 kW.
                       </p>
                     </div>
                   </section>

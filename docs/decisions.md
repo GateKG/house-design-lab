@@ -187,7 +187,7 @@ hosted anywhere.
 
 The proposal described issues, feature branches and pull requests merged when CI passes. Working alone,
 I committed straight to `main` and relied on CI running on every push (lint, types, tests on Linux and
-Windows, the website, the API container) and on tagged releases (`v1.0` to `v1.10.4`).
+Windows, the website, the API container) and on tagged releases (`v1.0` to `v1.10.5`).
 
 **Alternatives:** pull requests reviewed by nobody else (the same checks, more ceremony).
 
